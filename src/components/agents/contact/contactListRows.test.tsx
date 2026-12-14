@@ -52,19 +52,25 @@ describe("Contact list rows v1 · Phase 1 — the columns and cells", () => {
     expect(row(h, "r")).not.toContain("clp2-nl");
     expect(row(h, "u")).toContain('<span class="clr-dash" data-clr="unrated" role="img" title="Not rated yet" aria-label="Not rated yet">–</span>');
   });
-  it("Genres sought: at most two pills then +n; none on file is \"+ Add genres\", never \"No genres yet\"", () => {
+  it("Genres sought: one fitted line then +n; none on file is \"+ Add genres\", never \"No genres yet\"", () => {
     const h = sheet([fx("three", { genres: ["Crime", "Noir", "Gothic"] }), fx("none")]);
-    /* RE-POINTED by v1.2: tags in lines (two a line at the default width, at most two lines, then "+n") */
-    expect(row(h, "three")).toMatch(/data-clr="glines" data-per="2" data-total="3" data-shown="3"/);
+    /* RE-POINTED by Contact list tidy v1: ONE line, fitted on the page (before measuring, every tag is drawn); no `per` */
+    expect(row(h, "three")).toMatch(/class="clr-gline1" data-clr="gline" data-total="3" data-shown="3"/);
+    expect(h).not.toContain("data-per");
     expect(row(h, "none")).toContain('<button type="button" class="clr-add" data-clr="add" data-k="genres">+ Add genres</button>');
     expect(h).not.toContain("No genres yet");
   });
-  it("Response policy: Up to n weeks (1 week), or + Add reply time; the policy line only when recorded", () => {
+  it("Response policy: Up to n weeks (1 week), or + Add reply time; then the mark; the policy line only when recorded", () => {
     expect([replyWindowWords(1), replyWindowWords(8), replyWindowWords(0), replyWindowWords(undefined)]).toEqual(["Up to 1 week", "Up to 8 weeks", null, null]);
     expect([policyWords(false), policyWords(true), policyWords(undefined)]).toEqual(["Always replies", "No response means no", null]);
-    const h = sheet([fx("w", { responseTimeWeeks: 6, noResponseMeansNo: true }), fx("n")]);
-    expect(row(h, "w")).toContain('<b>Up to 6 weeks</b><small data-clr="policy-line">No response means no</small>');
+    /* RE-POINTED by Contact list tidy v1: the mark follows the weeks (or the prompt) inside the same line; the small line stays
+       in the markup for no-hover devices (CSS hides it with hover); no policy, no mark */
+    const h = sheet([fx("w", { responseTimeWeeks: 6, noResponseMeansNo: true }), fx("a", { noResponseMeansNo: false }), fx("n")]);
+    expect(row(h, "w")).toMatch(/<b>Up to 6 weeks<button type="button" class="clr-pm n" data-clr="policy-mark" data-policy="nrmn" aria-label="No response means no">[\s\S]*?<\/button><\/b><small data-clr="policy-line">No response means no<\/small>/);
+    expect(row(h, "a")).toMatch(/data-k="reply">\+ Add reply time<\/button><button type="button" class="clr-pm" data-clr="policy-mark" data-policy="always" aria-label="Always replies">/);
     expect(row(h, "n")).toContain('data-k="reply">+ Add reply time</button></b></span>');
+    expect(row(h, "n")).not.toContain("policy-mark");
+    expect(read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "")).toContain("@media (hover: hover) { .cl26-card .clr-pol > small { display: none; } }");
   });
   it("the columns are the card's container query, fixed widths, spare width last — never fr shares between columns", () => {
     const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -130,25 +136,43 @@ describe("Contact list rows v1.2 · Phase 1 — the pin", () => {
     expect(src).toContain('const t = getComputedStyle(rail).top;');
     const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
     expect(css).toContain("position: sticky; top: var(--clr-th-top, 12px);");
-    expect(css).toContain("--clr-head-bg: #d3deea; --clr-head-ink: #1f2c40; --clr-head-edge: #b9c9da;");
+    /* RE-POINTED by Contact list tidy v1: the quiet rule (white, #5b4f47 labels, a navy rule); no rim, no frame line */
+    expect(css).toContain("--clr-head-bg: #fff; --clr-head-ink: #5b4f47; --clr-head-on: #1c130f; --clr-head-edge: #2a3a52;");
+    expect(css).toContain("min-height: 50px; background: var(--clr-head-bg); border-bottom: 1.5px solid var(--clr-head-edge);");
+    expect(css).toContain(".cl27 .cl26-card.cl26-card { padding: 0; border-radius: 16px; }");
+    expect(css).toContain(".cl27 .cl26-card .cl26-frame.cl26-frame { border: 0; border-radius: 16px; }");
+    expect(css).not.toContain("#d3deea");
   });
 });
 
-import { GenreLines, FitRater } from "./ContactRowParts";
+import { GenreLine, FitRater, PolicyMark } from "./ContactRowParts";
 describe("Contact list rows v1.2 · Phase 2 — the cells", () => {
-  const lines = (n: number, per: 1 | 2 | 3) => renderToStaticMarkup(
-    <GenreLines genres={Array.from({ length: n }, (_, i) => `G${i}`)} hit={(g) => g === "G3"} word={(g) => g} per={per} />);
-  const count = (h: string) => [...h.matchAll(/data-clr="gline">([\s\S]*?)<\/span><\/span>|data-clr="gline">/g)].length;
-  it("lines of per, at most two, the book's genre first, +n on the last line only", () => {
-    const h = lines(5, 2);
-    expect(count(h)).toBe(2);
-    expect(h).toMatch(/data-shown="4"/);
+  /* RE-POINTED by Contact list tidy v1: v1.2's lines of `per` retired; one line, fitted by measuring the cell on the page
+     (tests/e2e/contactListTidy.measure.ts proves the fit). Here: the order, every tag in the markup, the ghost "+n" */
+  const line = (n: number) => renderToStaticMarkup(
+    <GenreLine genres={Array.from({ length: n }, (_, i) => `G${i}`)} hit={(g) => g === "G3"} word={(g) => g} />);
+  it("one line, the book's genre first; before measuring every tag drawn; the widest +n is a ghost", () => {
+    const h = line(5);
+    expect(h.match(/data-clr="gline"/g)).toHaveLength(1);
+    expect(h).toMatch(/data-total="5" data-shown="5"/);
     expect(h.indexOf("G3")).toBeLessThan(h.indexOf("G0"));
-    expect(h.match(/data-clr="more" data-n="1">\+1</g)).toHaveLength(1);
-    expect(h.lastIndexOf('data-clr="gline"')).toBeLessThan(h.indexOf('data-clr="more"'));
-    expect(lines(5, 3)).toMatch(/data-shown="5"/);
-    expect(lines(5, 3)).not.toContain('data-clr="more"');
-    expect(lines(5, 1)).toMatch(/data-shown="2"[\s\S]*data-clr="more" data-n="3"/);
+    expect(h.match(/data-clr="tag"/g)).toHaveLength(5);
+    expect(h).not.toContain('data-clr="more"');
+    expect(h).toMatch(/data-clr="more-ghost" aria-hidden="true">\+5</);
+    const src = read("./ContactRowParts.tsx");
+    expect(src).toContain("new ResizeObserver(fit)");
+    /* the reading is at the natural width: a lone shrunk tag read as narrow re-admits a second (an oscillation, found live) */
+    expect(src).toContain('for (const t of tags) { t.style.display = "inline-block"; t.style.flex = "none"; }');
+    expect(src).toContain(`ro.observe(line);
+      for (const t of line.querySelectorAll<HTMLElement>('[data-clr="tag"], [data-clr="more-ghost"]')) ro.observe(t);`);
+    expect(src).toContain('fonts?.addEventListener?.("loadingdone", fit)');
+    expect(src).not.toMatch(/per: 1 \| 2 \| 3/);
+  });
+  it("the policy mark: a solid bubble with a tick, a dashed outline, or nothing", () => {
+    const yes = renderToStaticMarkup(<PolicyMark nrmn={false} />), no = renderToStaticMarkup(<PolicyMark nrmn={true} />);
+    expect(yes).toMatch(/aria-label="Always replies"[\s\S]*fill="currentColor"[\s\S]*class="clr-pm-tk"[\s\S]*class="clr-tip" aria-hidden="true">Always replies</);
+    expect(no).toMatch(/aria-label="No response means no"[\s\S]*fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.3 1.9"/);
+    expect(renderToStaticMarkup(<PolicyMark nrmn={undefined} />)).toBe("");
   });
   it("no \"!\" on the initials; the disc keeps navy / dotted / stone", () => {
     const src = read("./ContactSheet26.tsx");

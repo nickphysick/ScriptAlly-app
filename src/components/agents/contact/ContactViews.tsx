@@ -7,19 +7,23 @@
  * list's sections, counts and writes are, top to bottom:
  *
  *   head            "Filter"; while a filter is on, "{x} of {n}" beside it, and Clear all
- *   pairs           Queried · Not queried; Open · Closed (count before word; neither chosen at rest)
- *   Minimum fit     five stars: star k is fit ≥ k, the chosen star again clears; "Not rated {n}" adds the unrated, disabled
- *                   until a minimum is set. Fit is the writer's own starRating, never derived from genres.
+ *   pairs           Queried · Not queried; Open · Closed (Contact list tidy v1: the word, then its count; neither chosen
+ *                   at rest; a zero is not pressable)
+ *   Minimum fit     five stars: star k is fit ≥ k, the chosen star again clears; while a minimum is set and some agents are
+ *                   unrated, a switch row "Include the {n} not rated" (tidy v1; v1.3's dashed "Not rated" pill retired).
+ *                   Fit is the writer's own starRating, never derived from genres.
  *   Genres sought   the four genres most carried on this list (the book's first, ticked) — their order FIXED once the panel
  *                   opens; a genre picked from search joins after them. "Find another genre": the matches open INLINE in
  *                   the panel (never a popover), at most 168 high, then scrolling; ↑ ↓ Enter Esc, Backspace on an empty
  *                   field removes the last pick
- *   Reply time      a two-handle range 1–16+ weeks (handles never cross; keyboard too); "Not known {n}", disabled until a
- *                   range is set, ON from the moment one is
+ *   Reply time      a two-handle range 1–16+ weeks (handles never cross; keyboard too); its readout beside the title; while
+ *                   the range is narrowed and some agents' reply time is not known, a switch row "Include the {n} not
+ *                   known", ON from the moment a range is set (as built)
  *   Location        a dropdown: "Anywhere", or the picked countries; its list opens inline below the row: every country with
  *                   an agent on this list (tickbox, flag, name, count), by count then name, rows 28, growing to five then
  *                   scrolling inside itself. Replaces "Outside {home}".
- *   pairs           Always reply · Not always; Full profile · Has gaps (List health's own gap rule: `lhGaps`)
+ *   pairs           Always reply · Not always (each with the rows' speech bubble before its word); Full profile · Has gaps
+ *                   (List health's own gap rule: `lhGaps`)
  *
  * ⚠️ ONE FILTER STATE: every control writes `ContactFilters` through `onFilters`; every count is lib/contactPanel
  *    `panelCounts`, FACETED. A chosen option clicked again clears it.
@@ -37,6 +41,7 @@ import { RT_MAX, RT_MIN, rtWords } from "../../../lib/contactList";
 import { panelCounts, panelSummary } from "../../../lib/contactPanel";
 import { railOn, toggleGenre, type Sets } from "../../../lib/contactV27";
 import { FILTER_TICK, FilterPanel } from "../../shell/FilterPanel";
+import { PolicyBubble } from "./ContactRowParts";
 import { flagFor } from "../../../lib/territory";
 import "flag-icons/css/flag-icons.min.css";
 import "../../queries/centre/qcv153.css";
@@ -78,22 +83,25 @@ const HeadSummary: React.FC<{ text: string | null }> = ({ text }) => {
   return (<><span ref={probe} hidden />{head && text ? createPortal(<small className="clr-sum" data-clq="summary" aria-live="polite">{text}</small>, head) : null}</>);
 };
 
-interface PairOpt { k: string; label: string; n: number; on: boolean; press: () => void }
-/** a beige pair of two toggles, count before word; a chosen one pressed again clears it */
-const Pair: React.FC<{ label: string; opts: [PairOpt, PairOpt]; loading: boolean }> = ({ label, opts, loading }) => (
-  <div className="clr-pair" role="group" aria-label={label}>
+interface PairOpt { k: string; label: string; n: number; on: boolean; press: () => void; mark?: React.ReactNode }
+/** Contact list tidy v1 — a row of two quick-pick buttons: the word on the left, its count on the right; a chosen one pressed
+ *  again clears it; a zero is not pressable unless it is the choice */
+const Pair: React.FC<{ label: string; opts: [PairOpt, PairOpt]; loading: boolean; pills?: boolean }> = ({ label, opts, loading, pills }) => (
+  <div className={pills ? "clr-q clr-q--pills" : "clr-q"} role="group" aria-label={label}>
     {opts.map((o) => (
-      <button key={o.k} type="button" aria-pressed={o.on} className={o.on ? "on" : undefined} data-clq-opt={o.k} data-n={o.n}
-        disabled={loading || (o.n === 0 && !o.on)} onClick={o.press}><b>{o.n}</b>{o.label}</button>
+      <button key={o.k} type="button" aria-pressed={o.on} className={`clr-qb${o.on ? " on" : ""}${o.n === 0 ? " zero" : ""}`} data-clq-opt={o.k} data-n={o.n}
+        disabled={loading || (o.n === 0 && !o.on)} onClick={o.press}><span>{o.mark}{o.label}</span><i>{o.n}</i></button>
     ))}
   </div>
 );
-/** an include pill: off white with a faint "+", on pale slate with a navy tick; disabled until its range is set */
+/** Contact list tidy v1 — an include switch row (the panel's `.fp-sw`): drawn only while its range is set and n > 0 */
 const Include: React.FC<{ k: string; label: string; n: number; on: boolean; disabled: boolean; press: () => void }> = ({ k, label, n, on, disabled, press }) => (
-  <button type="button" className={`clr-inc${on ? " on" : ""}`} data-clq-opt={k} data-n={n} aria-pressed={on} disabled={disabled} onClick={press}>
-    <i aria-hidden="true">{on ? "✓" : "+"}</i>{label}<em>{n}</em>
+  <button type="button" role="switch" aria-checked={on} className={`fp-sw clr-sw${on ? " is-on" : ""}`} data-clq-opt={k} data-n={n} disabled={disabled} onClick={press}>
+    <span className="fp-swl">{label}</span><i className="fp-tog" aria-hidden="true" />
   </button>
 );
+/** the Minimum fit readout */
+export const fitReadout = (k: number | null | undefined): string => (!k ? "Any" : k === 5 ? "5 stars" : `${k} stars and up`);
 const Head: React.FC<{ title: string; children?: React.ReactNode }> = ({ title, children }) => (
   <div className="clr-fh"><b>{title}</b>{children}</div>
 );
@@ -164,7 +172,7 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
       </section>
 
       <section className="clr-fs" data-clq-sec="fit" aria-label="Minimum fit">
-        <Head title="Minimum fit"><span data-clq="fit-sum">{f.fitMin ? `${f.fitMin}★ and up · ${c.showing}` : "Any"}</span></Head>
+        <Head title="Minimum fit"><span data-clq="fit-sum">{fitReadout(f.fitMin)}</span></Head>
         <div className="clr-fitrow">
           <span className="clr-stars" role="radiogroup" aria-label="Minimum fit">
             {([1, 2, 3, 4, 5] as const).map((k) => (
@@ -173,20 +181,22 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
                 onClick={() => set(f.fitMin === k ? { fitMin: null, fitUnrated: false } : { fitMin: k })}>★</button>
             ))}
           </span>
-          <Include k="fit:unrated" label="Not rated" n={c.unrated} on={!!f.fitUnrated && f.fitMin != null} disabled={loading || f.fitMin == null}
-            press={() => set({ fitUnrated: !f.fitUnrated })} />
         </div>
+        {f.fitMin != null && c.unrated > 0 ? (
+          <Include k="fit:unrated" label={`Include the ${c.unrated} not rated`} n={c.unrated} on={!!f.fitUnrated} disabled={loading}
+            press={() => set({ fitUnrated: !f.fitUnrated })} />
+        ) : null}
       </section>
 
       <section className="clr-fs" data-clq-sec="genres" aria-label="Genres sought">
-        <Head title="Genres sought" />
+        <Head title="Genres sought">{f.genres.length ? <span data-clq="genres-sum">{f.genres.length} chosen</span> : null}</Head>
         <div className="clr-gpills" role="group" aria-label="Genres sought">
           {pillKeys.map((k) => {
             const g = byKey.get(k); if (!g) return null;
             return (
               <button key={k} type="button" aria-pressed={g.on} className={`clr-chip${g.on ? " on" : ""}`} data-clq-opt={`genre:${k}`} data-label={g.label} data-n={g.n}
                 disabled={loading || (g.n === 0 && !g.on)} onClick={() => p.onFilters(toggleGenre(f, k))}>
-                {hit(k) ? <span className="clr-tick" title="Your book">{FILTER_TICK}</span> : null}{g.label}<em>{g.n}</em>
+                {g.on ? <span className="clr-tick" aria-hidden="true">{FILTER_TICK}</span> : null}<span>{g.label}</span><em>{g.n}</em>
               </button>
             );
           })}
@@ -222,10 +232,7 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
       </section>
 
       <section className="clr-fs" data-clq-sec="reply" aria-label="Reply time">
-        <Head title="Reply time">
-          <Include k="rt:unknown" label="Not known" n={c.unknown} on={!!f.rt && f.rtUnknown !== false} disabled={loading || !f.rt}
-            press={() => set({ rtUnknown: f.rtUnknown === false })} />
-        </Head>
+        <Head title="Reply time"><span data-clq="rt-label">{f.rt ? rtWords(f.rt) : "Any"}</span></Head>
         <div className="clr-rtrow">
           <div className="clr-dual" style={{ ["--lo" as string]: pct(rt[0]), ["--hi" as string]: pct(rt[1]) } as React.CSSProperties}>
             <span className="clr-track" /><span className="clr-fill" />
@@ -234,8 +241,11 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
             <input type="range" min={RT_MIN} max={RT_MAX} step={1} value={rt[1]} data-clq="rt-hi" aria-label="Longest reply time, weeks" disabled={loading}
               onChange={(e) => setRt(1, Number(e.target.value))} />
           </div>
-          <span className="clr-rtv" data-clq="rt-label">{f.rt ? rtWords(f.rt) : "Any"}</span>
         </div>
+        {f.rt && c.unknown > 0 ? (
+          <Include k="rt:unknown" label={`Include the ${c.unknown} not known`} n={c.unknown} on={f.rtUnknown !== false} disabled={loading}
+            press={() => set({ rtUnknown: f.rtUnknown === false })} />
+        ) : null}
       </section>
 
       <section className="clr-fl" data-clq-sec="loc" aria-label="Location">
@@ -263,11 +273,15 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
       </section>
 
       <section className="clr-fq clr-fq--b" data-clq-sec="pairs2" aria-label="Replies and profile">
-        <Pair label="Replies" loading={loading} opts={[
-          { k: "always:yes", label: "Always reply", n: c.always.yes, on: f.alwaysReply === "yes", press: () => set({ alwaysReply: f.alwaysReply === "yes" ? "any" : "yes" }) },
-          { k: "always:no", label: "Not always", n: c.always.no, on: f.alwaysReply === "no", press: () => set({ alwaysReply: f.alwaysReply === "no" ? "any" : "no" }) },
+        {/* the bottom pairs wrap as pills (the ref's Response policy and Profile pills): "Always reply" with its bubble, or
+            "Full profile 12", overflow half the panel's width */}
+        <Pair label="Replies" loading={loading} pills opts={[
+          { k: "always:yes", label: "Always reply", n: c.always.yes, on: f.alwaysReply === "yes", press: () => set({ alwaysReply: f.alwaysReply === "yes" ? "any" : "yes" }),
+            mark: <span className="clr-qpm" aria-hidden="true"><PolicyBubble kind="always" /></span> },
+          { k: "always:no", label: "Not always", n: c.always.no, on: f.alwaysReply === "no", press: () => set({ alwaysReply: f.alwaysReply === "no" ? "any" : "no" }),
+            mark: <span className="clr-qpm n" aria-hidden="true"><PolicyBubble kind="nrmn" /></span> },
         ]} />
-        <Pair label="Profile" loading={loading} opts={[
+        <Pair label="Profile" loading={loading} pills opts={[
           { k: "prof:full", label: "Full profile", n: c.profile.full, on: f.profile === "full", press: () => set({ profile: f.profile === "full" ? "any" : "full" }) },
           { k: "prof:gaps", label: "Has gaps", n: c.profile.gaps, on: f.profile === "gaps", press: () => set({ profile: f.profile === "gaps" ? "any" : "gaps" }) },
         ]} />

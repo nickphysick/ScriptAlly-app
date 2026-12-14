@@ -108,17 +108,6 @@
   .cl27 .fp.fp .clr-fh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
   .cl27 .fp.fp .clr-fh > b { font: 400 18px/1.2 var(--sp-type) !important; color: #1c130f; white-space: nowrap; }
   .cl27 .fp.fp .clr-fh > span { font: italic 400 14px/1.2 var(--sp-serif) !important; color: #6b6058; text-align: right; }
-  /* a pair: two toggles in the beige box, count before word */
-  .cl27 .fp.fp .clr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 10px; background: #f4f0eb; }
-  .cl27 .fp.fp .clr-pair > button {
-    box-sizing: border-box; display: flex; align-items: baseline; justify-content: center; gap: 6px; min-height: 30px; padding: 5px 6px; border: 0;
-    border-radius: 8px; background: none; cursor: pointer; white-space: nowrap; font: 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47;
-  }
-  .cl27 .fp.fp .clr-pair > button b { font: 400 18px/1 var(--sp-type) !important; color: #1c130f; }
-  .cl27 .fp.fp .clr-pair > button:hover:not(:disabled):not(.on) { background: #fff; }
-  .cl27 .fp.fp .clr-pair > button.on, .cl27 .fp.fp .clr-pair > button.on:hover { background: #2a3a52; color: rgba(244, 238, 229, .85); }
-  .cl27 .fp.fp .clr-pair > button.on b { color: #f4eee5; }
-  .cl27 .fp.fp .clr-pair > button:disabled { opacity: .45; cursor: default; }
   /* Minimum fit: five stars; hovering previews the fill */
   .cl27 .fp.fp .clr-fitrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap; }
   .cl27 .fp.fp .clr-stars { display: inline-flex; }
@@ -126,17 +115,6 @@
   .cl27 .fp.fp .clr-stars > button.on { color: #2a3a52; }
   .cl27 .fp.fp .clr-stars:hover > button { color: #2a3a52; }
   .cl27 .fp.fp .clr-stars > button:hover ~ button { color: #d9cfc3; }
-  /* an include pill: off white with a faint "+", on pale slate with a navy tick, disabled at 45% */
-  .cl27 .fp.fp .clr-inc {
-    box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 8px; border: 0; border-radius: 999px;
-    background: #fff; box-shadow: inset 0 0 0 1px #d6cabb; cursor: pointer; white-space: nowrap; font: 400 14px/1 var(--sp-serif) !important; color: #5b4f47;
-  }
-  .cl27 .fp.fp .clr-inc i { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #f4f0eb; font-style: normal; font-size: 11px; color: #2a3a52; }
-  .cl27 .fp.fp .clr-inc em { font: 400 13px/1 var(--sp-type) !important; font-style: normal; color: #6b6058; }
-  .cl27 .fp.fp .clr-inc:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #2a3a52; }
-  .cl27 .fp.fp .clr-inc.on { background: #d3deea; box-shadow: inset 0 0 0 1px #b9c9da; color: #1f2c40; }
-  .cl27 .fp.fp .clr-inc.on i { background: #2a3a52; color: #fff; }
-  .cl27 .fp.fp .clr-inc:disabled { opacity: .45; cursor: default; }
   /* Genres: the quick pills, the field, the inline matches (never a popover; at most 168 then scrolling) */
   .cl27 .fp.fp .clr-gpills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .cl27 .fp.fp .clr-gfind { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d6cabb; color: #5b4f47; }
@@ -162,7 +140,6 @@
   .cl27 .fp.fp .clr-dual input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #2a3a52, 0 2px 4px rgba(28, 19, 15, .25); cursor: grab; }
   .cl27 .fp.fp .clr-dual input::-moz-range-thumb { pointer-events: auto; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #2a3a52; cursor: grab; }
   .cl27 .fp.fp .clr-dual input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #2a3a52, 0 0 0 5px rgba(42, 58, 82, .25); }
-  .cl27 .fp.fp .clr-rtv { flex: none; min-width: 62px; text-align: right; font: italic 400 14px/1 var(--sp-serif) !important; color: #6b6058; }
   /* Location: the row, its button, the inline list (rows 28, five then scrolling) */
   .cl27 .fp.fp .clr-fl { border-top: 1px solid #f1ebe2; }
   .cl27 .fp.fp .clr-flrow { margin: 0; padding: 8px 14px; }
@@ -186,5 +163,63 @@
   .cl27 .fp.fp .clr-lrow:disabled { opacity: .45; cursor: default; }
   .cl27 .fp.fp .clr-flg { flex: none; display: inline-block; width: 16px; height: 12px; margin-right: 4px; border-radius: 2px; background-size: cover; box-shadow: 0 0 0 1px rgba(28, 19, 15, .12); vertical-align: -1px; }
   /* the focus ring everywhere */
-  .cl27 .fp.fp :is(.clr-pair > button, .clr-stars > button, .clr-inc, .clr-sug, .clr-ldd, .clr-lrow):focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+  .cl27 .fp.fp :is(.clr-stars > button, .clr-sug, .clr-ldd, .clr-lrow):focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+}
+
+/* ══ Contact list tidy v1 (design-refs/contact-list-tidy-v1) — the panel tidied, on the Contact list only (`.cl27`) ══════
+   Quick picks: the word on the left, the count on the right (v1.3's beige pairs with large numerals retired). Readouts
+   upright, beside their section's title. The include pills became switch rows (`.fp-sw`), drawn only while their range is
+   set. Genres: the count on the baseline after the word; a tick only on a chosen pill. The Replies pair carries the rows'
+   speech bubble. Section order, the slider, Location and every count and write are as built. */
+@media (min-width: 768px) {
+  /* quick picks */
+  .cl27 .fp.fp .clr-q { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .cl27 .fp.fp .clr-fq { gap: 6px; }
+  .cl27 .fp.fp .clr-qb {
+    box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; height: 36px; padding: 0 11px;
+    border: 0; border-radius: 10px; background: #faf7f2; box-shadow: inset 0 0 0 1px #e9e0d4; cursor: pointer; white-space: nowrap;
+    font: 400 14.5px/1 var(--sp-serif) !important; color: #1c130f; transition: background .15s, box-shadow .15s;
+  }
+  .cl27 .fp.fp .clr-qb > span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: inherit !important; }
+  .cl27 .fp.fp .clr-qb > i { flex: none; font: 400 13px/1 var(--sp-type) !important; font-style: normal; color: #5b4f47; }
+  .cl27 .fp.fp .clr-qb:hover:not(:disabled):not(.on) { background: #fff; box-shadow: inset 0 0 0 1px #c9bba9; }
+  .cl27 .fp.fp .clr-qb.on, .cl27 .fp.fp .clr-qb.on:hover { background: #2a3a52; color: #f4eee5; box-shadow: none; }
+  .cl27 .fp.fp .clr-qb.on > i { color: rgba(244, 238, 229, .75); }
+  .cl27 .fp.fp .clr-qb:disabled { opacity: .45; cursor: default; }
+  .cl27 .fp.fp .clr-qb:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+  /* the bottom pairs (Replies, Profile) as wrapping pills (the ref's .fp-pill): each as wide as its words, fully rounded */
+  /* ⚠️ 30 high and 5 apart (the ref's 32 and 6): wrapped onto three lines they cost 8px more than the pairs they replaced,
+     and at 1440×900 the panel must fit the 608px under its sticky top without scrolling (M36) */
+  .cl27 .fp.fp .clr-q--pills { display: flex; flex-wrap: wrap; gap: 5px 6px; }
+  .cl27 .fp.fp .clr-q--pills > .clr-qb { height: auto; min-height: 30px; padding: 4px 11px 4px 10px; gap: 7px; border-radius: 999px; justify-content: flex-start; }
+  .cl27 .fp.fp .clr-q--pills > .clr-qb > i { font-size: 12.5px !important; }
+  /* the Replies pair's speech bubble, in the button's own colour; on a chosen one, a cream bubble with a navy tick */
+  .cl27 .fp.fp .clr-qpm { display: inline-grid; place-items: center; flex: none; height: 18px; color: inherit; }
+  .cl27 .fp.fp .clr-qpm svg { display: block; width: 18px; height: 18px; }
+  .cl27 .fp.fp .clr-qpm .clr-pm-tk { stroke: #fff; }
+  .cl27 .fp.fp .clr-qb.on .clr-qpm .clr-pm-tk { stroke: #2a3a52; }
+
+  /* readouts: upright Source Serif 13.5px #5b4f47, at the right of the title */
+  .cl27 .fp.fp .clr-fh > span { font: 400 13.5px/1.2 var(--sp-serif) !important; font-style: normal; color: #5b4f47; white-space: nowrap; }
+
+  /* Minimum fit: stars 25px */
+  .cl27 .fp.fp .clr-stars > button { font-size: 25px !important; }
+
+  /* the include switch rows */
+  .cl27 .fp.fp .clr-sw { box-sizing: border-box; min-height: 34px; margin-top: 8px; padding: 4px; gap: 10px; font: 400 14.5px/1.3 var(--sp-serif) !important; }
+  .cl27 .fp.fp .clr-sw .fp-swl { font: inherit !important; }
+  .cl27 .fp.fp .clr-sw .fp-tog::after { transition: transform .15s; }
+  .cl27 .fp.fp .clr-sw .fp-tog { transition: background .15s; }
+
+  /* Genres sought: the ref's pill; the count on the baseline after the word */
+  .cl27 .fp.fp .clr-gpills .clr-chip {
+    height: auto; min-height: 32px; padding: 5px 11px 5px 12px; gap: 7px; align-items: baseline; background: #faf7f2; box-shadow: inset 0 0 0 1px #e9e0d4;
+    font: 400 14.5px/1.25 var(--sp-serif) !important; transition: background .15s, box-shadow .15s;
+  }
+  .cl27 .fp.fp .clr-gpills .clr-chip > span:not(.clr-tick) { font: inherit !important; }
+  .cl27 .fp.fp .clr-gpills .clr-chip em { position: static; vertical-align: baseline; font: 400 12.5px/1 var(--sp-type) !important; color: #5b4f47; }
+  .cl27 .fp.fp .clr-gpills .clr-chip .clr-tick { align-self: center; }
+  .cl27 .fp.fp .clr-gpills .clr-chip:hover:not(:disabled):not(.on) { background: #fff; box-shadow: inset 0 0 0 1px #c9bba9; }
+  .cl27 .fp.fp .clr-gpills .clr-chip.on, .cl27 .fp.fp .clr-gpills .clr-chip.on:hover { background: #2a3a52; color: #f4eee5; box-shadow: none; }
+  .cl27 .fp.fp .clr-gpills .clr-chip.on em { color: rgba(244, 238, 229, .75); }
 }

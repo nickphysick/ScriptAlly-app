@@ -1,0 +1,392 @@
+[
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1288 · the browser has hover",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1288 · Achebe one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Achebe no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Blackwood one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1288 · Blackwood no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Carey one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Carey no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Ellison no policy, no mark",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1288 · Ferris one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Ferris no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Holt one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Holt no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Hussain one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1288 · Hussain no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Lang one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Lang no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Morrow one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Morrow no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Okafor one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Okafor no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Pemberton one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Pemberton no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Pryce one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Pryce no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Quinn one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Quinn no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Reed one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Reed no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Sandhu one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1288 · Sandhu no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Stirling one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Stirling no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Tan one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Tan no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Vane-Coe one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1288 · Vane-Coe no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1288 · Whitfield no policy, no mark",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1288 · policy tip on focus",
+  "ok": true,
+  "detail": "{\"o\":\"1\",\"text\":\"Always replies\",\"label\":\"Always replies\"}"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1680 · the browser has hover",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1680 · Achebe one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Achebe no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Blackwood one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1680 · Blackwood no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Carey one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Carey no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Ellison no policy, no mark",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1680 · Ferris one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Ferris no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Holt one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Holt no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Hussain one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1680 · Hussain no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Lang one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Lang no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Morrow one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Morrow no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Okafor one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Okafor no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Pemberton one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Pemberton no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Pryce one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Pryce no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Quinn one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Quinn no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Reed one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Reed no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Sandhu one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"nrmn\",\"label\":\"No response means no\"}]"
+ },
+ {
+  "where": "1680 · Sandhu no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Stirling one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Stirling no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Tan one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Tan no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Vane-Coe one mark",
+  "ok": true,
+  "detail": "[{\"kind\":\"always\",\"label\":\"Always replies\"}]"
+ },
+ {
+  "where": "1680 · Vane-Coe no policy line",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · Whitfield no policy, no mark",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1680 · policy tip on focus",
+  "ok": true,
+  "detail": "{\"o\":\"1\",\"text\":\"Always replies\",\"label\":\"Always replies\"}"
+ }
+]

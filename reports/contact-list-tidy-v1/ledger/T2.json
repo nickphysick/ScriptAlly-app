@@ -1,0 +1,1142 @@
+[
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1288 · at least one row folds into +n",
+  "ok": true,
+  "detail": "13 rows with +n"
+ },
+ {
+  "where": "1288 · Achebe at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Achebe one line",
+  "ok": true,
+  "detail": "574.4"
+ },
+ {
+  "where": "1288 · Achebe inside the cell",
+  "ok": true,
+  "detail": "content 857.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Achebe data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1288 · Achebe data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Achebe all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1288 · Blackwood at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1288 · Blackwood one line",
+  "ok": true,
+  "detail": "646.9,646.9"
+ },
+ {
+  "where": "1288 · Blackwood inside the cell",
+  "ok": true,
+  "detail": "content 880.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Blackwood data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Blackwood data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1288 · Blackwood all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1288 · Carey none",
+  "ok": true,
+  "detail": "0 tags"
+ },
+ {
+  "where": "1288 · Ellison at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Ellison one line",
+  "ok": true,
+  "detail": "790.9"
+ },
+ {
+  "where": "1288 · Ellison inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Ellison data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Ellison data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Ellison tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Ellison +n names the hidden",
+  "ok": true,
+  "detail": "and Thriller"
+ },
+ {
+  "where": "1288 · Ferris at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Ferris one line",
+  "ok": true,
+  "detail": "862.9"
+ },
+ {
+  "where": "1288 · Ferris inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Ferris data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Ferris data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Ferris tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Ferris +n names the hidden",
+  "ok": true,
+  "detail": "and Gothic"
+ },
+ {
+  "where": "1288 · Holt at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Holt one line",
+  "ok": true,
+  "detail": "934.9"
+ },
+ {
+  "where": "1288 · Holt inside the cell",
+  "ok": true,
+  "detail": "content 869.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Holt data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Holt data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Holt tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Holt +n names the hidden",
+  "ok": true,
+  "detail": "and Speculative"
+ },
+ {
+  "where": "1288 · Hussain at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Hussain one line",
+  "ok": true,
+  "detail": "1006.9"
+ },
+ {
+  "where": "1288 · Hussain inside the cell",
+  "ok": true,
+  "detail": "content 869.5 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Hussain data-total",
+  "ok": true,
+  "detail": "5 vs 5"
+ },
+ {
+  "where": "1288 · Hussain data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Hussain tags + n = total",
+  "ok": true,
+  "detail": "1 + 4 vs 5"
+ },
+ {
+  "where": "1288 · Hussain +n names the hidden",
+  "ok": true,
+  "detail": "and Upmarket, Book club, Historical, Saga"
+ },
+ {
+  "where": "1288 · Lang none",
+  "ok": true,
+  "detail": "0 tags"
+ },
+ {
+  "where": "1288 · Morrow at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Morrow one line",
+  "ok": true,
+  "detail": "1150.9"
+ },
+ {
+  "where": "1288 · Morrow inside the cell",
+  "ok": true,
+  "detail": "content 876.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Morrow data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Morrow data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Morrow tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Morrow +n names the hidden",
+  "ok": true,
+  "detail": "and Thriller"
+ },
+ {
+  "where": "1288 · Okafor at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Okafor one line",
+  "ok": true,
+  "detail": "1222.9"
+ },
+ {
+  "where": "1288 · Okafor inside the cell",
+  "ok": true,
+  "detail": "content 865.9 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Okafor data-total",
+  "ok": true,
+  "detail": "3 vs 3"
+ },
+ {
+  "where": "1288 · Okafor data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Okafor tags + n = total",
+  "ok": true,
+  "detail": "1 + 2 vs 3"
+ },
+ {
+  "where": "1288 · Okafor +n names the hidden",
+  "ok": true,
+  "detail": "and Thriller, Horror"
+ },
+ {
+  "where": "1288 · Pemberton at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Pemberton one line",
+  "ok": true,
+  "detail": "1294.9"
+ },
+ {
+  "where": "1288 · Pemberton inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Pemberton data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Pemberton data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Pemberton tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Pemberton +n names the hidden",
+  "ok": true,
+  "detail": "and Psychological"
+ },
+ {
+  "where": "1288 · Pryce at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Pryce one line",
+  "ok": true,
+  "detail": "1366.9"
+ },
+ {
+  "where": "1288 · Pryce inside the cell",
+  "ok": true,
+  "detail": "content 876.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Pryce data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Pryce data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Pryce tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Pryce +n names the hidden",
+  "ok": true,
+  "detail": "and Saga"
+ },
+ {
+  "where": "1288 · Quinn at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Quinn one line",
+  "ok": true,
+  "detail": "1438.9"
+ },
+ {
+  "where": "1288 · Quinn inside the cell",
+  "ok": true,
+  "detail": "content 860.2 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Quinn data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1288 · Quinn data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Quinn all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1288 · Reed at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Reed one line",
+  "ok": true,
+  "detail": "1510.9"
+ },
+ {
+  "where": "1288 · Reed inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Reed data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Reed data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Reed tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Reed +n names the hidden",
+  "ok": true,
+  "detail": "and Thriller"
+ },
+ {
+  "where": "1288 · Sandhu at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Sandhu one line",
+  "ok": true,
+  "detail": "1582.9"
+ },
+ {
+  "where": "1288 · Sandhu inside the cell",
+  "ok": true,
+  "detail": "content 867.5 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Sandhu data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1288 · Sandhu data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Sandhu all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1288 · Stirling at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Stirling one line",
+  "ok": true,
+  "detail": "1654.9"
+ },
+ {
+  "where": "1288 · Stirling inside the cell",
+  "ok": true,
+  "detail": "content 870.2 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Stirling data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Stirling data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Stirling tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Stirling +n names the hidden",
+  "ok": true,
+  "detail": "and Book club"
+ },
+ {
+  "where": "1288 · Tan at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Tan one line",
+  "ok": true,
+  "detail": "1726.9"
+ },
+ {
+  "where": "1288 · Tan inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Tan data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Tan data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Tan tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Tan +n names the hidden",
+  "ok": true,
+  "detail": "and Historical"
+ },
+ {
+  "where": "1288 · Vane-Coe at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Vane-Coe one line",
+  "ok": true,
+  "detail": "1798.9"
+ },
+ {
+  "where": "1288 · Vane-Coe inside the cell",
+  "ok": true,
+  "detail": "content 869.3 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Vane-Coe data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Vane-Coe data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Vane-Coe tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Vane-Coe +n names the hidden",
+  "ok": true,
+  "detail": "and Psychological"
+ },
+ {
+  "where": "1288 · Whitfield at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1288 · Whitfield one line",
+  "ok": true,
+  "detail": "1870.9"
+ },
+ {
+  "where": "1288 · Whitfield inside the cell",
+  "ok": true,
+  "detail": "content 865.6 cell 750.0–890.0"
+ },
+ {
+  "where": "1288 · Whitfield data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1288 · Whitfield data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1288 · Whitfield tags + n = total",
+  "ok": true,
+  "detail": "1 + 1 vs 2"
+ },
+ {
+  "where": "1288 · Whitfield +n names the hidden",
+  "ok": true,
+  "detail": "and Book club"
+ },
+ {
+  "where": "1288 · +n tip on hover",
+  "ok": true,
+  "detail": "{\"o\":\"1\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Thriller\"}"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1680 · at least one row folds into +n",
+  "ok": true,
+  "detail": "1 rows with +n"
+ },
+ {
+  "where": "1680 · Achebe at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1680 · Achebe one line",
+  "ok": true,
+  "detail": "551.2"
+ },
+ {
+  "where": "1680 · Achebe inside the cell",
+  "ok": true,
+  "detail": "content 1035.3 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Achebe data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1680 · Achebe data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1680 · Achebe all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1680 · Blackwood at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Blackwood one line",
+  "ok": true,
+  "detail": "623.7,623.7"
+ },
+ {
+  "where": "1680 · Blackwood inside the cell",
+  "ok": true,
+  "detail": "content 1058.3 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Blackwood data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Blackwood data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Blackwood all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Carey none",
+  "ok": true,
+  "detail": "0 tags"
+ },
+ {
+  "where": "1680 · Ellison at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Ellison one line",
+  "ok": true,
+  "detail": "767.7,767.7"
+ },
+ {
+  "where": "1680 · Ellison inside the cell",
+  "ok": true,
+  "detail": "content 1072.6 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Ellison data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Ellison data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Ellison all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Ferris at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Ferris one line",
+  "ok": true,
+  "detail": "839.7,839.7"
+ },
+ {
+  "where": "1680 · Ferris inside the cell",
+  "ok": true,
+  "detail": "content 1065.3 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Ferris data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Ferris data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Ferris all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Holt at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Holt one line",
+  "ok": true,
+  "detail": "911.7,911.7"
+ },
+ {
+  "where": "1680 · Holt inside the cell",
+  "ok": true,
+  "detail": "content 1086.9 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Holt data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Holt data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Holt all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Hussain at least one tag",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "1680 · Hussain one line",
+  "ok": true,
+  "detail": "983.7,983.7,983.7"
+ },
+ {
+  "where": "1680 · Hussain inside the cell",
+  "ok": true,
+  "detail": "content 1132.0 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Hussain data-total",
+  "ok": true,
+  "detail": "5 vs 5"
+ },
+ {
+  "where": "1680 · Hussain data-shown",
+  "ok": true,
+  "detail": "3 vs 3 drawn"
+ },
+ {
+  "where": "1680 · Hussain tags + n = total",
+  "ok": true,
+  "detail": "3 + 2 vs 5"
+ },
+ {
+  "where": "1680 · Hussain +n names the hidden",
+  "ok": true,
+  "detail": "and Historical, Saga"
+ },
+ {
+  "where": "1680 · Lang none",
+  "ok": true,
+  "detail": "0 tags"
+ },
+ {
+  "where": "1680 · Morrow at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Morrow one line",
+  "ok": true,
+  "detail": "1127.7,1127.7"
+ },
+ {
+  "where": "1680 · Morrow inside the cell",
+  "ok": true,
+  "detail": "content 1083.3 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Morrow data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Morrow data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Morrow all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Okafor at least one tag",
+  "ok": true,
+  "detail": "3"
+ },
+ {
+  "where": "1680 · Okafor one line",
+  "ok": true,
+  "detail": "1199.7,1199.7,1199.7"
+ },
+ {
+  "where": "1680 · Okafor inside the cell",
+  "ok": true,
+  "detail": "content 1106.7 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Okafor data-total",
+  "ok": true,
+  "detail": "3 vs 3"
+ },
+ {
+  "where": "1680 · Okafor data-shown",
+  "ok": true,
+  "detail": "3 vs 3 drawn"
+ },
+ {
+  "where": "1680 · Okafor all shown",
+  "ok": true,
+  "detail": "3 of 3"
+ },
+ {
+  "where": "1680 · Pemberton at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Pemberton one line",
+  "ok": true,
+  "detail": "1271.7,1271.7"
+ },
+ {
+  "where": "1680 · Pemberton inside the cell",
+  "ok": true,
+  "detail": "content 1090.7 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Pemberton data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Pemberton data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Pemberton all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Pryce at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Pryce one line",
+  "ok": true,
+  "detail": "1343.7,1343.7"
+ },
+ {
+  "where": "1680 · Pryce inside the cell",
+  "ok": true,
+  "detail": "content 1068.6 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Pryce data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Pryce data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Pryce all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Quinn at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1680 · Quinn one line",
+  "ok": true,
+  "detail": "1415.7"
+ },
+ {
+  "where": "1680 · Quinn inside the cell",
+  "ok": true,
+  "detail": "content 1038.2 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Quinn data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1680 · Quinn data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1680 · Quinn all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1680 · Reed at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Reed one line",
+  "ok": true,
+  "detail": "1487.7,1487.7"
+ },
+ {
+  "where": "1680 · Reed inside the cell",
+  "ok": true,
+  "detail": "content 1072.6 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Reed data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Reed data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Reed all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Sandhu at least one tag",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "where": "1680 · Sandhu one line",
+  "ok": true,
+  "detail": "1559.7"
+ },
+ {
+  "where": "1680 · Sandhu inside the cell",
+  "ok": true,
+  "detail": "content 1045.5 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Sandhu data-total",
+  "ok": true,
+  "detail": "1 vs 1"
+ },
+ {
+  "where": "1680 · Sandhu data-shown",
+  "ok": true,
+  "detail": "1 vs 1 drawn"
+ },
+ {
+  "where": "1680 · Sandhu all shown",
+  "ok": true,
+  "detail": "1 of 1"
+ },
+ {
+  "where": "1680 · Stirling at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Stirling one line",
+  "ok": true,
+  "detail": "1631.7,1631.7"
+ },
+ {
+  "where": "1680 · Stirling inside the cell",
+  "ok": true,
+  "detail": "content 1079.7 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Stirling data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Stirling data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Stirling all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Tan at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Tan one line",
+  "ok": true,
+  "detail": "1703.7,1703.7"
+ },
+ {
+  "where": "1680 · Tan inside the cell",
+  "ok": true,
+  "detail": "content 1079.6 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Tan data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Tan data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Tan all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Vane-Coe at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Vane-Coe one line",
+  "ok": true,
+  "detail": "1775.7,1775.7"
+ },
+ {
+  "where": "1680 · Vane-Coe inside the cell",
+  "ok": true,
+  "detail": "content 1094.4 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Vane-Coe data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Vane-Coe data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Vane-Coe all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · Whitfield at least one tag",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · Whitfield one line",
+  "ok": true,
+  "detail": "1847.7,1847.7"
+ },
+ {
+  "where": "1680 · Whitfield inside the cell",
+  "ok": true,
+  "detail": "content 1075.1 cell 858.0–1138.0"
+ },
+ {
+  "where": "1680 · Whitfield data-total",
+  "ok": true,
+  "detail": "2 vs 2"
+ },
+ {
+  "where": "1680 · Whitfield data-shown",
+  "ok": true,
+  "detail": "2 vs 2 drawn"
+ },
+ {
+  "where": "1680 · Whitfield all shown",
+  "ok": true,
+  "detail": "2 of 2"
+ },
+ {
+  "where": "1680 · +n tip on hover",
+  "ok": true,
+  "detail": "{\"o\":\"1\",\"bg\":\"rgb(255, 255, 255)\",\"text\":\"Historical\\nSaga\"}"
+ }
+]

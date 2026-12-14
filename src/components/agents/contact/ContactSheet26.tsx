@@ -32,7 +32,7 @@ import { AppliedRow } from "../../shell/AppliedRow";
 import { STAGE_NAME } from "../../../lib/qcSummary";
 import { NQ_RING, SetGlyph } from "./ContactSheet24";
 import { Track } from "../../shared/agentRowParts";
-import { FitRater, GenreLines } from "./ContactRowParts";
+import { FitRater, GenreLine, PolicyMark } from "./ContactRowParts";
 import { rowActionOf } from "../../../lib/contactListRows";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { FIT_WORDS } from "../card/agentPills";
@@ -110,23 +110,8 @@ const pinTopOf = (pin: HTMLElement): number => { const v = parseFloat(getCompute
 export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
   const cardRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  /* Contact list rows v1.2 — Genres sought's tags a line, by the card's width (its content box, as the columns' container
-     query reads it): three at 1250 and wider, one below 900, else two. A count the CSS cannot change, so it is read here. */
-  const [per, setPer] = useState<1 | 2 | 3>(2);
-  useLayoutEffect(() => {
-    const card = cardRef.current;
-    if (!card || typeof ResizeObserver === "undefined") return undefined;
-    const put = () => {
-      const cs = getComputedStyle(card);
-      const w = card.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-      /* v1.2.1 (4.4) — the tiers: narrow below 900 (one a line), middle and the lower wide two, three from 1250 */
-      if (w > 0) { const n: 1 | 2 | 3 = w >= 1250 ? 3 : w < 900 ? 1 : 2; setPer((v) => (v === n ? v : n)); }
-    };
-    put();
-    const ro = new ResizeObserver(put);
-    ro.observe(card);
-    return () => ro.disconnect();
-  }, []);
+  /* Contact list tidy v1 — Genres sought fits its own tags by measuring its cell (ContactRowParts GenreLine): the card's
+     width no longer picks a count a line (v1.2's `per` is retired) */
   const byId = useMemo(() => new Map(p.all.map((x) => [x.agent.id, x])), [p.all]);
   /* C/D — THE ONE PARTITION: the index names these and the list draws these, in this order */
   const secs = useMemo(() => sections(p.pool, p.group, p.sortKey, p.reversed), [p.pool, p.group, p.sortKey, p.reversed]);
@@ -348,7 +333,7 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
                   )}
                 </span>
                 <div className="cl26-rows">
-                  {sec.ids.map((id) => { const x = byId.get(id); return x ? <Row26 key={id} x={x} p={p} per={per} /> : null; })}
+                  {sec.ids.map((id) => { const x = byId.get(id); return x ? <Row26 key={id} x={x} p={p} /> : null; })}
                 </div>
               </div>
             ))}
@@ -424,7 +409,7 @@ export function policyWords(nrmn: boolean | undefined): string | null {
   return nrmn === true ? "No response means no" : nrmn === false ? "Always replies" : null;
 }
 
-const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props; per: 1 | 2 | 3 }> = ({ x, p, per }) => {
+const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props }> = ({ x, p }) => {
   const a = x.agent;
   const name = agentPrimary(a);
   /* Contact list rows v1 — the agency ALONE (the location left the row); a flag after it when the agent is abroad */
@@ -476,15 +461,16 @@ const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props; per: 1 | 2 | 3 }>
         {/* v1.2 — an unrated agent can be rated from the row: the dash becomes five faint stars on hover or focus */}
         {a.starRating ? <FitStars n={a.starRating} /> : <FitRater name={name} onRate={(n) => p.onRate?.(a.id, n)} />}
       </span>
-      {/* Genres sought: up to two pills (one below a card of 960), then "+n"; none on file is a quiet prompt to add them */}
+      {/* Genres sought: one line of tags, fitted to the cell, then "+n"; none on file is a quiet prompt to add them */}
       <span role="cell" className="cl26-want" data-cl26="want" data-clr="genres" data-clr-c="">
         {genres.length
-          ? <GenreLines genres={genres} hit={p.genreHit} word={p.genreWord} per={per} />
+          ? <GenreLine genres={genres} hit={p.genreHit} word={p.genreWord} />
           : <button type="button" className="clr-add" data-clr="add" data-k="genres" onClick={() => p.onAddDetail?.(a.id, "genres")}>+ Add genres</button>}
       </span>
-      {/* Response policy: the reply window, and under it the agent's silence policy */}
+      {/* Response policy: the reply window, then 8px after it the policy's mark (its words in a tip). The small policy line
+          under it is drawn only with no hover (contactListRows.css, tidy v1), where there is no tip to explain the mark */}
       <span role="cell" className="clr-pol" data-clr="policy">
-        <b>{reply ?? <button type="button" className="clr-add" data-clr="add" data-k="reply" onClick={() => p.onAddDetail?.(a.id, "reply")}>+ Add reply time</button>}</b>
+        <b>{reply ?? <button type="button" className="clr-add" data-clr="add" data-k="reply" onClick={() => p.onAddDetail?.(a.id, "reply")}>+ Add reply time</button>}<PolicyMark nrmn={a.noResponseMeansNo} /></b>
         {policy ? <small data-clr="policy-line">{policy}</small> : null}
       </span>
       {/* Contact list rows v1.2 · phase 3 — at rest, the track and stage word, centred both ways. With a mouse, on row hover or
