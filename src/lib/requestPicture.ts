@@ -17,8 +17,10 @@
  *   7 STAGE      no new stored stage: "More requested" is a label in place of the stage name (lib/requestVoice)
  *   8 COUNTING   any rate or tally of requests counts a query once per kind (`requestKindsOf`)
  *
- * Old histories are READ by these rules, never rewritten (no migration). A pair the writer has said were "two different
- * requests" (Housekeeping) is read by rule 2 instead of rule 6 (`distinct`).
+ * Old histories are READ by these rules, never rewritten by the app on its own: the one-time heal (lib/requestHeal)
+ * recomputes stored fields only, and a step is deleted only when the writer chooses "Keep one". A pair the writer has
+ * said were "two different requests" (Housekeeping) is read by rule 2 instead of rule 6 (`distinct`, keyed on the later
+ * step).
  */
 import { QueryStatus } from "../types";
 import { byEventOrder, dropSupersededProvisional, getActivityTime, normalizeResultingStatus } from "./queryDerivation";

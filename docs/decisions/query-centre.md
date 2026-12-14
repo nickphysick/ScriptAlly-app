@@ -4,6 +4,28 @@
 
 ## Current state
 
+- **A second request: one set of rules (Asked again v1, 14 Dec 2026; branch `asked-again-v1`, NOT merged; pack design-refs/asked-again-v1/).** A request's wording and rules come from the request picture (`src/lib/requestPicture.ts`) and its voice (`src/lib/requestVoice.ts`); nothing else words or decides them. The lists that hold only the query read its stored fields (`src/lib/requestPictures.ts`, no listener; ruling 14 Dec); what was asked for shows only where the history is loaded.
+  - **The eight rules.** 1 OPEN: a request is open until a send answers it, the agent passes or offers, or the writer withdraws. 2 CHANGED: a same-kind request while one is open changes it — first date kept (drawn there, flagged "Changed {date}"), later materials replace, change date kept at the head of the step's note. 3 REPLACED: a different kind while one is open replaces it. 4 MORE: a request after a send of its kind is a request for more. 5 MATERIALS: what was asked for is real materials or "didn't say"; typed text is a note, never the thing asked for. 6 TWICE: two same-kind requests on one day with nothing between are one request, flagged "Recorded twice". 7 STAGE: no new stored stage. 8 COUNTING: any rate counts a query once per kind (`requestKindsOf`).
+  - **Write paths.** One check, `planRequestWrite`, inside `recordQueryResponse` and `planRecord`/`commitPlan`: a request of the open kind changes the open step in place (`changedStepData`), never a second step. The focus form no longer deletes same-type steps. Every free-text "what they asked for" saves as a note. "Didn't say" is a choice in MatChips and the stage tiles, exclusive of the rest.
+  - **The send desk** reads only the request it answers (`threadAsk`): its first day, its materials; "the next n pages" start after the pages sent. Nothing named: a first partial starts on the sample with its size unset ("Choose pages"); a request for more starts with nothing ticked ("Tick what you send"). Logging needs a tick and a size.
+  - **"I sent it again"** (the correction screen, desktop and phone; a send step only): moves the send to Today or another day, keeps its materials, puts "Sent again. First sent {date}." ahead of its note, moves the reply date and the nudge by the same days. No new step, task or feed line.
+  - **Recorded twice:** Housekeeping "Tidy {Agent}'s history" (`request_twice`, raised from the feed already held). "Keep one" is the built step delete (the later entry and its feed twin) with Undo; "They were two different requests" is a resolved task flag keyed on the later step — for good, never revived by a later step — and the pair is then read by rule 2.
+  - **The wording table** (as `requestVoice` returns it; Greg, 18 Nov):
+
+    | Where | First request | Request for more |
+    |---|---|---|
+    | Thread row, feed | Greg asked for a partial · Greg asked for your full manuscript | Greg asked for more |
+    | Task title (every list) | Send Greg your partial · Send Greg your full | Send Greg more |
+    | A send that answers it | — | You sent Greg more |
+    | Desk line, nothing named | Greg asked for a partial on 18 Nov. | Greg asked on 18 Nov and didn’t say what to send. |
+    | Desk hawk | — | Greg wants to read more. |
+    | Tick step, nothing named | Sample: Choose pages | Tick what you send |
+    | Changed / twice flags | Changed 18 Nov · Recorded twice | same |
+    | Respond step, one open | Greg’s request from 18 Nov is still open · Change what Greg asked for | same |
+    | Picker | Greg didn’t say · Anything Greg said (optional) | same |
+    | Sent again (the send's note) | Sent again. First sent 14 Oct 2026. | same |
+    | Housekeeping | Tidy Greg’s history · One request is recorded twice · Greg’s request on 18 Nov is recorded twice. · Keep one · They were two different requests | same |
+  - **Locks:** `requestPicture.test.ts`, `requestVoiceCensus.test.ts` (Stage B's ratchet), `askedAgainWrite/Send/Tidy/Locks.test.ts`, and the thread-truth lock's I9–I13 (3,000 threads, a third in the old shapes: `askedFor`, the old `materialsType` pair, the query's old "materials requested" fields), each proven red by a mutation. The audit: `scripts/task-audit.mts` R17–R22.
 - **Thread truth: what the card draws, what the header says and what the task asks always agree (Thread truth lock v1, 14 Dec 2026; branch `thread-truth-lock-v1`, NOT merged).** The rule: a display may summarise, but it must never hide the step the app is acting on. `src/lib/threadTruth.ts` checks one query against the seven invariants, through the app's own functions:
   - **I1 header:** the stage the header shows is the stage of the last stage step drawn in the thread.
   - **I2 nothing hidden:** every stage step is drawn, or is the same step as the drawn row next to it (a run: one step recorded more than once with nothing different between, drawn once, at its latest). A step that returns after a different step is always drawn.

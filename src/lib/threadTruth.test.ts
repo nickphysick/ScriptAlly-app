@@ -28,7 +28,7 @@ import { msgTitle } from "./qcThread152";
 import { QueryStatus, type Activity, type Agent, type Query } from "../types";
 import type { RawActivityDoc } from "./recomputeFields";
 
-const GEN_N = 2500;
+const GEN_N = 3000;
 const day = (ms: number | undefined | null) => (ms == null ? null : new Date(ms).toISOString().slice(0, 10));
 const drawnOf = (t: Pick<TruthIn, "log" | "stored" | "agent">) => drawnThread(t).rows.filter((r) => !r.kind).map((r) => [r.status, day(r.timeMs), !!r.again]);
 const show = (g: GenThread, d: Disagreement[]) =>
@@ -52,8 +52,8 @@ const without = (g: GenThread, drop: (d: RawActivityDoc) => boolean) => assemble
 const KNOWN: { id: string; invs: string[]; drop: (d: RawActivityDoc) => boolean }[] = [
   /* I8 joins I4 here: a desk that reads the wrong request also starts on the wrong ticks; the thread must still pass
      whole once the step is removed */
-  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true },
-  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
+  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4", "I8", "I9", "I10"], drop: (d) => d.data.reconstructed === true },
+  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4", "I8", "I9", "I10"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
 ];
 function explained(g: GenThread, d: Disagreement[]): string | null {
   for (const k of KNOWN) if (d.every((x) => k.invs.includes(x.inv)) && g.log.some(k.drop) && threadTruth(without(g, k.drop)).length === 0) return k.id;
