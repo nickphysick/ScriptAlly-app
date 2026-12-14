@@ -23,6 +23,7 @@
 import { QueryStatus } from "../types";
 import { byEventOrder, dropSupersededProvisional, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
 import type { StepMaterial } from "./stepMaterials";
+import { MONTHS_SHORT } from "./dates";
 
 export type RequestKind = "partial" | "full" | "rr";
 export type RequestRole = "first" | "more" | "changed";
@@ -205,7 +206,83 @@ export function requestPicture(
     /* rule 1: a send answers the open request; a pass, an offer, a withdrawal (or the query closing) ends it */
     if (open && (sendKind || CLOSERS.has(s.status))) { open.open = false; if (sendKind) open.answeredById = s.id || null; open = null; }
   }
+  /* rule 2, written: a request changed while open is changed IN PLACE (Part 3 rule 4, `planRequestWrite`), and today's
+     rules give a step no field for the change date, so it rides at the head of the step's `note` (Step 0.4) */
+  const byId = new Map(steps.map((x) => [x.id, x.e]));
+  for (const r of requests) {
+    for (const id of r.ids) {
+      const ms = changedMsOf(byId.get(id)?.note);
+      if (ms != null && (r.changedMs == null || ms > r.changedMs)) { r.changedMs = ms; if (r.role === "first") r.role = "changed"; }
+    }
+  }
   return { requests, open, byStep, folded };
+}
+
+/* ── the change date, in the step's note ("Changed 18 Nov 2026. …") ── */
+const CHANGED_HEAD = /^Changed (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})\.\s*/;
+/** the change date a request step's note carries, or null */
+export function changedMsOf(note: unknown): number | null {
+  const m = typeof note === "string" ? CHANGED_HEAD.exec(note) : null;
+  if (!m) return null;
+  const mon = (MONTHS_SHORT as readonly string[]).indexOf(m[2]);
+  return mon < 0 ? null : new Date(Number(m[3]), mon, Number(m[1]), 12).getTime();
+}
+/** a request step's note with its change date at the head (any earlier change date replaced) */
+export function withChangedNote(note: unknown, ms: number): string {
+  const d = new Date(ms);
+  const rest = (typeof note === "string" ? note : "").replace(CHANGED_HEAD, "");
+  return `Changed ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}.${rest ? ` ${rest}` : ""}`;
+}
+
+/**
+ * Part 3 rules 3–5 — what a write path saves for a request step. Every write path asks this before it saves one:
+ *   "new"     a new step (a first request, a request for more, or a different kind replacing the open one, rule 3)
+ *   "change"  a request of this kind is open: its own step is changed in place (rule 2) and no second step is saved
+ * Either way, text that names no material is kept as a note (`note`), never as the thing asked for (rule 5).
+ */
+export type RequestWrite =
+  | { mode: "new"; mats: StepMaterial[]; note: string | null }
+  | { mode: "change"; open: PictureRequest; stepId: string; mats: StepMaterial[]; note: string | null };
+export function planRequestWrite(
+  thread: readonly Record<string, unknown>[],
+  step: { status: QueryStatus; materials?: readonly unknown[] | null; askedFor?: unknown; note?: string | null },
+): RequestWrite | null {
+  const kind = KIND_OF[step.status];
+  if (!kind) return null;
+  const mats: StepMaterial[] = [];
+  const texts: string[] = [];
+  if (typeof step.note === "string" && step.note.trim()) texts.push(step.note.trim());
+  for (const m of step.materials ?? []) {
+    if (!m || typeof m !== "object") continue;
+    const x = m as StepMaterial;
+    if (REAL_KINDS.has(String(x.kind))) mats.push({ ...x });
+    else if (typeof x.text === "string" && x.text.trim()) texts.push(x.text.trim());
+  }
+  if (typeof step.askedFor === "string" && step.askedFor.trim()) texts.push(step.askedFor.trim());
+  const note = texts.length ? [...new Set(texts)].join(" · ").slice(0, 500) : null;
+  const pic = requestPicture(thread);
+  if (pic.open && pic.open.kind === kind) {
+    /* the latest step folded into it: the one whose materials the picture reads last (an old history may hold two) */
+    const stepId = pic.open.ids[pic.open.ids.length - 1];
+    return { mode: "change", open: pic.open, stepId, mats, note };
+  }
+  return { mode: "new", mats, note };
+}
+
+/**
+ * The open request's own step, changed (rule 2): its first date, kind and stage kept; the new materials replace the old
+ * (an empty list is "didn't say"); the older ways of saying what was asked for go; the new note, if any, replaces the
+ * old; and the change date rides at the head of `note`.
+ */
+export function changedStepData(prev: Record<string, unknown>, next: { mats: readonly StepMaterial[]; note: string | null }, changeMs: number): Record<string, unknown> {
+  const { materialsType: _t, materialsQuantity: _q, askedFor: _a, materials: _m, ...kept } = prev;
+  void _t; void _q; void _a; void _m;
+  return {
+    ...kept,
+    materials: next.mats.map((m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined))),
+    ...(next.note ? { replyNote: next.note } : {}),
+    note: withChangedNote(prev.note, changeMs),
+  };
 }
 
 /** Rule 8 — the request kinds a query has had, each once however many times it was asked */
@@ -213,23 +290,3 @@ export function requestKindsOf(thread: readonly Record<string, unknown>[]): Set<
   return new Set(requestPicture(thread).requests.map((r) => r.kind));
 }
 
-/**
- * Part 3 rule 5 — the check every write path makes before it saves a request step. `null` when the step may be saved;
- * otherwise why not, and what to do instead:
- *   "open-same-kind"  a request of this kind is open: change it (rule 2), never add a second
- *   "free-text"       what was asked for is text, not materials: keep the text as a note
- */
-export type RequestRefusal = { why: "open-same-kind"; open: PictureRequest } | { why: "free-text"; text: string };
-export function checkRequestWrite(
-  thread: readonly Record<string, unknown>[],
-  step: { status: QueryStatus; materials?: readonly unknown[] | null; askedFor?: unknown },
-): RequestRefusal | null {
-  const kind = KIND_OF[step.status];
-  if (!kind) return null;
-  const pic = requestPicture(thread);
-  if (pic.open && pic.open.kind === kind) return { why: "open-same-kind", open: pic.open };
-  if (typeof step.askedFor === "string" && step.askedFor.trim()) return { why: "free-text", text: step.askedFor.trim() };
-  const other = (step.materials ?? []).find((m) => !!m && typeof m === "object" && !REAL_KINDS.has(String((m as StepMaterial).kind)));
-  if (other) return { why: "free-text", text: String((other as StepMaterial).text ?? "") };
-  return null;
-}

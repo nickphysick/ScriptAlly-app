@@ -242,6 +242,8 @@ export function buildCardView(i: CardViewIn) {
       quietWeeks,
       reason,
       nudged: nudgeMsOf({ ...row, nrmn: !!nrmnRaw }, now) != null,
+      /* Asked again v1 · Part 3 rule 4 — the request open now, whole (the composer's "still open" notice reads it) */
+      openReq: pic.open,
       foot: (() => {
         /* v152.2 §3.2 — the footer's facts: an offer answered with time taken is Deciding; signed is Offer accepted */
         const toldStep = tSteps.some((x) => x.kind === "told");

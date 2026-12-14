@@ -14,6 +14,7 @@
  * ⚠️ "SOMETHING ELSE" AS A REPLY IS NOT HERE: no existing record holds a reply that changes nothing (every reply step
  *    sets a status). It is listed under "Not built, needs a ruling" in reports/record-a-response-v2/REPORT.md.
  */
+import { DIDNT_SAY } from "../requestVoice";
 import { QueryStatus, type Activity, type Query } from "../../types";
 import { planRecord, withRecompute, type PlanCtx, type StepMaterial, type WritePlan } from "../qc152Write";
 import { holdsPages, type OtherQ } from "../qc1522Write";
@@ -71,7 +72,8 @@ export interface RespAnswers {
   /** the reply's day (local midnight) */
   when: number;
   /* asked for (partial / full) */
-  ask: { sample: boolean; full: boolean; syn: boolean; other: boolean };
+  /** Asked again v1 · Part 3 rule 2 — `none` is "didn't say": exclusive of every other pick, and it saves no material */
+  ask: { sample: boolean; full: boolean; syn: boolean; other: boolean; none?: boolean };
   extras: readonly string[];
   otherTx: string;
   samp: Sample;
@@ -112,16 +114,18 @@ export const EXTRAS = ["Author bio", "Series outline", "Comp titles", "Chapter o
 
 /** what was asked for, as the review's tiles and the "what was asked" card list it */
 export function askedList(a: Pick<RespAnswers, "kind" | "ask" | "extras" | "otherTx" | "samp">): string[] {
+  if (a.ask.none) return [DIDNT_SAY];
   const l: string[] = [];
   if (a.kind === "pr" && a.ask.sample) l.push(sampleWords(a.samp));
   if (a.kind === "fr" && a.ask.full) l.push("Full manuscript");
   if (a.ask.syn) l.push("Synopsis");
-  if (a.ask.other) { for (const x of a.extras) l.push(x); if (a.otherTx.trim()) l.push(a.otherTx.trim()); }
+  /* the typed words are a note (rule 5), never listed as what was asked for */
+  if (a.ask.other) for (const x of a.extras) l.push(x);
   return l;
 }
 /** the extras asked for (the chips ticked, and the words typed) */
 export const extrasAsked = (a: Pick<RespAnswers, "ask" | "extras" | "otherTx">): string[] =>
-  a.ask.other ? [...a.extras, ...(a.otherTx.trim() ? [a.otherTx.trim()] : [])] : [];
+  a.ask.other && !a.ask.none ? [...a.extras, ...(a.otherTx.trim() ? [a.otherTx.trim()] : [])] : [];
 /** what went, as the review lists it */
 export function wentList(a: Pick<RespAnswers, "kind" | "went" | "wsamp" | "synName">): string[] {
   const w = a.went;
@@ -137,6 +141,8 @@ export function wentList(a: Pick<RespAnswers, "kind" | "went" | "wsamp" | "synNa
 
 const unitOf = (s: Sample): "chapters" | "pages" | "words" => (s.unit === "pages" ? "pages" : s.unit === "words" ? "words" : "chapters");
 export function askedMaterials(a: RespAnswers): StepMaterial[] {
+  /* "didn't say" saves none; the typed words still go, as text the writer's check keeps as the reply's note */
+  if (a.ask.none) return a.otherTx.trim() ? [{ kind: "other", text: a.otherTx.trim().slice(0, 80) }] : [];
   const m: StepMaterial[] = [];
   if (a.kind === "pr" && a.ask.sample) m.push({ kind: "sample", unit: unitOf(a.samp), n: a.samp.amt });
   if (a.kind === "fr" && a.ask.full) m.push({ kind: "full" });

@@ -41,7 +41,11 @@ export type ReplyRt = "req" | "passed" | "rr" | "offer" | "more";
 export interface ReplyIn {
   dayMs: number; rt: ReplyRt; queryOnly: boolean;
   deadlineMs: number | null; formNo: boolean; openToMore: boolean; wall: boolean;
-  resubmitByMs: number | null; answerByMs: number | null; what: string; words: string;
+  resubmitByMs: number | null; answerByMs: number | null;
+  /** Asked again v1 — what was asked for, on "Something else" / "Asked for more": a pick, or none for "didn't say" */
+  mats?: StepMaterial[];
+  /** the open request of this kind is being changed (Part 3 rule 4): what was asked for is `mats`, whatever the kind */
+  change?: boolean; words: string;
 }
 export function planReply(c: PlanCtx, r: ReplyIn): WritePlan {
   const kind: RecordKind = r.rt === "req" ? (r.queryOnly ? "partial_req" : "full_req") : r.rt === "passed" ? "pass" : r.rt === "rr" ? "rr_req" : r.rt === "offer" ? "offer" : "partial_req";
@@ -50,10 +54,10 @@ export function planReply(c: PlanCtx, r: ReplyIn): WritePlan {
     : r.rt === "rr" ? (r.resubmitByMs != null ? { expectedBy: iso(r.resubmitByMs) } : {})
     : r.rt === "offer" ? { offerDeadline: iso(r.answerByMs) }
     : r.rt === "passed" ? { feedbackType: r.formNo ? "Form" : "Yes" }
-    : { materialsType: "Other" as const, materialsOtherText: r.what };
-  const step = r.rt === "passed" ? { openToMore: r.openToMore || undefined, offWall: r.wall ? undefined : true }
-    : r.rt === "more" ? { askedFor: r.what.slice(0, 80) } : {};
-  const mats: StepMaterial[] = r.rt === "req" && !r.queryOnly ? [{ kind: "full" }] : r.rt === "rr" ? [{ kind: "full" }] : [];
+    : {};
+  const step = r.rt === "passed" ? { openToMore: r.openToMore || undefined, offWall: r.wall ? undefined : true } : {};
+  const mats: StepMaterial[] = r.rt === "req" && !r.queryOnly ? [{ kind: "full" }] : r.rt === "rr" ? [{ kind: "full" }] : r.rt === "more" ? [...(r.mats ?? [])] : [];
+  if (r.change && (r.rt === "req" || r.rt === "rr")) mats.splice(0, mats.length, ...(r.mats ?? []));
   return planRecord(c, kind, r.dayMs, mats, { replyNote: r.words, resp: resp as never, step });
 }
 

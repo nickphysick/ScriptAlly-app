@@ -24,6 +24,7 @@ import {
   collection,
   updateDoc,
   setDoc,
+  getDocs,
   deleteDoc,
   deleteField,
   Timestamp,
@@ -34,6 +35,8 @@ import { QueryStatus, ActivityType, type EventKey } from "../types";
 import { recomputeQuery, monotonicEventTime } from "./recomputeQuery";
 import { formatDate } from "./dates";
 import { recordedNow } from "./recordedAt";
+import { changedStepData, planRequestWrite } from "./requestPicture";
+import type { StepMaterial } from "./stepMaterials";
 
 /** Shape of the payload produced by RecordResponseModal.onSave. */
 export interface RecordResponseData {
@@ -352,6 +355,62 @@ export async function recordQueryResponse(
   const eventTime = Timestamp.fromMillis(await monotonicEventTime(userId, queryId, plan.desiredMillis));
 
   const activityPayload: any = { ...plan.activityBase, createdAt: eventTime };
+
+  /* Asked again v1 · Part 3 rule 5 — THE CHECK EVERY WRITE PATH MAKES (lib/requestPicture planRequestWrite), here as in
+     qc152Write planRecord. "Other" text names no material: it is kept as the reply's note, and neither the step nor the
+     query stores it as what was asked for. A request of a kind already open changes that request's own step in place:
+     no second step, no feed line. */
+  if (appendsActivity && (newStatus === QueryStatus.PARTIAL_REQUESTED || newStatus === QueryStatus.FULL_REQUESTED || newStatus === QueryStatus.REVISE_RESUBMIT)) {
+    const logSnap = await getDocs(collection(db, `users/${userId}/queries/${queryId}/activity`));
+    const log = logSnap.docs.map((d) => ({ id: d.id, data: d.data() as Record<string, unknown> }));
+    const other = data.responseType === "partial" && data.materialsType === "Other" ? (data.materialsOtherText ?? "").trim() : "";
+    const n = Number(activityPayload.materialsQuantity);
+    const unit = String(activityPayload.materialsType ?? "") as StepMaterial["unit"];
+    const mats: StepMaterial[] = !other && (unit === "pages" || unit === "chapters" || unit === "words") && Number.isInteger(n) && n > 0
+      ? [{ kind: "sample", unit, n }] : [];
+    /* the check READS the stage this response leads to; nothing here writes one (queryStatusWriters.test.ts) */
+    const status = newStatus;
+    const w = planRequestWrite(log, { status, materials: mats, askedFor: other || undefined });
+    if (other) {
+      delete activityPayload.materialsType;
+      delete activityPayload.materialsQuantity;
+      updates.materialsRequestedType = deleteField();
+      updates.materialsRequestedQuantity = deleteField();
+    }
+    if (w?.note) activityPayload.replyNote = w.note;
+    const prev = w?.mode === "change" ? log.find((x) => x.id === w.stepId) : undefined;
+    if (w?.mode === "change" && prev) {
+      const stepRef = doc(db, `users/${userId}/queries/${queryId}/activity/${w.stepId}`);
+      const changed = changedStepData(prev.data, { mats: w.mats.length ? w.mats : [], note: w.note }, eventTime.toMillis());
+      try {
+        await updateDoc(queryRef, withReminderStamp(updates as Record<string, unknown>, preSnapshot as unknown as Record<string, unknown>));
+        await setDoc(stepRef, changed);
+        await recomputeQuery(userId, queryId);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, `users/${userId}/queries/${queryId}`);
+        throw err;
+      }
+      const undoChange = async () => {
+        await Promise.all([
+          updateDoc(queryRef, {
+            materialsRequestedType: preSnapshot.materialsRequestedType ?? deleteField(),
+            materialsRequestedQuantity: preSnapshot.materialsRequestedQuantity ?? deleteField(),
+            expectedSendDate: convertToTimestampOrDate(preSnapshot.expectedSendDate) ?? deleteField(),
+            sendReminderDate: convertToTimestampOrDate(preSnapshot.sendReminderDate) ?? deleteField(),
+            fullVersionSent: preSnapshot.fullVersionSent ?? deleteField(),
+            rrNotes: preSnapshot.rrNotes ?? deleteField(),
+          }),
+          setDoc(stepRef, prev.data),
+        ]);
+        await recomputeQuery(userId, queryId);
+      };
+      return {
+        newStatus,
+        toastConfig: { queryId, agentName: agent?.name || "The agent", manuscriptTitle: manuscript?.title || "", responseStyle: data.responseType },
+        undo: undoChange,
+      };
+    }
+  }
 
   // A reversion to Queried removes the later response rather than recording a new event —
   // it writes no per-query or global timeline entry (the caller pre-deletes the advanced ones).

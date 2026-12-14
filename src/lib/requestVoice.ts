@@ -113,3 +113,15 @@ export const sentAgainNote = (firstMs: number): string => `Sent again. First sen
 export const tidyTitle = (first: string): string => `Tidy ${first}’s history`;
 export const TIDY_SUB = "One request is recorded twice";
 export const tidyDeskLine = (first: string, ms: number): string => `${first}’s request on ${DM(ms)} is recorded twice.`;
+
+/** Part 3 rules 2–3 — the picker's "didn't say" choice (exclusive of every material) and its note box's placeholder.
+ *  Named, never a pronoun (Nick, 14 Dec); without a name to hand, the plain form. */
+export const didntSay = (first?: string | null): string => (first?.trim() ? `${first.trim()} didn’t say` : "Didn’t say");
+export const DIDNT_SAY = didntSay();
+export const notePlaceholder = (first?: string | null): string => `Anything ${first?.trim() || "they"} said (optional)`;
+export const NOTE_PLACEHOLDER = notePlaceholder();
+
+/** Part 3 rule 4 — logging a request of a kind already open: the notice, and the picker's label (it starts on the
+ *  request's current materials, and saving changes the open request, rule 2) */
+export const stillOpenLine = (r: Pick<PictureRequest, "askedMs">, first: string): string => `${first}’s request from ${DM(r.askedMs)} is still open`;
+export const changeAskLabel = (first: string): string => `Change what ${first} asked for`;

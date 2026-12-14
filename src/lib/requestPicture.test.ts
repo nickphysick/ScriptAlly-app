@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { QueryStatus } from "../types";
-import { requestPicture, requestMaterials, requestKindsOf, checkRequestWrite, distinctKey } from "./requestPicture";
+import { requestPicture, requestMaterials, requestKindsOf, planRequestWrite, changedStepData, changedMsOf, withChangedNote, distinctKey } from "./requestPicture";
 
 const S = QueryStatus;
 let n = 0;
@@ -74,13 +74,35 @@ describe("the request picture", () => {
     expect([...requestKindsOf(t)].sort()).toEqual(["full", "partial"]);
   });
 
-  it("the write check · no second same-kind request while one is open, and no free text as materials", () => {
-    const open = [step(S.PARTIAL_REQUESTED, "2026-06-28T12:00:00Z")];
-    expect(checkRequestWrite(open, { status: S.PARTIAL_REQUESTED })?.why).toBe("open-same-kind");
-    expect(checkRequestWrite(open, { status: S.FULL_REQUESTED })).toBeNull();
-    expect(checkRequestWrite([], { status: S.PARTIAL_REQUESTED, askedFor: "test" })?.why).toBe("free-text");
-    expect(checkRequestWrite([], { status: S.PARTIAL_REQUESTED, materials: [{ kind: "other", text: "x" }] })?.why).toBe("free-text");
-    expect(checkRequestWrite([], { status: S.PARTIAL_REQUESTED, materials: P10 })).toBeNull();
+  it("the write check (Part 3 rule 5) · a same-kind request while one is open is a change to it; text is a note", () => {
+    const open = [step(S.PARTIAL_REQUESTED, "2026-06-28T12:00:00Z", { materials: P10 })];
+    const w = planRequestWrite(open, { status: S.PARTIAL_REQUESTED, materials: [{ kind: "sample", unit: "pages", n: 30 }] });
+    expect(w?.mode).toBe("change");
+    expect(w?.mode === "change" ? w.stepId : null).toBe(open[0].id);
+    expect(planRequestWrite(open, { status: S.FULL_REQUESTED })?.mode).toBe("new");
+    expect(planRequestWrite(open, { status: S.PARTIAL_SENT })).toBeNull();
+    /* answered: a new request (for more), never a change */
+    expect(planRequestWrite([...open, step(S.PARTIAL_SENT, "2026-07-01T12:00:00Z")], { status: S.PARTIAL_REQUESTED })?.mode).toBe("new");
+    /* free text: kept as the note, never a material */
+    const t = planRequestWrite([], { status: S.PARTIAL_REQUESTED, askedFor: "test", materials: [{ kind: "other", text: "Author bio" }, ...P10], note: "Loved it" });
+    expect(t?.mats).toEqual(P10);
+    expect(t?.note).toBe("Loved it · Author bio · test");
+  });
+
+  it("rule 2, written · the open step changed in place: its first date and stage kept, the new materials, the change date in its note", () => {
+    const prev = { type: S.PARTIAL_REQUESTED, resultingStatus: S.PARTIAL_REQUESTED, createdAt: "2026-06-28T12:00:00Z", note: "Partial requested by Greg",
+      materialsType: "pages", materialsQuantity: "10", askedFor: "test", materials: P10 };
+    const ms = new Date(2026, 6, 2, 12).getTime();
+    const d = changedStepData(prev, { mats: [], note: "A call first" }, ms);
+    expect(d).toEqual({ type: S.PARTIAL_REQUESTED, resultingStatus: S.PARTIAL_REQUESTED, createdAt: "2026-06-28T12:00:00Z",
+      note: "Changed 2 Jul 2026. Partial requested by Greg", materials: [], replyNote: "A call first" });
+    expect(changedMsOf(d.note)).toBe(ms);
+    /* changed again: one change date, the latest */
+    expect(withChangedNote(d.note, new Date(2026, 7, 9, 12).getTime())).toBe("Changed 9 Aug 2026. Partial requested by Greg");
+    /* the picture reads it: the first date, a changed request, the change date, "didn't say" */
+    const p = requestPicture([{ id: "r1", ...d }]);
+    expect(p.open?.askedMs).toBe(Date.parse("2026-06-28T12:00:00Z"));
+    expect([p.open?.role, p.open?.changedMs, p.open?.mats, p.open?.note]).toEqual(["changed", ms, [], "A call first"]);
   });
 
   it("subcollection docs ({ id, data }) read the same as loose events", () => {
