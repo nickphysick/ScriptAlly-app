@@ -27,6 +27,7 @@
  * ⚠️ NO ORDERING BY COUNT, ANYWHERE. Both tracks keep the pipeline's own order. Sorting rows by how
  * many queries reached each rung would be a ranking, and the app reports rather than appraises.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { Query, QueryStatus, Activity } from "../types";
 import { buildRows } from "./analytics";
 import { CLOSED_STATUSES } from "./manuscriptPage";
@@ -108,8 +109,8 @@ export type FurthestKey = "queried" | "responded" | "partial" | "full" | "rr" | 
 export const FURTHEST_RUNGS: readonly { key: FurthestKey; label: string }[] = [
   { key: "queried", label: "Queried, no response yet" },
   { key: "responded", label: "Agent responded, no request" },
-  { key: "partial", label: "Partial requested" },
-  { key: "full", label: "Full requested" },
+  { key: "partial", label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED] },
+  { key: "full", label: STAGE_WORDS[QueryStatus.FULL_REQUESTED] },
   { key: "rr", label: "R&R" },
   { key: "offer", label: "Offer" },
 ];

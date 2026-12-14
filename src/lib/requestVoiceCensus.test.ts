@@ -8,9 +8,10 @@
  * ("Partial Requested", capital R) are data, not words, and are not counted; nor is a request RATE ("3 of 10 asked for
  * more"), which counts queries and words no request.
  *
- * `ALLOW` is a RATCHET: the matches each file still holds. A file may only lose them. Stage A (Part 2) routed the brief's
- * own surfaces through the voice; Stage B (Part 2b) routes the rest, and what is left here is listed in the report with
- * its reason.
+ * `ALLOW` is a RATCHET: the matches each file still holds, each group with its reason. A file may only lose them. Stage A
+ * (Part 2) routed the brief's own surfaces through the voice; Stage B (Part 2b) routed the rest — every stage-name table
+ * through lib/stageWords (`stageName`, which says "More requested"), every send and request sentence through
+ * lib/requestVoice.
  */
 import { describe, it, expect, vi } from "vitest";
 vi.mock("./firebase", () => ({ db: {}, auth: {}, app: {}, handleFirestoreError: () => {}, OperationType: {} }));
@@ -26,83 +27,38 @@ const PAT: [Kind, RegExp][] = [
 const VOICE = /^src\/lib\/(requestVoice|stageWords)\.ts$/;
 const strip = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
 
+/* What Stage B (Part 2b) did not route, each with its reason. Nothing else may word a request, a send or a stage. */
 const ALLOW: Record<string, Partial<Record<Kind, number>>> = {
-  "src/components/Dashboard.tsx": {"stage":2},
-  "src/components/Queries.tsx": {"stage":6},
-  "src/components/RecordResponseModal.tsx": {"stage":4},
-  "src/components/StatusPill.tsx": {"ask":1},
-  "src/components/TimelineDot.tsx": {"stage":2},
-  "src/components/dashboard/fortnightEvents.ts": {"stage":2},
-  "src/components/help/HelpHome.tsx": {"stage":1},
-  "src/components/manuscripts/JourneyPane.tsx": {"stage":2},
-  "src/components/phone/birds/BirdsSheets.tsx": {"stage":2},
-  "src/components/queries/centre/QcQueryCard149.tsx": {"ask":2},
-  "src/components/queries/centre/QcSteps170.tsx": {"stage":2},
-  "src/components/queryActions/journeys/CloseJourney.tsx": {"stage":2},
-  "src/components/queryActions/journeys/OfferJourney.tsx": {"send":2},
-  "src/components/queryActions/journeys/ResponseJourney.tsx": {"stage":4},
-  "src/components/queryActions/journeys/SentJourney.tsx": {"stage":2},
-  "src/components/queryActions/journeys/common.ts": {"stage":2},
-  "src/components/reading-pane/QueryTimeline.tsx": {"stage":2},
-  "src/components/responses/RspCarousel.tsx": {"stage":2},
-  "src/components/todo/noteboardExamples.ts": {"ask":1},
-  "src/components/todo/ws/WsJourneyDesks.tsx": {"ask":2},
-  "src/components/todo/ws/useWsCore.ts": {"send":3},
-  "src/components/todo/ws/wsFlows.tsx": {"ask":4},
-  "src/components/versions/v9/V9Steps.tsx": {"ask":1},
-  "src/content/help/articles.ts": {"stage":2},
-  "src/lib/activityEvent.ts": {"stage":2},
-  "src/lib/activityUtils.ts": {"stage":2},
-  "src/lib/agentCard.ts": {"send":3},
-  "src/lib/agentCardV2.ts": {"send":2},
-  "src/lib/agentHistory.ts": {"ask":2},
-  "src/lib/analytics.ts": {"stage":1},
-  "src/lib/analyticsV24.ts": {"ask":1},
-  "src/lib/birdsWorld.ts": {"ask":2,"stage":2},
-  "src/lib/bookVersions.ts": {"stage":4},
-  "src/lib/calendarPill.ts": {"send":3},
-  "src/lib/composerChips.ts": {"stage":2},
-  "src/lib/contactList.ts": {"send":3,"stage":2},
-  "src/lib/contactStory255.ts": {"send":3},
-  "src/lib/contactV24.ts": {"ask":2,"send":3},
-  "src/lib/dashClosed.ts": {"ask":2},
-  "src/lib/dashF1Feed.ts": {"ask":3,"stage":2},
-  "src/lib/dashFeed.ts": {"ask":3,"send":3,"stage":2},
-  "src/lib/dashList.ts": {"send":5,"stage":2},
-  "src/lib/dashboardStats.ts": {"stage":2},
-  "src/lib/db.tsx": {"send":1},
-  "src/lib/emailImport.ts": {"ask":2},
-  "src/lib/glossary.ts": {"stage":2},
-  "src/lib/importTimeline.ts": {"stage":2},
-  "src/lib/journeyBars.ts": {"stage":2},
-  "src/lib/ledgerSentence.ts": {"ask":3},
-  "src/lib/manuscriptJourney.ts": {"stage":2},
-  "src/lib/nextUp.ts": {"stage":2},
-  "src/lib/qc138.ts": {"stage":4},
-  "src/lib/qc140.ts": {"stage":2},
-  "src/lib/qc1511.ts": {"send":2},
-  "src/lib/qc1512.ts": {"send":6},
-  "src/lib/qc1531.ts": {"stage":2},
-  "src/lib/qcBirdsEye.ts": {"send":3},
-  "src/lib/qcCardStory.ts": {"stage":2},
-  "src/lib/qcLogic152.ts": {"stage":2},
-  "src/lib/qcRecent.ts": {"ask":2},
-  "src/lib/qcThread152.ts": {"ask":2},
-  "src/lib/qcTimeline.ts": {"send":2},
-  "src/lib/qcard169.ts": {"ask":1},
-  "src/lib/queriesPhone.ts": {"send":8},
-  "src/lib/queryActions/eventKeys.ts": {"stage":2},
-  "src/lib/queryActions/parking.ts": {"send":2},
-  "src/lib/queryActions/respondSave.ts": {"stage":2},
-  "src/lib/responseDraft.ts": {"stage":2},
-  "src/lib/timelineCopy.ts": {"send":3},
-  "src/lib/todoBoard.ts": {"send":3},
-  "src/lib/todoBuckets.ts": {"send":2},
-  "src/lib/todoCalendar.ts": {"stage":2},
-  "src/lib/todoTray.ts": {"send":1},
-  "src/lib/todoWs.ts": {"ask":1,"send":1},
-  "src/marketing/landingCopy.ts": {"send":2},
-  "src/marketing/trackCard.ts": {"ask":4,"stage":2},
+  /* THE RESPONSE PICKERS and the words they save: Part 3 rebuilds these choices (asked for the full manuscript, asked
+     for more; no partial once a partial is sent), so they are changed there, not swapped here */
+  "src/components/Queries.tsx": { stage: 2 },
+  "src/components/RecordResponseModal.tsx": { stage: 4 },
+  "src/components/queries/centre/QcQueryCard149.tsx": { ask: 2 },
+  "src/components/queryActions/journeys/ResponseJourney.tsx": { stage: 4 },
+  "src/components/todo/ws/wsFlows.tsx": { ask: 2 },
+  "src/lib/composerChips.ts": { stage: 2 },
+  "src/lib/queryActions/respondSave.ts": { stage: 2 },
+  "src/lib/responseDraft.ts": { stage: 2 },
+  /* DATA, NOT WORDS: a parser from a stored label to its stage, and a type union with its value */
+  "src/components/TimelineDot.tsx": { stage: 2 },
+  "src/lib/bookVersions.ts": { stage: 4 },
+  /* PRODUCT COPY ABOUT A STAGE, NOT ABOUT A QUERY: help, the glossary, a sample note, the marketing site's mock card */
+  "src/components/help/HelpHome.tsx": { stage: 1 },
+  "src/content/help/articles.ts": { stage: 2 },
+  "src/lib/glossary.ts": { stage: 2 },
+  "src/components/todo/noteboardExamples.ts": { ask: 1 },
+  "src/marketing/landingCopy.ts": { send: 2 },
+  "src/marketing/trackCard.ts": { ask: 4, stage: 2 },
+  /* WORDED DIFFERENTLY FROM THE VOICE: routing them would change their copy, which a mechanical swap may not do */
+  "src/components/todo/ws/WsJourneyDesks.tsx": { ask: 1 }, /* "asked you to revise and send it again." */
+  "src/lib/contactV24.ts": { ask: 2 }, /* "asked for the partial." / "asked for the full." */
+  "src/lib/emailImport.ts": { ask: 2 }, /* "The agent has asked for the full — …" */
+  "src/lib/qc1511.ts": { send: 2 }, /* "Send {name} the full" */
+  "src/lib/qcBirdsEye.ts": { send: 3 }, /* "Send {name} the partial {when}." */
+  "src/lib/todoBuckets.ts": { send: 2 }, /* "Send your full manuscript" */
+  "src/lib/analyticsV24.ts": { ask: 1 }, /* a dated fact in prose: "They asked for the full on {date} and offered …" */
+  /* A COUNT, NOT A REQUEST: Versions' aria label counts replies of each kind */
+  "src/components/versions/v9/V9Steps.tsx": { ask: 1 },
 };
 
 describe("Asked again v1 — the census: one voice for requests, sends and stages", () => {
@@ -156,5 +112,16 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.moreSentTitle(none, "Greg")).toBe("You sent Greg more");
     expect(v.feedRequestLine(more, "Greg", false)).toBe("Greg asked for more");
     expect(v.feedRequestLine(more, "Greg", true)).toBeNull();
+    /* Stage B's forms */
+    expect(["partial", "full", "rr"].map((k) => v.sendNextWords(null, k as never))).toEqual(["Send your partial", "Send your full", "Send your revision"]);
+    expect(v.sendNextWords(more, "partial")).toBe("Send more");
+    expect(["partial", "full", "rr"].map((k) => v.sendTheWords(null, k as never))).toEqual(["Send the partial", "Send the full", "Send the revision"]);
+    expect(v.sendTheWords(more, "full")).toBe("Send more");
+    expect(["partial", "full", "rr"].map((k) => v.askedTail(null, k as never))).toEqual([" asked for a partial", " asked for the full manuscript", " asked you to revise and resubmit"]);
+    expect(v.askedTail(more, "partial")).toBe(" asked for more");
+    expect(v.askedTailShort(null, "full")).toBe(" asked for the full");
+    const sw = await import("./stageWords");
+    expect([sw.STAGE_ASKED["Partial Requested" as never], sw.STAGE_ASKED_FOR["Full Requested" as never], sw.STAGE_REQ_DOT["Partial Requested" as never], sw.STAGE_REQ["Full Requested" as never]]).toEqual(["Partial asked", "Full asked for", "Partial req.", "Full req"]);
+    expect(sw.stageName("Partial Requested", { open: { more: true, status: "Partial Requested" } }, sw.STAGE_ASKED as never)).toBe("More requested");
   });
 });

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { STAGE_WORDS } from "../lib/stageWords";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -902,9 +903,9 @@ export const Dashboard: React.FC<{
 
     const stagesData = [
       { name: "Queried", count: queriedCount, status: QueryStatus.QUERIED },
-      { name: "Partial requested", count: partReqCount, status: QueryStatus.PARTIAL_REQUESTED },
+      { name: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], count: partReqCount, status: QueryStatus.PARTIAL_REQUESTED },
       { name: "Partial sent", count: partSentCount, status: QueryStatus.PARTIAL_SENT },
-      { name: "Full requested", count: fullReqCount, status: QueryStatus.FULL_REQUESTED },
+      { name: STAGE_WORDS[QueryStatus.FULL_REQUESTED], count: fullReqCount, status: QueryStatus.FULL_REQUESTED },
       { name: "Full sent", count: fullSentCount, status: QueryStatus.FULL_SENT },
       { name: "Offer", count: offerCount, status: QueryStatus.OFFER },
       { name: "Closed", count: closedCount, status: QueryStatus.REJECTED }

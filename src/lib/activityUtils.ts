@@ -1,4 +1,5 @@
 import { Activity, ActivityType } from "../types";
+import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD } from "./stageWords";
 import { EVENT_LABEL, LEGACY_KEY, isEventKey } from "./queryActions/eventKeys";
 import { computeResponseDeadline } from "./responseDeadline";
 import { writerExpectedIso } from "./expectedDate";
@@ -57,13 +58,13 @@ export const getActivityKeyAndDefaults = (description: string, activityType?: Ac
       defaultLabel = "Query sent";
     } else if (normalized.includes("partial") && normalized.includes("requested")) {
       key = "partial_req";
-      defaultLabel = "Partial requested";
+      defaultLabel = PARTIAL_REQUESTED_WORD;
     } else if (normalized.includes("partial") && normalized.includes("sent")) {
       key = "partial_sent";
       defaultLabel = "Partial sent";
     } else if (normalized.includes("full manuscript") && normalized.includes("requested")) {
       key = "full_req";
-      defaultLabel = "Full requested";
+      defaultLabel = FULL_REQUESTED_WORD;
     } else if (normalized.includes("full manuscript") && normalized.includes("sent")) {
       key = "full_sent";
       defaultLabel = "Full sent";

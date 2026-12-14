@@ -15,6 +15,7 @@
  * signed" to-do. Declining closes this query as Withdrawn with `closingReason: offer_declined` — the
  * writer's decision, NOT a pass; it still counts as an offer received (the Offer rung stays).
  */
+import { sendTheWords } from "../../../lib/requestVoice";
 import React, { useMemo, useState } from "react";
 import { deleteField, doc, setDoc } from "firebase/firestore";
 import { db as fsdb } from "../../../lib/firebase";
@@ -117,7 +118,7 @@ export function OfferJourney({ req, today, children }: JourneyProps) {
             </div>
           ))}
         </div>
-        {wantFull.length ? <Note kind="info" tag="NEXT">{wantFull.map(firstOf).join(" and ")} {wantFull.length > 1 ? "want" : "wants"} the full — we'll add “Send the full” to your to-do for today.</Note> : null}
+        {wantFull.length ? <Note kind="info" tag="NEXT">{wantFull.map(firstOf).join(" and ")} {wantFull.length > 1 ? "want" : "wants"} the full — we'll add “{sendTheWords(null, "full")}” to your to-do for today.</Note> : null}
         {rival.length ? <Note kind="ok" tag="ANOTHER OFFER">{rival.map(firstOf).join(" and ")} offered too. Record it on {rival.length > 1 ? "their queries" : "their query"} so you can compare.</Note> : null}
       </>
     ),
@@ -173,7 +174,7 @@ export function OfferJourney({ req, today, children }: JourneyProps) {
 
   const saves = dec === "wait" ? [
     { text: `Progress saved: ${nTold} of ${others.length} told${call === "booked" ? `, call on ${fmt(callOn)}` : ""}` },
-    ...(wantFull.length ? [{ text: `“Send the full” on your to-do for ${wantFull.map(firstOf).join(" and ")}`, dot: "var(--qad-blush)" }] : []),
+    ...(wantFull.length ? [{ text: `“${sendTheWords(null, "full")}” on your to-do for ${wantFull.map(firstOf).join(" and ")}`, dot: "var(--qad-blush)" }] : []),
     { text: `“Answer ${first}” stays pinned to your dashboard until ${fmt(offerBy)}` },
   ] : dec === "accept" ? [
     { text: <><b>Signed</b> — {agentName(agent)} becomes your agent for this book</>, dot: "var(--qad-offer)" },

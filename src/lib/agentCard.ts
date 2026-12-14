@@ -11,6 +11,8 @@
  * ⚠️ ONLY THE QUERY SECTION CHANGES COLOUR (decision 2). The band is slate on every agent; the
  * tone below is the query's, never the agent's, and a status is still drawn only by StatusDot.
  */
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords } from "./requestVoice";
 import { Agent, QueryStatus, SubmissionMethod } from "../types";
 import type { AgentFacts } from "./contactList";
 import { agentRows, rowDateLine, rowYourMove, standingQuery, type RowDateLine } from "./contactList";
@@ -93,9 +95,9 @@ export function primaryFor(x: Pick<AgentFacts, "standing" | "door">, q: QcRow | 
   if (q.court === "closed") return { label: "Open in Query Centre", act: "qc", ghost: true };
   if (q.court === "offer") return { label: "Answer the offer", act: "offer" };
   if (q.court === "you") {
-    if (q.status === QueryStatus.PARTIAL_REQUESTED) return { label: "Send your partial", act: "sent" };
-    if (q.status === QueryStatus.FULL_REQUESTED) return { label: "Send your full", act: "sent" };
-    if (q.status === QueryStatus.REVISE_RESUBMIT) return { label: "Send your revision", act: "sent" };
+    if (q.status === QueryStatus.PARTIAL_REQUESTED) return { label: sendNextWords(openRequestOf({ id: q.id }), "partial"), act: "sent" };
+    if (q.status === QueryStatus.FULL_REQUESTED) return { label: sendNextWords(openRequestOf({ id: q.id }), "full"), act: "sent" };
+    if (q.status === QueryStatus.REVISE_RESUBMIT) return { label: sendNextWords(null, "rr"), act: "sent" };
     return { label: "Open in Query Centre", act: "qc", ghost: true };
   }
   /* ⚠️ PAST THE EXPECTED DATE ON THE AGENT'S SIDE, AT ANY STAGE — not only "Queried". The table

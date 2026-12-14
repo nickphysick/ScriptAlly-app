@@ -8,6 +8,7 @@
  * (cardJourneySave `saveJourney`), so every field the journey writes is written, and Undo is its snapshot.
  * Nothing here writes.
  */
+import { askedTail } from "../../../lib/requestVoice";
 import { deskAskLine, hawkLine } from "../../../lib/requestVoice";
 import type { PictureRequest } from "../../../lib/requestPicture";
 import { lastPagesSent } from "../../../lib/stageDates";
@@ -57,7 +58,7 @@ export function askSentence(s: SendState, first: string, req?: PictureRequest | 
   /* Asked again v1 — the request picture's line (lib/requestVoice deskAskLine): what was asked for and when */
   if (req) return deskAskLine(req, first);
   if (s.k === "rr") return `${first} asked you to revise and send it again.`;
-  if (s.k === "full") return `${first} asked for the full manuscript.`;
+  if (s.k === "full") return `${first}${askedTail(null, "full")}.`;
   const words = s.asked.map((m) => { const l = matLabel(m); return m.kind === "synopsis" ? "a synopsis" : m.kind === "sample" ? l.replace(/^First /, "the first ") : l.toLowerCase(); });
   return `${first} asked for ${andList(words) || "a partial"}.`;
 }

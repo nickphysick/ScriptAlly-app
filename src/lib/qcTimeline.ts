@@ -11,6 +11,7 @@
  * centre and an overdue bar's end meet on the same pixel at every zoom is not a thing to check
  * afterwards — it is what one derivation makes true.
  */
+import { sendNextWords } from "./requestVoice";
 import { MONTHS_SHORT } from "./dates";
 import { QueryStatus } from "../types";
 /* §C3 — the chip's second wording switches at the Next-action grouping's own closing threshold.
@@ -256,8 +257,8 @@ export function currentWords(row: QcRow, nowMs: number): string {
 /** What a with-you stage owes next (§8.7's action ghosts). Nothing follows an agent-side bar. */
 export function ghostFor(status: QueryStatus): TlGhost | null {
   switch (status) {
-    case QueryStatus.PARTIAL_REQUESTED: return { status: QueryStatus.PARTIAL_SENT, label: "Send your partial" };
-    case QueryStatus.FULL_REQUESTED: return { status: QueryStatus.FULL_SENT, label: "Send your full" };
+    case QueryStatus.PARTIAL_REQUESTED: return { status: QueryStatus.PARTIAL_SENT, label: sendNextWords(null, "partial") };
+    case QueryStatus.FULL_REQUESTED: return { status: QueryStatus.FULL_SENT, label: sendNextWords(null, "full") };
     case QueryStatus.OFFER: return { status: QueryStatus.OFFER, label: "Your decision" };
     default: return null;
   }

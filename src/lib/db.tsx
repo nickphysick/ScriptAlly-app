@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { sendTheWords } from "./requestVoice";
 import { latestStepOf } from "./stepOf";
 import { freeWriterAid } from "./railReviewAid";
 import { MONTHS_SHORT } from "./dates";
@@ -1295,7 +1296,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         && [QueryStatus.QUERIED, QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_REQUESTED].includes(q.status)) {
         calculatedTasks.push({
           id: `task-offer-full-${q.id}`, priority: "urgent",
-          title: `Send the full to ${aName}`,
+          title: `${sendTheWords(null, "full")} to ${aName}`,
           description: `${aName} wants the full of '${mTitle}' before your offer deadline.`,
           manuscriptTitle: mTitle, context: `Request from ${aName}`, relatedRecordId: q.id,
           taskType: "offer_send_full", actionLabel: "Log it", actionPath: "queries",

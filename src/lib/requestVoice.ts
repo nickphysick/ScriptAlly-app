@@ -66,6 +66,23 @@ export function sendNextWords(r: Pick<PictureRequest, "more"> | null, kind: Requ
   if (r?.more) return "Send more";
   return kind === "partial" ? "Send your partial" : kind === "full" ? "Send your full" : "Send your revision";
 }
+/** Stage B — the "the" register of the same send: "Send the partial" / "Send the full" / "Send the revision", and "Send
+ *  more" for a request for more */
+export function sendTheWords(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more) return "Send more";
+  return kind === "partial" ? "Send the partial" : kind === "full" ? "Send the full" : "Send the revision";
+}
+/** Stage B — a request's own sentence, after the agent's name or "They": " asked for a partial" / " asked for the full
+ *  manuscript" / " asked you to revise and resubmit", and " asked for more" for a request for more */
+export function askedTail(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more && kind !== "rr") return " asked for more";
+  return kind === "partial" ? " asked for a partial" : kind === "full" ? " asked for the full manuscript" : " asked you to revise and resubmit";
+}
+/** Stage B — the same, short: " asked for a partial" / " asked for the full" / " asked for more" */
+export function askedTailShort(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more && kind !== "rr") return " asked for more";
+  return kind === "partial" ? " asked for a partial" : kind === "full" ? " asked for the full" : " asked you to revise and resubmit";
+}
 /** the desk's hawk line: null keeps the built line */
 export const hawkLine = (r: Pick<PictureRequest, "more"> | null, first: string): string | null => (r?.more ? `${first} wants to read more.` : null);
 /** the desk's line under the hawk: what was asked for and when. A first request that names nothing says what kind it

@@ -10,6 +10,8 @@
  *    the pack's. Nothing on the card writes a status.
  * ⚠️ NO PRONOUNS FOR THE AGENT: every line names them.
  */
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords } from "./requestVoice";
 import { materialIconKind, type MaterialIconKind } from "./materialIcon";
 import { SAMPLE_MATERIAL } from "./sentSample";
 import { QueryStatus, SubmissionMethod, type Agent } from "../types";
@@ -102,7 +104,7 @@ export function acFoot(x: AgentFacts, first: string, call: CallBox | null, nowMs
          with its weekday as the ref draws it ("Send by Fri 4 Dec"); without one, the old line */
       sub: q.expectedMs != null ? `Send by ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(q.expectedMs).getDay()]} ${acDay(q.expectedMs, nowMs)}` : "Send it, then log it here",
       /* Contact list rows v1.2 (D7) — the query card Next box's words, one set app-wide */
-      button: act ? { label: full ? "Send your full" : "Send your partial", tone: "navy", act } : null, link: null };
+      button: act ? { label: sendNextWords(openRequestOf({ id: q.id }), full ? "full" : "partial"), tone: "navy", act } : null, link: null };
   }
   if (st === QueryStatus.OFFER) {
     return { row: "offer", icon: { k: "stage", status: st }, lead: `${first} made an offer`,

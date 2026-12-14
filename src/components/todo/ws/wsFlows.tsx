@@ -13,6 +13,7 @@
  *    the save writes; "Nudge {first}" is said only where a nudge date is written; "I'll suggest closing it" only where a
  *    "Consider closing" plan is. TD53 L4 compares the dates with the save's own writes.
  */
+import { askedTail, requestRowTitle } from "../../../lib/requestVoice";
 import { materialIconKind } from "../../../lib/materialIcon";
 import { SAMPLE_MATERIAL } from "../../../lib/sentSample";
 import React from "react";
@@ -496,7 +497,7 @@ function quietFlow(ctx: FlowCtx, openPartial: () => void, openReply: (() => void
     if (what === "partial") {
       return {
         ...base, questions,
-        sentence: <>{t.first} asked for a partial.</>,
+        sentence: <>{t.first}{askedTail(null, "partial")}.</>,
         door: { label: "Say how much they asked for →", open: openPartial },
         commit: null,
       };
@@ -534,7 +535,7 @@ function quietFlow(ctx: FlowCtx, openPartial: () => void, openReply: (() => void
         });
         return what === "pass" ? { head: "Logged.", msg: "It’s on your Responses page now.", undo, snack: { msg: `${t.first} passed`, sub: "it’s on your Responses page" } }
           : what === "offer" ? { head: "Congratulations!", msg: `Answering ${t.first}’s offer is at the top of your list.`, undo, snack: { msg: `${t.first} made an offer`, sub: `answering it is due ${fmt(offerBy)}` } }
-          : { head: "Good news!", msg: `${t.first} wants to read more. Sending the full is now on your list.`, undo, snack: { msg: `${t.first} asked for your full manuscript`, sub: `sending it is due ${fmt(sendBy)}` } };
+          : { head: "Good news!", msg: `${t.first} wants to read more. Sending the full is now on your list.`, undo, snack: { msg: requestRowTitle({ kind: "full", more: false }, t.first), sub: `sending it is due ${fmt(sendBy)}` } };
       },
     };
   }

@@ -25,6 +25,9 @@
  * writer's own act, so the stone pill and the muted treatment go to the rows that are not about a
  * query — an agent added, a manuscript updated — and no row claims the app did something it did not.
  */
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords, askedTail } from "./requestVoice";
+import { STAGE_WORDS } from "./stageWords";
 import { feedRequestOf } from "./requestPictures";
 import { requestRowTitle } from "./requestVoice";
 import { MONTHS_SHORT } from "./dates";
@@ -164,9 +167,9 @@ const isSendEvent = (a: Activity): boolean =>
  */
 const STATUS_PILL: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.QUERIED]: "Query sent",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
   [QueryStatus.RESUBMITTED]: "Resubmitted",
@@ -325,19 +328,19 @@ export const describeEvent = (
       head = msTitle ? [{ t: "You sent your query for " }, ...book, ...to] : [{ t: "You queried " }, ...they];
       break;
     case QueryStatus.PARTIAL_REQUESTED:
-      head = [...they, { t: " asked for a partial" }, ...ofT];
+      head = [...they, { t: askedTail(null, "partial") }, ...ofT];
       break;
     case QueryStatus.PARTIAL_SENT:
       head = [{ t: "You sent the partial" }, ...ofT, ...to];
       break;
     case QueryStatus.FULL_REQUESTED:
-      head = [...they, { t: " asked for the full manuscript" }, ...ofT];
+      head = [...they, { t: askedTail(null, "full") }, ...ofT];
       break;
     case QueryStatus.FULL_SENT:
       head = [{ t: "You sent the full manuscript" }, ...ofT, ...to];
       break;
     case QueryStatus.REVISE_RESUBMIT:
-      head = [...they, { t: " asked you to revise and resubmit" }, ...(msTitle ? [{ t: " " }, ...book] : [])];
+      head = [...they, { t: askedTail(null, "rr") }, ...(msTitle ? [{ t: " " }, ...book] : [])];
       break;
     case QueryStatus.RESUBMITTED:
       head = [{ t: "You sent the revised manuscript" }, ...ofT, ...to];
@@ -477,9 +480,9 @@ export const realDayOn = (realAt: number | undefined, loggedAt: number): string 
 
 /** What an open request asks of the writer — the drawer's ink action on a reply card. */
 const NEED_LABEL: Partial<Record<QueryStatus, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "Send your partial",
-  [QueryStatus.FULL_REQUESTED]: "Send your full",
-  [QueryStatus.REVISE_RESUBMIT]: "Send your revision",
+  [QueryStatus.PARTIAL_REQUESTED]: sendNextWords(null, "partial"),
+  [QueryStatus.FULL_REQUESTED]: sendNextWords(null, "full"),
+  [QueryStatus.REVISE_RESUBMIT]: sendNextWords(null, "rr"),
   [QueryStatus.OFFER]: "Offer: next steps",
 };
 
@@ -628,7 +631,7 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
       : (recordSpecFor(String(a.activityType), a.resultingStatus, (a as unknown as Record<string, unknown>)[REPLY_KIND_FIELD])?.dir ?? "out");
     const evQuery = a.queryId ? i.queries.find((x) => x.id === a.queryId) : undefined;
     const need = evQuery && shape.status && NEED_LABEL[shape.status] && evQuery.status === shape.status
-      ? { label: NEED_LABEL[shape.status] as string } : null;
+      ? { label: (openRequestOf(evQuery)?.more ? "Send more" : NEED_LABEL[shape.status]) as string } : null;
     const met = need || !evQuery ? null : metOn(shape.status, evQuery, i.activities, real);
 
     out.push({

@@ -10,6 +10,8 @@
  *    Requested and sent share a colour (the StatusDot's glyph tells them apart).
  * ⚠️ NAVY MEANS "YOURS TO DO" (the Your move tag, the action button, the headers of groups that are yours).
  */
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords } from "./requestVoice";
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, type Stage } from "./stageColours";
 import { whereItStands, type QcRow, type WhereKey } from "./qcSummary";
@@ -63,10 +65,10 @@ export const STATE_TONE: Record<QueryState, HeadTone> = { offer: "navy", materia
 export type Act1512 = "offer" | "full" | "partial" | "revision" | "nudge" | "soon" | "wait" | "close" | "none";
 export const ACTION_1512: readonly { key: Act1512; label: string; tone: HeadTone }[] = [
   { key: "offer", label: "Answer the offer", tone: "navy" },
-  { key: "full", label: "Send your full", tone: "navy" },
-  { key: "partial", label: "Send your partial", tone: "navy" },
+  { key: "full", label: sendNextWords(null, "full"), tone: "navy" },
+  { key: "partial", label: sendNextWords(null, "partial"), tone: "navy" },
   /* the app has a revision owed (R&R); the brief's mock has none. It is yours to do, so it is navy, after the partials */
-  { key: "revision", label: "Send your revision", tone: "navy" },
+  { key: "revision", label: sendNextWords(null, "rr"), tone: "navy" },
   { key: "nudge", label: "Nudge", tone: "blue" },
   { key: "soon", label: "Reply due soon", tone: "stone" },
   { key: "wait", label: "Waiting to hear", tone: "stone" },
@@ -171,7 +173,7 @@ export function nextNum(r: QcRow, nowMs: number): NextNum {
 export type ActTone = "navy" | "nudge" | "plain";
 export interface RowAct { tone: ActTone; label: string; mode: DrawerMode }
 const SEND_WORDS: Partial<Record<string, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "Send your partial", [QueryStatus.FULL_REQUESTED]: "Send your full", [QueryStatus.REVISE_RESUBMIT]: "Send your revision",
+  [QueryStatus.PARTIAL_REQUESTED]: sendNextWords(null, "partial"), [QueryStatus.FULL_REQUESTED]: sendNextWords(null, "full"), [QueryStatus.REVISE_RESUBMIT]: sendNextWords(null, "rr"),
 };
 /**
  * One decision, said in both views. Yours to send or answer → navy, in the Next-action groups' words. Past the reply
@@ -193,6 +195,6 @@ export function rowAct(r: QcRow, nowMs: number): RowAct | null {
   const w = st ? null : whereItStands(r, nowMs);
   if (w === "quiet" || door.mode === "nudge") return { tone: "nudge", label: "Nudge", mode: "nudge" };
   if (door.mode === "offer") return { tone: "navy", label: "Answer the offer", mode: "offer" };
-  if (door.mode === "sent") return { tone: "navy", label: SEND_WORDS[r.status] ?? door.label, mode: "sent" };
+  if (door.mode === "sent") return { tone: "navy", label: (openRequestOf({ id: r.id })?.more ? sendNextWords(openRequestOf({ id: r.id }), "partial") : SEND_WORDS[r.status]) ?? door.label, mode: "sent" };
   return { tone: "plain", label: "Record a response", mode: "resp" };
 }

@@ -5,6 +5,7 @@
  * Small facts every journey reads the same way: an agent's first name and card line, how they take
  * queries, whether a query is live, and where its reply window closes.
  */
+import { STAGE_WORDS } from "../../../lib/stageWords";
 import { SubmissionMethod, QueryStatus, type Agent, type Query } from "../../../types";
 import { addDays, dayOf, toDay, up, ymd } from "../../../lib/queryActions/dates";
 import { expectedFor } from "../../../lib/qcSummary";
@@ -42,8 +43,8 @@ export const owes = (q: Pick<Query, "status">): boolean => OWES.has(q.status);
 /** Status as the drawer's card line writes it: sentence case. */
 export const statusWords = (s: QueryStatus | string): string => {
   const m: Record<string, string> = {
-    [QueryStatus.QUERIED]: "Queried", [QueryStatus.PARTIAL_REQUESTED]: "Partial requested", [QueryStatus.PARTIAL_SENT]: "Partial sent",
-    [QueryStatus.FULL_REQUESTED]: "Full requested", [QueryStatus.FULL_SENT]: "Full sent", [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
+    [QueryStatus.QUERIED]: "Queried", [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], [QueryStatus.PARTIAL_SENT]: "Partial sent",
+    [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED], [QueryStatus.FULL_SENT]: "Full sent", [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
     [QueryStatus.RESUBMITTED]: "Resubmitted", [QueryStatus.OFFER]: "Offer", [QueryStatus.SIGNED]: "Signed",
     [QueryStatus.REJECTED]: "Passed", [QueryStatus.WITHDRAWN]: "Withdrawn", [QueryStatus.NO_RESPONSE]: "Closed",
   };

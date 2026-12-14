@@ -20,6 +20,7 @@
  * ⚠️ "HOW FAR IT GOT" IS `analytics.buildRows`'S, IMPORTED. Analytics and the manuscript Journey read
  * the same flags, so this tile cannot come to disagree with them about what "reached a full" means.
  */
+import { askedTail } from "./requestVoice";
 import { Activity, Query, QueryStatus } from "../types";
 import { buildRows } from "./analytics";
 import { closedAt, sentAt } from "./oneScreen";
@@ -188,8 +189,8 @@ export const CLOSED_NOTE: Record<ClosedBucketKey, string> = {
      the log records that a request was MADE, never that anything was read, and a pass can land
      between a request and the send. These say what the log says. */
   letter: "The agent passed on the query",
-  partial: "The agent asked for a partial, then passed",
-  full: "The agent asked for the full manuscript, then passed",
+  partial: `The agent${askedTail(null, "partial")}, then passed`,
+  full: `The agent${askedTail(null, "full")}, then passed`,
 };
 
 /** Tallies: gates of five. `[5, 5, 4]` for 14 — full gates, then the part gate if any. */

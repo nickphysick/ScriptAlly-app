@@ -13,6 +13,8 @@
  * Unit-tested for column membership, commit state, and the cleared union — not the prose.
  */
 
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords } from "./requestVoice";
 import { Task, TaskReason, Query, Agent, Manuscript, UserTask, SurfaceOffset, TaskFlag, QueryStatus, Activity, ActivityType } from "../types";
 import { OFFER_RECEIVED_DESC_RE } from "./activityUtils";
 import { queryAmbientStatus } from "./queryAmbient";
@@ -223,9 +225,9 @@ export function derivedCopy(task: Task, q: Query | undefined, ag: Agent | undefi
     case "offer_received":
       return { kind: "OFFER", title: `${name} has made an offer`, who: name, subtitle: msTitle || "Respond when you’re ready", due: offerDue(q?.responseDeadline ? Date.parse(q.responseDeadline) : null, now), warn: true, status: q?.status, hk: false };
     case "partial_requested":
-      return { kind: "AGENT WAITING", title: `Send your partial to ${name}`, who: name, subtitle: msTitle, due: requestedFigures(q), warn: false, status: q?.status, hk: false };
+      return { kind: "AGENT WAITING", title: `${sendNextWords(q ? openRequestOf(q) : null, "partial")} to ${name}`, who: name, subtitle: msTitle, due: requestedFigures(q), warn: false, status: q?.status, hk: false };
     case "full_requested":
-      return { kind: "AGENT WAITING", title: `Send your full to ${name}`, who: name, subtitle: msTitle, due: requestedFigures(q), warn: true, status: q?.status, hk: false };
+      return { kind: "AGENT WAITING", title: `${sendNextWords(q ? openRequestOf(q) : null, "full")} to ${name}`, who: name, subtitle: msTitle, due: requestedFigures(q), warn: true, status: q?.status, hk: false };
     /* ⚠️ AN R&R IS ITS OWN KIND (tasks-consolidation P3, 9 Aug; ref tasks-states.html sheet 1
        draws it as a distinct pill). It read "AGENT WAITING" — true, but so does every request,
        and a resubmission is a different ACT from a send: you are rewriting, not posting. Changed
@@ -300,7 +302,7 @@ export function derivedCopy(task: Task, q: Query | undefined, ag: Agent | undefi
     case "offer_tell_all":
       return { kind: "OFFER", title: task.title, who: name, subtitle: msTitle, due: q?.status === QueryStatus.OFFER ? offerDue(q?.offerResponseDeadline ? Date.parse(String(q.offerResponseDeadline)) : null, now) : "", warn: true, status: q?.status, hk: false };
     case "offer_send_full":
-      return { kind: "AGENT WAITING", title: `Send your full to ${name}`, who: name, subtitle: msTitle, due: "", warn: true, status: q?.status, hk: false };
+      return { kind: "AGENT WAITING", title: `${sendNextWords(null, "full")} to ${name}`, who: name, subtitle: msTitle, due: "", warn: true, status: q?.status, hk: false };
     case "withdraw_tell":
       return { kind: "COURTESY", title: `Tell ${name} you've withdrawn`, who: name, subtitle: msTitle, due: "", warn: false, status: undefined as QueryStatus | undefined, hk: true };
     case "signed_tell":

@@ -25,6 +25,17 @@ export const STAGE_WORDS: Record<QueryStatus, string> = {
 };
 export const MORE_REQUESTED = "More requested";
 
+/* Stage B — THE OTHER REGISTERS of the two request stages, moved here from the surfaces that used them, so every name
+   of a request stage is in this file and every surface names a query's stage through `stageName` (which returns
+   "More requested" in any register). A surface passes its own table with one of these spread into it. */
+export const STAGE_ASKED = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked", [QueryStatus.FULL_REQUESTED]: "Full asked" } as const;
+export const STAGE_ASKED_FOR = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked for", [QueryStatus.FULL_REQUESTED]: "Full asked for" } as const;
+export const STAGE_REQ_DOT = { [QueryStatus.PARTIAL_REQUESTED]: "Partial req.", [QueryStatus.FULL_REQUESTED]: "Full req." } as const;
+export const STAGE_REQ = { [QueryStatus.PARTIAL_REQUESTED]: "Partial req", [QueryStatus.FULL_REQUESTED]: "Full req" } as const;
+/** a request stage's name with no query in hand: a filter, a legend, a group, a picker (the stored stage, never "More") */
+export const PARTIAL_REQUESTED_WORD = STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED];
+export const FULL_REQUESTED_WORD = STAGE_WORDS[QueryStatus.FULL_REQUESTED];
+
 /**
  * A query's stage, named. `q` is the query (its id finds its picture) or the picture's open request itself; with
  * neither, the stage's own name. `words` is the surface's own table for the same stages (Stage B: a surface that names

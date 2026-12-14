@@ -10,13 +10,14 @@
  * (`activityUtils.getActivityKeyAndDefaults`), so the surfaces keyed on that vocabulary — the
  * timeline's dot and direction — read a new event exactly as they read an old one.
  */
+import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD } from "../stageWords";
 import type { EventKey } from "../../types";
 
 export const EVENT_LABEL: Record<EventKey, string> = {
   query_sent: "Query sent",
   requery_sent: "Requery sent",
-  partial_requested: "Partial requested",
-  full_requested: "Full requested",
+  partial_requested: PARTIAL_REQUESTED_WORD,
+  full_requested: FULL_REQUESTED_WORD,
   rr_requested: "Revise & resubmit",
   partial_sent: "Partial sent",
   full_sent: "Full sent",

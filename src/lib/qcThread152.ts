@@ -14,7 +14,7 @@
  * ⚠️ "THEIR USUAL" IS SAID ONLY WHEN THE AGENT STATES A REPLY TIME (Nick's ruling): their weeks for the query stage,
  *    the house 12 for a partial or a full. Without one, the tip states the days and nothing else.
  */
-import { requestRowTitle } from "./requestVoice";
+import { requestRowTitle, askedTailShort } from "./requestVoice";
 import { firstStepOf, latestStepOf } from "./stepOf";
 import { materialIconKind, type MaterialIconKind } from "./materialIcon";
 import { QueryStatus } from "../types";
@@ -516,7 +516,7 @@ export const requestLate = (dueMs: number | null, nowMs: number) => leftWords(du
  * of any kind ("chased the full", "a holding reply", "a note", "asked for the full", "passed"). Null on your side.
  */
 const HEARD: Partial<Record<string, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "asked for a partial", [QueryStatus.FULL_REQUESTED]: "asked for the full",
+  [QueryStatus.PARTIAL_REQUESTED]: askedTailShort(null, "partial").trimStart(), [QueryStatus.FULL_REQUESTED]: askedTailShort(null, "full").trimStart(),
   [QueryStatus.REVISE_RESUBMIT]: "asked for a revision", [QueryStatus.OFFER]: "made an offer", [QueryStatus.REJECTED]: "passed",
 };
 export function heardWhat(s: Pick<ThreadStepIn, "status" | "kind" | "reply">): string | null {

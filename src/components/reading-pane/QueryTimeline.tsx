@@ -11,6 +11,7 @@
  * timeline style rather than diverging. The dashboard "Story so far" is a separate global card-feed,
  * intentionally not this pipeline presentation.
  */
+import { STAGE_WORDS } from "../../lib/stageWords";
 import { latestStepIndex } from "../../lib/stepOf";
 import { nrmnFor } from "../../lib/taskPrecedence";
 import React, { useState, useRef } from "react";
@@ -57,9 +58,9 @@ const FONT_MONO = "'JetBrains Mono', monospace";
 
 const TL_TITLES: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "Query sent",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit requested",
   [QueryStatus.OFFER]: "Offer of representation",

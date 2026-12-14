@@ -27,6 +27,8 @@
  *     it through useV3), counted from the reply date.
  * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks over" (v1.2).
  */
+import { askedTailShort } from "./requestVoice";
+import { STAGE_ASKED } from "./stageWords";
 import { QueryStatus } from "../types";
 import { statusBand, statusEdge, statusRing } from "./stageColours";
 import { STAGE_NAME, tileCourt } from "./qcSummary";
@@ -259,9 +261,9 @@ export function num(r: Pick<BwRow, "due" | "closed" | "outcome" | "status">): [s
 export function shortName(status: string): string {
   switch (status) {
     case QueryStatus.QUERIED: return "Queried";
-    case QueryStatus.PARTIAL_REQUESTED: return "Partial asked";
+    case QueryStatus.PARTIAL_REQUESTED: return STAGE_ASKED[QueryStatus.PARTIAL_REQUESTED];
     case QueryStatus.PARTIAL_SENT: return "Partial sent";
-    case QueryStatus.FULL_REQUESTED: return "Full asked";
+    case QueryStatus.FULL_REQUESTED: return STAGE_ASKED[QueryStatus.FULL_REQUESTED];
     case QueryStatus.FULL_SENT: return "Full sent";
     case QueryStatus.REVISE_RESUBMIT: return "R&R asked";
     case QueryStatus.RESUBMITTED: return "Resubmitted";
@@ -476,7 +478,7 @@ export function sampleRows(): BwRow[] {
 
 /** what each stage it moved to is called in the news (ref `WHO`) */
 const WHO: Partial<Record<string, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "asked for a partial", [QueryStatus.FULL_REQUESTED]: "asked for the full",
+  [QueryStatus.PARTIAL_REQUESTED]: askedTailShort(null, "partial").trimStart(), [QueryStatus.FULL_REQUESTED]: askedTailShort(null, "full").trimStart(),
   [QueryStatus.OFFER]: "made an offer", [QueryStatus.REJECTED]: "passed",
 };
 export interface BwChange { id: string; d: number; t: string }

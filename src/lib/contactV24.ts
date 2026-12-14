@@ -13,6 +13,7 @@
  * ⚠️ THE CARD'S ACTION IS THE QUERY CENTRE'S OWN NEXT MOVE (`nextDoor`), so the card and the Query Centre open the
  *    same journey for the same query.
  */
+import { sendNextWords } from "./requestVoice";
 import type { Agent } from "../types";
 import type { AgentFacts, StandKey } from "./contactList";
 import type { HkModel } from "./contactHousekeeping";
@@ -145,7 +146,7 @@ export function bandRight(x: Pick<AgentFacts, "stand" | "q" | "agent">, nowMs: n
  *  words app-wide, the query card Next box's own (lib/qc1512 rowAct): "Send your partial", "Send your full", "Send your
  *  revision", "Nudge" */
 const CALL_BUTTON: Record<string, string> = {
-  "Mark partial sent": "Send your partial", "Mark full sent": "Send your full", "Mark revision sent": "Send your revision",
+  "Mark partial sent": sendNextWords(null, "partial"), "Mark full sent": sendNextWords(null, "full"), "Mark revision sent": sendNextWords(null, "rr"),
   "Record your answer": "Record your answer", "Nudge": "Nudge", "Close query": "Close query",
 };
 

@@ -15,6 +15,7 @@
  *    Sent / Full Sent) — mirrors getPrimaryAction's classification without storing it.
  *  - Agents/idle = agentBuckets (lib/lifecycle.ts): idle = no queries ∧ open/unknown ∧ not set aside.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { Activity, Agent, Query, QueryStatus } from "../types";
 import { agentBuckets } from "./lifecycle";
 import { agentStanding, agentTurn } from "./agentList";
@@ -205,9 +206,9 @@ export const pipelineMix = (queries: Query[]): { status: QueryStatus; count: num
  */
 export const STAGE_LABEL: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "Queried",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "In revision",
   [QueryStatus.OFFER]: "Offer",

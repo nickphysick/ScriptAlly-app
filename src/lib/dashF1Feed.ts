@@ -20,6 +20,8 @@
  * ⚠️ THE JOURNEY IS THE QUERY'S DATED STAGES (`QcRow.history`, the document first), and a step still to come is drawn
  * only while the query still stands at the request (`FeedEntry.need`).
  */
+import { askedTail } from "./requestVoice";
+import { STAGE_ASKED } from "./stageWords";
 import { firstStepIndex } from "./stepOf";
 import { ActivityType, QueryStatus, type Agent, type Manuscript, type Query } from "../types";
 import { agentHref, feedClock, realDayOn, MANUSCRIPTS_HREF, provenanceOf, sayText, type FeedEntry, type FeedSeg } from "./dashFeed";
@@ -135,9 +137,9 @@ export function bigKind(e: Pick<FeedEntry, "status" | "dir" | "activityType" | "
 
 const STOP_LABEL: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.QUERIED]: "Queried",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial asked",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_ASKED[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial",
-  [QueryStatus.FULL_REQUESTED]: "Full asked",
+  [QueryStatus.FULL_REQUESTED]: STAGE_ASKED[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "R&R asked",
   [QueryStatus.RESUBMITTED]: "Resubmitted",
@@ -208,8 +210,7 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
   const p = (name: string): FeedSeg => ({ t: name, who: true, ...(agent ? { to: agentHref(agent.id) } : {}) });
   const book: FeedSeg[] = msTitle ? [{ t: msTitle, em: true, to: MANUSCRIPTS_HREF }] : [{ t: "your manuscript" }];
   if (kind === "request") {
-    const what = e.status === QueryStatus.FULL_REQUESTED ? " asked for the full manuscript"
-      : e.status === QueryStatus.PARTIAL_REQUESTED ? " asked for a partial" : " asked you to revise and resubmit";
+    const what = askedTail(null, e.status === QueryStatus.FULL_REQUESTED ? "full" : e.status === QueryStatus.PARTIAL_REQUESTED ? "partial" : "rr");
     say = (n) => [p(n), { t: what }];
     if (span && prev) figs.push({ label: "Days to reply", value: String(days(prev.startMs, span.startMs)) });
     const by = anyToMs(q.expectedSendDate);

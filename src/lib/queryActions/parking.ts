@@ -13,6 +13,7 @@
  * surface may be long gone. So a park strips them (`bareRequest`) and a resume takes the hooks of
  * whatever asked for it, or of the card open at the time.
  */
+import { sendNextWords } from "../requestVoice";
 import type { Query, QueryStatus } from "../../types";
 import { sendKindOf, type SentKind } from "./sendKind";
 import type { DrawerMode, DrawerPreset, LogAgain, OpenRequest } from "./drawerStore";
@@ -48,7 +49,7 @@ export function journeyTitle(mode: DrawerMode, status?: SendOf): string {
   switch (mode) {
     case "sent": {
       const k = sendKind(status);
-      return k === "full" ? "Send your full" : k === "rr" ? "Send the new version" : "Send your partial";
+      return k === "full" ? sendNextWords(null, "full") : k === "rr" ? "Send the new version" : sendNextWords(null, "partial");
     }
     case "log": return "Log a query";
     case "resp": return "Record a response";

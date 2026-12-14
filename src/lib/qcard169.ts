@@ -6,6 +6,7 @@
  * latest reply, how long the wait has run, who has the query and since when, what each tab counts, and the soft shade a
  * tab draws a status in. The card (QcCard152 and its tabs) draws it; nothing here writes.
  */
+import { requestRowTitle } from "./requestVoice";
 import { firstStepOf } from "./stepOf";
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, lifeColours, lightBand, stageOf, type Stage } from "./stageColours";
@@ -115,7 +116,7 @@ export const heard169 = (steps: readonly ThreadStepIn[]): { status: QueryStatus 
 export const heardWords169 = (steps: readonly ThreadStepIn[]): string | null => {
   const s = lastReply(steps);
   if (!s) return null;
-  if (!s.kind && s.status === QueryStatus.FULL_REQUESTED) return "asked for your full manuscript";
+  if (!s.kind && s.status === QueryStatus.FULL_REQUESTED) return requestRowTitle({ kind: "full", more: false }, "").trimStart();
   if (!s.kind && s.status === QueryStatus.OFFER) return "offered to represent you";
   return heardWhat(s);
 };

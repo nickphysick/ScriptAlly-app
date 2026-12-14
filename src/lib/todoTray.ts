@@ -14,6 +14,7 @@
  *    the agent's first name or the agency. A fact the record does not hold is left out of the
  *    sentence, never guessed into it. `LEDE_FORBIDDEN` is what the lock sweeps for.
  */
+import { sendTheWords } from "./requestVoice";
 import { requestAskedAt } from "./stageDates";
 import { MUTED_UNTIL } from "./taskFlags";
 import type { Agent, Manuscript, Query, SubmissionPackage, TaskFlag, UserTask, Activity } from "../types";
@@ -87,7 +88,7 @@ export function kindCounts(cards: readonly BoardCard[]): Record<TrayKind, number
 
 /** `taskDeed`, read for the desk. A revision is its own act: `taskDeed` reads every `decide` as an offer. */
 export function trayDeed(c: BoardCard): string {
-  if (c.taskType === "revise_resubmit") return "Send the revision";
+  if (c.taskType === "revise_resubmit") return sendTheWords(null, "rr");
   if (c.taskType === "data_quality_poor") return "Fill in their profile";
   /* ⚠️ `taskDeed` reads every other `fix` as "Fill in what you sent", which is the materials gap's deed
      alone. The rest of the bucket (the drawer's tell-the-agents tasks, a recheck, a hand-off) keep the

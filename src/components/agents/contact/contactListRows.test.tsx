@@ -180,12 +180,14 @@ describe("Contact list rows v1.2 · Phase 3 — the status and its action", () =
   });
   it("one set of action words: the agent card's are the query card's", () => {
     const v24 = readFileSync(new URL("../../../lib/contactV24.ts", import.meta.url), "utf8");
-    expect(v24).toContain('"Mark partial sent": "Send your partial", "Mark full sent": "Send your full", "Mark revision sent": "Send your revision"');
+    /* RE-POINTED (Asked again v1 · Stage B): the words come from the voice (lib/requestVoice sendNextWords), which says
+       "Send your partial" / "Send your full" / "Send your revision" — locked there (requestVoiceCensus.test.ts) */
+    expect(v24).toContain('"Mark partial sent": sendNextWords(null, "partial"), "Mark full sent": sendNextWords(null, "full"), "Mark revision sent": sendNextWords(null, "rr")');
     const card = readFileSync(new URL("../../../lib/agentCard.ts", import.meta.url), "utf8");
     expect(card).not.toMatch(/"Send the partial"|"Send the full"|"Send a nudge"|"Send the new version"/);
     /* the mounted card's foot button (lib/agentCardV2 acFoot) */
     const v2 = readFileSync(new URL("../../../lib/agentCardV2.ts", import.meta.url), "utf8");
-    expect(v2).toContain('label: full ? "Send your full" : "Send your partial"');
+    expect(v2).toContain('label: sendNextWords(openRequestOf({ id: q.id }), full ? "full" : "partial")');
   });
 });
 

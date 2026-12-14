@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { STAGE_WORDS } from "../lib/stageWords";
 import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
@@ -4797,9 +4798,9 @@ export const Queries: React.FC<{
       const norm = normalizeStatus(status);
       switch (norm) {
         case QueryStatus.QUERIED: return "Queried";
-        case QueryStatus.PARTIAL_REQUESTED: return "Partial requested";
+        case QueryStatus.PARTIAL_REQUESTED: return STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED];
         case QueryStatus.PARTIAL_SENT: return "Partial sent";
-        case QueryStatus.FULL_REQUESTED: return "Full requested";
+        case QueryStatus.FULL_REQUESTED: return STAGE_WORDS[QueryStatus.FULL_REQUESTED];
         case QueryStatus.FULL_SENT: return "Full sent";
         case QueryStatus.REVISE_RESUBMIT: return "Revise & Resubmit";
         case QueryStatus.OFFER: return "Offer";
@@ -7225,9 +7226,9 @@ export const Queries: React.FC<{
                        { type: "filter", id: "All", label: "All queries", count: queries.length },
                        { type: "sublabel", label: "Active" },
                        { type: "filter", id: QueryStatus.QUERIED, label: "Queried", count: queries.filter(q => q.status === QueryStatus.QUERIED).length },
-                       { type: "filter", id: QueryStatus.PARTIAL_REQUESTED, label: "Partial requested", count: queries.filter(q => q.status === QueryStatus.PARTIAL_REQUESTED).length },
+                       { type: "filter", id: QueryStatus.PARTIAL_REQUESTED, label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], count: queries.filter(q => q.status === QueryStatus.PARTIAL_REQUESTED).length },
                        { type: "filter", id: QueryStatus.PARTIAL_SENT, label: "Partial sent", count: queries.filter(q => q.status === QueryStatus.PARTIAL_SENT).length },
-                       { type: "filter", id: QueryStatus.FULL_REQUESTED, label: "Full requested", count: queries.filter(q => q.status === QueryStatus.FULL_REQUESTED).length },
+                       { type: "filter", id: QueryStatus.FULL_REQUESTED, label: STAGE_WORDS[QueryStatus.FULL_REQUESTED], count: queries.filter(q => q.status === QueryStatus.FULL_REQUESTED).length },
                        { type: "filter", id: QueryStatus.FULL_SENT, label: "Full sent", count: queries.filter(q => q.status === QueryStatus.FULL_SENT).length },
                        { type: "filter", id: QueryStatus.REVISE_RESUBMIT, label: "Revise & resubmit", count: queries.filter(q => q.status === QueryStatus.REVISE_RESUBMIT).length },
                        { type: "filter", id: QueryStatus.OFFER, label: "Offers", count: queries.filter(q => q.status === QueryStatus.OFFER).length, isOffer: true },

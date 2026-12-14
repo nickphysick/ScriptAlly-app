@@ -1,3 +1,4 @@
+import { sendNextWords } from "./requestVoice";
 import { QueryStatus } from "../types";
 import { shortCalDate } from "./todoCalendar";
 import { asksOfYou, type RowGroup } from "./timelineGroups";
@@ -209,9 +210,9 @@ export interface RowNote {
 
 /** What to do, in the writer's own imperative. */
 const DEED: Partial<Record<QueryStatus, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "Send your partial",
-  [QueryStatus.FULL_REQUESTED]: "Send your full",
-  [QueryStatus.REVISE_RESUBMIT]: "Send your revision",
+  [QueryStatus.PARTIAL_REQUESTED]: sendNextWords(null, "partial"),
+  [QueryStatus.FULL_REQUESTED]: sendNextWords(null, "full"),
+  [QueryStatus.REVISE_RESUBMIT]: sendNextWords(null, "rr"),
   [QueryStatus.OFFER]: "Answer them",
 };
 

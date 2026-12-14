@@ -14,6 +14,7 @@
  * ⚠️ QUERYHAWK WRITES NOTHING HERE: every title is a fixed app label filled with the agent's first name, and every
  *    detail is a stored value (the method, the materials, a date the writer gave, the writer's own note).
  */
+import { askedTail } from "./requestVoice";
 import { QueryStatus, SubmissionMethod, type Activity, type Agent, type Query } from "../types";
 import { anyToMs, stageHistory } from "./qcStages";
 import { formatQueryMaterial } from "./materials";
@@ -81,8 +82,8 @@ export const histDay = (ms: number, nowMs: number): string =>
 function stageWords(st: QueryStatus, f: string): { title: string; dir: HistDir; icon: HistIcon | null } | null {
   switch (st) {
     case QueryStatus.QUERIED: return { title: `You queried ${f}`, dir: "out", icon: null };
-    case QueryStatus.PARTIAL_REQUESTED: return { title: `${f} asked for a partial`, dir: "in", icon: null };
-    case QueryStatus.FULL_REQUESTED: return { title: `${f} asked for the full manuscript`, dir: "in", icon: null };
+    case QueryStatus.PARTIAL_REQUESTED: return { title: `${f}${askedTail(null, "partial")}`, dir: "in", icon: null };
+    case QueryStatus.FULL_REQUESTED: return { title: `${f}${askedTail(null, "full")}`, dir: "in", icon: null };
     case QueryStatus.REVISE_RESUBMIT: return { title: `${f} asked for a new version`, dir: "in", icon: null };
     case QueryStatus.PARTIAL_SENT: return { title: "You sent the partial", dir: "out", icon: null };
     case QueryStatus.FULL_SENT: return { title: "You sent the full manuscript", dir: "out", icon: null };

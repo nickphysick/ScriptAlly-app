@@ -18,6 +18,7 @@
  * input type, so prose cannot carry meaning. A row with no typed signal maps to null — visibly
  * inert (not rendered), never mis-mapped.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { EVENT_LABEL, isEventKey } from "./queryActions/eventKeys";
 import { ActivityType, QueryStatus } from "../types";
 import { normalizeResultingStatus } from "./queryDerivation";
@@ -62,9 +63,9 @@ export function activityEventLabel(act: EventLabelInput, opts: EventLabelOptions
 
   switch (rs) {
     case QueryStatus.QUERIED: return opts.includeSend ? "Query sent" : null;
-    case QueryStatus.PARTIAL_REQUESTED: return "Partial requested";
+    case QueryStatus.PARTIAL_REQUESTED: return STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED];
     case QueryStatus.PARTIAL_SENT: return "Partial sent";
-    case QueryStatus.FULL_REQUESTED: return "Full requested";
+    case QueryStatus.FULL_REQUESTED: return STAGE_WORDS[QueryStatus.FULL_REQUESTED];
     case QueryStatus.FULL_SENT: return "Full sent";
     case QueryStatus.REVISE_RESUBMIT: return "Revise & resubmit";
     case QueryStatus.OFFER: return "Offer received";

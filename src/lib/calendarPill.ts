@@ -20,6 +20,7 @@
  * to COMPILE rather than reaching a default that invents a word for it. A default branch here
  * would be the same fault one level up: the board guessing at a state it has not been told about.
  */
+import { sendNextWords } from "./requestVoice";
 import { QueryStatus } from "../types";
 
 export type PillTone = "you" | "them" | "wait" | "quiet" | "closed";
@@ -44,9 +45,9 @@ export interface Pill {
  * note had it first.
  */
 export const DEEDS = {
-  partial: "Send your partial",
-  full: "Send your full",
-  revision: "Send your revision",
+  partial: sendNextWords(null, "partial"),
+  full: sendNextWords(null, "full"),
+  revision: sendNextWords(null, "rr"),
   offer: "Answer them",
   nudge: "Nudge due",
   /**

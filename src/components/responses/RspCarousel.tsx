@@ -8,6 +8,7 @@
  * ⚠️ Responses v15 retired this file's carousel and its card (`ReqCard`): "Agents who want to read on" is RspReadOn.tsx,
  *    on the Query Centre's own grid card. The file keeps its name so the phone's import is untouched.
  */
+import { STAGE_WORDS } from "../../lib/stageWords";
 import { QueryStatus } from "../../types";
 import type { RespItem } from "../../lib/responses";
 import type { QcRow } from "../../lib/qcSummary";
@@ -18,9 +19,9 @@ type Item = RespItem<QcRow>;
 /** the steps' words (the reference's `WORD`) */
 export const STEP_WORD: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.QUERIED]: "Queried",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
   [QueryStatus.RESUBMITTED]: "Resubmitted",

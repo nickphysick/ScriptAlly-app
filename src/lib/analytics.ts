@@ -18,6 +18,7 @@
  * transition as, and it is deliberately written so that it says the same thing whatever the numbers
  * are. A verdict word (`good`, `slow`, `only`, `still`) belongs nowhere in this file.
  */
+import { FULL_REQUESTED_WORD } from "./stageWords";
 import { MONTHS_SHORT } from "./dates";
 import { Query, Activity, Agent, QueryStatus } from "../types";
 import { AGENT_RESPONSE_STATUSES, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
@@ -603,7 +604,7 @@ export function eventMarks(rows: AnalyticsRow[]): EventMark[] {
   for (const r of rows) {
     const full = r.stageMs[QueryStatus.FULL_REQUESTED];
     if (full !== undefined) {
-      marks.push({ queryId: r.id, kind: "full", label: "Full requested", atMs: full, monthKey: monthKey(full), agentName: r.agentName, agentSub: r.agentSub });
+      marks.push({ queryId: r.id, kind: "full", label: FULL_REQUESTED_WORD, atMs: full, monthKey: monthKey(full), agentName: r.agentName, agentSub: r.agentSub });
     }
     const offer = r.stageMs[QueryStatus.OFFER];
     if (offer !== undefined) {
