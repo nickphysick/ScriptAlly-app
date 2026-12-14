@@ -11,6 +11,7 @@
  *    `writerExpectedSetAt`, or the Unknown stamp (`writerExpectedUnknownWrite`) — the card then shows "No date yet" — and
  *    `nudgeDate`, cleared when no reminder is wanted.
  */
+import { latestStepOf } from "../../../lib/stepOf";
 import { requestAskedAt } from "../../../lib/stageDates";
 import React from "react";
 import { QueryStatus, type Query } from "../../../types";
@@ -61,7 +62,7 @@ const anyMs = (v: unknown): number | null => {
  *  query's recomputed request date (lib/stageDates `requestAskedAt`), never the feed row's date */
 function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number } {
   const q = c.q;
-  const row = [...c.log].reverse().find((x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
+  const row = latestStepOf(c.log, (x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
   const raw = (row as { materials?: unknown } | undefined)?.materials;
   const stored = Array.isArray(raw) ? raw.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x) : [];
   const ms = requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? c.nowMs;

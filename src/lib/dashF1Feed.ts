@@ -20,6 +20,7 @@
  * ⚠️ THE JOURNEY IS THE QUERY'S DATED STAGES (`QcRow.history`, the document first), and a step still to come is drawn
  * only while the query still stands at the request (`FeedEntry.need`).
  */
+import { firstStepIndex } from "./stepOf";
 import { ActivityType, QueryStatus, type Agent, type Manuscript, type Query } from "../types";
 import { agentHref, feedClock, realDayOn, MANUSCRIPTS_HREF, provenanceOf, sayText, type FeedEntry, type FeedSeg } from "./dashFeed";
 import type { DrawerEvent, FeedFilter } from "./dashFeedDrawer";
@@ -196,7 +197,7 @@ export function bigCard(ev: DrawerEvent, kind: F1Kind, ctx: F1Ctx): F1Big | null
   const agency = (agent?.agency ?? e.agency ?? "").trim();
   const msTitle = (ms?.title ?? "").trim();
   const spans = row?.history.spans ?? [];
-  const at = spans.findIndex((s) => s.status === e.status);
+  const at = firstStepIndex(spans, (s) => s.status === e.status); /* first: listed as a fault (Thread truth lock v1, Part 3), not proven by the lock */
   const span = at >= 0 ? spans[at] : undefined;
   const prev = at > 0 ? spans[at - 1] : undefined;
   const sentMs = anyToMs(q.dateSent);

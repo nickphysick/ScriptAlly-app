@@ -11,6 +11,7 @@
  *    offer step's to-do flag). Turned down → lib/qc152Write `planRecord` "withdrawn" with the token `offer_declined`.
  *    The card then reads the app's own words for each: "Signed", or "Withdrawn" / "You declined".
  */
+import { latestStepOf } from "../../../lib/stepOf";
 import React from "react";
 import { QueryStatus, type Query } from "../../../types";
 import { planRecord } from "../../../lib/qc152Write";
@@ -30,7 +31,7 @@ const anyMs = (v: unknown): number | null => {
 };
 /** the day the offer was made: its step on the feed, else the query's own offer date */
 export const offerMs = (c: CJCtx): number =>
-  anyMs([...c.log].reverse().find((x) => (x as { resultingStatus?: string }).resultingStatus === QueryStatus.OFFER)?.date)
+  anyMs(latestStepOf(c.log, (x) => (x as { resultingStatus?: string }).resultingStatus === QueryStatus.OFFER)?.date)
   ?? anyMs((c.q as { offerDate?: unknown }).offerDate) ?? c.nowMs;
 
 const STAR = <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.2l1.7 3.6 3.9.5-2.9 2.7.8 3.9L8 11l-3.5 1.9.8-3.9-2.9-2.7 3.9-.5z" /></svg>;

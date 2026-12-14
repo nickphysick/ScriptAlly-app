@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
 import { QcSmart172 } from "./queries/centre/QcSmart172";
@@ -1511,7 +1512,7 @@ export const Queries: React.FC<{
   /* §2 (respond-nudge) — when the saved activity lands, pulse it once, then forget */
   useEffect(() => {
     if (!deskFreshStatus) return;
-    const hit = [...trackingEvents].reverse().find((e: any) =>
+    const hit = latestStepOf(trackingEvents as any[], (e: any) =>
       (e.resultingStatus ?? e.type) === deskFreshStatus.toStatus);
     if (!hit) return;
     setDeskFreshId(hit.id);
@@ -1622,7 +1623,7 @@ export const Queries: React.FC<{
   const deskEditId = correcting?.step === "edit" ? correcting.entry.activityId : null;
   useEffect(() => { setDeskSendBy(SEND_BY_BLANK); }, [deskEditId]);
   const [deskMats, setDeskMats] = useState<MaterialRow[] | null>(null);
-  const sentActivityId = trackingEvents.find((e: any) => (e.type as QueryStatus) === QueryStatus.QUERIED)?.id ?? null;
+  const sentActivityId = firstStepOf(trackingEvents as any[], (e: any) => (e.type as QueryStatus) === QueryStatus.QUERIED)?.id ?? null;
   const editingSend = correcting?.step === "edit" && !!sentActivityId && correcting.entry.activityId === sentActivityId;
   useEffect(() => {
     if (editingSend && activeQuery) setDeskMats(queryMaterialsToRows(activeQuery.materialsWanted as never));
@@ -3164,7 +3165,7 @@ export const Queries: React.FC<{
       const a2 = getPrimaryAction(activeQuery.status as QueryStatus);
       if (a2.kind !== "mark-sent") { setDeskVerb(null); return; }
       /* the request's own recorded figure — "as asked" is a PRE-FILL, never a claim */
-      const req = [...trackingEvents].reverse().find((e: any) =>
+      const req = latestStepOf(trackingEvents as any[], (e: any) =>
         (e.resultingStatus ?? e.type) === QueryStatus.PARTIAL_REQUESTED);
       const unit: SampleUnit = req?.materialsType === "chapters" ? "Chapters" : req?.materialsType === "words" ? "Words" : "Pages";
       /* §3 (correction pass 3): a recorded value that PARSES TO ZERO is not a usable ask — the
@@ -5760,7 +5761,7 @@ export const Queries: React.FC<{
                    record (SentHow). `SentMaterials` still serves the three-column arm below. */
                 /* §A4 — "Add what you sent ›" opens the correction on the Queried entry, the one door
                    that edits what was sent. Offered only where that entry is a real activity. */
-                const queriedAct = (trackingEvents as { id: string; type?: string }[]).find((e) => (e.type as QueryStatus) === QueryStatus.QUERIED);
+                const queriedAct = firstStepOf(trackingEvents as { id: string; type?: string }[], (e) => (e.type as QueryStatus) === QueryStatus.QUERIED);
                 /* item 2 (clean-up pass, 28 Sep): a requery says why, above the materials, and the link
                    opens the earlier query in this same view */
                 /* Query panel v2 §B — what went, as the ledger's slip: the same frozen record (`sentView`), in words */
@@ -6151,7 +6152,7 @@ export const Queries: React.FC<{
       });
       const agentWord = ag?.name || ag?.agency || "The agent";
       /* the request the send answers: what was asked, with the version in use (Pro) */
-      const req = [...steps1522].reverse().find((x) => x.status === QueryStatus.PARTIAL_REQUESTED || x.status === QueryStatus.FULL_REQUESTED || x.status === QueryStatus.REVISE_RESUBMIT) ?? null;
+      const req = latestStepOf(steps1522, (x) => x.status === QueryStatus.PARTIAL_REQUESTED || x.status === QueryStatus.FULL_REQUESTED || x.status === QueryStatus.REVISE_RESUBMIT) ?? null;
       const reqMats = (() => {
         const m = req?.activityId ? evStore.get(req.activityId)?.materials : undefined;
         return Array.isArray(m) ? m.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x).map((x) => ({ ...x })) : null;
@@ -6165,10 +6166,10 @@ export const Queries: React.FC<{
         const unit = u === "pages" || u === "chapters" || u === "words" ? u : "chapters";
         return [withVer({ kind: "sample", unit, n: Number.isFinite(n) && n > 0 ? n : undefined }), ...(q.requestSynopsis ? [{ kind: "synopsis" as const }] : [])];
       })();
-      const pass = [...steps1522].reverse().find((x) => x.status === QueryStatus.REJECTED && !x.kind) ?? null;
-      const before = pass ? [...steps1522].filter((x) => x.ms != null && pass.ms != null && x.ms <= pass.ms && x !== pass).reverse().find((x) => !x.kind && x.status && [QueryStatus.QUERIED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED].includes(x.status)) : null;
+      const pass = latestStepOf(steps1522, (x) => x.status === QueryStatus.REJECTED && !x.kind) ?? null;
+      const before = pass ? latestStepOf([...steps1522].filter((x) => x.ms != null && pass.ms != null && x.ms <= pass.ms && x !== pass), (x) => !x.kind && x.status && [QueryStatus.QUERIED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED].includes(x.status)) : null;
       const passedAfter = before?.status === QueryStatus.FULL_SENT ? "your full" : before?.status === QueryStatus.PARTIAL_SENT ? "your partial" : before?.status === QueryStatus.RESUBMITTED ? "your revision" : "your query";
-      const offerStep = [...steps1522].reverse().find((x) => x.status === QueryStatus.OFFER && !x.kind) ?? null;
+      const offerStep = latestStepOf(steps1522, (x) => x.status === QueryStatus.OFFER && !x.kind) ?? null;
       const STAGE_HAS: Partial<Record<string, string>> = {
         [QueryStatus.FULL_SENT]: "Has your full", [QueryStatus.RESUBMITTED]: "Has your revision", [QueryStatus.PARTIAL_SENT]: "Has your partial",
         [QueryStatus.FULL_REQUESTED]: "Asked for your full", [QueryStatus.PARTIAL_REQUESTED]: "Asked for your partial", [QueryStatus.REVISE_RESUBMIT]: "Asked for a revision",

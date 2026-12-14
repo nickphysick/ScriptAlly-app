@@ -23,6 +23,7 @@
  *
  * Pure: no Firebase. The delete path (Queries.tsx `confirmEntryDelete`) reads, asks this, and writes one batch.
  */
+import { latestStepOf } from "./stepOf";
 import { QueryStatus } from "../types";
 
 const S = QueryStatus;
@@ -72,7 +73,7 @@ export const WAIT_FIELDS = ["writerExpectedDate", "writerExpectedSetAt", "nudgeD
 export const JOURNEY_FIELDS: readonly string[] = [...OWED_FIELDS, ...REQUEST_FIELDS, ...OFFER_FIELDS, ...CLOSE_FIELDS, ...NUDGE_FIELDS, ...WAIT_FIELDS];
 
 const latestOf = (log: readonly LogEntry[], set: ReadonlySet<string>): LogEntry | null =>
-  log.filter((e) => set.has(e.kind)).sort((a, b) => b.timeMs - a.timeMs || (a.id < b.id ? 1 : -1))[0] ?? null;
+  latestStepOf([...log].sort((a, b) => b.timeMs - a.timeMs || (a.id < b.id ? 1 : -1)).reverse(), (e) => set.has(e.kind)) ?? null;
 
 /**
  * The journey fields to clear after `deleted` leave `before`.

@@ -14,6 +14,7 @@
  *    the `:root` --sp-* tokens. The tips are portalled again, to body, as fixed boxes — the panel leans, and a rotated
  *    ancestor would be the containing block of anything fixed inside it.
  */
+import { firstStepOf } from "../../../lib/stepOf";
 import { stageMs } from "../../../lib/stageDates";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -337,7 +338,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
     try { ok = await p.onSaveProfile(patch); } finally { setProfBusy(false); }
     if (ok) { setJust({ k, n: Date.now() }); closeProf(); }
   };
-  const queryStepId = d.steps.find((x) => x.status === QueryStatus.QUERIED && !x.kind)?.activityId ?? null;
+  const queryStepId = firstStepOf(d.steps, (x) => x.status === QueryStatus.QUERIED && !x.kind)?.activityId ?? null;
   const openStep = (id: string | null) => { p.onTab("tracking"); p.onEditStep(id); };
   const thread: ThreadItem[] = buildThread(d.steps, { first, nowMs, state: d.state, replyMs: d.replyMs, agentWeeks: d.agentWeeks, sameDay: k169 });
   const box = replyBox({ state: d.state, status: r.status, first, nowMs, dueMs: d.dueMs, replyMs: d.replyMs, closedMs: d.closedMs, steps: d.steps, quietWeeks: d.quietWeeks, reason: d.reason ?? null, nudged: d.nudged });

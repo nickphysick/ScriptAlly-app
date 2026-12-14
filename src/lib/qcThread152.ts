@@ -14,6 +14,7 @@
  * ⚠️ "THEIR USUAL" IS SAID ONLY WHEN THE AGENT STATES A REPLY TIME (Nick's ruling): their weeks for the query stage,
  *    the house 12 for a partial or a full. Without one, the tip states the days and nothing else.
  */
+import { firstStepOf, latestStepOf } from "./stepOf";
 import { materialIconKind, type MaterialIconKind } from "./materialIcon";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
@@ -48,6 +49,8 @@ export interface ThreadStepIn {
   status: QueryStatus | null;
   /** a step that is not a status: your nudge, their holding reply, and (v152.1 §2.5) telling other agents about an offer */
   kind: "nudge" | "reply" | "told" | null;
+  /** Thread truth lock v1 — a stage step that returns after a different step: its message reads "… again" */
+  again?: boolean;
   /** Controls: entry v1 — a `reply` step: its kind, what a chaser chases, its new date and which way the query faced */
   reply?: { kind: ReplyKind; chase: ChaseOf; dateMs: number | null; withYou: boolean; /** the status standing when it came */ stage?: QueryStatus | null } | null;
   ms: number | null;
@@ -104,7 +107,11 @@ export function stepTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & {
  * `stepTitle` (the composer's and the step editor's headings) is unchanged.
  */
 const capFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply" | "again"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+  const said = msgTitleOnce(s, first);
+  return s.again && s.status && !s.kind ? `${said} again` : said;
+}
+function msgTitleOnce(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
   const F = capFirst(first);
   if (s.kind === "nudge") return `You nudged ${first}`;
   if (s.kind === "told") return s.toldCount ? `You told ${pl(s.toldCount, "agent")} about the offer` : "You told other agents about the offer";
@@ -262,7 +269,7 @@ export function orderSteps(steps: readonly ThreadStepIn[]): ThreadStepIn[] {
 export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): ThreadItem[] {
   const S = orderSteps(steps);
   const out: ThreadItem[] = [];
-  const q0 = S.find((x) => x.status === QueryStatus.QUERIED && !x.kind) ?? null;
+  const q0 = firstStepOf(S, (x) => x.status === QueryStatus.QUERIED && !x.kind) ?? null;
   let nudges = 0;
   S.forEach((s, i) => {
     if (i) {
@@ -345,8 +352,8 @@ const FURTHEST: [QueryStatus, string][] = [
 export function replyBox(c: ReplyCtx): ReplyBox {
   const f = c.first;
   const S = orderSteps(c.steps ?? []);
-  const lastOf = (st: QueryStatus) => [...S].reverse().find((x) => x.status === st && !x.kind) ?? null;
-  const told = [...S].reverse().find((x) => x.kind === "told") ?? null;
+  const lastOf = (st: QueryStatus) => latestStepOf(S, (x) => x.status === st && !x.kind) ?? null;
+  const told = latestStepOf(S, (x) => x.kind === "told") ?? null;
   const base = { late: false, second: null };
   switch (c.state) {
     case "offer": {

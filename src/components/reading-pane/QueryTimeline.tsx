@@ -11,6 +11,7 @@
  * timeline style rather than diverging. The dashboard "Story so far" is a separate global card-feed,
  * intentionally not this pipeline presentation.
  */
+import { latestStepIndex } from "../../lib/stepOf";
 import { nrmnFor } from "../../lib/taskPrecedence";
 import React, { useState, useRef } from "react";
 import { useFixedMenu } from "../forms/useFixedMenu";
@@ -134,6 +135,11 @@ export interface RowSpec {
    * is the drained ghost ring with no status fill, and the status it carries sits in row 2.
    */
   reconstructed?: boolean;
+  /** Thread truth lock v1 — a stage step that RETURNS after a different step (Greg asked for a partial again): drawn,
+   *  and read "… again" by every surface that words the step */
+  again?: boolean;
+  /** Thread truth lock v1 — a full send before the last one, in a query on a later revision round: not the revision */
+  earlierRound?: boolean;
   status: QueryStatus;
   title: string;
   date?: string;
@@ -222,7 +228,8 @@ export interface QueryTimelineProps {
  * nudge-node behaviour is unit-testable (the repo's lib-level vitest pattern).
  *
  * Two row families:
- *  - STATUS rows — enum-typed events, deduped by status (keep the earliest of each). Unknown
+ *  - STATUS rows — enum-typed events in order, each RUN of one status drawn once (its latest step); a status
+ *    that comes round again after a different step is drawn again. Unknown
  *    non-enum types are deliberately excluded here (the guard against garbage), with ONE explicit
  *    exception below.
  *  - NUDGE rows (P2) — `type === NUDGE_NESTED_TYPE`. Every nudge renders (repeat nudges are
@@ -234,7 +241,7 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
   const validEnumValues = Object.values(QueryStatus);
 
   /* ⚠️ §7b — SUPERSEDED PROVISIONAL RUNGS GO FIRST, AND THE ORDER IS THE WHOLE POINT HERE. The
-     dedupe below keeps the EARLIEST rung of each status, and an import's provisional rung carries
+     dedupe below once kept the EARLIEST rung of each status, and an import's provisional rung carries
      an ordering-key `createdAt` that is earlier than the real one the writer recorded later — so
      this surface did not draw a duplicate, it drew ONE row and drew the wrong one, labelled
      "(imported — date needed)" over a date the record actually held. Dropping the superseded rung
@@ -245,20 +252,23 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
     status: evt?.resultingStatus ?? evt?.type,
     provisional: evt?.dateProvisional === true,
   }));
-  // Dedupe the activity log by status (keep the earliest of each), then order chronologically.
-  const raw = kept.filter((evt) => validEnumValues.includes(evt.type as QueryStatus));
-  const byType: Record<string, any> = {};
-  raw.forEach((evt) => {
-    const t = evt.type as string;
-    if (!byType[t] || getTime(evt.createdAt) < getTime(byType[t].createdAt)) byType[t] = evt;
-  });
-  /* ⚠️ THE SHARED RULE, IMPORTED (correction pack, Phase 1). This sorted on time alone and was
+  /* Order the log chronologically, then collapse each RUN of one status into its LATEST step.
+     ⚠️ A RUN, NOT EVERY REPEAT (thread repeat steps v1). This kept the earliest step of each status across the whole
+     log, so a stage that came round again vanished: Greg asked for a partial (28 Jun), you sent it (14 Oct), Greg
+     asked again (18 Nov) — the thread drew the first two only, while the stage, the header and the To-do task all
+     stood on the 18 Nov request. A repeat with nothing between (the same request recorded twice) is still one step:
+     it moves nothing, and `recomputeQuery` reads it the same way. A repeat after a different step is its own step.
+     ⚠️ THE RUN IS DRAWN AT ITS LATEST STEP (thread truth lock v1): the stage's date, the desk's "asked" and the task's
+     count all read the latest rung of a run (`computeRecomputedFields`), so drawing the earliest showed "asked 28 May"
+     beside "asked 2 Jul · waiting 12 days" — a summary that hid the step the app acts on.
+     ⚠️ THE SHARED RULE, IMPORTED (correction pack, Phase 1). This sorted on time alone and was
      correct only because Firestore had already ordered the input; a caller handing it an unsorted
      array — the focus sheet does, and so will the correction preview — got whatever order it gave. */
-  const statusEvents = Object.values(byType)
+  const statusEvents: any[] = [];
+  kept.filter((evt) => validEnumValues.includes(evt.type as QueryStatus))
     .map((evt, i) => ({ evt, time: getTime(evt.createdAt), id: typeof evt.id === "string" ? evt.id : "", i }))
     .sort(byEventOrder)
-    .map(({ evt }) => evt);
+    .forEach(({ evt }) => { if (statusEvents[statusEvents.length - 1]?.type === evt.type) statusEvents[statusEvents.length - 1] = evt; else statusEvents.push(evt); });
   // Synthesise the "Query sent" root from dateSent when no Queried rung exists.
   if (!statusEvents.some((e) => e.type === QueryStatus.QUERIED) && query.dateSent) {
     statusEvents.unshift({ type: QueryStatus.QUERIED, createdAt: query.dateSent });
@@ -272,12 +282,18 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
     ? (query.materialsWanted as (string | QueryMaterial)[]).map(formatQueryMaterial).filter(Boolean)
     : [];
 
+  /* the revision label goes on the LAST Full sent only: with repeats drawn, an earlier Full sent was the first round */
+  const lastFullSent = latestStepIndex(statusEvents, (e) => e.type === QueryStatus.FULL_SENT);
   const statusRows: RowSpec[] = statusEvents.map((evt, i) => {
     const status = evt.type as QueryStatus;
     const baseTitle = TL_TITLES[status] || status;
     const reconstructed = evt?.reconstructed === true;
+    /* the revised full send is named by its version, not "again" (it is the revision, not a repeat) */
+    const revised = status === QueryStatus.FULL_SENT && i === lastFullSent && (query.revisionRound ?? 1) >= 2;
+    const again = !revised && statusEvents.slice(0, i).some((e) => e.type === status);
     const title = reconstructed ? RECONSTRUCTED_TITLE
-      : status === QueryStatus.FULL_SENT && (query.revisionRound ?? 1) >= 2 ? `${baseTitle} (v${query.revisionRound})` : baseTitle;
+      : revised ? `${baseTitle} (v${query.revisionRound})`
+      : again ? `${baseTitle} again` : baseTitle;
     let sub: string | undefined;
     /* ⚠️ §3 · `Email`, NOT `via Email`. The qualifier already sits behind a `·` in row 1 — "Query
        sent · via Email" says the same thing twice, and the preposition was left over from the
@@ -289,6 +305,8 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
     return {
       key: `s-${status}-${i}`,
       ...(reconstructed ? { reconstructed: true } : {}),
+      ...(again ? { again: true } : {}),
+      ...(status === QueryStatus.FULL_SENT && !revised && (query.revisionRound ?? 1) >= 2 && i < lastFullSent ? { earlierRound: true } : {}),
       status,
       title,
       date: fmtShort(getTime(evt.createdAt)),

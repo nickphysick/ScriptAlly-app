@@ -6,6 +6,7 @@
  * latest reply, how long the wait has run, who has the query and since when, what each tab counts, and the soft shade a
  * tab draws a status in. The card (QcCard152 and its tabs) draws it; nothing here writes.
  */
+import { firstStepOf } from "./stepOf";
 import { QueryStatus } from "../types";
 import { STAGE_COLOURS, lifeColours, lightBand, stageOf, type Stage } from "./stageColours";
 import { formatDate } from "./dates";
@@ -125,7 +126,7 @@ export const offerLine169 = (first: string): string => `${first.charAt(0).toUppe
 /** v169.1 — what the lifted nudge quotes: "Query letter, synopsis, first 3 chapters" (what was sent with the query; null when
  *  nothing is recorded) and the query's own date (null when it has none) */
 export function quoteOfQuery(items: readonly ThreadItem[]): { went: string | null; date: string | null } {
-  const q = items.find((x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.status === QueryStatus.QUERIED && !x.kind);
+  const q = firstStepOf(items, (x): x is Extract<ThreadItem, { t: "msg" }> => x.t === "msg" && x.status === QueryStatus.QUERIED && !x.kind) as Extract<ThreadItem, { t: "msg" }> | undefined;
   const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   const labels = (q?.chips ?? []).map((c) => c.label.trim()).filter(Boolean);
   return { went: labels.length ? labels.map((l, i) => (i ? low(l) : l)).join(", ") : null, date: q?.stamp ?? null };

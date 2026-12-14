@@ -10,6 +10,7 @@
  *    count of agents still to tell is never stored: it is the other queries marked `offerRefQueryId` = the offer with
  *    `offerTold === false`. The To-do card (lib/db `offer_tell_all`) reads both, and completes itself at 0.
  */
+import { latestStepOf } from "./stepOf";
 import { ActivityType, QueryStatus, type Agent, type Query } from "../types";
 import { Timestamp, deleteField, type DocumentData } from "firebase/firestore";
 import { getActivityTime } from "./queryDerivation";
@@ -21,8 +22,8 @@ const DAY = 86_400_000;
 
 /** the latest step of a status in the nested log, and its feed twin */
 export function latestStep(existing: readonly RawActivityDoc[], feed: readonly RawActivityDoc[], st: QueryStatus): { id: string; twin: string | null } | null {
-  const s = [...existing].filter((x) => x.data.resultingStatus === st || x.data.type === st)
-    .sort((a, b) => getActivityTime(a.data.createdAt) - getActivityTime(b.data.createdAt)).pop();
+  const s = latestStepOf([...existing].sort((a, b) => getActivityTime(a.data.createdAt) - getActivityTime(b.data.createdAt)),
+    (x) => x.data.resultingStatus === st || x.data.type === st);
   if (!s) return null;
   const tw = feed.find((f) => f.id === s.id) ?? feed.find((f) => f.data.logEntryId === s.id) ?? null;
   return { id: s.id, twin: tw?.id ?? null };
