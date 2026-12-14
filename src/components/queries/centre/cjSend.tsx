@@ -41,7 +41,10 @@ export interface SendState {
   /** what was asked for (the request step's own materials, or the query's request fields) */
   asked: StepMaterial[];
   askMs: number;
-  went: { main: boolean; syn: boolean; x: string[] };
+  /** what went: the main box (a sample, or the full / revised manuscript), the synopsis box, and the rest as whole
+   *  materials — what the request named that has no box of its own (a letter, say: kept under its own kind and name), and
+   *  what the writer typed into "+ Something else went too" (an "other" with its words) */
+  went: { main: boolean; syn: boolean; x: StepMaterial[] };
   wentOk: boolean;
   wsamp: Sample;
   synId: string | null;
@@ -74,21 +77,49 @@ function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number } 
   const unit = u === "pages" || u === "chapters" || u === "words" ? u : "pages";
   return { mats: [{ kind: "sample", unit, n: Number.isFinite(n) && n > 0 ? n : undefined }, ...(q.requestSynopsis ? [{ kind: "synopsis" as const }] : [])], ms };
 }
-const extrasOf = (mats: readonly StepMaterial[]) => mats.filter((m) => m.kind === "other").map((m) => (m.text ?? "").trim()).filter(Boolean);
+/* ── "Tick what went" starts on what the agent asked for (Nick, 14 Dec 2026; Thread truth lock v1, I8) ──────────────────
+   The starting ticks are exactly the materials on the request step the desk answers: the main box if the request names
+   it, the synopsis box if it names one, and every other material it names carried WHOLE (kind, name, version) on the same
+   tile the "Something else" line uses — so a requested letter is saved as a letter. A request that names nothing, or only
+   free text, keeps the desk's own starting ticks (the main box, and any free text). Unticked, a requested item is not
+   saved; ticked again, it keeps its kind. */
+const MAIN_KIND: Record<SentKind, StepMaterial["kind"]> = { partial: "sample", full: "full", rr: "full" };
+/** a typed "something else" (or an older draft's bare string): an "other" with its words */
+export const otherMat = (t: string): StepMaterial => ({ kind: "other", text: t });
+export const asWentMat = (x: StepMaterial | string): StepMaterial => (typeof x === "string" ? otherMat(x) : x);
+/** two materials are the same tile when every field they carry matches */
+export const sameMat = (a: StepMaterial | string, b: StepMaterial | string): boolean => {
+  const x = asWentMat(a), y = asWentMat(b);
+  return x.kind === y.kind && (x.name ?? null) === (y.name ?? null) && (x.text ?? "").trim() === (y.text ?? "").trim()
+    && (x.unit ?? null) === (y.unit ?? null) && (x.n ?? null) === (y.n ?? null) && (x.versionId ?? null) === (y.versionId ?? null) && (x.pages ?? null) === (y.pages ?? null);
+};
+/** what the request named that has no box of its own, each whole (free text with no words is no material) */
+export function askedExtras(k: SentKind, asked: readonly StepMaterial[]): StepMaterial[] {
+  return asked.filter((m) => m.kind !== MAIN_KIND[k] && m.kind !== "synopsis" && !(m.kind === "other" && !(m.text ?? "").trim())).map((m) => ({ ...m }));
+}
+/** the starting ticks for a request's materials */
+export function startWent(k: SentKind, asked: readonly StepMaterial[]): SendState["went"] {
+  const named = asked.some((m) => m.kind !== "other");
+  if (!named) return { main: true, syn: false, x: askedExtras(k, asked) }; /* names nothing, or only free text: the desk's own */
+  return { main: asked.some((m) => m.kind === MAIN_KIND[k]), syn: asked.some((m) => m.kind === "synopsis"), x: askedExtras(k, asked) };
+}
+const extraLabel = (m: StepMaterial): string => (m.kind === "other" ? (m.text ?? "").trim() : matLabel(m));
 
 /** what went, as materials on the send's step */
 export function wentMats(s: SendState, synName: string | null): StepMaterial[] {
   const m: StepMaterial[] = [];
   if (s.went.main) m.push(s.k === "partial" ? { kind: "sample", unit: s.wsamp.unit === "words" ? "words" : s.wsamp.unit === "pages" ? "pages" : "chapters", n: s.wsamp.amt, versionId: s.verId } : { kind: "full", versionId: s.verId });
-  if (s.went.syn) m.push({ kind: "synopsis", name: synName ?? undefined });
-  for (const x of s.went.x) m.push({ kind: "other", text: x.slice(0, 80) });
+  /* the synopsis as asked: its name, unless the writer picked one of theirs */
+  const askedSyn = s.asked.find((y) => y.kind === "synopsis");
+  if (s.went.syn) m.push({ kind: "synopsis", name: synName ?? askedSyn?.name ?? undefined, ...(askedSyn?.pages != null ? { pages: askedSyn.pages } : {}) });
+  for (const raw of s.went.x) { const x = asWentMat(raw); m.push(x.kind === "other" ? { kind: "other", text: (x.text ?? "").slice(0, 80) } : { ...x }); }
   return m;
 }
 export function wentWords(s: SendState, synName: string | null): string[] {
   const l: string[] = [];
   if (s.went.main) l.push(s.k === "partial" ? sampleWords(s.wsamp) : s.k === "rr" ? "Revised manuscript" : "Full manuscript");
   if (s.went.syn) l.push(synName || "Synopsis");
-  for (const x of s.went.x) l.push(x);
+  for (const x of s.went.x) l.push(extraLabel(asWentMat(x)));
   return l;
 }
 const expectOf = (s: SendState): number | null => (s.wkNone || s.sentMs == null ? null : addDaysMs(s.sentMs, s.wk * 7));
@@ -113,14 +144,20 @@ export const SEND_SPEC: CJSpec<SendState> = {
     const k = sendKindOf(c.q);
     const r = requestOf(c, k);
     const samp = r.mats.find((m) => m.kind === "sample");
+    const askedMain = r.mats.find((m) => m.kind === MAIN_KIND[k]);
+    const askedSyn = r.mats.find((m) => m.kind === "synopsis");
     /* the sample as asked: with no stored size, the unit's own default — the size "What {First} asked for" names (matLabel) */
     const unit = samp?.unit === "words" ? "words" : samp?.unit === "pages" ? "pages" : "chapters";
     const wsamp: Sample = { unit, amt: samp?.n ?? UNIT[samp?.unit ?? "chapters"].def, from: 1, sect: false, fu: null };
-    const verId = c.versions.find((v) => v.current)?.id ?? c.versions[0]?.id ?? null;
+    /* the version the request names, where it names one; else the current one */
+    const verId = askedMain?.versionId ?? c.versions.find((v) => v.current)?.id ?? c.versions[0]?.id ?? null;
+    /* the synopsis the request names, where it is one of the writer's; a named one that is not starts on none (saved by
+       its asked name); an unnamed one starts on the first */
+    const synId = askedSyn?.name ? (c.synopses.find((x) => x.name === askedSyn.name)?.id ?? null) : (c.synopses[0]?.id ?? null);
     return {
       k, asked: r.mats, askMs: r.ms,
-      went: { main: true, syn: r.mats.some((m) => m.kind === "synopsis"), x: extrasOf(r.mats) }, wentOk: false, wsamp,
-      synId: c.synopses[0]?.id ?? null, verId,
+      went: startWent(k, r.mats), wentOk: false, wsamp,
+      synId, verId,
       sentMs: null, wk: c.weeks && c.weeks >= 1 && c.weeks <= 26 ? c.weeks : (k === "partial" ? STAGE_RESPONSE_WINDOWS.partial : STAGE_RESPONSE_WINDOWS.full),
       wkNone: false, replyOk: false, nudge: true,
     };
@@ -156,12 +193,12 @@ export const SEND_SPEC: CJSpec<SendState> = {
             <div className="laq-ah"><b>What {first} asked for</b><span>From this reply</span></div>
             <ul>{asked.map((t, i) => <li key={`${t}${i}`}><span className="laq-mk" aria-hidden="true" /><b>{t}</b></li>)}</ul>
             <p className="laq-af"><button type="button" className="laq-btn is-xs" data-cj="went-ask"
-              onClick={() => answer({ went: { main: true, syn: s.asked.some((m) => m.kind === "synopsis"), x: extrasOf(s.asked) }, wentOk: true })}>I sent exactly that {ICON.arrow}</button></p>
+              onClick={() => answer({ went: startWent(s.k, s.asked), wentOk: true })}>I sent exactly that {ICON.arrow}</button></p>
           </div>
           <div className="laq-gen" data-cj="went">
             {parts.tile("main", w.main, mainTitle, mainSub, s.k === "partial" ? <>{sample}{ver}</> : ver, () => set({ went: { ...w, main: !w.main } }))}
             {parts.tile("syn", w.syn, "Synopsis", w.syn ? synNameOf(s, c) : null, c.synopses.length ? parts.opts("syn", c.synopses, s.synId, (id) => set({ synId: id })) : null, () => set({ went: { ...w, syn: !w.syn } }))}
-            {extrasOf(s.asked).map((x) => parts.tile(`x:${x}`, w.x.includes(x), x, null, null, () => set({ went: { ...w, x: w.x.includes(x) ? w.x.filter((y) => y !== x) : [...w.x, x] } })))}
+            {askedExtras(s.k, s.asked).map((x, i) => { const on = w.x.some((y) => sameMat(y, x)); return parts.tile(`x:${i}:${extraLabel(x)}`, on, extraLabel(x), null, null, () => set({ went: { ...w, x: on ? w.x.filter((y) => !sameMat(y, x)) : [...w.x, x] } })); })}
           </div>
         </>
       );

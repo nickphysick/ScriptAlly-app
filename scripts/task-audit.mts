@@ -8,8 +8,9 @@
  *   (with neither, it asks for the email and the password)
  *   … --as-before <backup.json>                                  lay a repair backup's "before" fields over the read, in memory only
  *
- * R13–R15 (Thread truth lock v1) run lib/threadTruth over every query: R13 the header and nothing hidden (I1, I2), R14 the
- *   task's cause and its desk (I3, I4), R15 order and the latest step in view (I6, I7). I5 is R4.
+ * R13–R16 (Thread truth lock v1) run lib/threadTruth over every query: R13 the header and nothing hidden (I1, I2), R14 the
+ *   task's cause and its desk (I3, I4), R15 order and the latest step in view (I6, I7), R16 the send desk's starting ticks
+ *   are the request's materials, saved under the kind and version asked for (I8). I5 is R4.
  *
  * Prints a Markdown report to standard out: the account's email and totals, failures per rule, then every failure with
  * the query id, the agent, the two values that disagree and where each came from.
@@ -67,6 +68,8 @@ const { assembleBoardColumns, boardFigures } = await imp("lib/todoColumns.ts");
 const { trayItem, groupFor, SWEEP_NEED } = await imp("lib/todoTray.ts");
 const { wsTasks, wsSections, breakdownOf, trayFigure } = await imp("lib/todoWs.ts");
 const { sendAskMs, deskCount } = await imp("components/todo/ws/wsStartDays.ts");
+const { threadAskOf } = await imp("lib/threadAsk.ts");
+const { requestAskedAt } = await imp("lib/stageDates.ts");
 const { matLabel } = await imp("lib/qc152Write.ts");
 const { threadTruth } = await imp("lib/threadTruth.ts");
 
@@ -311,10 +314,14 @@ for (const t of rows) {
   const th = threadOf(q.id);
   const req = t.kind === "rr" ? S.REVISE_RESUBMIT : String(q.status) === S.FULL_REQUESTED ? S.FULL_REQUESTED : S.PARTIAL_REQUESTED;
   const feedRows = feedLogSorted(q.id);
-  /* R6 — the desk's "asked" date (sendAskMs over the feed: the timeline, the list chip, the desk bar) against the thread's */
-  const deskAsk = sendAskMs(q, feedRows, NOW);
+  /* R6 — the desk's "asked" date against the thread's. The app's own reads (Thread truth lock v1): the open send desk takes
+     the thread's request day first; the list's count takes it only where the query holds no request date (useThreadAsks).
+     (This once called sendAskMs(q, feedRows, NOW), an older signature: scripts/ are outside the root type check.) */
+  const ask = threadAskOf(logs.get(q.id) ?? [], q, agentById.get(q.agentId) ?? null);
+  const deskAsk = sendAskMs(q, NOW, ask?.ms);
+  const listAsk = (id: string) => (id === q.id && requestAskedAt(q) == null ? ask?.ms : undefined);
   const thLast = last(th, (e) => e.status === req), thFirst = th.find((e) => e.status === req);
-  const cnt = deskCount(t, { today: new Date(now.getFullYear(), now.getMonth(), now.getDate()), nowMs: NOW, logOf: feedLogSorted, quietFacts });
+  const cnt = deskCount(t, { today: new Date(now.getFullYear(), now.getMonth(), now.getDate()), nowMs: NOW, logOf: feedLogSorted, askOf: listAsk, quietFacts });
   const fig = trayFigure(t, NOW);
   if (thLast && day(deskAsk) !== day(thLast.ms))
     fail("R6", q, `desk: asked ${day(deskAsk)} · ${cnt?.days ?? "—"} days (sendAskMs over activities)`, `card thread: ${req} ${day(thFirst?.ms)}${thFirst !== thLast ? ` (latest ${day(thLast.ms)})` : ""} (queries/{id}/activity)`);
@@ -367,9 +374,9 @@ for (const [, as] of byName) if (as.length > 1) {
   fail("R11", null, as.map((a) => `"${a.name}" (agents/${a.id}, ${rows.filter((t) => t.agent?.id === a.id).length} rows)`).join(" + "), "one name, more than one record (case and spacing ignored)");
 }
 
-/* R13–R15 — THE THREAD TRUTH LOCK (lib/threadTruth, Thread truth lock v1): what the card draws, what the header says and
+/* R13–R16 — THE THREAD TRUTH LOCK (lib/threadTruth, Thread truth lock v1): what the card draws, what the header says and
    what the task asks, by the app's own functions. I5 (stored against the thread) is R4 above, so it is not repeated. */
-const TRUTH_RULE: Record<string, string> = { I1: "R13", I2: "R13", I3: "R14", I4: "R14", I6: "R15", I7: "R15" };
+const TRUTH_RULE: Record<string, string> = { I1: "R13", I2: "R13", I3: "R14", I4: "R14", I6: "R15", I7: "R15", I8: "R16" };
 for (const q of queries) {
   const d = threadTruth({ log: logs.get(q.id) ?? [], stored: q, agent: agentById.get(q.agentId) ?? null, feed: activities.filter((a) => a.queryId === q.id), nowMs: NOW });
   for (const x of d) if (TRUTH_RULE[x.inv]) fail(TRUTH_RULE[x.inv], q, x.a, x.b, `${x.inv} ${x.what}`);
@@ -396,7 +403,7 @@ const RULES: [string, string][] = [
   ["R1", "task against thread"], ["R2", "task against stage"], ["R3", "two tasks, one query"], ["R4", "stored stage against thread"],
   ["R5", "next action against task"], ["R6", "dates"], ["R7", "the two stores"], ["R8", "answered steps"], ["R9", "materials"],
   ["R10", "counts"], ["R11", "agents"], ["R12", "one agent, two rows (added)"],
-  ["R13", "thread truth: header and nothing hidden (I1, I2)"], ["R14", "thread truth: the task's cause and its desk (I3, I4)"], ["R15", "thread truth: order and latest in view (I6, I7)"],
+  ["R13", "thread truth: header and nothing hidden (I1, I2)"], ["R14", "thread truth: the task's cause and its desk (I3, I4)"], ["R15", "thread truth: order and latest in view (I6, I7)"], ["R16", "thread truth: the send desk starts on what was asked (I8)"],
 ];
 const hit = new Set(fails.filter((f) => f.qid !== "—").map((f) => f.qid));
 const p = (s = "") => console.log(s);

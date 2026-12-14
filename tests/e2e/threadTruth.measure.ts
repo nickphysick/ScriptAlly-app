@@ -135,10 +135,19 @@ test("Thread truth lock v1 · Part 5 — every surface draws the step the app ac
       await shot(page, `todo-dan-${sz}`);
       check(`${sz} To-do desk (Dorian): asked on the import day ${lab(D.imp)}, ${D.imp} days waiting`, dDesk.includes(lab(D.imp)) && new RegExp(`\\b${D.imp}\\b`).test(dDesk), dDesk.slice(0, 400));
       check(`${sz} To-do desk (Dorian): names what the step records (a letter and a synopsis), not the query's old "pages"`, /synopsis/i.test(dDesk) && /letter/i.test(dDesk) && !/\bpages\b/i.test(dDesk), dDesk.slice(0, 500));
+      /* I8 (Nick, 14 Dec): "Tick what went" starts on exactly what was asked — the letter (as a letter) and the synopsis,
+         not the sample — and the "asked for" line and the card's request step name the same two */
+      const ticks = await page.locator('[data-tws="desk"] [data-tj="tiles"] [data-tj-tile]').evaluateAll((els) => els.map((e) => ({
+        k: e.getAttribute("data-tj-tile") ?? "", on: e.hasAttribute("data-on"), label: (e.querySelector("b")?.textContent ?? "").trim() })));
+      const onT = ticks.filter((x) => x.on).map((x) => x.label).sort();
+      check(`${sz} To-do desk (Dorian): the starting ticks are the letter and the synopsis, nothing else`, JSON.stringify(onT) === JSON.stringify(["Covering letter 4", "Synopsis"]) && ticks.some((x) => x.k === "main" && !x.on), JSON.stringify(ticks));
+      check(`${sz} To-do desk (Dorian): the "asked for" line names the same two`, /asked for covering letter 4 and a synopsis/i.test(dDesk), dDesk.slice(0, 300));
       const dpvL = page.locator('[data-tws="preview-card"]').first();
       const dpv = await dpvL.waitFor({ timeout: 15_000 }).then(() => readThread(dpvL, "[data-qc152='msg']"), () => ({ msgs: [], overflowX: 0, text: "" }));
       const dLast = dpv.msgs.filter((m) => m.status && !m.kind).at(-1);
       check(`${sz} To-do preview (Dorian): the last row is the request, ${lab(D.imp)} — the day the desk counts from`, !!dLast && dLast.status === "Partial Requested" && dLast.text.includes(lab(D.imp)), dLast?.text ?? "(none)");
+      check(`${sz} To-do preview (Dorian): the card's request step names the same two (the letter and the synopsis)`, !!dLast && /Covering letter 4/.test(dLast.text) && /One-page/.test(dLast.text), dLast?.text ?? "(none)");
+      await page.locator('[data-tws="desk"] [data-tj="tiles"]').first().screenshot({ path: `${OUT}/ticks-dan-${sz}.png` }).then(() => shots.push(`${OUT}/ticks-dan-${sz}.png`), () => {});
     }
 
     /* ── the Query Centre's slide-in card, both shapes ── */
