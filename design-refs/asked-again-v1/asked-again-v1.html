@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk: when an agent asks again</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #283248; --ink: #1f2430; --quiet: #6f6a62; --paper: #f0ece5; --line: #e2dacd; --rust: #a8482f; --type: 'Special Elite', 'Courier New', monospace; --serif: 'Source Serif 4', Georgia, serif; --req: #f3ddd6; --sent: #f6f2ea; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #faf9f6; color: var(--ink); font: 16px/1.45 var(--serif); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font: 400 28px/1.15 var(--type); margin: 0 0 6px; text-wrap: balance; }
+  .lede { margin: 0 0 20px; color: var(--quiet); max-width: 760px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .tabs button, .mode button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 10px; font: 600 15px var(--serif); color: var(--ink); background: #eeeae3; }
+  .tabs button[aria-pressed="true"], .mode button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .tabs button:focus-visible, .mode button:focus-visible, .chip:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+  .mode { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; font: 600 15px var(--serif); } .mode[hidden] { display: none; }
+  .what { margin: 14px 0 18px; padding: 14px 18px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); max-width: 900px; } .what b { font-weight: 700; } .what p { margin: 0; } .what p + p { margin-top: 6px; color: var(--quiet); }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+  .col > h2 { font: 400 18px var(--type); margin: 0 0 10px; display: flex; align-items: center; gap: 10px; } .col > h2 i { font: 600 14px var(--serif); font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; }
+  .pane { background: var(--paper); border-radius: 14px; padding: 16px; min-height: 420px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line), 0 8px 18px -10px rgba(40,50,72,.3); overflow: hidden; }
+  /* journey step */
+  .jh { background: var(--navy); color: #fff; padding: 12px 16px; font: 400 18px var(--type); }
+  .jb { padding: 16px; } .jb h3 { margin: 0 0 4px; font: 700 19px var(--serif); } .jb p { margin: 0 0 12px; color: var(--quiet); }
+  .opts { display: grid; gap: 8px; } .opt { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 10px 12px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px #d8d0c3; } .opt.on { box-shadow: inset 0 0 0 2px var(--navy); background: #f4f6fa; } .opt.off { opacity: .45; }
+  .opt .r { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #9a9388; margin-top: 3px; } .opt.on .r { box-shadow: inset 0 0 0 6px var(--navy); } .opt b { display: block; font-weight: 600; } .opt small { color: var(--quiet); font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .chip { padding: 4px 11px; border-radius: 14px; font: 14.5px var(--serif); background: #fff; box-shadow: inset 0 0 0 1.5px #d8d0c3; } .chip.on { background: var(--navy); color: #fff; box-shadow: none; }
+  .fld { margin-top: 12px; } .fld label { display: block; font: 600 14.5px var(--serif); margin-bottom: 4px; } .fld .in { padding: 9px 11px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #d8d0c3; color: var(--quiet); font-style: italic; background: #fff; } .fld .in.bad { box-shadow: inset 0 0 0 2px var(--rust); color: var(--ink); font-style: normal; }
+  .warn { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fbefe9; box-shadow: inset 0 0 0 1px #ebc9bd; color: #6d2d1c; } .warn b { font-weight: 700; }
+  .jf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); } .btn { padding: 9px 16px; border-radius: 10px; font: 600 15px var(--serif); background: var(--navy); color: #fff; } .btn.o { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--navy); }
+  /* query card */
+  .qh { padding: 10px 14px; background: var(--req); font: 600 15px var(--serif); display: flex; align-items: center; gap: 8px; } .qh.sent { background: #e9e4f0; } .qh .g { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--ink); flex: none; } .qh.sent .g { border-style: solid; }
+  .qn { padding: 12px 14px 6px; display: flex; gap: 10px; align-items: center; } .av { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 400 13px var(--type); flex: none; } .qn b { font: 700 18px var(--serif); display: block; line-height: 1.1; } .qn small { color: var(--quiet); font-style: italic; }
+  .th { padding: 8px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .gap { align-self: center; font: italic 13px var(--serif); color: var(--quiet); padding: 2px 0; }
+  .b { max-width: 86%; padding: 8px 11px; border-radius: 11px; font-size: 15px; box-shadow: inset 0 0 0 1px var(--line); background: #fff; } .b.me { align-self: flex-end; } .b.them { align-self: flex-start; background: var(--req); box-shadow: none; }
+  .b.new { box-shadow: inset 0 0 0 2px var(--ink); } .b b { font-weight: 600; } .b .d { float: right; margin-left: 10px; font: 400 12px var(--type); color: var(--quiet); } .b .m { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; } .b .m span { padding: 1px 8px; border-radius: 6px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc6; font-size: 13.5px; }
+  .b .n { margin-top: 5px; padding-left: 8px; border-left: 2px solid #c9b3aa; font-style: italic; color: var(--quiet); font-size: 14px; } .b .flag { display: inline-block; margin-top: 6px; padding: 1px 8px; border-radius: 6px; background: #fff; color: var(--rust); font: 600 13px var(--serif); box-shadow: inset 0 0 0 1px #e3bdb0; }
+  .b.bad { box-shadow: inset 0 0 0 2px var(--rust); }
+  .nx { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); background: #faf7f2; } .nx i { width: 30px; height: 30px; border-radius: 50%; background: #e8b9b3; flex: none; } .nx small { display: block; color: var(--quiet); font-size: 13.5px; } .nx b { font: 400 16px var(--type); }
+  /* to-do */
+  .row { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; background: #edf0f5; box-shadow: inset 3px 0 0 var(--navy); } .row + .row { margin-top: 1px; } .row.plain { background: #fff; box-shadow: none; }
+  .ic { width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.2px #bfb6a8; position: relative; } .ic::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; border: 2px dashed var(--ink); } .ic::after { content: '↙'; position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.2px var(--ink); font: 700 10px/15px var(--serif); text-align: center; } .ic.hk::before { border-style: solid; border-radius: 4px; } .ic.hk::after { display: none; }
+  .row b { font-weight: 600; display: block; line-height: 1.2; } .row small { color: var(--quiet); font-style: italic; font-size: 14px; } .row u { text-decoration: none; padding: 3px 10px; border-radius: 12px; background: var(--navy); color: #fff; font: 400 13px var(--type); } .row.plain u { background: #f4f0e8; color: var(--ink); }
+  .grp { padding: 6px 12px; background: var(--req); font: 600 14.5px var(--serif); border-radius: 10px 10px 0 0; } .grp.hk { background: #e6e9ef; margin-top: 10px; }
+  .desk { margin-top: 12px; } .dbar { background: var(--navy); color: #fff; padding: 11px 14px; font: 400 17px var(--type); display: flex; justify-content: space-between; gap: 10px; } .dbar span { font: 14px var(--serif); opacity: .85; white-space: nowrap; }
+  .dk { padding: 14px; } .dk h3 { margin: 0; font: 700 20px/1.2 var(--serif); } .dk h3 em { font: 400 20px var(--type); font-style: normal; color: var(--rust); } .dk p { margin: 4px 0 12px; color: var(--quiet); }
+  .tick { display: flex; flex-wrap: wrap; gap: 6px; } .tk { padding: 6px 11px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #d8d0c3; font-size: 15px; display: inline-flex; gap: 7px; align-items: center; } .tk::before { content: ''; width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #9a9388; } .tk.on { box-shadow: inset 0 0 0 2px var(--navy); } .tk.on::before { background: var(--navy); box-shadow: none; } .tk small { color: var(--quiet); }
+  .lab { font: 600 14px var(--serif); margin: 0 0 6px; }
+  .none { color: var(--quiet); font-style: italic; padding: 30px 10px; text-align: center; }
+  .x { color: var(--rust); font-weight: 700; }
+  .foot { margin-top: 22px; color: var(--quiet); font-size: 15px; max-width: 900px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>When an agent asks again</h1>
+  <p class="lede">Five situations where a query's history gets a second request. For each one: how it is logged, what the query card shows, and what lands on the To-do list. All sample content.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="mode" id="mode" hidden><span>Show</span><button type="button" data-m="now">As on dev</button><button type="button" data-m="new">Proposed</button></div>
+  <div class="what" id="what"></div>
+  <div class="cols">
+    <section class="col"><h2><i>1</i>Logging it</h2><div class="pane" id="c1"></div></section>
+    <section class="col"><h2><i>2</i>On the query card</h2><div class="pane" id="c2"></div></section>
+    <section class="col"><h2><i>3</i>On the To-do list</h2><div class="pane" id="c3"></div></section>
+  </div>
+  <p class="foot">The stage glyphs, card and desk here are simplified drawings of the app’s own parts. The wording of each line is the proposal.</p>
+</div>
+<script>
+  const base = '<div class="b me"><span class="d">25 Jun</span><b>You sent Greg your query</b></div><div class="gap">3 days later</div><div class="b them"><span class="d">28 Jun</span><b>Greg asked for a partial</b><div class="m"><span>10 pages</span><span>Synopsis</span></div></div>';
+  const sent = '<div class="gap">108 days later</div><div class="b me"><span class="d">14 Oct</span><b>You sent Greg your partial</b><div class="m"><span>First 10 pages</span><span>Synopsis</span></div></div><div class="gap">35 days later</div>';
+  const card = (stage, cls, thread, next, when) => '<div class="card"><div class="qh ' + cls + '"><span class="g"></span>' + stage + '</div><div class="qn"><span class="av">GP</span><span><b>Greg Panetta</b><small>Querying Murphy’s Day Out</small></span></div><div class="th">' + thread + '</div><div class="nx"><i></i><span><small>Next</small><b>' + next + '</b></span><span style="margin-left:auto;color:var(--quiet)">' + when + '</span></div></div>';
+  const journey = (title, body, btn) => '<div class="card"><div class="jh">' + title + '</div><div class="jb">' + body + '</div><div class="jf"><span class="btn">' + btn + '</span></div></div>';
+  const opt = (on, t, s, extra) => '<div class="opt' + (on === 1 ? ' on' : on === -1 ? ' off' : '') + '"><span class="r"></span><span><b>' + t + '</b><small>' + s + '</small>' + (extra || '') + '</span></div>';
+  const todo = (rows, bar, days, h, p, ticks, lab) => '<div class="card"><div class="grp">Agents are waiting</div>' + rows + '</div><div class="card desk"><div class="dbar">' + bar + '<span>' + days + '</span></div><div class="dk"><h3>' + h + '</h3><p>' + p + '</p><div class="lab">' + (lab || 'Tick what went') + '</div><div class="tick">' + ticks + '</div></div></div>';
+  const row = (t, s, d, plain) => '<div class="row' + (plain ? ' plain' : '') + '"><span class="ic"></span><span><b>' + t + '</b><small>' + s + '</small></span><u>' + d + '</u></div>';
+  const S = [
+    { k: 'more', t: 'He asks for more', what: '<p><b>Greg read your partial and wants to read more.</b> This is a real second request, so it is allowed and gets its own step.</p><p>It is worded as “more”, never as “a partial again”, and the journey asks what he wants this time.</p>',
+      c1: journey('Greg replied', '<h3>What did Greg say?</h3><p>You sent your partial on 14 Oct.</p><div class="opts">' + opt(0, 'He asked for the full manuscript', 'Moves the query on to Full requested') + opt(1, 'He asked for more', 'More pages, or something he hasn’t seen yet', '<div class="chips"><span class="chip on">Next 50 pages</span><span class="chip">Synopsis</span><span class="chip">Author bio</span><span class="chip">He didn’t say</span></div>') + opt(0, 'He passed', '') + '</div><div class="fld"><label>Anything he said (optional)</label><div class="in">“Loved the opening, send me the next 50”</div></div>', 'Log it'),
+      c2: card('More requested', '', base + sent + '<div class="b them new"><span class="d">18 Nov</span><b>Greg asked for more</b><div class="m"><span>Next 50 pages</span></div><div class="n">“Loved the opening, send me the next 50”</div></div>', 'Send Greg more pages', '26 days'),
+      c3: todo(row('Send Greg more pages', 'Greg Panetta', '26 days'), 'Send Greg more pages', '26 days waiting', 'Greg wants to read <em>more</em>.', 'He asked for the next 50 pages on 18 Nov.', '<span class="tk on">Sample <small>Pages 11 to 60</small></span><span class="tk">+ Something else went too</span>') },
+    { k: 'resend', t: 'He asks you to send it again', what: '<p><b>Your partial didn’t arrive, or Greg can’t find it.</b> This is rare, so it gets no option of its own and no new step.</p><p>You send it again and correct the send you already logged: “Sent it again” on that step moves its date and keeps a note of the first one. Nothing lands on the To-do list.</p>',
+      c1: '<div class="card"><div class="jh">Correct this step</div><div class="jb"><h3>You sent Greg your partial</h3><p>Logged for 14 Oct.</p><div class="opts">' + opt(0, 'Change the date', '') + opt(0, 'Change what went', '') + opt(1, 'I sent it again', 'It didn’t arrive the first time', '<div class="chips"><span class="chip on">Today, 18 Nov</span><span class="chip">Another day</span></div>') + opt(0, 'Remove this step', '') + '</div><div class="fld"><label>Note (optional)</label><div class="in">“Went to his spam folder”</div></div></div><div class="jf"><span class="btn">Save</span></div></div>',
+      c2: card('Partial sent', 'sent', base + '<div class="gap">143 days later</div><div class="b me new"><span class="d">18 Nov</span><b>You sent Greg your partial</b><div class="m"><span>First 10 pages</span><span>Synopsis</span></div><div class="n">Sent again. First sent 14 Oct. “Went to his spam folder”</div></div>', 'Reply expected', 'by 30 Dec'),
+      c3: '<div class="none">Nothing on the To-do list.<br>Greg has your partial, so the query waits for his reply. The date a reply is expected now counts from 18 Nov.</div>' },
+    { k: 'open', t: 'He asks while the first is unanswered', what: '<p><b>Greg asked on 28 Jun and you haven’t sent anything yet.</b> A second request now is not a new step.</p><p>The journey offers to change the open request. The history keeps one request, one task and the original date.</p>',
+      c1: journey('Greg replied', '<h3>Greg’s request from 28 Jun is still open</h3><p>You haven’t sent him anything since he asked.</p><div class="opts">' + opt(1, 'Change what he asked for', 'He now wants something different', '<div class="chips"><span class="chip">10 pages</span><span class="chip on">30 pages</span><span class="chip on">Synopsis</span><span class="chip">Author bio</span></div>') + opt(0, 'He asked for the full manuscript', 'Moves the query on to Full requested') + opt(0, 'He passed', '') + opt(-1, 'He asked for a partial', 'Already open, so not offered') + '</div>', 'Save the change'),
+      c2: card('Partial requested', '', base.replace('<span>10 pages</span>', '<span>30 pages</span>').replace('</div></div>', '</div><span class="flag" style="color:var(--quiet);box-shadow:inset 0 0 0 1px #d9cfc6">Changed 2 Jul</span></div>'), 'Send Greg your partial', '169 days'),
+      c3: todo(row('Send Greg your partial', 'Greg Panetta', '169 days'), 'Send Greg your partial', '169 days waiting', 'Greg is waiting for your <em>partial</em>.', 'He asked on 28 Jun, and changed it to 30 pages on 2 Jul.', '<span class="tk on">Sample <small>First 30 pages</small></span><span class="tk on">Synopsis</span>') },
+    { k: 'dupe', t: 'The same request is recorded twice', what: '<p><b>Old or imported history has the same request two times running.</b> New entries can’t do this, but existing data can.</p><p>The card draws it once and says so. There is one task for the request, and a Housekeeping item offers to tidy it.</p>',
+      c1: '<div class="none">Nothing to log. This comes from an import or from history recorded before the rules.</div>',
+      c2: card('Partial requested', '', '<div class="b me"><span class="d">25 Jun</span><b>You sent Greg your query</b></div><div class="gap">3 days later</div><div class="b them"><span class="d">28 Jun</span><b>Greg asked for a partial</b><div class="m"><span>10 pages</span><span>Synopsis</span></div><span class="flag">Recorded twice</span></div>', 'Send Greg your partial', '169 days'),
+      c3: '<div class="card"><div class="grp">Agents are waiting</div>' + row('Send Greg your partial', 'Greg Panetta', '169 days', 1) + '<div class="grp hk" style="border-radius:0">Housekeeping</div><div class="row"><span class="ic hk"></span><span><b>Tidy Greg’s history</b><small>One request is recorded twice</small></span><u>Fix</u></div></div><div class="card desk"><div class="dbar">Tidy Greg’s history</div><div class="dk"><h3>Greg’s request on 28 Jun is recorded twice.</h3><p>Keep one and nothing else changes.</p><div class="tick"><span class="tk on">Keep one</span><span class="tk">They were two different requests</span></div></div></div>' },
+    { k: 'greg', t: 'Greg’s entry on your account', mode: 1, what: '<p><b>On 18 Nov a request was logged with “test” typed as what he asked for.</b></p><p>On dev the card repeats the typed word and the desk borrows “10 pages” from June. Proposed: what he asked for is picked from materials, typed words are only ever a note, and the desk never borrows from an older request.</p>',
+      now: { c1: journey('Greg replied', '<h3>What did Greg ask for?</h3><p>Type what he asked for.</p><div class="fld"><label>He asked for</label><div class="in bad">test</div></div><div class="fld"><label>Note</label><div class="in bad">testing</div></div><p style="margin-top:12px" class="x">Any words are accepted as the thing he asked for.</p><p style="margin:0"><small>A sketch: I have not seen this screen on dev, only what it saved.</small></p>', 'Log it'),
+        c2: card('Partial requested', '', base.replace('<div class="m"><span>10 pages</span><span>Synopsis</span></div>', '') + sent + '<div class="b them new bad"><span class="d">18 Nov</span><b>Greg asked for test again</b><div class="n">“testing”</div></div>', 'Reply expected', 'by 25 Jan'),
+        c3: todo(row('Send Greg your partial', 'Greg Panetta', '26 days'), 'Send Greg your partial', '26 days waiting', 'Greg is waiting for your <em>partial</em>.', '<span class="x">Greg asked for 10 pages.</span> Send it from your own email, then tick what went.', '<span class="tk on">Sample <small>First 10 pages</small></span><span class="tk">+ Something else went too</span>') },
+      neu: { c1: journey('Greg replied', '<h3>What did Greg say?</h3><p>You sent your partial on 14 Oct.</p><div class="opts">' + opt(0, 'He asked for the full manuscript', '') + opt(1, 'He asked for more', 'More pages, or something he hasn’t seen yet', '<div class="chips"><span class="chip">Next 50 pages</span><span class="chip">Synopsis</span><span class="chip">Author bio</span><span class="chip on">He didn’t say</span></div>') + '</div><div class="fld"><label>Anything he said (optional)</label><div class="in" style="font-style:normal;color:var(--ink)">testing</div></div>', 'Log it'),
+        c2: card('More requested', '', base + sent + '<div class="b them new"><span class="d">18 Nov</span><b>Greg asked for more</b><div class="m"><span>He didn’t say what</span></div><div class="n">“testing”</div></div>', 'Send Greg more', '26 days'),
+        c3: todo(row('Send Greg more', 'Greg Panetta', '26 days'), 'Send Greg more', '26 days waiting', 'Greg wants to read <em>more</em>.', 'He asked on 18 Nov and didn’t say what to send.', '<span class="tk">Sample <small>Choose pages</small></span><span class="tk">Synopsis</span><span class="tk">+ Something else</span>', 'Tick what you send') } }
+  ];
+  let cur = 0, m = 'now';
+  const $ = (i) => document.getElementById(i);
+  $('tabs').innerHTML = S.map((s, i) => '<button type="button" data-i="' + i + '">' + (i + 1) + '. ' + s.t + '</button>').join('');
+  function draw() {
+    const s = S[cur], v = s.mode ? (m === 'now' ? s.now : s.neu) : s;
+    document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+    $('mode').hidden = !s.mode; document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === m)));
+    $('what').innerHTML = s.what; $('c1').innerHTML = v.c1; $('c2').innerHTML = v.c2; $('c3').innerHTML = v.c3;
+  }
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; draw(); } });
+  $('mode').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { m = b.dataset.m; draw(); } });
+  draw();
+</script>
+</body>
+</html>
