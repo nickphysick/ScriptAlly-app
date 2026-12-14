@@ -118,7 +118,7 @@ import "./todoDesks.css";
 import "./todoWorkspace2.css";
 import "./todoDenserList.css";
 import "./todoHolding.css";
-import { autoOpen, chipTarget, escCloses, holdChips, holdStep, snoozedLink, type DeskSel, type HoldChipId, type HoldEvent } from "../../../lib/todoHolding";
+import { autoOpen, chipTarget, escCloses, holdChips, holdStep, listFold, snoozedLink, type DeskSel, type HoldChipId, type HoldEvent } from "../../../lib/todoHolding";
 import { stageThread, stepsToGo, threadVars } from "../../../lib/todoDeskParts";
 
 const MENTOR = "/images/todo/mentor.webp";
@@ -1167,7 +1167,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     return () => { head?.removeEventListener("transitionend", end); window.clearTimeout(t); cancelAnimationFrame(raf); };
   }, [foldOn]);
   /* Tasks overview v1 · Part B: the list is open on arrival (and while the tasks load); the rail is the narrow desk's only */
-  const fold: "open" | "strip" | "rail" = deskRail ? "rail" : slim ? "strip" : "open";
+  /* To-do holding state v1.1 — with nothing open (every holding state) the list is open at full width, whatever fold was
+     remembered, and its « arrow is hidden; with a task open the fold is as built (lib/todoHolding `listFold`) */
+  const nothingOpen = loaded && !selKey && !suOpen;
+  const { fold, arrow: foldArrow } = listFold({ nothingOpen, narrowOpen: deskRail, slim });
   /* the unfold from the rail eases over 340ms (the « fold keeps its own 300ms): marked on the render that changes it */
   const railFrom = useRef(fold === "rail");
   const railEase = useRef(false);
@@ -1435,15 +1438,17 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* Tasks overview v1 · Part B: the empty states keep today's words and add the way to the Overview */
     const toOverview = <p className="tws-tov"><button type="button" className="tws-lnk" data-tws="to-overview" onClick={() => navigate(TODO_OVERVIEW_PATH)}>See your Tasks overview</button></p>;
     if (mode === "empty") {
+      /* To-do holding state v1.1 — the empty list is a holding state too: on the page, in the holding column; its built
+         words and buttons are kept, and the way to the Snoozed tab is added when there are any */
       return (
-        <div className="tws-wsx"><div className="tws-calm">
-          <img src={MENTOR} alt="" />
-          <div><h2>Nothing to do yet</h2><p>Tasks show up here when something needs doing. You pick one from the tray and finish it right here.</p>
-            <div className="tws-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={(e) => openAddFrom("task", e.currentTarget)}>+ Add a task</button></div>
-            {toOverview}
-            {/* To-do holding state v1 — the way to the Snoozed tab, only when there are any */}
-            {snoozed.length ? <p className="tws-tov"><button type="button" className="tws-lnk" data-twh="to-snoozed" onClick={() => tabTo("snoozed")}>{snoozedLink(snoozed.length)}</button></p> : null}</div>
-        </div></div>
+        <div className="twh" data-tws="hold" data-twh="empty">
+          <img className="twh-art" src={MENTOR} alt="" draggable={false} />
+          <h2 className="twh-h">Nothing to do yet</h2>
+          <p className="twh-p">Tasks show up here when something needs doing. You pick one from the tray and finish it right here.</p>
+          <div className="tws-bt twh-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={(e) => openAddFrom("task", e.currentTarget)}>+ Add a task</button></div>
+          {toOverview}
+          {snoozed.length ? <p className="tws-tov"><button type="button" className="tws-lnk" data-twh="to-snoozed" onClick={() => tabTo("snoozed")}>{snoozedLink(snoozed.length)}</button></p> : null}
+        </div>
       );
     }
     /* the first task is on its way to the desk (the arrival effect, or the link's): its outline, never "all caught up" */
@@ -1801,7 +1806,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
                 <WsTrayHead55 tab={tab} onTab={(t) => { tabTo(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}
                   done={loaded ? clearedN : null}
                   searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
-                  onCollapse={() => (over ? closeOver() : setSlim(true))}
+                  onCollapse={over || foldArrow ? () => (over ? closeOver() : setSlim(true)) : undefined}
                   /* To-do denser list v1 — Group is an icon in the tabs row (the breakdown bar and the "Group:" row are gone) */
                   group={tab === "todo" ? (
                     <WsGroupIcon open={menu} onOpen={setMenu} grouping={grouping} onGroup={(g) => { tabTo("todo"); setGrouping(g); }} groupings={WS_GROUPINGS} btnRef={filtRef}

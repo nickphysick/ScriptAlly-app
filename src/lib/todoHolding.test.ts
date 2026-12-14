@@ -7,7 +7,7 @@
  * then the list's highlight, which is `selectedTask` (a row is highlighted only when it is the selected task).
  */
 import { describe, expect, it } from "vitest";
-import { HOLDING, arrivalSel, autoOpen, chipTarget, escCloses, holdChips, holdStep, snoozedLink, type DeskSel, type HoldEvent } from "./todoHolding";
+import { HOLDING, arrivalSel, autoOpen, chipTarget, escCloses, holdChips, holdStep, listFold, snoozedLink, type DeskSel, type HoldEvent } from "./todoHolding";
 import { selectedTask } from "./todoArrival";
 
 type T = { key: string; group: string };
@@ -101,6 +101,17 @@ describe("To-do holding state v1 — the selection rule", () => {
   it("6. a change of manuscript, or leaving the Tasks section: nothing open", () => {
     expect(run(open("a"), { k: "manuscript" })).toEqual(HOLDING);
     expect(run(open("a"), { k: "leave" })).toEqual(HOLDING);
+  });
+
+  it("v1.1 · a remembered fold does not apply while nothing is open; opening a task folds the list again", () => {
+    /* the writer folded the list to the « strip last time (`slim`); just arrived, nothing open */
+    expect(listFold({ nothingOpen: true, narrowOpen: false, slim: true })).toEqual({ fold: "open", arrow: false });
+    /* a task opened: the remembered strip, as built; below the breakpoint, the rail */
+    expect(listFold({ nothingOpen: false, narrowOpen: false, slim: true })).toEqual({ fold: "strip", arrow: true });
+    expect(listFold({ nothingOpen: false, narrowOpen: true, slim: false })).toEqual({ fold: "rail", arrow: true });
+    /* closed again: open, the arrow hidden */
+    expect(listFold({ nothingOpen: true, narrowOpen: false, slim: true }).fold).toBe("open");
+    expect(listFold({ nothingOpen: false, narrowOpen: false, slim: false })).toEqual({ fold: "open", arrow: true });
   });
 
   it("the counts: the category groups', zeros left out, singulars, and where each chip goes", () => {

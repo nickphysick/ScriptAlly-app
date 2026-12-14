@@ -13,6 +13,14 @@
  *   H8 after Tick it off on your own task, the next task is open. The one write is put back in the same run, from the
  *      document as it was read before (the emulator's REST, as the harness's other writing measurements do).
  *
+ * To-do holding state v1.1 (design-refs/todo-holding-state-v1-1) — on the page, list open:
+ *   C1 in each holding state no element in the desk's space has a white background, a border or a shadow, apart from the
+ *      count chips and the button (H3 now compares the content's centre with the open desk's, ±2)
+ *   C2 no pattern mark under the heading, the chips, the button or the First up line: with the words hidden, every pixel in
+ *      their boxes is the page's own colour (within 6 levels)
+ *   C3 (1512) the list folded (the « strip) and a task open: closing shows the list unfolded, with no « arrow; opening folds it
+ *   C4 arrival with the fold remembered: the list unfolded. The fold is the writer's saved choice: put back in the same run.
+ *
  * EMULATOR ONLY: npm run e2e:emu -- tests/e2e/todoHolding.measure.ts --project=measure --workers=1
  * Readings and screenshots go to THS_OUT (default the system temp folder; the repo is public).
  */
@@ -63,6 +71,55 @@ const state = (page: Page) => page.evaluate(() => {
   };
 });
 
+/** C1: every element in the desk column that paints a ground, a border or a shadow, but the chips and the button */
+const painted = (page: Page) => page.evaluate(() => {
+  const col = [...document.querySelectorAll<HTMLElement>('[data-tws="desk-col"]')].find((e) => e.getBoundingClientRect().width > 0)!;
+  const out: string[] = [];
+  for (const e of [col, ...col.querySelectorAll<HTMLElement>("*")]) {
+    if (e.closest(".twh-chip, .twh-go, .tws-btn")) continue;
+    const c = getComputedStyle(e);
+    const bg = c.backgroundColor !== "rgba(0, 0, 0, 0)" && c.backgroundColor !== "transparent";
+    const bd = ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(c.getPropertyValue(`border-${k.toLowerCase()}-width`)) > 0 && c.getPropertyValue(`border-${k.toLowerCase()}-style`) !== "none");
+    const sh = c.boxShadow !== "none";
+    if (bg || bd || sh) out.push(`${e.tagName.toLowerCase()}.${e.className}${bg ? " bg " + c.backgroundColor : ""}${bd ? " border" : ""}${sh ? " shadow" : ""}`);
+  }
+  return out;
+});
+/** C2 and H3: the content's box (the union of the holding column's children) and the desk column's */
+const holdGeom = (page: Page) => page.evaluate(() => {
+  const hold = [...document.querySelectorAll<HTMLElement>('[data-tws="hold"]')].find((e) => e.getBoundingClientRect().width > 0)!;
+  const rs = [...hold.children].map((c) => c.getBoundingClientRect()).filter((r) => r.width > 0);
+  const l = Math.min(...rs.map((r) => r.left)), r = Math.max(...rs.map((r) => r.right)), t = Math.min(...rs.map((r) => r.top)), b = Math.max(...rs.map((r) => r.bottom));
+  const q = (n: number) => Math.round(n * 10) / 10;
+  return { cx: q((l + r) / 2), cy: q((t + b) / 2), parts: [...hold.querySelectorAll<HTMLElement>(".twh-h, .twh-chips, .twh-go, .twh-first, .twh-p")].map((e) => { const x = e.getBoundingClientRect(); return { k: e.className, x: x.left, y: x.top, w: x.width, h: x.height }; }) };
+});
+/** C2: hide the words, screenshot each part's box, and read its pixels against the page colour */
+async function patchClean(page: Page) {
+  const g = await holdGeom(page);
+  /* hiding the words blurs the focused button: it is focused again after */
+  const had = await page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset?.twh ?? null);
+  await page.addStyleTag({ content: '[data-tws="hold"] > *, [data-tws="hold"] > * * { visibility: hidden !important; }' });
+  await page.waitForTimeout(150);
+  const out: { k: string; worst: number }[] = [];
+  for (const p of g.parts) {
+    const png = await page.screenshot({ clip: { x: p.x, y: p.y, width: Math.max(1, p.w), height: Math.max(1, p.h) } });
+    const worst = await page.evaluate(async (b64) => {
+      const img = await createImageBitmap(await (await fetch(`data:image/png;base64,${b64}`)).blob());
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const x = c.getContext("2d")!; x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data;
+      const [r0, g0, b0] = getComputedStyle(document.documentElement).getPropertyValue("--ws-page-rgb").split(",").map(Number);
+      let w = 0;
+      for (let i = 0; i < d.length; i += 4) w = Math.max(w, Math.abs(d[i] - r0), Math.abs(d[i + 1] - g0), Math.abs(d[i + 2] - b0));
+      return w;
+    }, png.toString("base64"));
+    out.push({ k: p.k, worst });
+  }
+  await page.evaluate(() => document.querySelectorAll("style").forEach((s) => { if (s.textContent?.includes('[data-tws="hold"] > *, [data-tws="hold"] > * * { visibility')) s.remove(); }));
+  if (had) await page.evaluate((k) => [...document.querySelectorAll<HTMLElement>(`[data-twh="${k}"]`)].find((e) => e.getBoundingClientRect().width > 0)?.focus({ preventScroll: true }), had);
+  return out;
+}
+
 const shot = (page: Page, name: string, at: string) => page.screenshot({ path: `${DIR}/${name}-${at}.png` });
 const waitHold = (page: Page, kind = "none") => page.locator(`${PG} [data-tws="hold"][data-twh="${kind}"]`).waitFor({ state: "visible", timeout: 20_000 });
 const waitDesk = (page: Page) => page.locator(`${PG} [data-tws="desk-title"]`).first().waitFor({ state: "visible", timeout: 20_000 });
@@ -88,6 +145,9 @@ for (const vp of SIZES) {
     await page.waitForTimeout(400);
     const h1 = await state(page);
     await shot(page, "01-arrived", at);
+    const c1: Record<string, string[]> = { none: await painted(page) };
+    const c2: Record<string, unknown> = { none: await patchClean(page) };
+    const centreHold = await holdGeom(page);
     await page.keyboard.press("Enter");
     await waitDesk(page);
     const h1b = await state(page);
@@ -105,7 +165,10 @@ for (const vp of SIZES) {
     await waitHold(page);
     const deskHold = await box(page, `${PGD} [data-tws="desk-col"]`);
     const s3 = await state(page);
-    out.H3 = { deskOpen, deskHold, scroll: s3.scroll, railWhenOpen: h1b.rail };
+    const openC = deskOpen ? { cx: Math.round((deskOpen.left + deskOpen.w / 2) * 10) / 10, cy: Math.round((deskOpen.top + deskOpen.h / 2) * 10) / 10 } : null;
+    out.H3 = { deskOpen, deskHold, contentCentre: { cx: centreHold.cx, cy: centreHold.cy }, openDeskCentre: openC,
+      off: openC ? { dx: Math.round((centreHold.cx - openC.cx) * 10) / 10, dy: Math.round((centreHold.cy - openC.cy) * 10) / 10 } : null, scroll: s3.scroll, railWhenOpen: h1b.rail };
+    if (!h1b.rail && openC) { expect(Math.abs(centreHold.cx - openC.cx)).toBeLessThanOrEqual(2); expect(Math.abs(centreHold.cy - openC.cy)).toBeLessThanOrEqual(2); }
     expect(s3.scroll.sh).toBeLessThanOrEqual(s3.scroll.ch + 1);
 
     /* H4 — the counts and First up */
@@ -157,10 +220,15 @@ for (const vp of SIZES) {
     await page.waitForTimeout(400);
     const sz = await state(page);
     await shot(page, "04-snoozed-tab", at);
+    c1.snoozed = await painted(page); c2.snoozed = await patchClean(page);
     await page.locator(`${PG} [data-tws55-tab="done"]`).click();
     await page.waitForTimeout(400);
     const dn = await state(page);
     await shot(page, "05-done-tab", at);
+    c1.done = await painted(page); c2.done = await patchClean(page);
+    out.C1 = c1; out.C2 = c2;
+    for (const [k, v] of Object.entries(c1)) expect(v, `C1 ${k}`).toEqual([]);
+    for (const [k, v] of Object.entries(c2)) for (const p of v as { k: string; worst: number }[]) expect(p.worst, `C2 ${k} ${p.k}`).toBeLessThanOrEqual(6);
     await page.locator(`${PG} [data-tws55-tab="todo"]`).click();
     await waitHold(page);
     out.H6 = { snoozed: sz.holdText, done: dn.holdText, empty: "not run: the harness account's To do list is not empty" };
@@ -223,6 +291,40 @@ for (const vp of SIZES) {
         }
       } else out.H8 = { skipped: `no open own-task document found for "${title}"` };
     } else out.H8 = { skipped: "no own task on the list" };
+
+    /* C3 and C4 — the remembered fold (the « strip, the wide page's: below 1459 an open task is the rail, H7) */
+    if (vp.width >= 1459) {
+      const slimOf = () => page.evaluate(() => { const w = [...document.querySelectorAll<HTMLElement>('[data-tws="workspace"]')].find((e) => e.getBoundingClientRect().width > 0)!; return { slim: w.hasAttribute("data-slim"), rail: w.hasAttribute("data-rail"), arrow: !!w.querySelector('[data-tws="collapse"]') }; });
+      await page.keyboard.press("Escape").catch(() => {});
+      await openFirstRow(page);
+      await page.locator(`${PG} [data-tws="collapse"]`).click();
+      await page.waitForTimeout(500);
+      const folded = await slimOf();
+      await page.keyboard.press("Escape");
+      await waitHold(page);
+      const closed = await slimOf();
+      await openFirstRow(page);
+      const reopened = await slimOf();
+      out.C3 = { foldedOpen: folded, closed, reopened };
+      expect(folded.slim).toBe(true);
+      expect(closed).toEqual({ slim: false, rail: false, arrow: false });
+      expect(reopened.slim).toBe(true);
+      /* C4: arrival with the fold remembered */
+      try {
+        await page.goto("/todo");
+        await waitHold(page);
+        await page.waitForTimeout(500);
+        out.C4 = await slimOf();
+        expect(out.C4).toEqual({ slim: false, rail: false, arrow: false });
+      } finally {
+        /* put the writer's choice back: open a task (the strip shows) and unfold it */
+        await openFirstRow(page);
+        const strip = page.locator(`${PG} [data-tws="workspace"][data-slim] [data-twr="unfold"]`);
+        if (await strip.count()) await strip.first().click();
+        await page.waitForTimeout(800);
+        out.C4restore = await slimOf();
+      }
+    }
 
     writeFileSync(`${DIR}/readings-${at}.json`, JSON.stringify(out, null, 2));
   });

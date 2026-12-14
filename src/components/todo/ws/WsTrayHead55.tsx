@@ -26,7 +26,8 @@ export function WsTrayHead55(p: {
   /** Tasks overview v1 · Part C: the Done tab's count (the Done tab's rows); null while the tasks load */
   done: number | null;
   searching: boolean; q: string; onQ: (q: string) => void; onOpenSearch: () => void; onCloseSearch: () => void;
-  onCollapse: () => void;
+  /** To-do holding state v1.1: absent while nothing is open (the list is unfolded and there is nothing to make room for) */
+  onCollapse?: () => void;
   /** To-do denser list v1: the Group icon (WsGroupIcon), between search and the fold arrow; To do tab only */
   group?: React.ReactNode;
 }) {
@@ -56,7 +57,7 @@ export function WsTrayHead55(p: {
           <span className="tws55-icons">
             <button type="button" className="tws55-ic" data-tws55="search-btn" aria-label="Search (/)" title="Search (/)" onClick={p.onOpenSearch}>{SVG_SEARCH}</button>
             {p.group}
-            <button type="button" className="tws55-ic" data-tws="collapse" aria-label="Collapse the list" title="Collapse the list" onClick={p.onCollapse}>{SVG_COLLAPSE}</button>
+            {p.onCollapse ? <button type="button" className="tws55-ic" data-tws="collapse" aria-label="Collapse the list" title="Collapse the list" onClick={p.onCollapse}>{SVG_COLLAPSE}</button> : null}
           </span>
         </>
       )}
