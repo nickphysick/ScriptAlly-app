@@ -20,6 +20,7 @@
  * query is elsewhere rather than further along — and grey is the whole treatment. No red on this
  * page: a colour that encodes a verdict is the app appraising.
  */
+import { STAGE_WORDS } from "../../lib/stageWords";
 import React from "react";
 import { StatusDot } from "../StatusDot";
 import { SectionHeader } from "../containers/SectionHeader";
@@ -31,9 +32,9 @@ import "./bookProfile.css";
 
 /** The station labels — the enum's own words, shortened only where the enum is the long form. */
 const STATION_LABEL: Partial<Record<QueryStatus, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "R&R",
 };

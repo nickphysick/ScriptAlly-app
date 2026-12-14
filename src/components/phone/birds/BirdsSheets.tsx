@@ -11,6 +11,7 @@
  *     time") or 6 weeks, showing the date it gives.
  * ⚠️ COPY: never "overdue" or "late".
  */
+import { STAGE_ASKED_FOR } from "../../../lib/stageWords";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { V3Glyph } from "../v3/V3Parts";
 import { WeekSlider } from "../../forms/WeekSlider";
@@ -38,8 +39,8 @@ const Close: React.FC<{ onClose: () => void }> = ({ onClose }) => <button type="
 
 /* ── the colour key (ref `openKey`) ── */
 export const KEY_STAGES: [string, string][] = [
-  [QueryStatus.QUERIED, "Queried"], [QueryStatus.PARTIAL_REQUESTED, "Partial asked for"], [QueryStatus.PARTIAL_SENT, "Partial sent"],
-  [QueryStatus.FULL_REQUESTED, "Full asked for"], [QueryStatus.FULL_SENT, "Full sent"], [QueryStatus.OFFER, "Offer"], [QueryStatus.REJECTED, "Closed"],
+  [QueryStatus.QUERIED, "Queried"], [QueryStatus.PARTIAL_REQUESTED, STAGE_ASKED_FOR[QueryStatus.PARTIAL_REQUESTED]], [QueryStatus.PARTIAL_SENT, "Partial sent"],
+  [QueryStatus.FULL_REQUESTED, STAGE_ASKED_FOR[QueryStatus.FULL_REQUESTED]], [QueryStatus.FULL_SENT, "Full sent"], [QueryStatus.OFFER, "Offer"], [QueryStatus.REJECTED, "Closed"],
 ];
 export const KeySheet: React.FC<{ onClose: () => void }> = ({ onClose }) => (
   <Sheet k="key" onClose={onClose}>

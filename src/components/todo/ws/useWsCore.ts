@@ -10,6 +10,7 @@
  * ⚠️ IT DECIDES NOTHING THE DESKTOP DID NOT. A write here is the desktop's write, in the desktop's order; what a page does
  *    after it (select the next task, show a toast) stays the page's own. The TD52 locks hold the desktop to its baseline.
  */
+import { sendTaskTitle } from "../../../lib/requestVoice";
 import { GAP_OF_NEED, contactPrefsOf, settledPath, settledRestorePath, type SettleGap } from "../../../lib/contactPrefs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
@@ -223,9 +224,9 @@ export function useWsCore(now: number) {
     const first = (a.who || "").trim().split(/\s+/)[0] || "the agent";
     const p = first.endsWith("s") ? `${first}’` : `${first}’s`;
     switch (f?.taskType) {
-      case "partial_requested": return `Send ${first} your partial`;
-      case "full_requested": return `Send ${first} your full`;
-      case "revise_resubmit": return `Send ${first} your revision`;
+      case "partial_requested": return sendTaskTitle(null, "partial", first);
+      case "full_requested": return sendTaskTitle(null, "full", first);
+      case "revise_resubmit": return sendTaskTitle(null, "rr", first);
       case "offer_received": return `Answer ${p} offer`;
       case "nudge_overdue": return `Nudge ${first}`;
       case "no_response_close": return `${p} gone quiet`;

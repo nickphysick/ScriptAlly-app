@@ -24,6 +24,7 @@
  *
  * ⚠️ NO GENDERED PRONOUN FOR AN AGENT: the sentences name the agent ("Nudge Sophie"), never "her" or "him".
  */
+import { STAGE_WORDS } from "./stageWords";
 import { latestStepIndex } from "./stepOf";
 import { QueryStatus, type Agent, type Manuscript, type Query } from "../types";
 import { MONTHS_SHORT } from "./dates";
@@ -63,8 +64,8 @@ export interface StoryStep {
 export interface StoryRow { key: string; activityId?: string; status: QueryStatus; kind?: "nudge" | "reply"; reply?: AgentReply; reconstructed?: boolean; again?: boolean; timeMs?: number | null; title: string }
 
 const STEP_TITLE: Record<string, string> = {
-  [QueryStatus.QUERIED]: "Query sent", [QueryStatus.PARTIAL_REQUESTED]: "Partial requested", [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested", [QueryStatus.FULL_SENT]: "Full sent", [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
+  [QueryStatus.QUERIED]: "Query sent", [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], [QueryStatus.PARTIAL_SENT]: "Partial sent",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED], [QueryStatus.FULL_SENT]: "Full sent", [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
   [QueryStatus.RESUBMITTED]: "Revision sent", [QueryStatus.OFFER]: "Offer of representation", [QueryStatus.REJECTED]: "Passed",
   [QueryStatus.NO_RESPONSE]: "Closed, no reply", [QueryStatus.WITHDRAWN]: "Withdrawn", [QueryStatus.SIGNED]: "Signed",
 };

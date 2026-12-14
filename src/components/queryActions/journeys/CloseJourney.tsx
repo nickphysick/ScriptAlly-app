@@ -14,6 +14,7 @@
  * Any planned nudge and "Consider closing" come off; a "Your move" request is dropped with the
  * status. The agent stays on the Contact list.
  */
+import { STAGE_WORDS } from "../../../lib/stageWords";
 import React, { useState } from "react";
 import { useScriptAllyDb } from "../../../lib/db";
 import { QueryStatus } from "../../../types";
@@ -79,7 +80,7 @@ export function CloseJourney({ req, today, children, switchTo }: JourneyProps) {
       const reqOn = (q.status === QueryStatus.FULL_REQUESTED ? toDay(q.fullRequestedDate) : toDay(q.partialRequestedDate)) ?? toDay(q.lastStatusChange) ?? today;
       return [
         { l: "Queried", d: toDay(q.dateSent) ?? reqOn, c: "done" },
-        { l: q.status === QueryStatus.FULL_REQUESTED ? "Full requested" : q.status === QueryStatus.REVISE_RESUBMIT ? "Revise & resubmit" : "Partial requested", d: reqOn, c: "done" },
+        { l: q.status === QueryStatus.FULL_REQUESTED ? STAGE_WORDS[QueryStatus.FULL_REQUESTED] : q.status === QueryStatus.REVISE_RESUBMIT ? "Revise & resubmit" : STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], d: reqOn, c: "done" },
         ...(due ? [{ l: "Send by", d: due, c: "fut" as const }] : []),
         ...(extra.length ? extra : [{ l: "Today", d: today, c: "today" as const }]),
       ];

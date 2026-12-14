@@ -22,6 +22,7 @@
  * they change it. Where nobody has stated anything the resolver returns null and NO event is
  * pushed — the house 8/12/12-week assumption stays out of a panel that names dates.
  */
+import { STAGE_WORDS } from "../../lib/stageWords";
 import { MONTHS_SHORT } from "../../lib/dates";
 import { Query, Agent, Manuscript, Activity, QueryStatus, ActivityType } from "../../types";
 import { extractAgentFromText } from "../../lib/activityUtils";
@@ -208,7 +209,7 @@ export const deriveFortnightEvents = (
 
     if (awaitingSend) {
       const reqStatus = requestStatus(q);
-      const reqLabel = reqStatus === QueryStatus.FULL_REQUESTED ? "Full requested" : reqStatus === QueryStatus.REVISE_RESUBMIT ? "Revise & resubmit" : "Partial requested";
+      const reqLabel = reqStatus === QueryStatus.FULL_REQUESTED ? STAGE_WORDS[QueryStatus.FULL_REQUESTED] : reqStatus === QueryStatus.REVISE_RESUBMIT ? "Revise & resubmit" : STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED];
       const sendLabel = reqStatus === QueryStatus.FULL_REQUESTED ? "full" : reqStatus === QueryStatus.REVISE_RESUBMIT ? "revision" : "partial";
       const capSend = sendLabel.charAt(0).toUpperCase() + sendLabel.slice(1);
       const reqDate = coerceDate(

@@ -15,6 +15,8 @@
  *
  * Ready to query shows only when 1–4 are all empty; coming up only when 1–5 are.
  */
+import { sendNextWords } from "./requestVoice";
+import { STAGE_REQ_DOT } from "./stageWords";
 import { QueryStatus, type Activity, type Agent, type Manuscript, type Query, type User, type UserTask } from "../types";
 import type { BoardCard } from "./todoBoard";
 import type { TodoRow } from "./dashTodo";
@@ -178,16 +180,16 @@ export const groupHeading = (g: ListGroup, focus: ListItem | null): string =>
 /* ── 1–3: the board's cards ────────────────────────────────────────────────────────────────── */
 
 const STAGE_SHORT: Partial<Record<QueryStatus, string>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial req.",
-  [QueryStatus.FULL_REQUESTED]: "Full req.",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_REQ_DOT[QueryStatus.PARTIAL_REQUESTED],
+  [QueryStatus.FULL_REQUESTED]: STAGE_REQ_DOT[QueryStatus.FULL_REQUESTED],
   [QueryStatus.REVISE_RESUBMIT]: "R&R",
 };
 
 const ACT: Record<string, string> = {
-  partial_requested: "Send your partial",
-  full_requested: "Send your full",
-  revise_resubmit: "Send your revision",
-  offer_send_full: "Send your full",
+  partial_requested: sendNextWords(null, "partial"),
+  full_requested: sendNextWords(null, "full"),
+  revise_resubmit: sendNextWords(null, "rr"),
+  offer_send_full: sendNextWords(null, "full"),
   offer_received: "Offer: next steps",
   offer_tell: "Tell them about your offer",
   offer_tell_all: "Tell the other agents",
@@ -227,7 +229,7 @@ export function boardItems(i: BoardInput): Partial<Record<ListGroupKey, ListItem
     const group = r.category;
 
     let pre = r.title.pre, who = r.title.who, post = r.title.post;
-    if (card?.taskType === "revise_resubmit" && who) { pre = "Send your revision to "; post = ""; }
+    if (card?.taskType === "revise_resubmit" && who) { pre = `${sendNextWords(null, "rr")} to `; post = ""; }
     if (group === "quiet" && who) { pre = "Consider closing "; post = ""; }
 
     const stage = r.status ? STAGE_NAME[r.status] : "";

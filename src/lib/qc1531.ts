@@ -12,6 +12,7 @@
  *
  * ⚠️ NO NEW FIELDS. Everything here reads what the query and its agent already carry.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { QueryStatus, type Agent } from "../types";
 import type { Qc138Filters } from "./qc138";
 import { LEGACY_TONE_FILL_153 as RING_FILL } from "./qc153";
@@ -38,8 +39,8 @@ export const RING_TRACK = "#f1eee9";
  *  ⚠️ IN THIS ORDER, clockwise from 12 o'clock. Every status lands in exactly one (locked in qc1531.test.ts). */
 export const RING_BUCKETS: readonly RingBucket[] = [
   { key: "wait", label: "Waiting to hear", statuses: [QueryStatus.QUERIED], fill: RING_FILL.sand, ink: "#6f5c45" },
-  { key: "partial", label: "Partial requested", statuses: [QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT], fill: RING_FILL.rose, ink: "#9a4a32" },
-  { key: "full", label: "Full requested", statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.FULL_SENT, QueryStatus.REVISE_RESUBMIT, QueryStatus.RESUBMITTED], fill: RING_FILL.blue, ink: "#34506e" },
+  { key: "partial", label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], statuses: [QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT], fill: RING_FILL.rose, ink: "#9a4a32" },
+  { key: "full", label: STAGE_WORDS[QueryStatus.FULL_REQUESTED], statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.FULL_SENT, QueryStatus.REVISE_RESUBMIT, QueryStatus.RESUBMITTED], fill: RING_FILL.blue, ink: "#34506e" },
   { key: "offer", label: "Offer", statuses: [QueryStatus.OFFER, QueryStatus.SIGNED], fill: RING_FILL.heather, ink: "#7a4f68" },
   { key: "closed", label: "Passed or closed", statuses: [QueryStatus.REJECTED, QueryStatus.NO_RESPONSE, QueryStatus.WITHDRAWN], fill: RING_HATCH.ground, ink: "#8a837a" },
 ];

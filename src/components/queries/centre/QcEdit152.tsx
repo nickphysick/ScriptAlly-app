@@ -10,6 +10,7 @@
  *    their field or above it when there is no room, stay inside the card's edges and follow the field as it scrolls.
  * ⚠️ ONE OPEN AT A TIME, and the card's one Escape handler closes it before stepping back (`PopCtx.close`).
  */
+import { didntSay as didntSay_ } from "../../../lib/requestVoice";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -194,7 +195,14 @@ export const MatChips: React.FC<{
    *  each item its icon and sentence-case label with a × at the right, then a last "+ Add" row; drawn as <li>s for the
    *  caller's list). The popovers, the version and sample pickers and the add menu are the same in both. */
   look?: "chips" | "rows";
-}> = ({ id, mats, onChange, env, stepMs, request, addLabel, look = "chips" }) => {
+  /** Asked again v1 · Part 3 rules 2–3 — a request's chips offer "didn't say", exclusive of every material, and no typed
+   *  "Something else" (text is a note, never the thing asked for). Controlled by the caller when it must be CHOSEN (the
+   *  composer's "asked for more"); otherwise a request with no materials reads as "didn't say". */
+  didntSay?: boolean;
+  onDidntSay?: (on: boolean) => void;
+  /** the agent's first name, for "{Agent} didn't say" */
+  who?: string | null;
+}> = ({ id, mats, onChange, env, stepMs, request, addLabel, look = "chips", didntSay, onDidntSay, who }) => {
   const api = useContext(PopCtx);
   const vName = (vid: string) => env.versions.find((v) => v.id === vid)?.name ?? null;
   const originalId = env.versions[0]?.id ?? null;
@@ -202,7 +210,9 @@ export const MatChips: React.FC<{
   const put = (i: number, patch: Partial<StepMaterial>) => onChange(mats.map((m, k) => (k === i ? { ...m, ...patch } : m)));
   const drop = (i: number) => onChange(mats.filter((_, k) => k !== i));
   const have = new Set(mats.map((m) => m.kind));
-  const addable: MatKind[] = (["letter", "synopsis", "sample", "full", "other"] as MatKind[]).filter((k) => k === "other" || !have.has(k));
+  const addable: MatKind[] = (["letter", "synopsis", "sample", "full", "other"] as MatKind[]).filter((k) => (k === "other" ? !request : !have.has(k)));
+  const saidNothing = request && (onDidntSay ? !!didntSay : mats.length === 0);
+  const pickNothing = () => { onChange([]); onDidntSay?.(true); api.setOpen(null); };
   const verFor = () => {
     const ok = env.versions.filter((v) => v.madeMs <= stepMs + DAY);
     return env.inUseVersionId && env.versions.find((v) => v.id === env.inUseVersionId && v.madeMs <= stepMs + DAY) ? env.inUseVersionId : ok[ok.length - 1]?.id ?? null;
@@ -214,6 +224,7 @@ export const MatChips: React.FC<{
       : k === "full" ? { kind: k, versionId: env.free || request ? null : verFor() }
       : { kind: k, text: "" };
     onChange([...mats, n]);
+    onDidntSay?.(false);
     api.setOpen(`mat:${id}:${mats.length}`);
   };
   const items = mats.map((m, i) => (
@@ -221,17 +232,26 @@ export const MatChips: React.FC<{
       onPut={(p) => put(i, p)} onDrop={() => drop(i)}
       onDone={() => { if (m.kind === "other" && !(m.text ?? "").trim()) drop(i); api.setOpen(null); }} />
   ));
-  const addOne = <AddMat id={`mat:${id}:add`} kinds={addable} onAdd={add} label={addLabel} row={look === "rows"} />;
-  if (look === "rows") return <>{items}{addOne}</>;
+  const addOne = <AddMat id={`mat:${id}:add`} kinds={addable} onAdd={add} label={addLabel} row={look === "rows"}
+    nothing={request && !saidNothing ? { label: didntSay_(who), pick: pickNothing } : null} />;
+  /* the "didn't say" chip, drawn as a material's chip; its × takes it back (the composer's choice must then be made again) */
+  const nothingChip = saidNothing ? (
+    <span className="qc152-mpw" data-qc152="didnt-say">
+      <span className="qc152-mp">{didntSay_(who)}</span>
+      {onDidntSay ? <button type="button" className="qc152-mx" aria-label={`Remove ${didntSay_(who)}`} onClick={() => onDidntSay(false)}>✕</button> : null}
+    </span>
+  ) : null;
+  if (look === "rows") return <>{nothingChip}{items}{addOne}</>;
   return (
     <div className="qc152-mats" data-qc152="mats">
+      {nothingChip}
       {items}
       {addOne}
     </div>
   );
 };
 
-const AddMat: React.FC<{ id: string; kinds: MatKind[]; onAdd: (k: MatKind) => void; label?: string; row?: boolean }> = ({ id, kinds, onAdd, label, row }) => {
+const AddMat: React.FC<{ id: string; kinds: MatKind[]; onAdd: (k: MatKind) => void; label?: string; row?: boolean; nothing?: { label: string; pick: () => void } | null }> = ({ id, kinds, onAdd, label, row, nothing }) => {
   const api = useContext(PopCtx);
   const btn = useRef<HTMLButtonElement>(null);
   const open = api.open === id;
@@ -243,6 +263,7 @@ const AddMat: React.FC<{ id: string; kinds: MatKind[]; onAdd: (k: MatKind) => vo
         <Pop anchor={btn} className="qc152-menu" data="mat-add-menu">
           <div className="qc152-mph"><b>Add a material</b><em>One of each kind per step.</em></div>
           {kinds.map((k) => <button key={k} type="button" className="qc152-qo" data-qc152="mat-kind" data-k={k} onClick={() => onAdd(k)}><span><b>{KIND_LABEL[k]}</b></span></button>)}
+          {nothing ? <button type="button" className="qc152-qo" data-qc152="mat-kind" data-k="didnt-say" onClick={nothing.pick}><span><b>{nothing.label}</b></span></button> : null}
         </Pop>
       ) : null}
     </Host>

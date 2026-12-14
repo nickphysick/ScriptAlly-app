@@ -14,6 +14,7 @@
  * ⚠️ THE STAGE FILTER IS A SET OF STATUSES, shared with Part B's Stage pill: a glyph is pressed when the set is
  *    exactly its own statuses, and pressing it again empties the set.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { whereItStands, type WhereKey } from "./qcSummary";
@@ -34,9 +35,9 @@ export interface GlyphDef {
 
 export const GLYPHS: readonly GlyphDef[] = [
   { key: "q", lines: ["Queried"], name: "Queried", statuses: [QueryStatus.QUERIED], yours: false },
-  { key: "pr", lines: ["Partial", "requested"], name: "Partial requested", statuses: [QueryStatus.PARTIAL_REQUESTED], yours: true },
+  { key: "pr", lines: ["Partial", "requested"], name: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], statuses: [QueryStatus.PARTIAL_REQUESTED], yours: true },
   { key: "ps", lines: ["Partial", "sent"], name: "Partial sent", statuses: [QueryStatus.PARTIAL_SENT], yours: false },
-  { key: "fr", lines: ["Full", "requested"], name: "Full requested", statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT], yours: true },
+  { key: "fr", lines: ["Full", "requested"], name: STAGE_WORDS[QueryStatus.FULL_REQUESTED], statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT], yours: true },
   { key: "fs", lines: ["Full", "sent"], name: "Full sent", statuses: [QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED], yours: false },
   { key: "of", lines: ["Offer"], name: "Offer", statuses: [QueryStatus.OFFER, QueryStatus.SIGNED], yours: true },
   { key: "cl", lines: ["Closed"], name: "Closed", statuses: [QueryStatus.REJECTED, QueryStatus.NO_RESPONSE, QueryStatus.WITHDRAWN], yours: false },
@@ -123,7 +124,7 @@ export const MORE_SWITCHES: { key: "past" | "missing" | "overYear"; label: strin
 /** the Stage pill's panel: every status the app has, grouped by whose court it is in */
 export const STAGE_GROUPS: { title: string; statuses: { s: QueryStatus; label: string }[] }[] = [
   { title: "With you", statuses: [
-    { s: QueryStatus.PARTIAL_REQUESTED, label: "Partial requested" }, { s: QueryStatus.FULL_REQUESTED, label: "Full requested" },
+    { s: QueryStatus.PARTIAL_REQUESTED, label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED] }, { s: QueryStatus.FULL_REQUESTED, label: STAGE_WORDS[QueryStatus.FULL_REQUESTED] },
     { s: QueryStatus.REVISE_RESUBMIT, label: "Revise & resubmit" }, { s: QueryStatus.OFFER, label: "Offer" },
   ] },
   { title: "With agents", statuses: [

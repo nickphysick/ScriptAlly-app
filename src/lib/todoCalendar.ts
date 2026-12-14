@@ -24,6 +24,7 @@
  * activity log (the SAME clearing union the Done column reads: CLEARING_ACTIVITY_TYPES +
  * completed user tasks). They never roll.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { Activity, ActivityType, Agent, Query, QueryStatus, TaskFlag, UserTask } from "../types";
 import { AGENT_REPLY_TYPE, LEGACY_HOLDING_TYPE, REPLY_KIND_FIELD, type ReplyKind } from "./agentReply";
 import type { TaskType } from "./todoActions";
@@ -309,9 +310,9 @@ export const RECORD_TYPES: Record<RecordType, RecordRule> = {
  */
 export const RECORD_STATUS: Record<QueryStatus, RecordSpec | null> = {
   [QueryStatus.QUERIED]: { label: "Query sent", dir: "out" },
-  [QueryStatus.PARTIAL_REQUESTED]: { label: "Partial requested", dir: "in" },
+  [QueryStatus.PARTIAL_REQUESTED]: { label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], dir: "in" },
   [QueryStatus.PARTIAL_SENT]: { label: "Partial sent", dir: "out" },
-  [QueryStatus.FULL_REQUESTED]: { label: "Full requested", dir: "in" },
+  [QueryStatus.FULL_REQUESTED]: { label: STAGE_WORDS[QueryStatus.FULL_REQUESTED], dir: "in" },
   [QueryStatus.FULL_SENT]: { label: "Full sent", dir: "out" },
   [QueryStatus.REVISE_RESUBMIT]: { label: "Revise & resubmit", dir: "in" },
   [QueryStatus.OFFER]: { label: "Offer received", dir: "in" },

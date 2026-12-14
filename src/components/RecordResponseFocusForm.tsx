@@ -7,6 +7,7 @@
  * All Firestore writes still go through recordQueryResponse (memory rule: single write path).
  */
 
+import { DIDNT_SAY, NOTE_PLACEHOLDER } from "../lib/requestVoice";
 import React, { useEffect, useState } from "react";
 import { collection, deleteDoc, doc, getDocs } from "firebase/firestore";
 import { db } from "../lib/firebase";
@@ -332,16 +333,10 @@ export const RecordResponseFocusForm: React.FC<RecordResponseFocusFormProps> = (
     try {
       const selectedStatus = responseType as QueryStatus;
 
-      // For "same" or "backward" modes, delete the relevant existing subcollection docs first
-      // so recordQueryResponse can re-write them cleanly (it always appends; we pre-clear).
-      if (transitionMode === "same") {
-        const matchDocs = subActivities.filter((a) => a.type === selectedStatus);
-        await Promise.all(
-          matchDocs.map((a) =>
-            deleteDoc(doc(db, `users/${currentUser.id}/queries/${query.id}/activity/${a.id}`))
-          )
-        );
-      }
+      /* Asked again v1 · Part 3 — "Update response" DELETES NOTHING. It used to delete every earlier step of the same type
+         (an answered request from months ago with it) and append a new one. A request of a kind already open is now
+         changed in place by the writer's own check (recordQueryResponse → lib/requestPicture planRequestWrite), keeping
+         its first date; locked in recordResponseFocusForm.test.ts. Only "backward" still removes the later steps. */
       if (transitionMode === "backward") {
         const selRank = PIPELINE_RANK[selectedStatus] ?? 0;
         const advancedDocs = subActivities.filter(
@@ -484,14 +479,16 @@ export const RecordResponseFocusForm: React.FC<RecordResponseFocusFormProps> = (
                 className={`sa-chip${materialsUnit === u ? " active" : ""}`}
                 onClick={() => setMaterialsUnit(u)}
               >
-                {u}
+                {/* Asked again v1 · Part 3 rule 3 — what was asked for is a pick or "didn't say", never typed text: the old
+                    "Other" is "Didn't say", and its box is a note (recordQueryResponse keeps it as the reply's note) */}
+                {u === "Other" ? DIDNT_SAY : u}
               </button>
             ))}
           </div>
           {materialsUnit === "Other" ? (
             <input
               className="sa-input"
-              placeholder="e.g. synopsis + 3 chapters"
+              placeholder={NOTE_PLACEHOLDER}
               value={materialsOtherText}
               onChange={(e) => setMaterialsOtherText(e.target.value)}
             />

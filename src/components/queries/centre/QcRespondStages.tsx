@@ -15,6 +15,7 @@
  *    "An earlier date" is the journey's own calendar (no day before the query's last step, none in the future).
  * ⚠️ THE SAMPLE IS THE APP'S ONE SAMPLE CONTROL (SampleControl). No second picker.
  */
+import { didntSay, notePlaceholder } from "../../../lib/requestVoice";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { QueryStatus } from "../../../types";
 import { FlowHead } from "../../shared/FlowHead";
@@ -352,7 +353,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
             onClick={() => set({ extras: on ? s.extras.filter((y) => y !== x) : [...s.extras, x] })}>{x}</button>;
         })}
       </div>
-      <input className="rar-in" data-rar="other-tx" value={s.otherTx} placeholder="Or type what they asked for" aria-label="What else they asked for" autoComplete="off"
+      {/* Asked again v1 · Part 3 rule 3 — the typed words are a note, never the thing asked for */}
+      <input className="rar-in" data-rar="other-tx" value={s.otherTx} placeholder={notePlaceholder(first)} aria-label={notePlaceholder(first)} autoComplete="off"
         onChange={(e) => set({ otherTx: e.target.value })}
         onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
     </>
@@ -360,7 +362,10 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const askedNow = () => (s.kind ? askedList({ kind: s.kind, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp }) : []);
   const askedBody = () => {
     const a = s.ask;
-    const tog = (k: keyof RState["ask"]) => () => set({ ask: { ...a, [k]: !a[k] } });
+    /* "didn't say" is exclusive of every other pick (Part 3 rule 2) */
+    const tog = (k: keyof RState["ask"]) => () => set({ ask: k === "none"
+      ? { sample: false, full: false, syn: false, other: false, none: !a.none }
+      : { ...a, [k]: !a[k], none: false } });
     return (
       <>
         <h2 className="laq-qh">What did {first} ask for?</h2>
@@ -371,6 +376,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
             : tile("full", a.full, "The full manuscript", null, null, tog("full"))}
           {tile("syn", a.syn, "Synopsis", null, null, tog("syn"))}
           {tile("other", a.other, "Something else", null, extraBlock, tog("other"))}
+          {tile("none", !!a.none, didntSay(first), null, null, tog("none"))}
         </div>
       </>
     );

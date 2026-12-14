@@ -13,6 +13,7 @@
  * ⚠️ AN UNDATED MOVE IS NEVER "THIS WEEK". Where nothing dates the stage, `movedAt` is null: the query
  * sorts last and is left out of the week's count rather than given a day it may not have.
  */
+import { askedTailShort } from "./requestVoice";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { rowsForTile, type QcRow, type TileCourt } from "./qcSummary";
@@ -32,8 +33,8 @@ export const MOVE_VERB: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "has your query",
   [QueryStatus.PARTIAL_SENT]: "has your partial",
   [QueryStatus.FULL_SENT]: "has your full",
-  [QueryStatus.PARTIAL_REQUESTED]: "asked for a partial",
-  [QueryStatus.FULL_REQUESTED]: "asked for the full",
+  [QueryStatus.PARTIAL_REQUESTED]: askedTailShort(null, "partial").trimStart(),
+  [QueryStatus.FULL_REQUESTED]: askedTailShort(null, "full").trimStart(),
   [QueryStatus.OFFER]: "made an offer",
   [QueryStatus.REJECTED]: "passed",
   [QueryStatus.NO_RESPONSE]: "closed with no reply",

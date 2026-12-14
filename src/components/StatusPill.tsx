@@ -1,3 +1,4 @@
+import { askedTailShort } from "../lib/requestVoice";
 import React from 'react';
 import { QueryStatus } from '../types';
 import { StatusDot } from './StatusDot';
@@ -31,7 +32,7 @@ export const STATUS_DESCRIPTIONS: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "Sent — waiting to hear back",
   [QueryStatus.PARTIAL_REQUESTED]: "Agent asked to see a partial",
   [QueryStatus.PARTIAL_SENT]: "You've sent the partial",
-  [QueryStatus.FULL_REQUESTED]: "Agent asked for the full",
+  [QueryStatus.FULL_REQUESTED]: `Agent${askedTailShort(null, "full")}`,
   [QueryStatus.FULL_SENT]: "You've sent the full manuscript",
   [QueryStatus.REVISE_RESUBMIT]: "Invited to revise & resubmit",
   [QueryStatus.OFFER]: "The agent offered representation",

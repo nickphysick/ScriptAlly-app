@@ -11,6 +11,7 @@
  * timeline style rather than diverging. The dashboard "Story so far" is a separate global card-feed,
  * intentionally not this pipeline presentation.
  */
+import { STAGE_WORDS } from "../../lib/stageWords";
 import { latestStepIndex } from "../../lib/stepOf";
 import { nrmnFor } from "../../lib/taskPrecedence";
 import React, { useState, useRef } from "react";
@@ -57,9 +58,9 @@ const FONT_MONO = "'JetBrains Mono', monospace";
 
 const TL_TITLES: Record<QueryStatus, string> = {
   [QueryStatus.QUERIED]: "Query sent",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
+  [QueryStatus.PARTIAL_REQUESTED]: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED],
   [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
+  [QueryStatus.FULL_REQUESTED]: STAGE_WORDS[QueryStatus.FULL_REQUESTED],
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit requested",
   [QueryStatus.OFFER]: "Offer of representation",
@@ -258,17 +259,27 @@ export function buildTimelineRows(events: any[], query: Query, agent: Agent | nu
      asked again (18 Nov) — the thread drew the first two only, while the stage, the header and the To-do task all
      stood on the 18 Nov request. A repeat with nothing between (the same request recorded twice) is still one step:
      it moves nothing, and `recomputeQuery` reads it the same way. A repeat after a different step is its own step.
-     ⚠️ THE RUN IS DRAWN AT ITS LATEST STEP (thread truth lock v1): the stage's date, the desk's "asked" and the task's
-     count all read the latest rung of a run (`computeRecomputedFields`), so drawing the earliest showed "asked 28 May"
-     beside "asked 2 Jul · waiting 12 days" — a summary that hid the step the app acts on.
+     ⚠️ THE RUN IS DRAWN AT ITS LATEST STEP (thread truth lock v1) — EXCEPT A REQUEST'S, DRAWN ON ITS FIRST DAY (Asked
+     again v1, below): the stage's date, the desk's "asked" and the task's count all read the same day, so the row and
+     the count still agree.
      ⚠️ THE SHARED RULE, IMPORTED (correction pack, Phase 1). This sorted on time alone and was
      correct only because Firestore had already ordered the input; a caller handing it an unsorted
      array — the focus sheet does, and so will the correction preview — got whatever order it gave. */
+  const REQUEST_RUN = new Set<string>([QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT]);
   const statusEvents: any[] = [];
   kept.filter((evt) => validEnumValues.includes(evt.type as QueryStatus))
     .map((evt, i) => ({ evt, time: getTime(evt.createdAt), id: typeof evt.id === "string" ? evt.id : "", i }))
     .sort(byEventOrder)
-    .forEach(({ evt }) => { if (statusEvents[statusEvents.length - 1]?.type === evt.type) statusEvents[statusEvents.length - 1] = evt; else statusEvents.push(evt); });
+    .forEach(({ evt }) => {
+      const prev = statusEvents[statusEvents.length - 1];
+      /* Asked again v1 · Part 5 rule 1 (Nick, 14 Dec: "draw the row on that date") — A REQUEST'S RUN IS DRAWN ON ITS FIRST
+         DAY: a second same-kind request with nothing between is a change to the first (rule 2), which keeps its first
+         date; the row is still the latest step (its id, its materials), and the card adds "Changed {date}". The stage's
+         date, the desk and the task count from the same first day (queryDerivation `standing`, lib/threadAsk). Any other
+         run is drawn at its latest step, as built. */
+      if (prev?.type === evt.type) statusEvents[statusEvents.length - 1] = REQUEST_RUN.has(evt.type) ? { ...evt, createdAt: prev.createdAt } : evt;
+      else statusEvents.push(evt);
+    });
   // Synthesise the "Query sent" root from dateSent when no Queried rung exists.
   if (!statusEvents.some((e) => e.type === QueryStatus.QUERIED) && query.dateSent) {
     statusEvents.unshift({ type: QueryStatus.QUERIED, createdAt: query.dateSent });

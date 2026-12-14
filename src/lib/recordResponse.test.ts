@@ -17,6 +17,8 @@ vi.mock('firebase/firestore', () => {
     collection: vi.fn((...a: any[]) => ({ __col: a.slice(1).join('/') })),
     updateDoc: vi.fn(),
     setDoc: vi.fn(),
+    /* Asked again v1 — the writer reads the log for its request check (an empty log: every request is new) */
+    getDocs: vi.fn(async () => ({ docs: [] })),
     deleteDoc: vi.fn(),
     deleteField: vi.fn(() => ({ __deleteField: true })),
     serverTimestamp: vi.fn(() => ({ __serverTimestamp: true })),

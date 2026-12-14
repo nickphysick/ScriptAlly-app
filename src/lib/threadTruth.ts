@@ -30,6 +30,18 @@
  *                      and logging it unchanged saves each under the kind and version it was asked for; a request that names
  *                      none (or only free text) keeps the desk's own starting ticks
  *
+ *
+ * Asked again v1 · Part 6 — the request picture's invariants (lib/requestPicture), judged on every thread:
+ *   I9  one request, one task  an open request raises at most one send task, and each request draws one feed line (the
+ *                      steps folded into it, a change or the same request recorded twice, make no line of their own)
+ *   I10 one kind       at a request stage, the stored record (the lists' `openRequestOf`), the thread's picture, the send
+ *                      desk and the last step drawn all name the same kind of request
+ *   I11 no text as asked  the send desk never names typed text (an "other" material, `askedFor`, the old `materialsType`)
+ *                      as a thing that was asked for
+ *   I12 desk ⊆ request  every material the send desk says was asked for is on its own request
+ *   I13 write path     at a request stage, the writer (`planRequestWrite`, the one check inside recordQueryResponse and
+ *                      planRecord/commitPlan) changes the open request rather than saving a second one of its kind
+ *
  * ⚠️ Change a thread, header, task or desk rule and this must stay green (threadTruth.test.ts and its generated run).
  *    Never edit an invariant to pass.
  */
@@ -46,8 +58,10 @@ import { stageTasksFor, CAUSE_STATUS, type StageTaskType } from "./stageTasks";
 import { sendAskMs, offerCameMs } from "../components/todo/ws/wsStartDays";
 import { buildJourneyCtx } from "../components/queries/centre/cardJourneySave";
 import { SEND_SPEC, wentMats } from "../components/queries/centre/cjSend";
+import { isRequestStatus, planRequestWrite, requestKindOf, requestPicture } from "./requestPicture";
+import { feedRequestOf, storedRequestOf, type FeedRow } from "./requestPictures";
 
-export type Invariant = "I1" | "I2" | "I3" | "I4" | "I5" | "I6" | "I7" | "I8";
+export type Invariant = "I1" | "I2" | "I3" | "I4" | "I5" | "I6" | "I7" | "I8" | "I9" | "I10" | "I11" | "I12" | "I13";
 export interface Disagreement { inv: Invariant; what: string; a: string; b: string }
 export interface TruthIn {
   /** the thread: the query's `activity` subcollection, as `{ id, data }` */
@@ -157,8 +171,11 @@ export function threadTruth(t: TruthIn): Disagreement[] {
       if (!ctx) continue;
       const s = SEND_SPEC.init(ctx);
       if (day(s.askMs) !== causeDay) push("I4", `${task}: the send desk's "asked" day is not the cause's day`, day(s.askMs), causeDay);
-      const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
-      if (Array.isArray(own) && own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
+      /* Asked again v1 — rule 5: what was asked for is the step's REAL materials; its typed text is a note, which the desk
+         never names as asked (the new invariant I10 judges that) */
+      const own0 = t.log.find((d) => d.id === cause.activityId)?.data.materials;
+      const own = Array.isArray(own0) ? own0.filter((m) => !!m && typeof m === "object" && (m as { kind?: unknown }).kind !== "other") : [];
+      if (own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
     }
     /* I8 starting ticks: logged as it opens, the send desk saves exactly what the request step names, each under the kind
        and version it was asked for (a request naming nothing, or only free text, keeps the desk's own ticks: not judged) */
@@ -173,6 +190,44 @@ export function threadTruth(t: TruthIn): Disagreement[] {
         if (miss) push("I8", `${task}: the send desk's starting ticks are not the request's materials (${miss})`, ticksKey(saved), ticksKey(asked));
       }
     }
+  }
+
+  /* ── Asked again v1 · Part 6 — I9 to I13 ── */
+  const pic = requestPicture(t.log as unknown as Record<string, unknown>[]);
+  const SEND_TASKS = new Set<StageTaskType>(["partial_requested", "full_requested", "revise_resubmit"]);
+  /* I9 one request, one task, one feed line */
+  const sendTasks = tasks.filter((x) => SEND_TASKS.has(x));
+  if (sendTasks.length > 1) push("I9", "one request raises more than one send task", sendTasks.join(", "), "one");
+  const feedRows = t.feed as unknown as FeedRow[];
+  const cache = new Map();
+  for (const req of pic.requests) {
+    const lines = feedRows.filter((f) => req.ids.includes(f.logEntryId || f.id) && !feedRequestOf(f, feedRows, cache).folded);
+    const inFeed = feedRows.some((f) => req.ids.includes(f.logEntryId || f.id));
+    if (inFeed && lines.length !== 1) push("I9", `a ${req.kind} request draws ${lines.length} feed lines`, req.ids.join(", "), "one");
+  }
+  if (isRequestStatus(t.stored.status)) {
+    /* I10 one kind */
+    const want = requestKindOf(t.stored.status);
+    const sr = storedRequestOf(t.stored)?.kind ?? null;
+    const lastKind = last ? requestKindOf(last.status) : null;
+    const picKind = pic.open?.kind ?? null;
+    const s = ctx && (want === "partial" || want === "full") ? SEND_SPEC.init(ctx) : null;
+    const deskKind = s ? s.k : want;
+    const kinds = [sr, picKind, deskKind, lastKind];
+    if (kinds.some((k) => k !== want)) push("I10", "the surfaces name different kinds of request", `stored ${sr} · picture ${picKind} · desk ${deskKind} · drawn ${lastKind}`, want);
+    if (s) {
+      /* I11 no text as asked */
+      const txt = s.asked.filter((m) => m.kind === "other");
+      if (txt.length) push("I11", "the send desk names typed text as asked for", matsKey(txt), "only materials");
+      /* I12 desk ⊆ request */
+      const own = new Set((pic.open?.mats ?? []).map(matKey));
+      const extra = s.asked.filter((m) => !own.has(matKey(m)));
+      if (extra.length) push("I12", "the send desk names a material its request does not", matsKey(extra), matsKey(pic.open?.mats ?? []) || "nothing");
+    }
+    /* I13 write path */
+    const w = planRequestWrite(t.log as unknown as Record<string, unknown>[], { status: t.stored.status as QueryStatus, materials: [] });
+    if (!w || w.mode !== "change") push("I13", "a second request of the open kind would be saved beside it", w?.mode ?? "none", "change");
+    else if (!pic.open?.ids.includes(w.stepId)) push("I13", "the writer changes a step that is not the open request's", w.stepId, pic.open?.ids.join(", ") ?? "—");
   }
 
   /* I6 order: the drawn rows, then the card's own order */

@@ -14,7 +14,7 @@
  * ⚠️ NOTES TO SELF NEVER REACH THE TRAY. A user task without a due date is a note (`isNoteTask`); only dated tasks
  *    are tasks. The board already keeps notes off its columns; `wsTasks` checks again so a note can never arrive here.
  */
-import { sendTaskTitle } from "./requestVoice";
+import { askedTail, sendTaskTitle, tidyTitle } from "./requestVoice";
 import { openRequestOf } from "./requestPictures";
 import type { Agent, Query, UserTask } from "../types";
 import type { TrayItem } from "./todoTray";
@@ -114,13 +114,15 @@ export const OTHER_WORDS: Record<TaskType, OtherWords> = {
   offer_tell: { title: (f) => `Tell ${f} about your offer`, doing: (w) => `Telling ${w} about your offer` },
   /* Query Centre v152.2 §6.1: one card per offer, naming the agent who made it (the count lives on the card's own title) */
   offer_tell_all: { title: (f) => `Tell the other agents about ${poss(f)} offer`, doing: (w) => `Telling the other agents about ${poss(w)} offer` },
-  offer_send_full: { title: (f) => `Send ${f} your full`, doing: (w) => `Sending ${w} your full` },
+  offer_send_full: { title: (f) => sendTaskTitle(null, "full", f), doing: (w) => `Sending ${w} your full` },
   withdraw_tell: { title: (f) => `Tell ${f} you’ve withdrawn`, doing: (w) => `Telling ${w} you’ve withdrawn` },
   signed_tell: { title: (f) => `Tell ${f} you’ve signed`, doing: (w) => `Telling ${w} you’ve signed` },
   agent_recheck: { title: (f) => `Check on ${f}`, doing: (w) => `Checking on ${w}` },
   dream_agent_unqueried: { title: (f) => `Query ${f}`, doing: (w) => `Querying ${w}` },
   /* the one task about a book rather than an agent: it names the book */
   querying_unstarted: { title: (_f, b) => `Start querying ${b}`, doing: (_w, b) => `Starting to query ${b}` },
+  /* Asked again v1 · Part 5 rule 2 — the voice's words (lib/requestVoice) */
+  request_twice: { title: (f) => tidyTitle(f), doing: (w) => `Tidying ${poss(w)} history` },
 };
 const taskTypeOf = (i: TrayItem): TaskType | null => (isTaskType(i.card.taskType) ? i.card.taskType : null);
 const bookOf = (i: TrayItem): string => {
@@ -177,7 +179,7 @@ export function wsTasks(items: readonly TrayItem[], agents: readonly Agent[], sw
     return {
       key, item: i, kind, group: GROUP_OF[i.group.id] ?? "house", title, first: first || "The agent", agentName, agency,
       query, agent, userTask: i.userTask, need, dueDays, quietDays, dueSource: i.dueSource,
-      type: kind === "other" && (i.card.taskType === "materials_unrecorded" || i.card.taskType === "materials_unrecorded_bulk") ? "Fill in" : TYPE_OF[kind],
+      type: kind === "other" && (i.card.taskType === "materials_unrecorded" || i.card.taskType === "materials_unrecorded_bulk" || i.card.taskType === "request_twice") ? "Fill in" : TYPE_OF[kind],
       hay: `${title} ${agentName} ${agency}`.toLowerCase(),
     };
   };
@@ -497,7 +499,7 @@ export function mentorLine(t: WsTask, facts?: QuietFacts): string {
     /* v53 (D12): the hawk only says what the app does — it works out dates and adds tasks; it never watches, checks or
        hears from an agent, because the writer logs everything */
     case "send": return `${a} asked for your ${t.query && sendKindOf(t.query) === "full" ? "full manuscript" : "partial"}. Once you’ve sent it, log it here and I’ll work out when ${poss(a)} reply is due.`;
-    case "rr": return `${a} asked you to revise and resubmit. Once you’ve sent the new version, log it here and I’ll work out when ${poss(a)} reply is due.`;
+    case "rr": return `${a}${askedTail(null, "rr")}. Once you’ve sent the new version, log it here and I’ll work out when ${poss(a)} reply is due.`;
     case "offer": return `An offer! Take your time. Tell me what you said to ${a} and I’ll sort out what happens next.`;
     /* the agent's stated reply time is said only where it is set (Agent.responseTimeWeeks); otherwise nothing about it */
     case "nudge": return facts?.windowWeeks

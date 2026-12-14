@@ -14,6 +14,7 @@
  * as a CHECK: a second partial to one agent is legitimate (a resend) and unusual, which is exactly
  * what a check is for.
  */
+import { STAGE_WORDS } from "../../../lib/stageWords";
 import { latestStepOf } from "../../../lib/stepOf";
 import { STAGE_RESPONSE_WINDOWS } from "../../../lib/queryAmbient";
 import React, { useMemo, useState } from "react";
@@ -104,7 +105,7 @@ export function SentJourney({ req, today, children }: JourneyProps) {
   /* ---------- the request ---------- */
   const soFar: TrackPoint[] = [
     { l: "Queried", d: toDay(q.dateSent) ?? reqOn, c: "done" },
-    { l: kind === "rr" ? "Revise & resubmit" : kind === "full" ? "Full requested" : "Partial requested", d: reqOn, c: "done" },
+    { l: kind === "rr" ? "Revise & resubmit" : kind === "full" ? STAGE_WORDS[QueryStatus.FULL_REQUESTED] : STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], d: reqOn, c: "done" },
     ...(due ? [{ l: "Send by", d: due, c: "fut" as const }] : []),
     { l: "Today", d: today, c: "today" },
   ];

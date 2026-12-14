@@ -105,15 +105,33 @@ export function genThread(seed: number): GenThread {
   /* a deletion */
   if (chance(0.2) && log.length > 2) log.splice(Math.floor(r() * log.length), 1);
 
-  return assemble(seed, qid, log, dateSent);
+  /* Asked again v1 · Part 6 — OLD THREADS: what the app wrote before the request picture. A request said what was asked in
+     free text (`askedFor`), in the old pair (`materialsType` / `materialsQuantity`, "Other" with its words), and the query
+     kept the old "materials requested" fields. Drawn from a stream of its own, so every new thread above is unchanged. */
+  const o = rng(seed * 7919 + 13);
+  let legacy: Record<string, unknown> = {};
+  if (o() < 0.35) {
+    const TXT = ["test", "the first three chapters", "A writing CV", "more pages"];
+    for (const d of log) {
+      const st = d.data.resultingStatus;
+      if (st !== S.PARTIAL_REQUESTED && st !== S.FULL_REQUESTED) continue;
+      const k = o();
+      if (k < 0.3) d.data.askedFor = TXT[Math.floor(o() * TXT.length)];
+      else if (k < 0.55) Object.assign(d.data, { materialsType: "Pages", materialsQuantity: 10 });
+      else if (k < 0.75) Object.assign(d.data, { materialsType: "Other", materialsQuantity: TXT[Math.floor(o() * TXT.length)] });
+      if (o() < 0.3) d.data.replyNote = "Loved the opening";
+    }
+    legacy = o() < 0.5 ? { materialsRequestedType: "pages", materialsRequestedQuantity: 10 } : { materialsRequestedType: "other", materialsRequestedQuantity: "test" };
+  }
+  return assemble(seed, qid, log, dateSent, legacy);
 }
 
 /** what the app stores beside a thread: the query (its derived fields, from the single writer) and the feed twins */
-export function assemble(seed: number, qid: string, log: RawActivityDoc[], dateSent: string): GenThread {
+export function assemble(seed: number, qid: string, log: RawActivityDoc[], dateSent: string, legacy: Record<string, unknown> = {}): GenThread {
   const derived = recomputedPatch(computeRecomputedFields(log));
   const stored = {
     id: qid, userId: "u", agentId: "ag", manuscriptId: "ms", dateSent, sendMethod: "Email", packageId: "",
-    status: S.QUERIED, ...Object.fromEntries(Object.entries(derived).filter(([, v]) => v != null)),
+    status: S.QUERIED, ...legacy, ...Object.fromEntries(Object.entries(derived).filter(([, v]) => v != null)),
   } as unknown as Query;
   const agent = { id: "ag", name: "Greg Panetta", agency: "", responseTimeWeeks: 6 } as unknown as Agent;
   const feed: Activity[] = log

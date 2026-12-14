@@ -15,6 +15,7 @@
  * ⚠️ The hover replay reads `--k` (a step's turn) from here and `--qr-d` from the row or card: `replayStep170`.
  * ⚠️ The sizes other than `row` carry `data-size`, and qcv173.css draws nothing without it.
  */
+import { STAGE_ASKED } from "../../../lib/stageWords";
 import React from "react";
 import { QueryStatus } from "../../../types";
 import type { QcRow } from "../../../lib/qcSummary";
@@ -26,7 +27,7 @@ import { StatusDot } from "../../StatusDot";
 import { A_IN, A_OUT, A_END } from "./QcSlip153";
 
 const ZZZ = <span className="qr170-zz"><i>z</i><i>z</i><i>z</i></span>;
-const NAME: Record<string, string> = { "Queried": "Queried", "Partial Requested": "Partial asked", "Partial Sent": "Partial sent", "Full Requested": "Full asked", "Full Sent": "Full sent", "Revise & Resubmit": "R&R", "Resubmitted": "Resubmitted", "Offer": "Offer" };
+const NAME: Record<string, string> = { "Queried": "Queried", "Partial Requested": STAGE_ASKED[QueryStatus.PARTIAL_REQUESTED], "Partial Sent": "Partial sent", "Full Requested": STAGE_ASKED[QueryStatus.FULL_REQUESTED], "Full Sent": "Full sent", "Revise & Resubmit": "R&R", "Resubmitted": "Resubmitted", "Offer": "Offer" };
 const LEVEL: Record<string, number> = { "Queried": 0, "Partial Requested": 1, "Partial Sent": 1, "Full Requested": 2, "Full Sent": 2, "Revise & Resubmit": 2, "Resubmitted": 2, "Offer": 3, "Signed": 3 };
 const STEP_ST = [QueryStatus.QUERIED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_SENT, QueryStatus.OFFER];
 const STEP_NAME = ["Queried", "Partial", "Full", "Offer"];

@@ -16,6 +16,7 @@
  * Nothing here is written anywhere: every function returns a new ReviewQuery for the review's state,
  * and the import commits it through `modelToResult` as before.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { QueryStatus } from "../types";
 import type { ReviewReasonCode } from "../types/smartImport";
 import type { ReviewQuery, ReviewTimelineEvent } from "./smartImportReviewModel";
@@ -25,9 +26,9 @@ import { datesOutOfOrder } from "./importRules";
 
 /** The event types the pop-over offers, in the order a query moves through them, with their labels. */
 export const STRIP_EVENT_TYPES: { type: QueryStatus; label: string }[] = [
-  { type: QueryStatus.PARTIAL_REQUESTED, label: "Partial requested" },
+  { type: QueryStatus.PARTIAL_REQUESTED, label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED] },
   { type: QueryStatus.PARTIAL_SENT, label: "Partial sent" },
-  { type: QueryStatus.FULL_REQUESTED, label: "Full requested" },
+  { type: QueryStatus.FULL_REQUESTED, label: STAGE_WORDS[QueryStatus.FULL_REQUESTED] },
   { type: QueryStatus.FULL_SENT, label: "Full sent" },
   { type: QueryStatus.REVISE_RESUBMIT, label: "Revise & resubmit" },
   { type: QueryStatus.OFFER, label: "Offer" },

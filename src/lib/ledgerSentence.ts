@@ -12,6 +12,7 @@
  *
  * "They" is the agent: the app does not know anybody's pronouns, and the masthead above already names them.
  */
+import { askedTail } from "./requestVoice";
 import { QueryStatus } from "../types";
 import { formatDate } from "./dates";
 
@@ -32,11 +33,11 @@ export interface LedgerRowLike {
 const S = QueryStatus;
 export const LEDGER_SENTENCE: Record<QueryStatus, string> = {
   [S.QUERIED]: "You sent the query",
-  [S.PARTIAL_REQUESTED]: "They asked for a partial",
+  [S.PARTIAL_REQUESTED]: `They${askedTail(null, "partial")}`,
   [S.PARTIAL_SENT]: "You sent the partial",
-  [S.FULL_REQUESTED]: "They asked for the full manuscript",
+  [S.FULL_REQUESTED]: `They${askedTail(null, "full")}`,
   [S.FULL_SENT]: "You sent the full manuscript",
-  [S.REVISE_RESUBMIT]: "They asked you to revise and resubmit",
+  [S.REVISE_RESUBMIT]: `They${askedTail(null, "rr")}`,
   [S.RESUBMITTED]: "You sent the revision",
   [S.OFFER]: "They offered representation",
   [S.REJECTED]: "They passed",

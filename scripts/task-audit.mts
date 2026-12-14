@@ -11,6 +11,10 @@
  * R13–R16 (Thread truth lock v1) run lib/threadTruth over every query: R13 the header and nothing hidden (I1, I2), R14 the
  *   task's cause and its desk (I3, I4), R15 order and the latest step in view (I6, I7), R16 the send desk's starting ticks
  *   are the request's materials, saved under the kind and version asked for (I8). I5 is R4.
+ * R17–R21 (Asked again v1) the request picture's rules: R17 one request, one task, one feed line (I9), R18 one kind on
+ *   every surface (I10), R19 no typed text shown as asked (I11), R20 the desk names only its request's materials (I12),
+ *   R21 the writer changes an open request rather than saving a second (I13). R22 lists each request recorded twice (the
+ *   "Tidy {Agent}'s history" task, which the engine mirror below raises as the app does).
  *
  * Prints a Markdown report to standard out: the account's email and totals, failures per rule, then every failure with
  * the query id, the agent, the two values that disagree and where each came from.
@@ -72,6 +76,9 @@ const { threadAskOf } = await imp("lib/threadAsk.ts");
 const { requestAskedAt } = await imp("lib/stageDates.ts");
 const { matLabel } = await imp("lib/qc152Write.ts");
 const { threadTruth } = await imp("lib/threadTruth.ts");
+const { twicePairs, distinctOf } = await imp("lib/requestPictures.ts");
+const { TWICE_TASK } = await imp("lib/requestPicture.ts");
+const { TIDY_SUB, tidyTitle } = await imp("lib/requestVoice.ts");
 
 /* ── sign in ── */
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -206,6 +213,13 @@ function engineTasks(): { derived: Row[]; active: Row[] } {
       push({ id: `task-dream-agent-${a.id}`, title: `Query Dream Agent: ${agentPrimary(a)}`, manuscriptTitle: manuscripts[0]?.title || "Your manuscript", relatedRecordId: a.id, taskType: "dream_agent_unqueried" });
     if (agentTaskNeeds(a, queries, hkSettled).length > 0)
       push({ id: `task-dq-${a.id}`, title: `Complete MSWL details for ${agentPrimary(a)}`, context: "Research clean-up", relatedRecordId: a.id, taskType: "data_quality_poor", actionPath: "agents" });
+  }
+  /* Asked again v1 — db.tsx: a request recorded twice, from the feed (lib/requestPictures twicePairs) */
+  for (const [qid] of twicePairs(activities, distinctOf(taskFlags))) {
+    const q = queries.find((x) => x.id === qid);
+    if (!q) continue;
+    const ag = agents.find((x) => x.id === q.agentId);
+    push({ id: `task-twice-${qid}`, title: tidyTitle(ag ? agentPrimary(ag) : "the agent"), description: TIDY_SUB, relatedRecordId: qid, taskType: TWICE_TASK, actionLabel: "Tidy", actionPath: "queries" });
   }
   const muted = userDoc.mutedTaskRules ?? [];
   const active = out.filter((t) => {
@@ -376,10 +390,17 @@ for (const [, as] of byName) if (as.length > 1) {
 
 /* R13–R16 — THE THREAD TRUTH LOCK (lib/threadTruth, Thread truth lock v1): what the card draws, what the header says and
    what the task asks, by the app's own functions. I5 (stored against the thread) is R4 above, so it is not repeated. */
-const TRUTH_RULE: Record<string, string> = { I1: "R13", I2: "R13", I3: "R14", I4: "R14", I6: "R15", I7: "R15", I8: "R16" };
+const TRUTH_RULE: Record<string, string> = { I1: "R13", I2: "R13", I3: "R14", I4: "R14", I6: "R15", I7: "R15", I8: "R16",
+  /* Asked again v1 */ I9: "R17", I10: "R18", I11: "R19", I12: "R20", I13: "R21" };
 for (const q of queries) {
   const d = threadTruth({ log: logs.get(q.id) ?? [], stored: q, agent: agentById.get(q.agentId) ?? null, feed: activities.filter((a) => a.queryId === q.id), nowMs: NOW });
   for (const x of d) if (TRUTH_RULE[x.inv]) fail(TRUTH_RULE[x.inv], q, x.a, x.b, `${x.inv} ${x.what}`);
+}
+
+/* R22 — a request recorded twice (informational: the app raises "Tidy {Agent}'s history" for each) */
+for (const [qid, pair] of twicePairs(activities, distinctOf(taskFlags))) {
+  const q = queries.find((x: Row) => x.id === qid) ?? null;
+  fail("R22", q, `${pair.kind} request ${pair.keepId} · ${new Date(pair.ms).toISOString().slice(0, 10)}`, `recorded again as ${pair.dupId}`, "Tidy task raised");
 }
 
 /* R10 — the counts. What each is meant to count (Part A of the report): */
@@ -404,6 +425,8 @@ const RULES: [string, string][] = [
   ["R5", "next action against task"], ["R6", "dates"], ["R7", "the two stores"], ["R8", "answered steps"], ["R9", "materials"],
   ["R10", "counts"], ["R11", "agents"], ["R12", "one agent, two rows (added)"],
   ["R13", "thread truth: header and nothing hidden (I1, I2)"], ["R14", "thread truth: the task's cause and its desk (I3, I4)"], ["R15", "thread truth: order and latest in view (I6, I7)"], ["R16", "thread truth: the send desk starts on what was asked (I8)"],
+  ["R17", "requests: one task, one feed line (I9)"], ["R18", "requests: one kind everywhere (I10)"], ["R19", "requests: no typed text as asked (I11)"],
+  ["R20", "requests: the desk names only its request (I12)"], ["R21", "requests: the writer changes an open request (I13)"], ["R22", "requests: recorded twice (Tidy task)"],
 ];
 const hit = new Set(fails.filter((f) => f.qid !== "—").map((f) => f.qid));
 const p = (s = "") => console.log(s);

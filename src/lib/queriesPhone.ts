@@ -16,6 +16,8 @@
  * ⚠️ THE HEADER LINE DOES NOT FOLLOW THE CHIP. "{sent} sent · {active} active" counts the manuscript's queries, so
  *    it reads the same whichever chip is chosen (QM1 L3).
  */
+import { openRequestOf } from "./requestPictures";
+import { sendNextWords } from "./requestVoice";
 import { QueryStatus } from "../types";
 import { STAGE_NAME, whereItStands, type QcRow, type WhereKey } from "./qcSummary";
 import { statRows } from "./qc150";
@@ -72,9 +74,9 @@ export function subLine(r: QcRow, nowMs: number): string {
 /** Your move's action, said to the writer: "Send your partial", "Decide on the offer", "Nudge Clara" */
 export function yourWords(r: QcRow, nowMs: number): string {
   switch (r.status) {
-    case QueryStatus.PARTIAL_REQUESTED: return "Send your partial";
-    case QueryStatus.FULL_REQUESTED: return "Send your full";
-    case QueryStatus.REVISE_RESUBMIT: return "Send your revision";
+    case QueryStatus.PARTIAL_REQUESTED: return sendNextWords(openRequestOf({ id: r.id }), "partial");
+    case QueryStatus.FULL_REQUESTED: return sendNextWords(openRequestOf({ id: r.id }), "full");
+    case QueryStatus.REVISE_RESUBMIT: return sendNextWords(null, "rr");
     case QueryStatus.OFFER: return "Decide on the offer";
     default: return nextWords(r, nowMs) ?? "Your move";
   }
@@ -200,9 +202,9 @@ export function comingSentence(r: QcRow, nowMs: number): ComingEntry {
   const stage = STAGE_NAME[r.status as QueryStatus] ?? String(r.status);
   const since = r.stageStartMs ?? r.sentMs;
   if (r.status === QueryStatus.OFFER) return { row: r, sentence: `Answer ${r.agentName}’s offer`, sub: agencyOf(r) };
-  if (r.status === QueryStatus.PARTIAL_REQUESTED) return { row: r, sentence: `Send your partial to ${first}`, sub: agencyOf(r) };
-  if (r.status === QueryStatus.FULL_REQUESTED) return { row: r, sentence: `Send your full to ${first}`, sub: agencyOf(r) };
-  if (r.status === QueryStatus.REVISE_RESUBMIT) return { row: r, sentence: `Send your revision to ${first}`, sub: agencyOf(r) };
+  if (r.status === QueryStatus.PARTIAL_REQUESTED) return { row: r, sentence: `${sendNextWords(openRequestOf({ id: r.id }), "partial")} to ${first}`, sub: agencyOf(r) };
+  if (r.status === QueryStatus.FULL_REQUESTED) return { row: r, sentence: `${sendNextWords(openRequestOf({ id: r.id }), "full")} to ${first}`, sub: agencyOf(r) };
+  if (r.status === QueryStatus.REVISE_RESUBMIT) return { row: r, sentence: `${sendNextWords(null, "rr")} to ${first}`, sub: agencyOf(r) };
   if (w === "agent") return { row: r, sentence: `${r.agentName} should reply`, sub: since != null ? `${stage} ${dayWords(since, nowMs)}` : stage };
   return { row: r, sentence: `${yourWords(r, nowMs)} · ${r.agentName}`, sub: agencyOf(r) };
 }
@@ -300,7 +302,7 @@ export function cheerWords(kind: Cheer, r: QcRow, rows: readonly QcRow[], msTitl
     headline: `${first} wants the ${kind === "full" ? "full" : "partial"}!`,
     line: `That’s your ${ordinal(Math.max(1, n))} ${what}${book}.${by ? ` Send it by ${by}.` : ""}`,
     stats,
-    button: kind === "full" ? "Send your full" : "Send your partial",
+    button: sendNextWords(null, kind === "full" ? "full" : "partial"),
   };
 }
 

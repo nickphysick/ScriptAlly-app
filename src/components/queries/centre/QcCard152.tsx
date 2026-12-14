@@ -68,6 +68,8 @@ import { useIsMobile } from "../../shell/mobileChrome";
 import "./qcard169.css";
 
 export interface QcCard152Data {
+  /** Asked again v1 · Part 3 rule 4 — the request open now, from the request picture (the composer's "still open") */
+  openReq?: import("../../../lib/requestPicture").PictureRequest | null;
   state: QueryState;
   /** the stamped reply date */
   replyMs: number | null;

@@ -28,7 +28,7 @@ import { msgTitle } from "./qcThread152";
 import { QueryStatus, type Activity, type Agent, type Query } from "../types";
 import type { RawActivityDoc } from "./recomputeFields";
 
-const GEN_N = 2500;
+const GEN_N = 3000;
 const day = (ms: number | undefined | null) => (ms == null ? null : new Date(ms).toISOString().slice(0, 10));
 const drawnOf = (t: Pick<TruthIn, "log" | "stored" | "agent">) => drawnThread(t).rows.filter((r) => !r.kind).map((r) => [r.status, day(r.timeMs), !!r.again]);
 const show = (g: GenThread, d: Disagreement[]) =>
@@ -52,8 +52,8 @@ const without = (g: GenThread, drop: (d: RawActivityDoc) => boolean) => assemble
 const KNOWN: { id: string; invs: string[]; drop: (d: RawActivityDoc) => boolean }[] = [
   /* I8 joins I4 here: a desk that reads the wrong request also starts on the wrong ticks; the thread must still pass
      whole once the step is removed */
-  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true },
-  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
+  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4", "I8", "I9", "I10"], drop: (d) => d.data.reconstructed === true },
+  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4", "I8", "I9", "I10"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
 ];
 function explained(g: GenThread, d: Disagreement[]): string | null {
   for (const k of KNOWN) if (d.every((x) => k.invs.includes(x.inv)) && g.log.some(k.drop) && threadTruth(without(g, k.drop)).length === 0) return k.id;
@@ -159,22 +159,35 @@ describe("thread truth — named cases", () => {
     expect(wentMats(on, null).map((m) => m.kind).sort()).toEqual(["letter", "synopsis"]);
   });
 
-  it("I8: a request naming nothing, or only free text, keeps the desk's own starting ticks; typed free text saves as \"other\"", () => {
+  /* UPDATED ON PURPOSE (Asked again v1, Nick's rulings of 14 Dec: "A default is never shown as something the agent asked
+     for … the desk starts with Sample ticked but its size unset ('Choose pages'). A request for more with no materials
+     starts with nothing ticked."). Before: the query's older fields gave "10 pages" and free text was ticked as "other". */
+  it("I8: a request naming nothing starts on its kind's own box, its size unset; a request for more naming nothing starts with nothing ticked; text is never ticked", () => {
     const q = { ...DANIEL_Q, status: S.PARTIAL_REQUESTED, materialsRequestedType: "pages", materialsRequestedQuantity: 10 } as unknown as Query;
     const bare = { ...buildJourneyCtx(q.id, { queries: [q], agents: [], manuscripts: [], activities: [] }, DANIEL.nowMs), ask: null };
     const s0 = SEND_SPEC.init(bare);
     expect(s0.went.main).toBe(true);
-    expect(wentMats(s0, null).map((m) => `${m.kind}:${m.unit}:${m.n}`)).toEqual(["sample:pages:10"]);
+    expect(s0.asked).toEqual([]);
+    expect(s0.sizeSet).toBe(false);
+    /* nothing is logged until the size is chosen: "What did you send" cannot carry on with the sample unsized */
+    const carry = SEND_SPEC.carry!("went", { s: s0, c: bare, answer: () => undefined } as never);
+    expect(carry?.ok).toBe(false);
+    expect(SEND_SPEC.carry!("went", { s: { ...s0, sizeSet: true }, c: bare, answer: () => undefined } as never)?.ok).toBe(true);
     const textOnly = { ...bare, ask: { ms: 1, activityId: "x", mats: [{ kind: "other" as const, text: "Author bio" }] } };
     const s1 = SEND_SPEC.init(textOnly);
     expect(s1.went.main).toBe(true);
-    expect(wentMats(s1, null).map((m) => `${m.kind}:${m.text ?? ""}`).sort()).toEqual(["other:Author bio", "sample:"]);
+    expect(wentMats(s1, null).map((m) => `${m.kind}:${m.text ?? ""}`).sort()).toEqual(["sample:"]);
+    const more = { ...bare, ask: { ms: 1, activityId: "x", mats: [], req: { more: true } as never } };
+    const s2 = SEND_SPEC.init(more);
+    expect([s2.went.main, s2.went.syn, s2.went.x.length]).toEqual([false, false, 0]);
   });
 
-  it("a thread whose only repeat is consecutive: one row, at the latest of the run (the day the stage and the desk read)", () => {
+  /* UPDATED ON PURPOSE (Asked again v1, Call 2, approved 14 Dec): a second same-kind request with nothing between is a
+     change to the first, which keeps its first date (rule 2). Before: drawn at the latest of the run, 15 Mar. */
+  it("a thread whose only repeat is consecutive: one row, on the first day of the run (the day the stage and the desk read)", () => {
     const t = hand([[S.QUERIED, "2026-01-01"], [S.PARTIAL_REQUESTED, "2026-02-01"], [S.PARTIAL_REQUESTED, "2026-03-15"]]);
     expect(threadTruth(t)).toEqual([]);
-    expect(drawnOf(t)).toEqual([[S.QUERIED, "2026-01-01", false], [S.PARTIAL_REQUESTED, "2026-03-15", false]]);
+    expect(drawnOf(t)).toEqual([[S.QUERIED, "2026-01-01", false], [S.PARTIAL_REQUESTED, "2026-02-01", false]]);
   });
 });
 

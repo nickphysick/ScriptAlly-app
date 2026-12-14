@@ -38,6 +38,7 @@ import type { QcCard152Data } from "./QcCard152";
 import { mut168 } from "./QcEdit168";
 import type { Activity } from "../../../types";
 import { isRequestStatus, requestPicture } from "../../../lib/requestPicture";
+import { distinctNow } from "../../../lib/requestPictures";
 import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle } from "../../../lib/requestVoice";
 
 export const capWord = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
@@ -171,7 +172,7 @@ export function buildCardView(i: CardViewIn) {
     { let at: QueryStatus | null = null; for (const y of story) { if (y.kind === "reply") standing.set(y.key, at); else if (y.status && !y.kind) at = y.status; } }
     /* Asked again v1 — every request row, its chips, its flag and the send that answers it, from the request picture and
        its voice (lib/requestPicture, lib/requestVoice): text is never what was asked for, only a quoted note */
-    const pic = requestPicture(trackingEvents as Record<string, unknown>[]);
+    const pic = requestPicture(trackingEvents as Record<string, unknown>[], { distinct: distinctNow() });
     const F1 = first.charAt(0).toUpperCase() + first.slice(1);
     const reqOf = (x: (typeof story)[number]) => (!x.kind && x.activityId && x.status && isRequestStatus(x.status) ? pic.byStep.get(x.activityId) ?? null : null);
     const answered = (x: (typeof story)[number]) => (!x.kind && x.activityId ? pic.requests.find((r) => r.answeredById === x.activityId) ?? null : null);
@@ -242,6 +243,8 @@ export function buildCardView(i: CardViewIn) {
       quietWeeks,
       reason,
       nudged: nudgeMsOf({ ...row, nrmn: !!nrmnRaw }, now) != null,
+      /* Asked again v1 · Part 3 rule 4 — the request open now, whole (the composer's "still open" notice reads it) */
+      openReq: pic.open,
       foot: (() => {
         /* v152.2 §3.2 — the footer's facts: an offer answered with time taken is Deciding; signed is Offer accepted */
         const toldStep = tSteps.some((x) => x.kind === "told");

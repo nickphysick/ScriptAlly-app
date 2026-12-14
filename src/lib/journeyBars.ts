@@ -28,6 +28,7 @@
  * Verified against every case v5 draws, the nudge included — which is the one the naive inversion
  * gets wrong, and the reason the no-status clause is stated first.
  */
+import { STAGE_WORDS, STAGE_REQ } from "./stageWords";
 import { Activity, Agent, Query, QueryStatus, TaskFlag } from "../types";
 import { pillText, capWord, type CapKind } from "./calendarPill";
 import { RecordItem, shortCalDate } from "./todoCalendar";
@@ -1867,8 +1868,8 @@ export function labelFor(state: BarState, i: LabelInput): BarLabel {
  * cut; a second phrasing would be a second thing to keep true.
  */
 const ASKED_FOR: Partial<Record<QueryStatus, { long: string; short: string }>> = {
-  [QueryStatus.PARTIAL_REQUESTED]: { long: "Partial requested", short: "Partial req" },
-  [QueryStatus.FULL_REQUESTED]: { long: "Full requested", short: "Full req" },
+  [QueryStatus.PARTIAL_REQUESTED]: { long: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], short: STAGE_REQ[QueryStatus.PARTIAL_REQUESTED] },
+  [QueryStatus.FULL_REQUESTED]: { long: STAGE_WORDS[QueryStatus.FULL_REQUESTED], short: STAGE_REQ[QueryStatus.FULL_REQUESTED] },
   [QueryStatus.REVISE_RESUBMIT]: { long: "Revise and resubmit", short: "R&R" },
 };
 

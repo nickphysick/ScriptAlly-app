@@ -11,7 +11,8 @@
  *    `writerExpectedSetAt`, or the Unknown stamp (`writerExpectedUnknownWrite`) — the card then shows "No date yet" — and
  *    `nudgeDate`, cleared when no reminder is wanted.
  */
-import { latestStepOf } from "../../../lib/stepOf";
+import { askedTail, CHOOSE_PAGES, TICK_WHAT_YOU_SEND } from "../../../lib/requestVoice";
+import { openRequestOf } from "../../../lib/requestPictures";
 import { requestAskedAt } from "../../../lib/stageDates";
 import React from "react";
 import { QueryStatus, type Query } from "../../../types";
@@ -28,7 +29,6 @@ import { SampleControl } from "../../queryActions/controls";
 import { ICON } from "./QcLogStages";
 import type { CJCount, CJCtx, CJSpec } from "./QcCardJourney";
 
-const REQ: readonly string[] = [QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT];
 const NOUN: Record<SentKind, { short: string; whole: string; word: string; head: string }> = {
   partial: { short: "partial", whole: "your partial", word: "Partial", head: "Your partial’s gone. Great work!" },
   full: { short: "full", whole: "your full", word: "Full", head: "Your full’s gone. Great work!" },
@@ -41,6 +41,10 @@ export interface SendState {
   /** what was asked for (the request step's own materials, or the query's request fields) */
   asked: StepMaterial[];
   askMs: number;
+  /** Asked again v1 — the request answered is a request for more (the picture's) */
+  more?: boolean;
+  /** Part 4 — the sample's size has been chosen (a first partial naming none starts unset: "Choose pages") */
+  sizeSet?: boolean;
   /** what went: the main box (a sample, or the full / revised manuscript), the synopsis box, and the rest as whole
    *  materials — what the request named that has no box of its own (a letter, say: kept under its own kind and name), and
    *  what the writer typed into "+ Something else went too" (an "other" with its words) */
@@ -63,19 +67,16 @@ const anyMs = (v: unknown): number | null => {
 };
 /** the request this send answers: what was asked (its step on the feed), and when. Query stage source v1 — the WHEN is the
  *  query's recomputed request date (lib/stageDates `requestAskedAt`), never the feed row's date */
-function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number } {
+function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number; more: boolean; pagesSent: number } {
+  void k;
   const q = c.q;
-  const row = latestStepOf(c.log, (x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
-  const raw = (row as { materials?: unknown } | undefined)?.materials;
-  const stored = Array.isArray(raw) ? raw.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x) : [];
-  /* the thread's request, where the desk has read it: its day and its materials are the ones the card draws */
+  /* Asked again v1 · Part 4 rule 1 — THE DESK READS ONLY THE REQUEST IT ANSWERS (lib/threadAsk, the request picture): its
+     first day and its own materials. Never the feed's latest request row, never the query's older "materials requested"
+     fields: they are how June's "10 pages" reached a request that named none. A default is never shown as something the
+     agent asked for (Nick, 14 Dec): a request that names nothing is an empty list here. */
   const ms = c.ask?.ms ?? requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? c.nowMs;
-  if (c.ask?.mats.length) return { mats: c.ask.mats.map((m) => ({ ...m })), ms };
-  if (stored.length) return { mats: stored.map((m) => ({ ...m })), ms };
-  if (k !== "partial") return { mats: [{ kind: "full" }], ms };
-  const u = String(q.materialsRequestedType ?? "").toLowerCase(), n = Number(q.materialsRequestedQuantity);
-  const unit = u === "pages" || u === "chapters" || u === "words" ? u : "pages";
-  return { mats: [{ kind: "sample", unit, n: Number.isFinite(n) && n > 0 ? n : undefined }, ...(q.requestSynopsis ? [{ kind: "synopsis" as const }] : [])], ms };
+  const more = !!(c.ask?.req?.more ?? openRequestOf(q)?.more);
+  return { mats: (c.ask?.mats ?? []).map((m) => ({ ...m })), ms, more, pagesSent: c.ask?.pagesSent ?? 0 };
 }
 /* ── "Tick what went" starts on what the agent asked for (Nick, 14 Dec 2026; Thread truth lock v1, I8) ──────────────────
    The starting ticks are exactly the materials on the request step the desk answers: the main box if the request names
@@ -97,10 +98,12 @@ export const sameMat = (a: StepMaterial | string, b: StepMaterial | string): boo
 export function askedExtras(k: SentKind, asked: readonly StepMaterial[]): StepMaterial[] {
   return asked.filter((m) => m.kind !== MAIN_KIND[k] && m.kind !== "synopsis" && !(m.kind === "other" && !(m.text ?? "").trim())).map((m) => ({ ...m }));
 }
-/** the starting ticks for a request's materials */
-export function startWent(k: SentKind, asked: readonly StepMaterial[]): SendState["went"] {
+/** the starting ticks for a request's materials. Part 4 rule 3 (and Nick, 14 Dec): a request for more that names nothing
+ *  ("didn't say") starts with NOTHING ticked; a first request that names nothing starts on its kind's own box (a first
+ *  partial's sample with its size unset, "Choose pages"; the full) */
+export function startWent(k: SentKind, asked: readonly StepMaterial[], more = false): SendState["went"] {
   const named = asked.some((m) => m.kind !== "other");
-  if (!named) return { main: true, syn: false, x: askedExtras(k, asked) }; /* names nothing, or only free text: the desk's own */
+  if (!named) return more ? { main: false, syn: false, x: [] } : { main: true, syn: false, x: [] };
   return { main: asked.some((m) => m.kind === MAIN_KIND[k]), syn: asked.some((m) => m.kind === "synopsis"), x: askedExtras(k, asked) };
 }
 const extraLabel = (m: StepMaterial): string => (m.kind === "other" ? (m.text ?? "").trim() : matLabel(m));
@@ -144,19 +147,24 @@ export const SEND_SPEC: CJSpec<SendState> = {
     const k = sendKindOf(c.q);
     const r = requestOf(c, k);
     const samp = r.mats.find((m) => m.kind === "sample");
+    /* Part 4 rule 2 — "the next 50 pages": a request for more in pages starts after the pages already sent */
+    const next = r.more && samp?.unit === "pages" && samp.n && r.pagesSent > 0 ? r.pagesSent + 1 : 1;
     const askedMain = r.mats.find((m) => m.kind === MAIN_KIND[k]);
     const askedSyn = r.mats.find((m) => m.kind === "synopsis");
     /* the sample as asked: with no stored size, the unit's own default — the size "What {First} asked for" names (matLabel) */
     const unit = samp?.unit === "words" ? "words" : samp?.unit === "pages" ? "pages" : "chapters";
-    const wsamp: Sample = { unit, amt: samp?.n ?? UNIT[samp?.unit ?? "chapters"].def, from: 1, sect: false, fu: null };
+    const wunit = samp ? unit : "pages";
+    const wsamp: Sample = { unit: wunit, amt: samp?.n ?? UNIT[wunit].def, from: next, sect: next > 1, fu: next > 1 ? "page" : null };
     /* the version the request names, where it names one; else the current one */
     const verId = askedMain?.versionId ?? c.versions.find((v) => v.current)?.id ?? c.versions[0]?.id ?? null;
     /* the synopsis the request names, where it is one of the writer's; a named one that is not starts on none (saved by
        its asked name); an unnamed one starts on the first */
     const synId = askedSyn?.name ? (c.synopses.find((x) => x.name === askedSyn.name)?.id ?? null) : (c.synopses[0]?.id ?? null);
     return {
-      k, asked: r.mats, askMs: r.ms,
-      went: startWent(k, r.mats), wentOk: false, wsamp,
+      k, asked: r.mats, askMs: r.ms, more: r.more,
+      /* a first partial that names no size: the sample is ticked, its size unset until the writer chooses it */
+      sizeSet: !(k === "partial" && !samp?.n),
+      went: startWent(k, r.mats, r.more), wentOk: false, wsamp,
       synId, verId,
       sentMs: null, wk: c.weeks && c.weeks >= 1 && c.weeks <= 26 ? c.weeks : (k === "partial" ? STAGE_RESPONSE_WINDOWS.partial : STAGE_RESPONSE_WINDOWS.full),
       wkNone: false, replyOk: false, nudge: true,
@@ -183,17 +191,21 @@ export const SEND_SPEC: CJSpec<SendState> = {
       const verName = verNameOf(s, c);
       const w = s.went;
       const mainTitle = s.k === "partial" ? "A sample" : s.k === "rr" ? "The revised manuscript" : "The full manuscript";
-      const mainSub = w.main ? (s.k === "partial" ? `${sampleWords(s.wsamp)}${verName ? ` · ${verName}` : ""}` : verName) : (s.k === "partial" ? "Pages, chapters or words" : null);
-      const sample = <div className="laq-qsamp" data-cj="sample-control"><SampleControl name="cj" sample={s.wsamp} book={c.book} onChange={(x) => set({ wsamp: x })} /></div>;
+      const sized = s.sizeSet !== false;
+      const mainSub = w.main ? (s.k === "partial" ? (sized ? `${sampleWords(s.wsamp)}${verName ? ` · ${verName}` : ""}` : CHOOSE_PAGES) : verName) : (s.k === "partial" ? "Pages, chapters or words" : null);
+      const sample = <div className="laq-qsamp" data-cj="sample-control"><SampleControl name="cj" sample={s.wsamp} book={c.book} onChange={(x) => set({ wsamp: x, sizeSet: true })} /></div>;
       const asked = s.asked.map((m) => matLabel(m));
       return (
         <>
           <h2 className="laq-qh" data-cj="q">What did you send {first}?</h2>
           <div className="laq-asks" data-cj="asked-card">
             <div className="laq-ah"><b>What {first} asked for</b><span>From this reply</span></div>
-            <ul>{asked.map((t, i) => <li key={`${t}${i}`}><span className="laq-mk" aria-hidden="true" /><b>{t}</b></li>)}</ul>
-            <p className="laq-af"><button type="button" className="laq-btn is-xs" data-cj="went-ask"
-              onClick={() => answer({ went: startWent(s.k, s.asked), wentOk: true })}>I sent exactly that {ICON.arrow}</button></p>
+            {/* Part 4 rule 3 — "didn't say": nothing named, so nothing to send "exactly"; the writer ticks what went */}
+            {asked.length ? <>
+              <ul>{asked.map((t, i) => <li key={`${t}${i}`}><span className="laq-mk" aria-hidden="true" /><b>{t}</b></li>)}</ul>
+              <p className="laq-af"><button type="button" className="laq-btn is-xs" data-cj="went-ask"
+                onClick={() => answer({ went: startWent(s.k, s.asked, s.more), wentOk: true })}>I sent exactly that {ICON.arrow}</button></p>
+            </> : <p className="laq-af" data-cj="tick-what">{s.more ? TICK_WHAT_YOU_SEND : `${first}${askedTail(null, s.k)}.`}</p>}
           </div>
           <div className="laq-gen" data-cj="went">
             {parts.tile("main", w.main, mainTitle, mainSub, s.k === "partial" ? <>{sample}{ver}</> : ver, () => set({ went: { ...w, main: !w.main } }))}
@@ -226,7 +238,8 @@ export const SEND_SPEC: CJSpec<SendState> = {
   },
   carry: (k, api) => {
     const { s, c, answer } = api;
-    if (k === "went") return { ok: wentWords(s, synNameOf(s, c)).length > 0, run: () => answer({ wentOk: true }) };
+    /* at least one tick (Part 4 rule 3), and a ticked sample has a size (a first partial naming none starts unset) */
+    if (k === "went") return { ok: wentWords(s, synNameOf(s, c)).length > 0 && !(s.k === "partial" && s.went.main && s.sizeSet === false), run: () => answer({ wentOk: true }) };
     if (k === "reply") return { ok: true, run: () => answer({ replyOk: true }) };
     return null;
   },

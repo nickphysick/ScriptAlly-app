@@ -19,6 +19,7 @@
  * ⚠️ `deriveQueryFields` STAYS THE ONE DERIVATION OF STATUS. These checks only say whether a log is in order; they never
  *    decide where a query stands.
  */
+import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD } from "./stageWords";
 import { MONTHS_SHORT } from "./dates";
 
 /** v152.1 adds "told": you told other agents about an offer — a step, never a status */
@@ -28,7 +29,7 @@ export interface LogStep { id: string; t: StepType; d: number }
 const DAY = 86_400_000;
 const fd = (ms: number) => { const d = new Date(ms); return `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}`; };
 export const STEP_LABEL: Record<StepType, string> = {
-  queried: "Query sent", preq: "Partial requested", psent: "Partial sent", freq: "Full requested", fsent: "Full sent", rr: "Revise & resubmit",
+  queried: "Query sent", preq: PARTIAL_REQUESTED_WORD, psent: "Partial sent", freq: FULL_REQUESTED_WORD, fsent: "Full sent", rr: "Revise & resubmit",
   offer: "Offer", nudge: "You nudged", passed: "Passed", noresp: "Closed: no response", withdrawn: "Withdrawn", told: "Told other agents",
 };
 const RANK: Partial<Record<StepType, number>> = { preq: 1, psent: 2, freq: 3, fsent: 4, rr: 4.5, offer: 5 };

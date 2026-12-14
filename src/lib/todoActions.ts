@@ -237,6 +237,8 @@ export const TASK_TYPES = [
   "withdraw_tell",
   "signed_tell",
   "agent_recheck",
+  /* Asked again v1 · Part 5 rule 2 — one request recorded twice: "Tidy {Agent}'s history" (Housekeeping) */
+  "request_twice",
 ] as const;
 
 export type TaskType = (typeof TASK_TYPES)[number];
@@ -312,6 +314,10 @@ export function completionVia(card: BoardCard): CompletionVia {
     case "withdraw_tell":
     case "signed_tell":
     case "agent_recheck":
+      return "none";
+
+    /* Asked again v1 — tidied on its desk ("Keep one" / "They were two different requests"), never by a tick */
+    case "request_twice":
       return "none";
 
     default: {

@@ -8,6 +8,7 @@
  * (cardJourneySave `saveJourney`), so every field the journey writes is written, and Undo is its snapshot.
  * Nothing here writes.
  */
+import { askedTail, CHOOSE_PAGES, TICK_WHAT_YOU_SEND } from "../../../lib/requestVoice";
 import { deskAskLine, hawkLine } from "../../../lib/requestVoice";
 import type { PictureRequest } from "../../../lib/requestPicture";
 import { lastPagesSent } from "../../../lib/stageDates";
@@ -57,7 +58,7 @@ export function askSentence(s: SendState, first: string, req?: PictureRequest | 
   /* Asked again v1 — the request picture's line (lib/requestVoice deskAskLine): what was asked for and when */
   if (req) return deskAskLine(req, first);
   if (s.k === "rr") return `${first} asked you to revise and send it again.`;
-  if (s.k === "full") return `${first} asked for the full manuscript.`;
+  if (s.k === "full") return `${first}${askedTail(null, "full")}.`;
   const words = s.asked.map((m) => { const l = matLabel(m); return m.kind === "synopsis" ? "a synopsis" : m.kind === "sample" ? l.replace(/^First /, "the first ") : l.toLowerCase(); });
   return `${first} asked for ${andList(words) || "a partial"}.`;
 }
@@ -131,7 +132,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const tiles = (
     <div className="tjm" data-tj="tiles" role="group" aria-label="What went">
       <div className="tjm-row">
-        {tile("main", w.main, mainLabel, s.k === "partial" ? sampleWords(s.wsamp) : null, mainIcon ? <MaterialIcon kind={mainIcon} /> : <span className="tjm-doc" />,
+        {tile("main", w.main, mainLabel, s.k === "partial" ? (s.sizeSet === false ? CHOOSE_PAGES : sampleWords(s.wsamp)) : null, mainIcon ? <MaterialIcon kind={mainIcon} /> : <span className="tjm-doc" />,
           () => set({ went: { ...w, main: !w.main } }),
           s.k === "partial" && w.main && !s.wentOk ? <button type="button" className="tjs-chg" data-tj="sample-change" aria-expanded={smpOpen} onClick={() => setSmpOpen(!smpOpen)}>{smpOpen ? "Done" : "Change"}</button> : null)}
         {askedSyn ? tile("syn", w.syn, "Synopsis", null, <MaterialIcon kind="synopsis" />, () => set({ went: { ...w, syn: !w.syn } })) : null}
@@ -140,7 +141,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
           !s.wentOk ? <button type="button" className="tjs-chg" data-tj="else-change" aria-expanded={elseOpen} onClick={() => setElseOpen(!elseOpen)}>{elseOpen ? "Done" : "Change"}</button> : null)
           : !s.wentOk ? <button type="button" className="tjm-add" data-tj="else-add" aria-expanded={elseOpen} onClick={() => setElseOpen(true)}>+ Something else went too</button> : null}
       </div>
-      {smpOpen && s.k === "partial" && w.main && !s.wentOk ? <div className="tjm-pop" data-tj="sample-picker"><SampleControl name="tj" sample={s.wsamp} book={c.book} onChange={(x) => set({ wsamp: x })} /></div> : null}
+      {smpOpen && s.k === "partial" && w.main && !s.wentOk ? <div className="tjm-pop" data-tj="sample-picker"><SampleControl name="tj" sample={s.wsamp} book={c.book} onChange={(x) => set({ wsamp: x, sizeSet: true })} /></div> : null}
       {elseOpen && !s.wentOk ? (
         <div className="tjm-pop tjm-else" data-tj="else">
           <span className="tjm-field">
@@ -155,7 +156,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
     </div>
   );
   const sentBtn = (
-    <button type="button" className={s.wentOk ? "sp-btn sp-btn--fill twn2-sent" : "sp-btn sp-btn--line twn2-sent tdx-own"} data-tj="sent" aria-pressed={s.wentOk} disabled={!s.wentOk && !went.length}
+    <button type="button" className={s.wentOk ? "sp-btn sp-btn--fill twn2-sent" : "sp-btn sp-btn--line twn2-sent tdx-own"} data-tj="sent" aria-pressed={s.wentOk} disabled={!s.wentOk && (!went.length || (s.k === "partial" && w.main && s.sizeSet === false))}
       onClick={() => { if (s.wentOk) { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); } else { set({ wentOk: true }); setSmpOpen(false); setElseOpen(false); } }}>
       {s.wentOk ? <>{TICK}Sent</> : "I’ve sent it"}
     </button>
@@ -171,7 +172,8 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
       <DeskHead {...sendHead(f, s.k, c.ask?.req)} sub="Send it yourself, then log it below." />
       <DeskTimeline shape={sendShape(s, c, today)} updKey={`${sentDay ? sentDay.getTime() : ""}${s.replyOk ? `r${s.wkNone ? "u" : s.wk}` : ""}`} />
       <DeskSteps label="The steps" steps={[
-        { key: "went", title: "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
+        /* Part 4 rule 3 — a request for more that names nothing ("didn't say"): nothing is ticked, the label says so */
+        { key: "went", title: s.more && !s.asked.length && !s.wentOk ? TICK_WHAT_YOU_SEND : "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
           onChange: () => { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); },
           small: s.wentOk ? <>You sent <b>{andList(went.map((x) => x.toLowerCase()))}</b>.</> : <>{askSentence(s, f, c.ask?.req)} Send it from your own email, then tick what went.</>,
           body: s.wentOk ? null : tiles },

@@ -14,6 +14,7 @@
  *    disagree and the applied row shows one chip. Only Your move and Waiting to hear back had no field of their own
  *    (`you`, `waiting`, added to `Qc138Filters`).
  */
+import { STAGE_WORDS } from "./stageWords";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { SENT_NONE, type Qc138Filters, type Qc138SortKey } from "./qc138";
@@ -98,9 +99,9 @@ export function monthJumps(rows: readonly MonthRow[], col: JumpColumn, nowMs: nu
 export interface StandRow { key: string; label: string; statuses: readonly QueryStatus[] }
 export const STAND_ROWS: readonly StandRow[] = [
   { key: "q", label: "Queried", statuses: [QueryStatus.QUERIED] },
-  { key: "pr", label: "Partial requested", statuses: [QueryStatus.PARTIAL_REQUESTED] },
+  { key: "pr", label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], statuses: [QueryStatus.PARTIAL_REQUESTED] },
   { key: "ps", label: "Partial sent", statuses: [QueryStatus.PARTIAL_SENT] },
-  { key: "fr", label: "Full requested", statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT] },
+  { key: "fr", label: STAGE_WORDS[QueryStatus.FULL_REQUESTED], statuses: [QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT] },
   { key: "fs", label: "Full sent", statuses: [QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED] },
   { key: "of", label: "Offer", statuses: [QueryStatus.OFFER, QueryStatus.SIGNED] },
   { key: "rj", label: "Passed", statuses: [QueryStatus.REJECTED] },

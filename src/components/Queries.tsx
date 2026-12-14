@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { STAGE_WORDS } from "../lib/stageWords";
 import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
@@ -4797,9 +4798,9 @@ export const Queries: React.FC<{
       const norm = normalizeStatus(status);
       switch (norm) {
         case QueryStatus.QUERIED: return "Queried";
-        case QueryStatus.PARTIAL_REQUESTED: return "Partial requested";
+        case QueryStatus.PARTIAL_REQUESTED: return STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED];
         case QueryStatus.PARTIAL_SENT: return "Partial sent";
-        case QueryStatus.FULL_REQUESTED: return "Full requested";
+        case QueryStatus.FULL_REQUESTED: return STAGE_WORDS[QueryStatus.FULL_REQUESTED];
         case QueryStatus.FULL_SENT: return "Full sent";
         case QueryStatus.REVISE_RESUBMIT: return "Revise & Resubmit";
         case QueryStatus.OFFER: return "Offer";
@@ -6193,6 +6194,7 @@ export const Queries: React.FC<{
         sendKind, sendMats, queriedVia: via === "QueryManager" ? "QueryManager" : via === "Email" ? "Email" : "Other",
         nudgedMs: nudgeMsOf({ ...row, nrmn: !!v152.nrmn }, now), queryOnly: q.status === QueryStatus.QUERIED, remindDays: 14,
         fullAsked: q.status === QueryStatus.FULL_REQUESTED || q.status === QueryStatus.FULL_SENT || q.status === QueryStatus.OFFER,
+        openReq: v152.openReq ?? null,
         passMs: pass?.ms ?? null, passedAfter, restartToMs: now + 28 * 86_400_000,
         offerFromMs: offerStep?.ms ?? null, offerByMs: anyToMs(q.offerResponseDeadline), others,
         openOthers: live1522.length, withPages: others.filter((o) => o.holdsPages).length,
@@ -6333,6 +6335,7 @@ export const Queries: React.FC<{
           <QcStepEdit1522 key={ed.activityId} id={ed.activityId} onReopen={() => { setQc1522J(null); setQc1522Draft(null); setQc1522Edit(ed.activityId!); }} side={side152(ed)} status={ed.status} kind={ed.kind} title={stepTitle152(ed, first)} ms={ed.ms ?? new Date(now).setHours(0, 0, 0, 0)}
             mats={storedMats(ed.activityId) ?? (ed.status === QueryStatus.QUERIED ? asMats(ed.chips.map((c) => c.label)) : [])}
             request={ed.status === QueryStatus.PARTIAL_REQUESTED || ed.status === QueryStatus.FULL_REQUESTED || ed.status === QueryStatus.REVISE_RESUBMIT}
+            sendStep={!ed.kind && (ed.status === QueryStatus.PARTIAL_SENT || ed.status === QueryStatus.FULL_SENT || ed.status === QueryStatus.RESUBMITTED)}
             words={words0} first={first} env={env} nowMs={now} floorMs={i > 0 ? dated[i - 1].ms : null} ceilMs={i >= 0 && i < dated.length - 1 ? dated[i + 1].ms : null}
             deleteText={deleteText1} busy={qc152Busy}
             reply={ed.kind === "reply" && ed.reply ? { kind: ed.reply.kind, dateMs: ed.reply.dateMs, withYou: ed.reply.withYou } : null}
@@ -6352,7 +6355,7 @@ export const Queries: React.FC<{
               }
               const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
               const plan = planStepEdit({ uid, q, agent: ag, ms, existing, feed, nowMs: Date.now(), quietWeeks: qcQuietWeeks },
-                { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null);
+                { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null, !!v.again);
               if (isQueryStep && (v.how !== undefined || v.pkgId !== undefined)) {
                 /* the old details save's own fields (lib/qc1522Write planDetails1522), riding the step's plan: one write, one undo */
                 const k = v.pkgId ? packages.find((x) => x.id === v.pkgId) : null;
@@ -7225,9 +7228,9 @@ export const Queries: React.FC<{
                        { type: "filter", id: "All", label: "All queries", count: queries.length },
                        { type: "sublabel", label: "Active" },
                        { type: "filter", id: QueryStatus.QUERIED, label: "Queried", count: queries.filter(q => q.status === QueryStatus.QUERIED).length },
-                       { type: "filter", id: QueryStatus.PARTIAL_REQUESTED, label: "Partial requested", count: queries.filter(q => q.status === QueryStatus.PARTIAL_REQUESTED).length },
+                       { type: "filter", id: QueryStatus.PARTIAL_REQUESTED, label: STAGE_WORDS[QueryStatus.PARTIAL_REQUESTED], count: queries.filter(q => q.status === QueryStatus.PARTIAL_REQUESTED).length },
                        { type: "filter", id: QueryStatus.PARTIAL_SENT, label: "Partial sent", count: queries.filter(q => q.status === QueryStatus.PARTIAL_SENT).length },
-                       { type: "filter", id: QueryStatus.FULL_REQUESTED, label: "Full requested", count: queries.filter(q => q.status === QueryStatus.FULL_REQUESTED).length },
+                       { type: "filter", id: QueryStatus.FULL_REQUESTED, label: STAGE_WORDS[QueryStatus.FULL_REQUESTED], count: queries.filter(q => q.status === QueryStatus.FULL_REQUESTED).length },
                        { type: "filter", id: QueryStatus.FULL_SENT, label: "Full sent", count: queries.filter(q => q.status === QueryStatus.FULL_SENT).length },
                        { type: "filter", id: QueryStatus.REVISE_RESUBMIT, label: "Revise & resubmit", count: queries.filter(q => q.status === QueryStatus.REVISE_RESUBMIT).length },
                        { type: "filter", id: QueryStatus.OFFER, label: "Offers", count: queries.filter(q => q.status === QueryStatus.OFFER).length, isOffer: true },

@@ -14,6 +14,8 @@
  * should act on, which is the same reading the To-do board's nudge task already takes. Offer
  * folds into Your move exactly as `tileCourt` folds it. One function below owns the union.
  */
+import { sendTheWords } from "./requestVoice";
+import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD } from "./stageWords";
 import type { Agent, Manuscript, Query, QueryStatus } from "../types";
 import type { QcRow } from "./qcSummary";
 import { isYourMoveRow } from "./queryCentreGroups";
@@ -307,9 +309,9 @@ export type StatusKey = "none" | "queried" | "pr" | "ps" | "fr" | "fs" | "rr" | 
 export const STATUS_CHOICES: { key: StatusKey; label: string }[] = [
   { key: "none", label: "Not queried" },
   { key: "queried", label: "Queried" },
-  { key: "pr", label: "Partial requested" },
+  { key: "pr", label: PARTIAL_REQUESTED_WORD },
   { key: "ps", label: "Partial sent" },
-  { key: "fr", label: "Full requested" },
+  { key: "fr", label: FULL_REQUESTED_WORD },
   { key: "fs", label: "Full sent" },
   { key: "rr", label: "Revise & resubmit" },
   { key: "resub", label: "Resubmitted" },
@@ -623,9 +625,9 @@ export const priorityOf = (x: Pick<AgentFacts, "agent">): PriorityKey => {
 export type ActionKey = "offer" | "partial" | "full" | "revision" | "nudge" | "ready" | "waiting" | "shut" | "nothing";
 export const ACTION_GROUPS: { key: ActionKey; label: string }[] = [
   { key: "offer", label: "Answer the offer" },
-  { key: "partial", label: "Send the partial" },
-  { key: "full", label: "Send the full" },
-  { key: "revision", label: "Send the revision" },
+  { key: "partial", label: sendTheWords(null, "partial") },
+  { key: "full", label: sendTheWords(null, "full") },
+  { key: "revision", label: sendTheWords(null, "rr") },
   { key: "nudge", label: "Nudge due" },
   { key: "ready", label: "Ready to query" },
   { key: "waiting", label: "Waiting on the agent" },

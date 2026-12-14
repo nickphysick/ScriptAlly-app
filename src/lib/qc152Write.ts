@@ -30,6 +30,7 @@ import { takeSnapshot, type Snapshot } from "./queryActions/snapshot";
 import { dayIso } from "./queryActions/dates";
 import { UNIT_CFG } from "./agentMaterials";
 import { recordedNow } from "./recordedAt";
+import { changedStepData, planRequestWrite } from "./requestPicture";
 
 const DAY = 86_400_000;
 
@@ -129,6 +130,30 @@ const UNIT_NAME: Record<SampleUnit, RecordResponseData["materialsType"]> = { pag
 
 /** a new step, planned (§3): the activity in both stores and the query's fields after it */
 export function planRecord(c: PlanCtx, kind: RecordKind, dayMs: number, materials: readonly StepMaterial[], extra: RecordExtra = {}): WritePlan {
+  /* Asked again v1 · Part 3 rule 5 — THE CHECK EVERY WRITE PATH MAKES (lib/requestPicture planRequestWrite): a request of
+     a kind already open changes the open request in place and saves no second step; text that names no material
+     ("Something else", "Or type what they asked for") is kept as the reply's note, never as the thing asked for */
+  const reqStatus = kind === "partial_req" || kind === "full_req" || kind === "rr_req" ? RECORD_STATUS[kind] : null;
+  if (reqStatus) {
+    /* the legacy "Other" amount is typed text too (the composer's "Something else" sent it both ways) */
+    const otherTx = extra.resp?.materialsType === "Other" ? (extra.resp.materialsOtherText ?? "").trim() : "";
+    const w = planRequestWrite(c.existing.map((x) => ({ id: x.id, data: x.data })), { status: reqStatus, materials: otherTx ? [...materials, { kind: "other", text: otherTx }] : materials, askedFor: extra.step?.askedFor, note: extra.replyNote });
+    if (w && otherTx) extra = { ...extra, resp: { ...extra.resp, materialsType: "Pages", materialsQuantity: 0, materialsOtherText: "" } };
+    if (w) {
+      const { askedFor: _drop, ...stepRest } = extra.step ?? {};
+      void _drop;
+      if (w.mode === "change") {
+        const prev = c.existing.find((x) => x.id === w.stepId);
+        if (prev) {
+          const d = new Date(dayMs); d.setHours(12, 0, 0, 0);
+          const data = { ...changedStepData(prev.data, { mats: w.mats, note: w.note }, d.getTime()), ...stepRest };
+          return withRecompute({ queryId: c.q.id, set: [{ path: `queries/${c.q.id}/activity/${w.stepId}`, data }], del: [], query: {} }, c.existing);
+        }
+      }
+      materials = w.mats;
+      extra = { ...extra, step: stepRest, ...(w.note ? { replyNote: w.note } : { replyNote: undefined }) };
+    }
+  }
   const { q, agent } = c;
   const id = `act-${Math.random().toString(36).slice(2, 11)}`;
   const tMs = stepTime(dayMs, c.existing);

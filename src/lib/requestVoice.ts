@@ -17,7 +17,7 @@
  */
 import { QueryStatus } from "../types";
 import { matLabel, type StepMaterial } from "./stepMaterials";
-import { dayMonth } from "./dates";
+import { dayMonth, MONTHS_SHORT } from "./dates";
 import type { PictureRequest, RequestKind } from "./requestPicture";
 
 const DM = (ms: number) => dayMonth(ms);
@@ -66,6 +66,23 @@ export function sendNextWords(r: Pick<PictureRequest, "more"> | null, kind: Requ
   if (r?.more) return "Send more";
   return kind === "partial" ? "Send your partial" : kind === "full" ? "Send your full" : "Send your revision";
 }
+/** Stage B — the "the" register of the same send: "Send the partial" / "Send the full" / "Send the revision", and "Send
+ *  more" for a request for more */
+export function sendTheWords(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more) return "Send more";
+  return kind === "partial" ? "Send the partial" : kind === "full" ? "Send the full" : "Send the revision";
+}
+/** Stage B — a request's own sentence, after the agent's name or "They": " asked for a partial" / " asked for the full
+ *  manuscript" / " asked you to revise and resubmit", and " asked for more" for a request for more */
+export function askedTail(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more && kind !== "rr") return " asked for more";
+  return kind === "partial" ? " asked for a partial" : kind === "full" ? " asked for the full manuscript" : " asked you to revise and resubmit";
+}
+/** Stage B — the same, short: " asked for a partial" / " asked for the full" / " asked for more" */
+export function askedTailShort(r: Pick<PictureRequest, "more"> | null, kind: RequestKind): string {
+  if (r?.more && kind !== "rr") return " asked for more";
+  return kind === "partial" ? " asked for a partial" : kind === "full" ? " asked for the full" : " asked you to revise and resubmit";
+}
 /** the desk's hawk line: null keeps the built line */
 export const hawkLine = (r: Pick<PictureRequest, "more"> | null, first: string): string | null => (r?.more ? `${first} wants to read more.` : null);
 /** the desk's line under the hawk: what was asked for and when. A first request that names nothing says what kind it
@@ -87,12 +104,45 @@ export function moreSentTitle(answered: Pick<PictureRequest, "more"> | null, fir
   return `You sent ${first} more`;
 }
 /** the "asked for" tick label on the send desk: nothing asked → "Tick what you send" */
-export const tickLabel = (r: Pick<PictureRequest, "mats"> | null): string => (r && !r.mats.length ? "Tick what you send" : "Tick what went");
+export const tickLabel = (r: Pick<PictureRequest, "mats"> | null): string => (r && !r.mats.length ? TICK_WHAT_YOU_SEND : "Tick what went");
 /** the respond step's notice while a request of that kind is open (Part 3 rule 4) */
 export const stillOpenTitle = (r: Pick<PictureRequest, "askedMs">, first: string): string => `${first}’s request from ${DM(r.askedMs)} is still open`;
-/** the correction's "sent again" note (Part 4 rule 4) */
-export const sentAgainNote = (firstMs: number): string => `Sent again. First sent ${DM(firstMs)}.`;
 /** the Housekeeping item for a request recorded twice (Part 5 rule 2) */
 export const tidyTitle = (first: string): string => `Tidy ${first}’s history`;
 export const TIDY_SUB = "One request is recorded twice";
 export const tidyDeskLine = (first: string, ms: number): string => `${first}’s request on ${DM(ms)} is recorded twice.`;
+
+/** Part 3 rules 2–3 — the picker's "didn't say" choice (exclusive of every material) and its note box's placeholder.
+ *  Named, never a pronoun (Nick, 14 Dec); without a name to hand, the plain form. */
+export const didntSay = (first?: string | null): string => (first?.trim() ? `${first.trim()} didn’t say` : "Didn’t say");
+export const DIDNT_SAY = didntSay();
+export const notePlaceholder = (first?: string | null): string => `Anything ${first?.trim() || "they"} said (optional)`;
+export const NOTE_PLACEHOLDER = notePlaceholder();
+
+/** Part 3 rule 4 — logging a request of a kind already open: the picker's label (it starts on the request's current
+ *  materials, and saving changes the open request, rule 2); the notice is `stillOpenTitle` */
+export const changeAskLabel = (first: string): string => `Change what ${first} asked for`;
+
+/** Part 4 — the send desk: a first partial naming no size ("Choose pages"); a request for more naming nothing */
+export const CHOOSE_PAGES = "Choose pages";
+export const TICK_WHAT_YOU_SEND = "Tick what you send";
+
+/* ── Part 4 rule 4 — sending again is a correction to the send, never a step ── */
+export const SENT_AGAIN = { label: "I sent it again", sub: "It didn’t arrive the first time", today: "Today", other: "Another day" } as const;
+const SENT_AGAIN_HEAD = /^Sent again\. First sent (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})\.\s*/;
+/** the first send's day a corrected send's note carries, or null */
+export function sentAgainFirstMs(note: unknown): number | null {
+  const m = typeof note === "string" ? SENT_AGAIN_HEAD.exec(note) : null;
+  if (!m) return null;
+  const mon = (MONTHS_SHORT as readonly string[]).indexOf(m[2]);
+  return mon < 0 ? null : new Date(Number(m[3]), mon, Number(m[1]), 12).getTime();
+}
+/** the send's note after "I sent it again": "Sent again. First sent {date}." ahead of any note (once, the first send's day) */
+export function sentAgainNote(firstMs: number, note: unknown): string {
+  const d = new Date(firstMs);
+  const rest = (typeof note === "string" ? note : "").replace(SENT_AGAIN_HEAD, "");
+  return `Sent again. First sent ${d.getDate()} ${MONTHS_SHORT[d.getMonth()]} ${d.getFullYear()}.${rest ? ` ${rest}` : ""}`;
+}
+/** the Tidy desk's two answers (Part 5 rule 2) */
+export const TIDY_KEEP = "Keep one";
+export const TIDY_DISTINCT = "They were two different requests";

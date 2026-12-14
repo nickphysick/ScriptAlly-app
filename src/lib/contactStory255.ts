@@ -12,6 +12,7 @@
  *   the story         each stored step (bookSteps), the agent's nudges and pass comment in date order, then the
  *                     writer's next step when there is one
  */
+import { sendNextWords } from "./requestVoice";
 import { QueryStatus } from "../types";
 import type { Agent } from "../types";
 import type { QcRow } from "./qcSummary";
@@ -77,7 +78,7 @@ const dm = (ms: number) => { const d = new Date(ms); return `${d.getDate()} ${MO
 
 /** the writer's next step, in the timeline's words — only where the move is the writer's */
 const NEXT_STEP: Record<string, string> = {
-  "Mark partial sent": "Send your partial", "Mark full sent": "Send your full", "Mark revision sent": "Send your revision",
+  "Mark partial sent": sendNextWords(null, "partial"), "Mark full sent": sendNextWords(null, "full"), "Mark revision sent": sendNextWords(null, "rr"),
   "Record your answer": "Decide on offer", Nudge: "Nudge", "Close query": "Consider closing",
 };
 

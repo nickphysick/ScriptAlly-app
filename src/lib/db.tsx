@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { sendTheWords } from "./requestVoice";
 import { latestStepOf } from "./stepOf";
 import { freeWriterAid } from "./railReviewAid";
 import { MONTHS_SHORT } from "./dates";
@@ -163,7 +164,9 @@ import { manuscriptComps } from "./comps";
 import { isFirstAgentWin, isFirstQueryWin, winCopy } from "./dashFirstVisit";
 import { identifyForErrors } from "./sentry";
 import { isNotInvited, NotInvitedError } from "./notInvited";
-import { indexQueries } from "./requestPictures";
+import { distinctOf, indexDistinct, indexQueries, twicePairs, type FeedRow } from "./requestPictures";
+import { TWICE_TASK } from "./requestPicture";
+import { TIDY_SUB, tidyTitle } from "./requestVoice";
 import { HEAL_MARKER_PATH, HEAL_VERSION, healMarkerOf, runRequestHeal } from "./requestHeal";
 
 // Connection validation test on boot as requested by skill
@@ -753,6 +756,8 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [userTasks, setUserTasks] = useState<UserTask[]>([]);
   const [dismissedTasks, setDismissedTasks] = useState<DismissedTask[]>([]);
   const [taskFlags, setTaskFlags] = useState<TaskFlag[]>([]);
+  /* Asked again v1 · Part 5 rule 2 — the "two different requests" answers, indexed in render (lib/requestPictures) */
+  useMemo(() => indexDistinct(taskFlags), [taskFlags]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [tasksIgnoringMutes, setTasksIgnoringMutes] = useState<Task[]>([]);
   const [tasksDerived, setTasksDerived] = useState<Task[]>([]);
@@ -1295,7 +1300,7 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         && [QueryStatus.QUERIED, QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT, QueryStatus.FULL_REQUESTED].includes(q.status)) {
         calculatedTasks.push({
           id: `task-offer-full-${q.id}`, priority: "urgent",
-          title: `Send the full to ${aName}`,
+          title: `${sendTheWords(null, "full")} to ${aName}`,
           description: `${aName} wants the full of '${mTitle}' before your offer deadline.`,
           manuscriptTitle: mTitle, context: `Request from ${aName}`, relatedRecordId: q.id,
           taskType: "offer_send_full", actionLabel: "Log it", actionPath: "queries",
@@ -1559,6 +1564,27 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
         });
       }
     });
+
+    /* Asked again v1 · Part 5 rule 2 — a request recorded twice: "Tidy {Agent}'s history", from the feed already held (no
+       read). "They were two different requests" answers it for good (lib/requestPictures distinctOf), so no flag of its
+       own is consulted below: the picture simply stops finding the pair. */
+    for (const [qid, pair] of twicePairs(activities as unknown as FeedRow[], distinctOf(taskFlags))) {
+      const q = queries.find((x) => x.id === qid);
+      if (!q) continue;
+      const ag = agents.find((x) => x.id === q.agentId);
+      calculatedTasks.push({
+        id: `task-twice-${qid}`,
+        priority: "suggested",
+        title: tidyTitle(ag ? agentPrimary(ag) : "the agent"),
+        description: TIDY_SUB,
+        manuscriptTitle: manuscripts.find((m) => m.id === q.manuscriptId)?.title || "",
+        context: `Housekeeping · ${pair.kind}`,
+        relatedRecordId: qid,
+        taskType: TWICE_TASK,
+        actionLabel: "Tidy",
+        actionPath: "queries",
+      });
+    }
 
     // Suppression is now taskFlags-based (dismissedTasks absorbed): a derived task is hidden while a
     // matching flag is snoozed into the future (a far-future snooze reads as an indefinite mute).

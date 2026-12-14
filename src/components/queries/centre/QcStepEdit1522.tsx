@@ -25,6 +25,7 @@ import { CrossTick, DiscardAsk, useHold168, useEdit168 } from "./QcEdit168";
 import { WeekSlider } from "../../forms/WeekSlider";
 import { REPLY_KINDS, replyDayIso, type ReplyKind } from "../../../lib/agentReply";
 import { MONTHS_SHORT } from "../../../lib/dates";
+import { SENT_AGAIN } from "../../../lib/requestVoice";
 
 const sod = (ms: number) => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
@@ -63,12 +64,14 @@ export interface StepEditProps {
   /** Controls: entry v1 · follow-up 3 — an agent-reply entry: its kind and its new date, edited here (saved through
    *  editActivity by the caller); the date on the app's slider, counted from the entry's own day */
   reply?: { kind: ReplyKind; dateMs: number | null; withYou: boolean } | null;
-  onSave: (v: { dayMs: number; mats: StepMaterial[]; words: string; how?: string | null; pkgId?: string | null; reply?: { kind: ReplyKind; date: string | null } }) => Promise<boolean>;
+  /** Asked again v1 · Part 4 rule 4 — a send step offers "I sent it again" (a correction to the send, never a new step) */
+  sendStep?: boolean;
+  onSave: (v: { dayMs: number; mats: StepMaterial[]; words: string; how?: string | null; pkgId?: string | null; reply?: { kind: ReplyKind; date: string | null }; again?: boolean }) => Promise<boolean>;
   onDelete: () => Promise<boolean>;
   onCancel: () => void;
 }
 
-type StepDraft = { d: number; mats: StepMaterial[]; words: string; how: string | null; pkgId: string | null; rk?: ReplyKind; rn?: number | null };
+type StepDraft = { d: number; mats: StepMaterial[]; words: string; how: string | null; pkgId: string | null; rk?: ReplyKind; rn?: number | null; again?: "today" | "other" | null };
 const DAYMS = 86_400_000;
 const KIND_WORDS: Record<ReplyKind, string> = { chaser: "Chaser", holding: "Holding reply", note: "Note" };
 const WD3 = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -98,9 +101,11 @@ export const QcStepEdit1522: React.FC<StepEditProps> = (p) => {
   /* follow-up 3 — an entry's kind and its new date (the slider's number: days with you, weeks with the agent; null = No date) */
   const [rk, setRk] = useState<ReplyKind | undefined>(seed?.rk ?? p.reply?.kind);
   const [rn, setRn] = useState<number | null>(seed && "rn" in seed ? seed.rn ?? null : p.reply ? replySliderOf(p.ms, p.reply.dateMs, p.reply.withYou) : null);
+  /* "I sent it again": off, Today, or Another day (the When field picks it) */
+  const [again, setAgain] = useState<"today" | "other" | null>(seed?.again ?? null);
   const [del, setDel] = useState(false);
   const [dirty, setDirty] = useState(!!seed);
-  const draft: StepDraft = { d, mats, words, how, pkgId, ...(p.reply ? { rk, rn } : {}) };
+  const draft: StepDraft = { d, mats, words, how, pkgId, ...(p.reply ? { rk, rn } : {}), ...(p.sendStep ? { again } : {}) };
   const ed = useHold168(key, dirty, draft, p.onCancel, p.onReopen);
   const asking = ed.asking && ed.open === key;
   useEscapeLayer(true, () => {
@@ -110,7 +115,7 @@ export const QcStepEdit1522: React.FC<StepEditProps> = (p) => {
     ed.leave();
   }, ESC_LEVEL.pageModal);
   const save = () => void p.onSave({ dayMs: d, mats, words: words.trim(), ...(p.how ? { how } : {}), ...(p.pkg ? { pkgId } : {}),
-    ...(p.reply && rk ? { reply: { kind: rk, date: replyDateOf(d, rn, p.reply.withYou) } } : {}) });
+    ...(p.reply && rk ? { reply: { kind: rk, date: replyDateOf(d, rn, p.reply.withYou) } } : {}), ...(p.sendStep && again ? { again: true } : {}) });
   const blocked = (ms: number) => {
     if (ms > sod(p.nowMs)) return "In the future";
     if (p.floorMs != null && ms < sod(p.floorMs)) return "Before the step above";
@@ -125,6 +130,20 @@ export const QcStepEdit1522: React.FC<StepEditProps> = (p) => {
         <div className="qc1522-fl tight">
           <label>When</label>
           <div className="qc1522-dp on" data-qc1522="edit-date"><CalendarField id="edit" valueMs={d} nowMs={p.nowMs} blocked={blocked} onChange={(ms) => { setD(sod(ms)); setDirty(true); }} /></div>
+          {p.sendStep ? <>
+            <label />
+            <div className="qc1522-chks" data-qc1522="sent-again">
+              <label className="qc1522-chk"><input type="checkbox" data-qc1522="sent-again-on" checked={!!again}
+                onChange={(e) => { const on = e.target.checked; setAgain(on ? (blocked(sod(p.nowMs)) ? "other" : "today") : null); if (on && !blocked(sod(p.nowMs))) setD(sod(p.nowMs)); else if (!on) setD(p.ms); setDirty(true); }} /> {SENT_AGAIN.label}</label>
+              <div className="qc1522-hint">{SENT_AGAIN.sub}</div>
+              {again ? <div className="qc1522-sseg" role="radiogroup" aria-label={SENT_AGAIN.label} data-qc1522="sent-again-day">
+                <button type="button" role="radio" aria-checked={again === "today"} className={again === "today" ? "on" : undefined} data-v="today" disabled={!!blocked(sod(p.nowMs))}
+                  title={blocked(sod(p.nowMs)) || undefined} onClick={() => { setAgain("today"); setD(sod(p.nowMs)); setDirty(true); }}>{SENT_AGAIN.today}</button>
+                <button type="button" role="radio" aria-checked={again === "other"} className={again === "other" ? "on" : undefined} data-v="other"
+                  onClick={() => { setAgain("other"); setDirty(true); }}>{SENT_AGAIN.other}</button>
+              </div> : null}
+            </div>
+          </> : null}
           {p.how ? <>
             <label>How</label>
             <div className="qc1522-sseg" role="radiogroup" aria-label="How it went" data-qc1522="edit-how">

@@ -20,6 +20,7 @@
  * ⚠️ NO "HE" OR "SHE" anywhere: the agent is their first name, or "the agent".
  * ⚠️ NO VERDICT WORDS (overdue, late) and no green: a number and what it counts, nothing more.
  */
+import { STAGE_ASKED_FOR } from "./stageWords";
 import { sendNextWords } from "./requestVoice";
 import { openRequestOf } from "./requestPictures";
 import { QueryStatus, type Agent, type Query } from "../types";
@@ -187,7 +188,7 @@ const SENT_WORD: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.FULL_SENT]: "Full sent",
   [QueryStatus.RESUBMITTED]: "Resubmitted",
 };
-const ASKED_WORD: Record<"partial" | "full" | "revision", string> = { partial: "Partial asked for", full: "Full asked for", revision: "Revision asked for" };
+const ASKED_WORD: Record<"partial" | "full" | "revision", string> = { partial: STAGE_ASKED_FOR[QueryStatus.PARTIAL_REQUESTED], full: STAGE_ASKED_FOR[QueryStatus.FULL_REQUESTED], revision: "Revision asked for" };
 const dated = (word: string, ms: number | null): { lead: string; rest: string } => ({ lead: word, rest: ms != null ? ` · ${dayMonth(ms)}` : "" });
 
 /** The queries still open beside an offer: this book's live queries other than the offering one. */

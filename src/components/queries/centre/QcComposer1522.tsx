@@ -20,6 +20,8 @@ import { matLabel as matLabelOf, type StepMaterial } from "../../../lib/qc152Wri
 import { stepMaterialIcon } from "../../../lib/materialIcon";
 import { MONTHS_SHORT } from "../../../lib/dates";
 import type { ThreadChip, ThreadStepIn } from "../../../lib/qcThread152";
+import type { PictureRequest } from "../../../lib/requestPicture";
+import { changeAskLabel, stillOpenTitle } from "../../../lib/requestVoice";
 import { CalendarField, MatChips, PopCtx, type MatEnv } from "./QcEdit152";
 import { StepGlyph } from "./QcBubble152";
 import "./qcv1522card.css";
@@ -63,6 +65,8 @@ export interface ComposerCtx {
   /** Record a response v1, Phase 4 — the full is already asked for, sent, or past (Full requested, Full sent, Offer):
    *  "Asked for the full" is not offered */
   fullAsked?: boolean;
+  /** Asked again v1 · Part 3 rule 4 — the request open now (the card's request picture), or none */
+  openReq?: PictureRequest | null;
   /** the request's own reminder, when no deadline is given: the existing send-by default, in days */
   remindDays: number;
   /* reopen */
@@ -84,7 +88,7 @@ export type ComposerSave =
   | { j: "send"; dayMs: number; mats: StepMaterial[] }
   | { j: "nudge"; dayMs: number; via: string }
   | { j: "close"; dayMs: number; as: "noresp" | "withdrawn" }
-  | { j: "reply"; dayMs: number; rt: ReplyType; deadline: Deadline; deadlineMs: number | null; formNo: boolean; openToMore: boolean; wall: boolean; resubmitByMs: number | null; answerByMs: number | null; what: string; words: string }
+  | { j: "reply"; dayMs: number; rt: ReplyType; deadline: Deadline; deadlineMs: number | null; formNo: boolean; openToMore: boolean; wall: boolean; resubmitByMs: number | null; answerByMs: number | null; mats: StepMaterial[]; change?: boolean; words: string }
   | { j: "unpass" }
   | { j: "tell"; told: Record<string, boolean>; later: boolean }
   | { j: "accept"; closeOthers: boolean; todo: boolean }
@@ -119,8 +123,10 @@ const REPLIES: { k: ReplyType; label: (queryOnly: boolean) => string; line: (f: 
   { k: "offer", label: () => "Made an offer", line: (f) => `Record it and when ${f} needs an answer`, status: QueryStatus.OFFER },
   { k: "rr", label: () => "Revise & resubmit", line: (f) => `${f} wants changes, then another look`, status: QueryStatus.REVISE_RESUBMIT },
   { k: "passed", label: () => "Passed", line: () => "Closes this query", status: QueryStatus.REJECTED },
-  /* Something else leads nowhere new: its disc is the query's own stage */
-  { k: "more", label: () => "Something else", line: () => "A question, a call, more pages", status: null },
+  /* Something else leads nowhere new: its disc is the query's own stage. Asked again v1 · Part 3 rule 1 — after a send it
+     is "Asked for more", offered straight after the full (rule 1's order); what was asked for is a pick (the materials or
+     "didn't say", rule 2), never typed text */
+  { k: "more", label: (q) => (q ? "Something else" : "Asked for more"), line: (f, q) => (q ? "A question, a call, more pages" : `More pages, or something ${f} hasn’t seen yet`), status: null },
 ];
 
 /** §3.1 the date pills: Today, Yesterday, Another date (the app's calendar; no future day) */
@@ -175,7 +181,17 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
   const [wall, setWall] = useState(true);
   const [rbMs, setRbMs] = useState<number | null>(null);
   const [abMs, setAbMs] = useState(today + 14 * DAY);
-  const [what, setWhat] = useState("");
+  const [askMats, setAskMats] = useState<StepMaterial[]>([]);
+  const [saidNothing, setSaidNothing] = useState(false);
+  /* Part 3 rule 4 — the reply picked asks for what is already open: it changes the open request (the writer's own check,
+     lib/requestPicture planRequestWrite, does the saving), and the picker starts on that request's materials */
+  const askKind = rt === "req" ? (c.queryOnly ? "partial" : "full") : rt === "more" ? "partial" : rt === "rr" ? "rr" : null;
+  const changing = !!(askKind && c.openReq?.open && c.openReq.kind === askKind);
+  useEffect(() => {
+    if (!changing || !c.openReq) return;
+    setAskMats(c.openReq.mats.map((m) => ({ ...m })));
+    setSaidNothing(!c.openReq.mats.length);
+  }, [changing]); // eslint-disable-line react-hooks/exhaustive-deps
   const [words, setWords] = useState("");
   const [told, setTold] = useState<Record<string, boolean>>(() => Object.fromEntries(c.others.map((o) => [o.id, o.told])));
   const [closeOthers, setCloseOthers] = useState(true);
@@ -215,11 +231,11 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
           : rt === "rr" ? (rbMs != null ? `Resubmit by ${dm(rbMs)}` : null)
           : rt === "offer" ? `Answer by ${dm(abMs)}`
           : rt === "passed" ? `${formNo ? "Form" : "Personal"} rejection${openMore ? " · open to more work" : ""}` : null;
-        return { ...base, status, kind: null, quote: words.trim() || null, sub, askedFor: rt === "more" ? (what.trim() || null) : null };
+        return { ...base, status, kind: null, quote: words.trim() || null, sub, ...(rt === "more" ? { chips: chips(askMats) } : {}) };
       }
       default: return null;
     }
-  }, [j, day, mats, via, closeAs, rt, dl, dlMs, rbMs, abMs, formNo, openMore, words, what, c.sendKind, c.queryOnly]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [j, day, mats, via, closeAs, rt, dl, dlMs, rbMs, abMs, formNo, openMore, words, askMats, c.sendKind, c.queryOnly]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { onDraft(draft); }, [draft]); // eslint-disable-line react-hooks/exhaustive-deps
   /* v161 — picking a tile moves focus to the first question; Change returns it to the tile that was picked */
   const cbRef = useRef<HTMLDivElement>(null);
@@ -324,6 +340,9 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
       const fields: React.ReactNode[] = [];
       if (rt) {
         fields.push(fl("When", <When id="reply" v={day} nowMs={c.nowMs} floorMs={c.floorMs} onPick={(v) => { setDay(v); touch(); }} />, "w"));
+        if (changing && c.openReq) fields.push(<div key="open" className="qc1522-tip" data-qc1522="still-open"><div>{stillOpenTitle(c.openReq, f)}</div></div>);
+        if (changing && rt !== "more") fields.push(fl(changeAskLabel(f), <MatChips id="ask" mats={askMats} onChange={(m) => { setAskMats(m); touch(); }} env={c.env} stepMs={day} request
+          didntSay={saidNothing} onDidntSay={(on) => { setSaidNothing(on); touch(); }} who={f} addLabel="+ Add" />, "what"));
         if (rt === "req") fields.push(fl("Their deadline", <>
           <Seg data="deadline" v={dl} on={(k) => { setDl(k as Deadline); touch(); }} opts={[["none", "None given"], ["2w", "2 weeks"], ["date", "A date"]]} />
           {dl === "date" ? <div className="qc1522-mt"><When id="dl" v={dlMs} nowMs={c.nowMs} floorMs={day} future onPick={(v) => { setDlMs(v); touch(); }} /></div> : null}
@@ -342,7 +361,8 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
           <div className="qc1522-hint">Optional. Leave it empty if there’s no deadline.</div>
         </>, "rb"));
         if (rt === "offer") fields.push(fl("Answer by", <When id="ab" v={abMs} nowMs={c.nowMs} floorMs={day} future onPick={(v) => { setAbMs(v); touch(); }} />, "ab"));
-        if (rt === "more") fields.push(fl("What they asked for", <input type="text" className="qc1522-in" data-qc1522="what" maxLength={80} value={what} placeholder="e.g. A synopsis, the next 50 pages, a call" onChange={(e) => { setWhat(e.target.value); touch(); }} />, "wh"));
+        if (rt === "more") fields.push(fl(changing ? changeAskLabel(f) : "What they asked for", <MatChips id="ask" mats={askMats} onChange={(m) => { setAskMats(m); touch(); }} env={c.env} stepMs={day} request
+          didntSay={saidNothing} onDidntSay={(on) => { setSaidNothing(on); touch(); }} who={f} addLabel="+ Add" />, "what"));
         fields.push(fl("Their words", <textarea className="qc1522-ta" data-qc1522="their-words" maxLength={500} value={words} placeholder={`Paste ${f}’s reply, or the line that matters. Optional.`} onChange={(e) => { setWords(e.target.value); touch(); }} />, "q"));
       }
       /* v161 Phase 3 — the answers as tiles (query-card-v161.html): each a disc in the Band of the stage it leads to, with
@@ -365,7 +385,9 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
       </> : <>
         <p className="qc161-sub" data-qc161="sub">Pick what happened. You can add the detail next.</p>
         <div className="qc161-tiles" data-qc161="tiles" data-qc1522="reply-types">
-          {REPLIES.filter((r) => r.k !== "req" || c.queryOnly || !c.fullAsked).map((r, i) => (
+          {REPLIES.filter((r) => r.k !== "req" || c.queryOnly || !c.fullAsked || (c.openReq?.open && c.openReq.kind === "full"))
+            .sort((a, b) => (c.queryOnly ? 0 : Number(b.k === "req" || b.k === "more") - Number(a.k === "req" || a.k === "more")))
+            .map((r, i) => (
             <button key={r.k} type="button" className={`qc161-tile${r.k === "more" ? " wide" : ""}`} data-qc161="tile" data-v={r.k}
               style={{ ["--i" as string]: i }} onClick={() => { focusNext.current = "question"; setRt(r.k); touch(); }}>
               {disc(r)}
@@ -374,9 +396,9 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
           ))}
         </div>
       </>;
-      const label = rt === "passed" ? "Close as passed" : rt === "offer" ? "Add the offer" : `Add ${f}’s reply`;
-      const p: ComposerSave | null = rt && !(rt === "more" && !what.trim())
-        ? { j: "reply", dayMs: day, rt, deadline: dl, deadlineMs: dl === "2w" ? day + 14 * DAY : dl === "date" ? dlMs : null, formNo, openToMore: openMore, wall, resubmitByMs: rbMs, answerByMs: rt === "offer" ? abMs : null, what: what.trim(), words: words.trim() }
+      const label = changing ? changeAskLabel(f) : rt === "passed" ? "Close as passed" : rt === "offer" ? "Add the offer" : `Add ${f}’s reply`;
+      const p: ComposerSave | null = rt && !((rt === "more" || changing) && !askMats.length && !saidNothing)
+        ? { j: "reply", dayMs: day, rt, deadline: dl, deadlineMs: dl === "2w" ? day + 14 * DAY : dl === "date" ? dlMs : null, formNo, openToMore: openMore, wall, resubmitByMs: rbMs, answerByMs: rt === "offer" ? abMs : null, mats: rt === "more" || changing ? askMats : [], change: changing, words: words.trim() }
         : null;
       foot = <>{cancel}<span className="sp" />{primary(label, p)}</>;
       break;
