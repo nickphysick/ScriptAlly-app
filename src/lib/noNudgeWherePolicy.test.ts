@@ -29,7 +29,7 @@ const ctx = {
   agents: [{ id: "a-no", noResponseMeansNo: true }, { id: "a-all", noResponseMeansNo: false }] as unknown as Agent[],
 };
 const foot = (o: Partial<FootCtx>) => footer1522({ state: "quiet", status: QueryStatus.QUERIED, first: "Ana", fullName: "Ana Duarte", nowMs: NOW, phase: null,
-  dueMs: null, replyMs: NOW - 14 * 86_400_000, nudgeMs: null, quietWeeks: 4, closeLeads: true, toTell: 0, askedFor: null, closedMs: null, closedHow: null, ...o });
+  dueMs: null, replyMs: NOW - 14 * 86_400_000, nudgeMs: null, quietWeeks: 4, closeLeads: true, toTell: 0, request: null, closedMs: null, closedHow: null, ...o });
 
 describe("v2.1 — no nudge offered where no reply means no", () => {
   it("the task's policy, through the one rule: the query's override first, at query stage only", () => {

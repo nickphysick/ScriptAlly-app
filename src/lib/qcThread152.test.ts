@@ -159,7 +159,8 @@ describe("v53 (D9) — the thread reads as messages", () => {
     const all: [Parameters<typeof msgTitle>[0], string][] = [
       [{ status: QueryStatus.QUERIED, kind: null }, "You sent Jonathan your query"],
       [{ status: QueryStatus.PARTIAL_REQUESTED, kind: null }, "Jonathan asked for a partial"],
-      [{ status: QueryStatus.PARTIAL_REQUESTED, kind: null, askedFor: "The first three chapters" }, "Jonathan asked for the first three chapters"],
+      /* RE-POINTED (Asked again v1): typed words are never what was asked for; a request's own words come from the voice */
+      [{ status: QueryStatus.PARTIAL_REQUESTED, kind: null, voiceTitle: "Jonathan asked for more" }, "Jonathan asked for more"],
       [{ status: QueryStatus.PARTIAL_SENT, kind: null }, "You sent Jonathan your partial"],
       [{ status: QueryStatus.FULL_REQUESTED, kind: null }, "Jonathan asked for your full manuscript"],
       [{ status: QueryStatus.FULL_SENT, kind: null }, "You sent Jonathan your full manuscript"],

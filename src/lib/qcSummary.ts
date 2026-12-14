@@ -17,6 +17,7 @@
  * else. Offer: `offerResponseDeadline`. `namedEndFor` is deliberately not used: it prefers a nudge
  * reminder, and a reminder is not an expected date.
  */
+import { STAGE_WORDS } from "./stageWords";
 import { MONTHS_SHORT } from "./dates";
 import { Activity, Agent, Query, QueryStatus } from "../types";
 import { agentAgencyLine, agentInitials, agentPrimary } from "./agentDisplay";
@@ -83,20 +84,8 @@ export const BASE_STAGES: readonly QueryStatus[] = [
   QueryStatus.QUERIED, QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT,
   QueryStatus.FULL_REQUESTED, QueryStatus.FULL_SENT, QueryStatus.OFFER,
 ];
-export const STAGE_NAME: Record<QueryStatus, string> = {
-  [QueryStatus.QUERIED]: "Queried",
-  [QueryStatus.PARTIAL_REQUESTED]: "Partial requested",
-  [QueryStatus.PARTIAL_SENT]: "Partial sent",
-  [QueryStatus.FULL_REQUESTED]: "Full requested",
-  [QueryStatus.FULL_SENT]: "Full sent",
-  [QueryStatus.REVISE_RESUBMIT]: "Revise & resubmit",
-  [QueryStatus.OFFER]: "Offer",
-  [QueryStatus.REJECTED]: "Passed",
-  [QueryStatus.WITHDRAWN]: "Withdrawn",
-  [QueryStatus.NO_RESPONSE]: "Closed with no reply",
-  [QueryStatus.RESUBMITTED]: "Resubmitted",
-  [QueryStatus.SIGNED]: "Signed",
-};
+/** Asked again v1 — the one stage-name table (lib/stageWords); a query's stage label is `stageName(status, q)` */
+export const STAGE_NAME: Record<QueryStatus, string> = STAGE_WORDS;
 /** Six columns; seven — R&R between Full sent and Offer — only while a live R&R exists. */
 export function stageOrder(rows: readonly QcRow[]): QueryStatus[] {
   const rr = rows.some((r) => r.status === QueryStatus.REVISE_RESUBMIT);

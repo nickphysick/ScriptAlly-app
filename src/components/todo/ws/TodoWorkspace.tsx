@@ -14,6 +14,7 @@
  *    badge and every To-do surface reads; this page only expands a housekeeping sweep into one row per agent.
  * ⚠️ EVERY WRITE IS AN EXISTING ONE (see `wsFlows`): nothing here writes a status, a flag or a task any other way.
  */
+import { openRequestOf } from "../../../lib/requestPictures";
 import { threadAskOf } from "../../../lib/threadAsk";
 import { WsOwnDesk } from "./WsOwnDesk";
 import { deskNext, type DeskNextIn } from "../../../lib/todoDeskNext";
@@ -1607,7 +1608,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         /* v1.1 · ruling 1 — a saved reply time: "Reply expected · by {date}" from the start (from today until a send day is picked) */
         const savedRt = !!jCtx.weeks && jSend.replyOk && !jSend.wkNone;
         const e = expectOf(jSend) ?? (savedRt ? addDays(today, jSend.wk * 7).getTime() : null);
-        n = { k: "send", first: jCtx.first, noun: NOUN[jSend.k], days: countOf(t)?.days ?? null, ready: jReady || savedRt, expectedBy: e != null ? dm(new Date(e)) : null };
+        n = { k: "send", first: jCtx.first, noun: NOUN[jSend.k], request: jCtx.ask?.req ?? (t.query ? openRequestOf(t.query) : null), days: countOf(t)?.days ?? null, ready: jReady || savedRt, expectedBy: e != null ? dm(new Date(e)) : null };
       }
       else if (jOffer && jCtx) { const by = deadlineOf(jCtx); n = { k: "offer", first: jCtx.first, by: by ? dm(by) : null, ans: offerLater ? "later" : jOffer.ans, on: jOffer.whenMs != null ? dayWordsOf(new Date(jOffer.whenMs), today) : null }; }
       else if (cAns) n = { k: "close", first: t.first, past: chip ? `${chip.b} ${chip.s}` : null, act: cAns.act, backOn: cAns.act === "wait" && cAns.wkOk ? dm(addDays(today, cAns.weeks * 7)) : null };

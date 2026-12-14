@@ -25,6 +25,8 @@
  * writer's own act, so the stone pill and the muted treatment go to the rows that are not about a
  * query — an agent added, a manuscript updated — and no row claims the app did something it did not.
  */
+import { feedRequestOf } from "./requestPictures";
+import { requestRowTitle } from "./requestVoice";
 import { MONTHS_SHORT } from "./dates";
 import { EVENT_LABEL, isEventKey } from "./queryActions/eventKeys";
 import { Activity, ActivityType, Agent, Manuscript, Query, QueryStatus } from "../types";
@@ -505,6 +507,8 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
      event from last week, and windowing the anchor loses the elapsed clause on every older query */
   const queriedAt = queriedTimes(i.activities);
   const out: FeedEntry[] = [];
+  /* Asked again v1 — each request row's place in its query's request picture (lib/requestPictures feedRequestOf) */
+  const reqCache = new Map<string, import("./requestPicture").RequestPicture>();
   /* the real day (first visit v1's honest dates): a send is when it was sent — addQuery's seed is dated when it was
      logged and the picked day is the query's `dateSent` — and everything else is its `date` */
   const sentOf = (q: Query | undefined): number | null => {
@@ -582,6 +586,9 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
       say = houseSay(a, { t: who, em: true, ...(msLive ? { to: MANUSCRIPTS_HREF } : {}) });
       provenance = provenanceOf(who, "your manuscripts");
     } else {
+      /* Asked again v1 — a change to an open request, or the same request recorded twice, makes no feed line */
+      const fr = feedRequestOf(a as never, i.activities as never, reqCache);
+      if (fr.folded) continue;
       const q = i.queries.find((x) => x.id === a.queryId);
       const agent = q ? i.agents.find((x) => x.id === q.agentId) : undefined;
       who = (agent?.name || agent?.agency || "").trim();
@@ -604,6 +611,11 @@ export const feedEntries = (i: FeedInput): FeedEntry[] => {
           const on = realDayOn(real, t);
           return [{ t: a.description?.trim() || who }, ...(on ? [{ t: on, when: true }] : [])];
         })();
+      /* Asked again v1 — a request for more: "{A} asked for more" (lib/requestVoice), in place of "asked for a partial" */
+      if (fr.req?.more && say) {
+        const more = requestRowTitle(fr.req, "");
+        say = say.map((x) => (/^ asked for (a partial|the full manuscript)$/.test(x.t) ? { ...x, t: more } : x));
+      }
       say = linkRuns(say, agent ? agentHref(agent.id) : null, msTitle?.trim() ? MANUSCRIPTS_HREF : null);
       provenance = (agent?.agency ?? "").trim();
     }

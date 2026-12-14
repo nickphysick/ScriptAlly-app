@@ -11,6 +11,7 @@
  * ⚠️ THE SELECTION FOLLOWS THE POINTER ONLY AFTER IT RESTS (110ms), so crossing rows on the way to the peek's buttons
  * does not change what the peek shows. Hover tints at once.
  */
+import { stageName } from "../../lib/stageWords";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight, HelpCircle, LayoutGrid, ListChecks, Mail, MessageSquare, Package, Reply, Send,
@@ -77,12 +78,14 @@ const Marked: React.FC<{ parts: HighlightPart[] }> = ({ parts }) => (
 );
 
 /** The status chip: the status's band (Plumage colours v1; no outline on a chip), its stage's edge, the real StatusDot, and the status in words. */
-const StatusChip: React.FC<{ status: string }> = ({ status }) => {
+const StatusChip: React.FC<{ status: string; queryId?: string | null }> = ({ status, queryId }) => {
   const st = stageOf(status);
   return (
     <span className="sv1-chip" data-stage={st} style={{ background: statusBand(status), color: bandInk(status), borderColor: statusEdge(status) }}>
       <StatusDot status={status as QueryStatus} overrideSize={14} tone="inherit" decorative />
-      {status}
+      {/* Asked again v1 — the stage's name (lib/stageWords), "More requested" for a query's open request for more; the
+          agent row names its query's stage without one (it has no single query) */}
+      {stageName(status, queryId ? { id: queryId } : null)}
     </span>
   );
 };
@@ -258,7 +261,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
         <span className="sv1-rt">
           {it.soon ? <span className="sv1-soon">SOON</span>
             : it.kind === "agent" ? (it.status ? <StatusChip status={it.status} /> : <span>Not queried</span>)
-              : it.kind === "query" && it.status ? <StatusChip status={it.status} /> : null}
+              : it.kind === "query" && it.status ? <StatusChip status={it.status} queryId={it.id.startsWith("query:") ? it.id.slice(6) : null} /> : null}
         </span>
       </div>
     );

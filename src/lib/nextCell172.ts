@@ -14,6 +14,8 @@
  *            Reply was due 26 Nov  3 days over             (past its date, inside the 14 days)
  *   closed   Closed                24 Nov
  */
+import { sendNextWords } from "./requestVoice";
+import { openRequestOf } from "./requestPictures";
 import { QueryStatus } from "../types";
 import type { QcRow } from "./qcSummary";
 import { shortDate } from "./qc151";
@@ -52,7 +54,8 @@ export function nextCell172(r: QcRow, nowMs: number): NextCell172 {
       if (at != null && over != null) return cell(`Send by ${nextDay(at, nowMs)}`, over > 0 ? `${span172(over)} over` : over === 0 ? "today" : `in ${span172(-over)}`, "sent");
       const from = r.stageStartMs ?? (r.history?.spans ?? []).map((x) => x.startMs).filter(Number.isFinite).sort((a, b) => b - a)[0] ?? null;
       const n = from == null ? null : Math.max(0, days(from, nowMs));
-      const what = r.status === QueryStatus.FULL_REQUESTED ? "Send your full" : r.status === QueryStatus.REVISE_RESUBMIT ? "Send your revision" : "Send your partial";
+      /* Asked again v1 — the voice's words for the open request (lib/requestVoice): "Send more pages" for a request for more */
+      const what = sendNextWords(r.id ? openRequestOf({ id: r.id }) : null, r.status === QueryStatus.FULL_REQUESTED ? "full" : r.status === QueryStatus.REVISE_RESUBMIT ? "rr" : "partial");
       return cell(what, n == null ? null : n === 0 ? "asked today" : `asked ${span172(n)} ago`, "sent");
     }
     case "nodate": return cell("Add a reply date", r.sentMs != null ? `sent ${shortDate(r.sentMs, nowMs)}` : null);

@@ -14,6 +14,7 @@
  * ⚠️ "THEIR USUAL" IS SAID ONLY WHEN THE AGENT STATES A REPLY TIME (Nick's ruling): their weeks for the query stage,
  *    the house 12 for a partial or a full. Without one, the tip states the days and nothing else.
  */
+import { requestRowTitle } from "./requestVoice";
 import { firstStepOf, latestStepOf } from "./stepOf";
 import { materialIconKind, type MaterialIconKind } from "./materialIcon";
 import { QueryStatus } from "../types";
@@ -61,8 +62,11 @@ export interface ThreadStepIn {
   quote?: string | null;
   /** v152.1 §2.5 — told other agents: how many */
   toldCount?: number | null;
-  /** v152.2 §5 — "Something else": what they asked for ("Asked for a synopsis") */
-  askedFor?: string | null;
+  /** Asked again v1 — a request's or an answering send's words, from lib/requestVoice (the request picture). When set it
+   *  is the bubble's title, whole: no " again" (a request for more says "more"; a changed request is its first line) */
+  voiceTitle?: string | null;
+  /** Asked again v1 — "Changed 2 Jul" / "Recorded twice": carried on the line under the bubble (`sub`), ahead of it */
+  flag?: string | null;
   /** v152.2 §5 — a line under the bubble: "Form rejection · open to more work", "Resubmit by 12 Nov", "Answer by 9 Oct" */
   sub?: string | null;
   /** the step's event key, where the status alone cannot say what it was (a declined offer is Withdrawn) */
@@ -84,12 +88,11 @@ const TITLE: Record<string, string> = {
   [QueryStatus.RESUBMITTED]: "Sent the revision", [QueryStatus.OFFER]: "Made an offer", [QueryStatus.REJECTED]: "Passed",
   [QueryStatus.NO_RESPONSE]: "You closed it: no response", [QueryStatus.WITHDRAWN]: "You withdrew it", [QueryStatus.SIGNED]: "Signed",
 };
-export function stepTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+export function stepTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; event?: string | null }, first: string): string {
   if (s.kind === "nudge") return `You nudged ${first}`;
   /* v152.2 §6.1 — "You told 2 agents about the offer" */
   if (s.kind === "told") return s.toldCount ? `You told ${pl(s.toldCount, "agent")} about the offer` : "You told other agents about the offer";
   if (s.kind === "reply") return replyTitle(s.reply?.kind ?? "holding", first, s.reply?.chase ?? null);
-  if (s.askedFor && s.status === QueryStatus.PARTIAL_REQUESTED) return `Asked for ${s.askedFor.charAt(0).toLowerCase()}${s.askedFor.slice(1)}`;
   if (s.status === QueryStatus.WITHDRAWN && s.event === "offer_declined") return "You declined the offer";
   if (s.status === QueryStatus.SIGNED) return `You accepted ${first}’s offer`;
   return (s.status && TITLE[s.status]) || "A step";
@@ -107,22 +110,23 @@ export function stepTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & {
  * `stepTitle` (the composer's and the step editor's headings) is unchanged.
  */
 const capFirst = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply" | "again"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+export function msgTitle(s: Pick<ThreadStepIn, "status" | "kind" | "reply" | "again"> & { toldCount?: number | null; voiceTitle?: string | null; event?: string | null }, first: string): string {
+  if (s.voiceTitle) return s.voiceTitle;
   const said = msgTitleOnce(s, first);
   return s.again && s.status && !s.kind ? `${said} again` : said;
 }
-function msgTitleOnce(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; askedFor?: string | null; event?: string | null }, first: string): string {
+function msgTitleOnce(s: Pick<ThreadStepIn, "status" | "kind" | "reply"> & { toldCount?: number | null; event?: string | null }, first: string): string {
   const F = capFirst(first);
   if (s.kind === "nudge") return `You nudged ${first}`;
   if (s.kind === "told") return s.toldCount ? `You told ${pl(s.toldCount, "agent")} about the offer` : "You told other agents about the offer";
   if (s.kind === "reply") return replyTitle(s.reply?.kind ?? "holding", F, s.reply?.chase ?? null);
   switch (s.status) {
     case QueryStatus.QUERIED: return `You sent ${first} your query`;
-    case QueryStatus.PARTIAL_REQUESTED: return s.askedFor ? `${F} asked for ${s.askedFor.charAt(0).toLowerCase()}${s.askedFor.slice(1)}` : `${F} asked for a partial`;
+    case QueryStatus.PARTIAL_REQUESTED: return requestRowTitle({ kind: "partial", more: false }, F);
     case QueryStatus.PARTIAL_SENT: return `You sent ${first} your partial`;
-    case QueryStatus.FULL_REQUESTED: return `${F} asked for your full manuscript`;
+    case QueryStatus.FULL_REQUESTED: return requestRowTitle({ kind: "full", more: false }, F);
     case QueryStatus.FULL_SENT: return `You sent ${first} your full manuscript`;
-    case QueryStatus.REVISE_RESUBMIT: return `${F} asked you to revise and resubmit`;
+    case QueryStatus.REVISE_RESUBMIT: return requestRowTitle({ kind: "rr", more: false }, F);
     case QueryStatus.RESUBMITTED: return `You sent ${first} your revision`;
     case QueryStatus.OFFER: return `${F} offered`;
     case QueryStatus.REJECTED: return `${F} passed`;

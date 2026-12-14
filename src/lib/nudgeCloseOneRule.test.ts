@@ -62,7 +62,7 @@ function surfaces(c: Case) {
   const q = queries.find((x) => x.id === c.id)!, a = agents.find((x) => x.id === q.agentId)!, r = row(c.id);
   const task = replyTaskFor(q, a, NOW, undefined, { expectedMs: r.expectedMs });
   const foot = footer1522({ state: r.qs!, status: r.status, first: "Agent", fullName: a.name, nowMs: NOW, phase: null, dueMs: null, replyMs: r.expectedMs,
-    nudgeMs: null, quietWeeks: 4, closeLeads: !!r.closeLeads, toTell: 0, askedFor: null, closedMs: null, closedHow: null });
+    nudgeMs: null, quietWeeks: 4, closeLeads: !!r.closeLeads, toTell: 0, request: null, closedMs: null, closedHow: null });
   return {
     "task (With you, To-do)": askOf(task),
     "Query Centre Next box": askOf(nextCell172(r, NOW).mode),
