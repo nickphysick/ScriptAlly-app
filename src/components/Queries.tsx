@@ -6335,6 +6335,7 @@ export const Queries: React.FC<{
           <QcStepEdit1522 key={ed.activityId} id={ed.activityId} onReopen={() => { setQc1522J(null); setQc1522Draft(null); setQc1522Edit(ed.activityId!); }} side={side152(ed)} status={ed.status} kind={ed.kind} title={stepTitle152(ed, first)} ms={ed.ms ?? new Date(now).setHours(0, 0, 0, 0)}
             mats={storedMats(ed.activityId) ?? (ed.status === QueryStatus.QUERIED ? asMats(ed.chips.map((c) => c.label)) : [])}
             request={ed.status === QueryStatus.PARTIAL_REQUESTED || ed.status === QueryStatus.FULL_REQUESTED || ed.status === QueryStatus.REVISE_RESUBMIT}
+            sendStep={!ed.kind && (ed.status === QueryStatus.PARTIAL_SENT || ed.status === QueryStatus.FULL_SENT || ed.status === QueryStatus.RESUBMITTED)}
             words={words0} first={first} env={env} nowMs={now} floorMs={i > 0 ? dated[i - 1].ms : null} ceilMs={i >= 0 && i < dated.length - 1 ? dated[i + 1].ms : null}
             deleteText={deleteText1} busy={qc152Busy}
             reply={ed.kind === "reply" && ed.reply ? { kind: ed.reply.kind, dateMs: ed.reply.dateMs, withYou: ed.reply.withYou } : null}
@@ -6354,7 +6355,7 @@ export const Queries: React.FC<{
               }
               const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
               const plan = planStepEdit({ uid, q, agent: ag, ms, existing, feed, nowMs: Date.now(), quietWeeks: qcQuietWeeks },
-                { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null);
+                { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null, !!v.again);
               if (isQueryStep && (v.how !== undefined || v.pkgId !== undefined)) {
                 /* the old details save's own fields (lib/qc1522Write planDetails1522), riding the step's plan: one write, one undo */
                 const k = v.pkgId ? packages.find((x) => x.id === v.pkgId) : null;

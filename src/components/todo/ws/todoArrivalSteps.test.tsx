@@ -80,11 +80,18 @@ describe("a send task on the desktop: asked on the desk", () => {
     expect(steps).toEqual(["went:on", "when:off", "reply:off"]);
     const t = text(html);
     expect(t).toContain("Tick what went");
-    expect(t).toContain("Greg asked for 10 pages and a synopsis. Send it from your own email, then tick what went.");
+    /* RE-POINTED (Asked again v1 · Part 4 rule 1, Nick 14 Dec "a default is never shown as something the agent asked
+       for"): the query's older "materials requested" fields are not the request; with no thread read, the desk names the
+       request's kind only. Before: "Greg asked for 10 pages and a synopsis." */
+    expect(t).toContain("Greg asked for a partial. Send it from your own email, then tick what went.");
+    expect(t).not.toContain("10 pages");
     expect(t).toContain("When did you send it?");
     expect(t).toContain("When might Greg reply?");
     expect(html).toMatch(/data-tj-tile="main"[^>]*><button[^>]*aria-checked="true"/);
-    expect(html).toMatch(/data-tj-tile="syn"[^>]*><button[^>]*aria-checked="true"/);
+    /* RE-POINTED with the line above: a first partial naming nothing starts on the sample, its size unset ("Choose
+       pages"); the query's old synopsis flag names nothing, so there is no synopsis tile. Before: it started ticked. */
+    expect(html).not.toContain('data-tj-tile="syn"');
+    expect(t).toContain("Sample Choose pages");
     expect(t).toContain("+ Something else went too");
     const f = footer(html);
     expect(f).toMatch(/data-tj="left">Three steps to go</);

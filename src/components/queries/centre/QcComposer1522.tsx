@@ -21,7 +21,7 @@ import { stepMaterialIcon } from "../../../lib/materialIcon";
 import { MONTHS_SHORT } from "../../../lib/dates";
 import type { ThreadChip, ThreadStepIn } from "../../../lib/qcThread152";
 import type { PictureRequest } from "../../../lib/requestPicture";
-import { changeAskLabel, stillOpenLine } from "../../../lib/requestVoice";
+import { changeAskLabel, stillOpenTitle } from "../../../lib/requestVoice";
 import { CalendarField, MatChips, PopCtx, type MatEnv } from "./QcEdit152";
 import { StepGlyph } from "./QcBubble152";
 import "./qcv1522card.css";
@@ -340,7 +340,7 @@ export const QcComposer1522: React.FC<QcComposerProps> = ({ journey: j0, ctx, re
       const fields: React.ReactNode[] = [];
       if (rt) {
         fields.push(fl("When", <When id="reply" v={day} nowMs={c.nowMs} floorMs={c.floorMs} onPick={(v) => { setDay(v); touch(); }} />, "w"));
-        if (changing && c.openReq) fields.push(<div key="open" className="qc1522-tip" data-qc1522="still-open"><div>{stillOpenLine(c.openReq, f)}</div></div>);
+        if (changing && c.openReq) fields.push(<div key="open" className="qc1522-tip" data-qc1522="still-open"><div>{stillOpenTitle(c.openReq, f)}</div></div>);
         if (changing && rt !== "more") fields.push(fl(changeAskLabel(f), <MatChips id="ask" mats={askMats} onChange={(m) => { setAskMats(m); touch(); }} env={c.env} stepMs={day} request
           didntSay={saidNothing} onDidntSay={(on) => { setSaidNothing(on); touch(); }} who={f} addLabel="+ Add" />, "what"));
         if (rt === "req") fields.push(fl("Their deadline", <>

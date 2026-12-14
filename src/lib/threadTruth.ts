@@ -157,8 +157,11 @@ export function threadTruth(t: TruthIn): Disagreement[] {
       if (!ctx) continue;
       const s = SEND_SPEC.init(ctx);
       if (day(s.askMs) !== causeDay) push("I4", `${task}: the send desk's "asked" day is not the cause's day`, day(s.askMs), causeDay);
-      const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
-      if (Array.isArray(own) && own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
+      /* Asked again v1 — rule 5: what was asked for is the step's REAL materials; its typed text is a note, which the desk
+         never names as asked (the new invariant I10 judges that) */
+      const own0 = t.log.find((d) => d.id === cause.activityId)?.data.materials;
+      const own = Array.isArray(own0) ? own0.filter((m) => !!m && typeof m === "object" && (m as { kind?: unknown }).kind !== "other") : [];
+      if (own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
     }
     /* I8 starting ticks: logged as it opens, the send desk saves exactly what the request step names, each under the kind
        and version it was asked for (a request naming nothing, or only free text, keeps the desk's own ticks: not judged) */

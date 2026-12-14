@@ -16,6 +16,7 @@ import { Timestamp, deleteField, type DocumentData } from "firebase/firestore";
 import { getActivityTime } from "./queryDerivation";
 import type { RawActivityDoc } from "./recomputeFields";
 import { dayIso } from "./queryActions/dates";
+import { sentAgainFirstMs, sentAgainNote } from "./requestVoice";
 import { planFix, planRecord, stepTime, withRecompute, type FixStep, type PlanCtx, type RecordKind, type StepMaterial, type WritePlan } from "./qc152Write";
 
 const DAY = 86_400_000;
@@ -117,8 +118,9 @@ export function planUnpass(c: PlanCtx & { feed: RawActivityDoc[] }, passId: stri
 
 /* ── §2.4 / §2.6 a step edited in place, or its materials ────────────────────────────────────────────────────── */
 
-export function planStepEdit(c: PlanCtx & { feed: RawActivityDoc[] }, step: FixStep, words: string | null): WritePlan {
-  const p = planFix(c, [step], [], null);
+export function planStepEdit(c: PlanCtx & { feed: RawActivityDoc[] }, step: FixStep, words: string | null, again = false): WritePlan {
+  let p = planFix(c, [step], [], null);
+  if (again) p = withSentAgain(c, p, step.id);
   if (words == null) return p;
   /* the agent's words ride on the step itself (v152.1 §2.6 `replyNote`), never the old per-query fields */
   const path = `queries/${c.q.id}/activity/${step.id}`;
@@ -131,6 +133,37 @@ export function planStepEdit(c: PlanCtx & { feed: RawActivityDoc[] }, step: FixS
   if (words) data.replyNote = words.slice(0, 500); else delete data.replyNote;
   const set = i >= 0 ? p.set.map((s, k) => (k === i ? { path, data } : s)) : [...p.set, { path, data }];
   return { ...p, set };
+}
+
+/**
+ * Asked again v1 · Part 4 rule 4 — "I SENT IT AGAIN": a correction to the send, never a step. The send keeps its
+ * materials and moves to the new day (planFix); "Sent again. First sent {date}." goes ahead of its note (once: the first
+ * send's day); and the reply date and the nudge are worked out again from the new day, moved by the same number of days.
+ * No new step, no task, no feed line.
+ */
+function withSentAgain(c: PlanCtx, p: WritePlan, id: string): WritePlan {
+  const path = `queries/${c.q.id}/activity/${id}`;
+  const cur = c.existing.find((x) => x.id === id);
+  if (!cur) return p;
+  const st = String(cur.data.resultingStatus ?? cur.data.type ?? "");
+  if (st !== QueryStatus.PARTIAL_SENT && st !== QueryStatus.FULL_SENT && st !== QueryStatus.RESUBMITTED) return p;
+  const was = getActivityTime(cur.data.createdAt);
+  const firstMs = sentAgainFirstMs(cur.data.note) ?? was;
+  const i = p.set.findIndex((s) => s.path === path);
+  const data: DocumentData = { ...(i >= 0 ? p.set[i].data : cur.data) };
+  data.note = sentAgainNote(firstMs, cur.data.note);
+  const set = i >= 0 ? p.set.map((s, k) => (k === i ? { path, data } : s)) : [...p.set, { path, data }];
+  const delta = getActivityTime(data.createdAt) - was;
+  const query = { ...p.query };
+  if (delta) {
+    for (const k of ["writerExpectedDate", "nudgeDate"] as const) {
+      const v = (c.q as unknown as Record<string, unknown>)[k];
+      const t = typeof v === "string" ? Date.parse(v.length === 10 ? `${v}T12:00:00` : v) : NaN;
+      if (!Number.isFinite(t)) continue;
+      query[k] = typeof v === "string" && v.length === 10 ? dayIso(new Date(t + delta)) : new Date(t + delta).toISOString();
+    }
+  }
+  return { ...p, set, query };
 }
 
 /** the agent and how it went (§2.5); the package, as v152.1's Fix did */

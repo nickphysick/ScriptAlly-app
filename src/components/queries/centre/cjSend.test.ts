@@ -22,6 +22,9 @@ const ctx = (qq: Query): CJCtx => ({
   synopses: [{ id: "syn1", name: "One-page synopsis" }], versions: [{ id: "v2", name: "Version 2", current: true }, { id: "v1", name: "Version 1", current: false }],
   weeks: null, othersN: 0, log: [{ id: "r1", queryId: "q1", date: "2026-11-14T12:00:00.000Z", resultingStatus: QueryStatus.PARTIAL_REQUESTED, materials: [{ kind: "sample", unit: "pages", n: 50 }] } as never],
   book_queries: [qq],
+  /* RE-POINTED (Asked again v1 · Part 4 rule 1): the desk reads ONLY the request it answers — the thread's (lib/threadAsk),
+     never the feed's latest request row or the query's older fields — so the request is handed over as the desk gets it */
+  ask: { ms: Date.parse("2026-11-14T12:00:00.000Z"), activityId: "r1", mats: [{ kind: "sample", unit: "pages", n: 50 }] },
 });
 const pc = (qq: Query) => ({ uid: "u1", q: qq, agent: { id: "a1", name: "Rosalind Ashby", agency: "Ashby & Lowe" } as never, ms: null, existing: [], feed: [], nowMs: NOW, quietWeeks: 6 });
 const answered = (c: CJCtx, over: Partial<SendState> = {}): SendState => ({ ...SEND_SPEC.init(c), wentOk: true, sentMs: NOW, replyOk: true, ...over });
@@ -62,10 +65,12 @@ describe("card journeys v1 · Mark sent saves through the card's own send", () =
     expect(typeof unknown.writerExpectedSetAt).toBe("string");
     expect(unknown.nudgeDate).toBeUndefined();
   });
-  it("M5 a sample asked with no size starts at the size the asked-for card names", () => {
+  it("M5 a sample asked with no size starts at the size the asked-for card names (chosen by the writer before it saves)", () => {
     for (const asked of [{ kind: "sample", unit: "pages" }, { kind: "sample" }, { kind: "sample", unit: "words", n: 3000 }]) {
-      const c = { ...ctx(q({})), log: [{ id: "r1", queryId: "q1", date: "2026-11-14T12:00:00.000Z", resultingStatus: QueryStatus.PARTIAL_REQUESTED, materials: [asked] } as never] };
-      const s = SEND_SPEC.init(c);
+      const c = { ...ctx(q({})), ask: { ms: Date.parse("2026-11-14T12:00:00.000Z"), activityId: "r1", mats: [asked as never] } };
+      const s0 = SEND_SPEC.init(c);
+      /* a sample asked with no size starts unset ("Choose pages", Nick 14 Dec): the writer chooses, then it saves */
+      const s = asked.n ? s0 : { ...s0, sizeSet: true };
       const went = SEND_SPEC.write.plans(pc(c.q), { ...s, wentOk: true, sentMs: NOW, replyOk: true }, c)[0].set.find((x) => x.path.includes("/activity/"))!.data.materials[0];
       expect(matLabel(went as never)).toBe(matLabel(asked as never));
     }

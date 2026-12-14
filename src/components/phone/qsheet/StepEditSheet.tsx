@@ -95,6 +95,7 @@ export const StepEditSheet: React.FC<StepEditSheetProps> = ({ q, ag, ms, steps, 
             <QcStepEdit1522 id={ed.activityId} onReopen={() => {}} side={side152(ed)} status={ed.status} kind={ed.kind} title={stepTitle152(ed, first)} ms={ed.ms ?? new Date(nowMs).setHours(0, 0, 0, 0)}
               mats={stored ?? (ed.status === QueryStatus.QUERIED ? asMats(ed.chips.map((c) => c.label)) : [])}
               request={ed.status === QueryStatus.PARTIAL_REQUESTED || ed.status === QueryStatus.FULL_REQUESTED || ed.status === QueryStatus.REVISE_RESUBMIT}
+            sendStep={!ed.kind && (ed.status === QueryStatus.PARTIAL_SENT || ed.status === QueryStatus.FULL_SENT || ed.status === QueryStatus.RESUBMITTED)}
               words={words0} first={first} env={env} nowMs={nowMs} floorMs={i > 0 ? dated[i - 1].ms : null} ceilMs={i >= 0 && i < dated.length - 1 ? dated[i + 1].ms : null}
               deleteText={deleteText} busy={false}
               reply={ed.kind === "reply" && ed.reply ? { kind: ed.reply.kind, dateMs: ed.reply.dateMs, withYou: ed.reply.withYou } : null}
@@ -112,7 +113,7 @@ export const StepEditSheet: React.FC<StepEditSheetProps> = ({ q, ag, ms, steps, 
                   }
                   const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
                   const plan = planStepEdit({ uid, q, agent: ag, ms, existing, feed, nowMs: Date.now(), quietWeeks },
-                    { id: ed.activityId!, kind: fixKind(ed), dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null);
+                    { id: ed.activityId!, kind: fixKind(ed), dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null, !!v.again);
                   if (isQueryStep && (v.how !== undefined || v.pkgId !== undefined)) {
                     const k = v.pkgId ? (db.packages ?? []).find((x) => x.id === v.pkgId) : null;
                     const dp = planDetails1522(q, { agentId: q.agentId, method: v.how ?? q.sendMethod ?? "",
