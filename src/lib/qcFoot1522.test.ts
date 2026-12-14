@@ -38,10 +38,10 @@ describe("v152.2 §3.2 the footer", () => {
     /* RE-POINTED (Asked again v1): the card's "Next" is the voice's, by name */
     expect([x.lead, x.sub, x.late, x.button?.label]).toEqual(["Send Priya your partial", "8 days past expected · was due 30 Sep", true, "Mark partial sent"]);
     expect(f({ state: "materials", status: QueryStatus.FULL_REQUESTED, dueMs: NOW + 5 * DAY }).button?.label).toBe("Mark full sent");
-    /* Asked again v1 — a request for more: "Send {A} more pages" when pages were asked for, else "Send {A} more"; typed
-       words are never what to send */
-    expect(f({ state: "materials", status: QueryStatus.PARTIAL_REQUESTED, request: { kind: "partial", more: true, mats: [{ kind: "sample", unit: "pages", n: 50 }] } }).lead).toBe("Send Priya more pages");
-    expect(f({ state: "materials", status: QueryStatus.PARTIAL_REQUESTED, request: { kind: "partial", more: true, mats: [] } }).lead).toBe("Send Priya more");
+    /* Asked again v1 — a request for more is "Send {A} more" whatever was asked for (ruling 14 Dec: one title
+       everywhere); typed words are never what to send */
+    expect(f({ state: "materials", status: QueryStatus.PARTIAL_REQUESTED, request: { kind: "partial", more: true } }).lead).toBe("Send Priya more");
+    expect(f({ state: "materials", status: QueryStatus.FULL_REQUESTED, request: { kind: "full", more: true } }).lead).toBe("Send Priya more");
     expect(f({ state: "materials", status: QueryStatus.REVISE_RESUBMIT, dueMs: NOW + 30 * DAY }).button?.label).toBe("Mark resubmitted");
   });
   it("nudge due: Nudge, with Close it as the link; never '0 days ago'", () => {

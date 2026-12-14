@@ -14,6 +14,8 @@
  *    the `:root` --sp-* tokens. The tips are portalled again, to body, as fixed boxes — the panel leans, and a rotated
  *    ancestor would be the containing block of anything fixed inside it.
  */
+/* Asked again v1 — a request stage counts from the day it was asked (rule 2: a changed request keeps its first date) */
+import { openRequestOf } from "../../../lib/requestPictures";
 import { firstStepOf } from "../../../lib/stepOf";
 import { stageMs } from "../../../lib/stageDates";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -732,7 +734,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           <span className="qc152-disc" aria-hidden="true">{r.initials}</span>
           <div className="qc152-who">{p.practice ? <span className="k169-ptag" data-qc139="ptag">PRACTICE</span> : null}<div ref={nameRef} className="qc152-nm qcv-open-nm" data-qc149c="name">{r.agentName}</div><div className="qc152-ag" data-qc164="agency">{r.agency || ""}</div></div>
           {/* v164 — no status label (the strip names it); the day sits at the row's end, by the strip's old rule */}
-          {k169 ? <span className="k169-since" data-k169="since" {...why("Counted from the step’s date. Change it on its step in Tracking")}>{sinceLine(r.status, d.steps, d.closedMs, nowMs, stageMs(r.query?.lastStatusChange))}</span>
+          {k169 ? <span className="k169-since" data-k169="since" {...why("Counted from the step’s date. Change it on its step in Tracking")}>{sinceLine(r.status, d.steps, d.closedMs, nowMs, (r.query ? openRequestOf(r.query)?.askedMs : null) ?? stageMs(r.query?.lastStatusChange))}</span>
             : d.state !== "closed" && r.dayN != null ? <span className="qc164-day" data-qc164="day" {...why("Counted from the day you queried. Change that date on its step in Tracking")}>Day {r.dayN}</span> : null}
         </div>
         {view !== "read" ? p.editBody : <>

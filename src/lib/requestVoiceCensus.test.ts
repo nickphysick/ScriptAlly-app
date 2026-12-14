@@ -141,7 +141,7 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.requestMatsChips(first, "Greg")).toEqual([]);
     expect(v.stageName("Partial Requested", { open: { more: true, status: "Partial Requested" as never } })).toBe("More requested");
     expect(v.stageName("Partial Requested", { open: { more: false, status: "Partial Requested" as never } })).toBe("Partial requested");
-    expect(v.sendTaskTitle(more, "partial", "Greg")).toBe("Send Greg more pages");
+    expect(v.sendTaskTitle(more, "partial", "Greg")).toBe("Send Greg more"); /* ruling 14 Dec: one title, never "more pages" */
     expect(v.sendTaskTitle(none, "partial", "Greg")).toBe("Send Greg more");
     expect(v.sendTaskTitle(first, "partial", "Greg")).toBe("Send Greg your partial");
     expect(v.sendTaskTitle(null, "full", "Greg")).toBe("Send Greg your full");
@@ -152,7 +152,7 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.deskAskLine(first, "Greg")).toBe("Greg asked for a partial on 28 Jun.");
     expect(v.deskAskLine(changed, "Greg")).toBe("Greg asked on 28 Jun, and changed it to 30 pages and a synopsis on 2 Jul.");
     expect(v.changedFlag(changed)).toBe("Changed 2 Jul");
-    expect(v.moreSentTitle(more, "Greg")).toBe("You sent Greg more pages");
+    expect(v.moreSentTitle(more, "Greg")).toBe("You sent Greg more");
     expect(v.moreSentTitle(none, "Greg")).toBe("You sent Greg more");
     expect(v.feedRequestLine(more, "Greg", false)).toBe("Greg asked for more");
     expect(v.feedRequestLine(more, "Greg", true)).toBeNull();

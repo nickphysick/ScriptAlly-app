@@ -163,7 +163,8 @@ import { manuscriptComps } from "./comps";
 import { isFirstAgentWin, isFirstQueryWin, winCopy } from "./dashFirstVisit";
 import { identifyForErrors } from "./sentry";
 import { isNotInvited, NotInvitedError } from "./notInvited";
-import { clearPictures, dropThread, listensTo, putThread } from "./requestPictures";
+import { indexQueries } from "./requestPictures";
+import { HEAL_MARKER_PATH, HEAL_VERSION, healMarkerOf, runRequestHeal } from "./requestHeal";
 
 // Connection validation test on boot as requested by skill
 async function testConnection() {
@@ -665,18 +666,9 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [communityAgents, setCommunityAgents] = useState<CommunityAgent[]>([]);
   const [communityAgentsReady, setCommunityAgentsReady] = useState<boolean>(false);
   const [queries, setQueries] = useState<Query[]>([]);
-  /* Asked again v1 — the request picture of every open query (lib/requestPictures): one listener per open query's own
-     thread. A changed picture re-issues the queries array, so every surface that reads a query reads the new picture. */
-  const pictureUid = currentUser?.id ?? null;
-  const pictureIds = useMemo(() => queries.filter(listensTo).map((q) => q.id).sort().join("|"), [queries]);
-  useEffect(() => {
-    if (!pictureUid || !pictureIds) { clearPictures(); return undefined; }
-    const ids = pictureIds.split("|");
-    const offs = ids.map((id) => onSnapshot(collection(db, "users", pictureUid, "queries", id, "activity"),
-      (snap) => { if (putThread(id, snap.docs.map((d) => ({ id: d.id, ...(d.data() as Record<string, unknown>) })))) setQueries((qs) => [...qs]); },
-      () => dropThread(id)));
-    return () => { offs.forEach((off) => off()); ids.forEach(dropThread); };
-  }, [pictureUid, pictureIds]);
+  /* Asked again v1 — the surfaces that hold only a query's id read its open request off its stored fields
+     (lib/requestPictures): the index is rebuilt here, in render, before any child reads it. No read, no listener. */
+  useMemo(() => indexQueries(queries), [queries]);
   // Boot-state flags that drive the clean dashboard load:
   //  · authReady   — false until the first onAuthStateChanged resolves (and, for a signed-in user,
   //                  the user doc loads). While false the app shows a neutral splash, never the landing.
@@ -684,6 +676,39 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   //                  delivered their first snapshot. Lets the dashboard tell "loading" from "empty".
   const [authReady, setAuthReady] = useState<boolean>(false);
   const [collectionsReady, setCollectionsReady] = useState<boolean>(false);
+  /* Asked again v1 — the one-time request heal (lib/requestHeal): once per account per HEAL_VERSION, after the first
+     screen is ready, read each open query's history once (a get), run the same recompute, write only what differs, then
+     set the marker. Silent: the untracked primitives (no "Saving…" whisper) and one commit for every patch. */
+  const healQueries = useRef<Query[]>([]);
+  healQueries.current = queries;
+  const healRan = useRef<string | null>(null);
+  const healUid = currentUser?.id ?? null;
+  const healMarker = healMarkerOf(currentUser as never);
+  useEffect(() => {
+    if (!healUid || !collectionsReady || healMarker === HEAL_VERSION || healRan.current === healUid) return undefined;
+    const timer = setTimeout(() => {
+      healRan.current = healUid;
+      runRequestHeal(healMarker, {
+        queries: healQueries.current as never,
+        readThread: async (id) => (await getDocs(collection(db, "users", healUid, "queries", id, "activity"))).docs.map((d) => ({ id: d.id, data: d.data() })),
+        commit: async (patches) => {
+          for (let i = 0; i < patches.length; i += 450) {
+            const batch = _writeBatch(db);
+            for (const { id, patch } of patches.slice(i, i + 450)) {
+              batch.update(doc(db, "users", healUid, "queries", id), Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, v == null ? deleteField() : v])));
+            }
+            await batch.commit();
+          }
+        },
+        mark: () => _updateDoc(doc(db, "users", healUid), { [HEAL_MARKER_PATH]: HEAL_VERSION }),
+      }).catch((e) => {
+        /* the marker stays unset, so the next load runs it again */
+        healRan.current = null;
+        console.error("[request heal] stopped part-way; it runs again on the next load", e);
+      });
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [healUid, collectionsReady, healMarker]);
   /* To-do load v1 (B1): the two task reads `collectionsReady` never covered, and the computed list's own readiness */
   const [userTasksReady, setUserTasksReady] = useState<boolean>(false);
   const [taskFlagsReady, setTaskFlagsReady] = useState<boolean>(false);

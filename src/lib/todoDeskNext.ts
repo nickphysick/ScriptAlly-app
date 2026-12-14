@@ -15,7 +15,7 @@ export interface DeskNext { glyph: NextGlyph; event: string; when: string; stage
 
 export type DeskNextIn =
   | { k: "nudge"; first: string; picked: string | null }
-  | { k: "send"; first: string; noun: "partial" | "full" | "revision"; days: number | null; ready: boolean; expectedBy: string | null; request?: Pick<PictureRequest, "kind" | "more" | "mats"> | null }
+  | { k: "send"; first: string; noun: "partial" | "full" | "revision"; days: number | null; ready: boolean; expectedBy: string | null; request?: Pick<PictureRequest, "kind" | "more"> | null }
   | { k: "offer"; first: string; by: string | null; ans: "yes" | "no" | "later" | null; on: string | null }
   | { k: "close"; first: string; past: string | null; act: "close" | "wait" | "replied" | null; backOn: string | null };
 
