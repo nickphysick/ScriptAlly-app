@@ -79,6 +79,19 @@ const GREG_FEED = [
 ] as unknown as Activity[];
 const GREG: TruthIn = { log: GREG_LOG, stored: GREG_Q, agent: GREG_AGENT, feed: GREG_FEED, nowMs: Date.parse("2026-12-12T12:00:00Z") };
 
+/* Daniel O'Rourke's partial (q-4ihrd5ysh) exactly as stored on 14 Dec: an imported request ("date needed"), no feed copy of
+   it, and no date anywhere on the query — the To-do desk counted 0 days from today and named the query's old "pages" */
+const tsn = (seconds: number, ms: number) => ({ seconds, nanoseconds: ms * 1e6, toMillis: () => seconds * 1000 + ms, toDate: () => new Date(seconds * 1000 + ms) });
+const DANIEL_LOG: RawActivityDoc[] = [
+  { id: "imp-5c94mawj6", data: { createdAt: tsn(1782420586, 930), dateProvisional: true, manuscriptTitle: "Murphy's Day Out", resultingStatus: "Partial Requested", type: "Partial Requested", agentName: "Daniel O'Rourke", queryId: "q-4ihrd5ysh", note: "Partial Requested (imported — date needed)", materials: [{ kind: "letter", name: "Covering letter 4" }, { kind: "synopsis", name: "One-page" }] } },
+  { id: "imp-cqo933r9u", data: { agentName: "Daniel O'Rourke", dateProvisional: true, type: "Queried", resultingStatus: "Queried", note: "Queried (imported — date needed)", createdAt: tsn(1782420586, 929), queryId: "q-4ihrd5ysh" } },
+];
+const DANIEL_Q = { id: "q-4ihrd5ysh", revisionRound: 1, status: "Partial Requested", userId: "u", agentId: "agent-1lx200jg5", hasAgentResponded: true, packageId: "", manuscriptId: "ms-qpfv84kr9", sendMethod: "Email", personalisationNotes: "" } as unknown as Query;
+const DANIEL_FEED = [
+  { id: "act-4nnzd3duj", manuscriptId: "ms-qpfv84kr9", resultingStatus: "Partial Sent", description: "Partial manuscript sent to Daniel O'Rourke at Inkwell & Stone", date: "2026-07-18T11:39:46.890Z", activityType: "Materials Sent", queryId: "q-4ihrd5ysh", userId: "u" },
+] as unknown as Activity[];
+const DANIEL: TruthIn = { log: DANIEL_LOG, stored: DANIEL_Q, agent: { id: "agent-1lx200jg5", name: "Daniel O'Rourke", agency: "Inkwell & Stone" } as unknown as Agent, feed: DANIEL_FEED, nowMs: Date.parse("2026-12-14T12:00:00Z") };
+
 /* ── a thread built by hand: steps at days, stored fields from the single writer ── */
 const hand = (steps: [QueryStatus, string][], extra: Partial<Query> = {}): TruthIn => {
   const g = assemble(0, "qh", steps.map(([s, d], i) => ({ id: `h${i}`, data: { type: s, resultingStatus: s, createdAt: `${d}T12:00:00.000Z` } })), `${steps[0][1]}T12:00:00.000Z`);
@@ -120,6 +133,11 @@ describe("thread truth — named cases", () => {
     expect(drawnOf(t).filter(([s]) => s === S.PARTIAL_REQUESTED)).toEqual([
       [S.PARTIAL_REQUESTED, "2026-02-01", false], [S.PARTIAL_REQUESTED, "2026-04-01", true], [S.PARTIAL_REQUESTED, "2026-07-01", true],
     ]);
+  });
+
+  it("Daniel's imported request with no feed copy and no dates on the query: the desk counts from the day the card draws (the import day) and names the step's own materials", () => {
+    expect(threadTruth(DANIEL).map((x) => `${x.inv} ${x.what} · ${x.a} ≠ ${x.b}`)).toEqual([]);
+    expect(drawnOf(DANIEL).at(-1)).toEqual([S.PARTIAL_REQUESTED, "2026-06-25", false]);
   });
 
   it("a thread whose only repeat is consecutive: one row, at the latest of the run (the day the stage and the desk read)", () => {
@@ -186,10 +204,10 @@ describe("thread truth — the two listed findings still reproduce (remove the e
     expect(threadTruth(g).map((x) => `${x.inv} ${x.a} ${x.b}`)).toEqual(["I3 2026-06-15 2026-05-19"]);
   });
 
-  it("F2: a request whose only rung is provisional — the desk counts from the send date, the card draws the import's day", () => {
+  it("F2, fixed for requests (Nick, 14 Dec: count from the import day): a request whose only rung is provisional — the desk counts from the day the card draws", () => {
     const g = assemble(0, "qf2b", [
       { id: "p", data: { type: S.PARTIAL_REQUESTED, resultingStatus: S.PARTIAL_REQUESTED, createdAt: "2025-12-12T15:00:00.000Z", dateProvisional: true } },
     ], "2025-12-11T12:00:00.000Z");
-    expect(threadTruth(g).map((x) => x.inv)).toEqual(["I3", "I4"]);
+    expect(threadTruth(g).map((x) => `${x.inv} ${x.a} ${x.b}`)).toEqual([]);
   });
 });

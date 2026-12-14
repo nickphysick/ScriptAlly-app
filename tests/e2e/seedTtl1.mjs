@@ -8,6 +8,9 @@
  *
  *   greg  queried; asked for a partial (recorded twice that day); the partial sent; asked for a partial AGAIN
  *   rev   queried; asked for the full; the full sent; R&R; the full sent again (revision round 2)
+ *   dan   Daniel O'Rourke's shape (q-4ihrd5ysh, 14 Dec): an import's query and partial request, both "date needed" (one
+ *         millisecond apart, as stored), the request's letter and synopsis on the step only; no feed copy of either, no date
+ *         on the query; the feed holds only a partial sent the thread never got
  *
  *   node tests/e2e/seedTtl1.mjs              # write them
  *   node tests/e2e/seedTtl1.mjs --clean      # remove them
@@ -58,7 +61,7 @@ await wipe();
 const P = [{ kind: "sample", unit: "pages", n: 10 }, { kind: "synopsis" }];
 const F = [{ kind: "full" }];
 /* key → [agent, steps (key, type, days ago, hour offset, extra), the query's derived fields (what the single writer stores)] */
-const DAYS = { greg: { q: 170, ask1: 167, sent: 61, ask2: 26 }, rev: { q: 200, ask: 150, sent1: 148, rr: 90, sent2: 30 } };
+const DAYS = { greg: { q: 170, ask1: 167, sent: 61, ask2: 26 }, rev: { q: 200, ask: 150, sent1: 148, rr: 90, sent2: 30 }, dan: { imp: 172, fed: 149 } };
 const G = DAYS.greg, R = DAYS.rev;
 const CASES = {
   greg: ["Gareth Pell", [
@@ -75,6 +78,11 @@ const CASES = {
     ["rr", "Revise & Resubmit", R.rr, 0, { replyNote: "Tighten the middle third and send it again." }],
     ["sent2", "Full Sent", R.sent2, 0, { materials: F }],
   ], { status: "Full Sent", fullRequestedDate: iso(R.ask), fullSentDate: iso(R.sent2), lastStatusChange: iso(R.sent2), hasAgentResponded: true, revisionRound: 2, responseReceivedAt: iso(R.ask) }],
+  dan: ["Dorian Oakes", [
+    ["q", "Queried", DAYS.dan.imp, 9, { provisional: true, feed: false, ms: 929 }],
+    ["ask", "Partial Requested", DAYS.dan.imp, 9, { provisional: true, feed: false, ms: 930, materials: [{ kind: "letter", name: "Covering letter 4" }, { kind: "synopsis", name: "One-page" }] }],
+    ["fed", "Partial Sent", DAYS.dan.fed, 0, { thread: false }],
+  ], { status: "Partial Requested", hasAgentResponded: true, revisionRound: 1, dateSent: null }],
 };
 const b = writeBatch(db);
 for (const [k, [name, steps, fields]] of Object.entries(CASES)) {
@@ -85,14 +93,17 @@ for (const [k, [name, steps, fields]] of Object.entries(CASES)) {
     noResponseMeansNo: false, starRating: 3, setAside: false, importedNeedsReview: false, dateAdded: iso(300), lastCheckedDate: iso(5),
     materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"],
   });
-  b.set(doc(db, "users", uid, "queries", Q), { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: iso(steps[0][2]), sendMethod: "Email",
-    personalisationNotes: "TTL1 fixture", packageId: "", materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"], ...fields });
+  const qd = { id: Q, userId: uid, agentId: A, manuscriptId: "seed-ms-1", dateSent: iso(steps[0][2]), sendMethod: "Email",
+    personalisationNotes: "TTL1 fixture", packageId: "", materialsWanted: ["Query letter", "Synopsis", "First 3 chapters"], ...fields };
+  if (fields.dateSent === null) delete qd.dateSent; /* an import with no date anywhere on the query */
+  b.set(doc(db, "users", uid, "queries", Q), qd);
   for (const [sk, type, ago, h, x] of steps) {
     const act = `${Q}-${sk}`;
-    b.set(doc(db, "users", uid, "activities", act), { id: act, logEntryId: act, userId: uid, queryId: Q, manuscriptId: "seed-ms-1",
+    const { provisional: _p, feed: _f, thread: _t, ms: _m, ...rest } = x; /* the seed's own switches are not stored */
+    if (x.feed !== false) b.set(doc(db, "users", uid, "activities", act), { id: act, logEntryId: act, userId: uid, queryId: Q, manuscriptId: "seed-ms-1",
       activityType: type === "Queried" ? "Query Sent" : /Sent$/.test(type) ? "Materials Sent" : "Status Changed",
       description: `${type} · ${name}`, date: iso(ago, h), details: "", resultingStatus: type, ...(x.materials ? { materials: x.materials } : {}) });
-    b.set(doc(db, "users", uid, "queries", Q, "activity", act), { type, resultingStatus: type, createdAt: new Date(at(ago, h)), note: `${type} · ${name}`, queryId: Q, agentName: name, manuscriptTitle: "seed", ...x });
+    if (x.thread !== false) b.set(doc(db, "users", uid, "queries", Q, "activity", act), { type, resultingStatus: type, createdAt: new Date(at(ago, h) + (x.ms ?? 0)), ...(x.provisional ? { dateProvisional: true } : {}), ...(x.materials ? { materials: x.materials } : {}), note: `${type} · ${name}`, queryId: Q, agentName: name, manuscriptTitle: "seed", ...rest });
   }
 }
 await b.commit().catch((e) => { console.error(`ttl1: refused: ${e.code}`); throw e; });
