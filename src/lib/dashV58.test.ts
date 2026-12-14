@@ -61,7 +61,9 @@ describe("the feed: who wrote it", () => {
   });
 
   it("the window starts where it is told to", () => {
-    const acts = [act({ id: "old", date: at(50), resultingStatus: QueryStatus.FULL_REQUESTED }), act({ id: "new", date: at(2), resultingStatus: QueryStatus.FULL_REQUESTED })];
+    /* RE-POINTED (Asked again v1): two full requests with nothing between are now one request changed (rule 2), and the
+       change makes no feed line; the later row is a send, so this still tests only the window */
+    const acts = [act({ id: "old", date: at(50), resultingStatus: QueryStatus.FULL_REQUESTED }), act({ id: "new", date: at(2), resultingStatus: QueryStatus.FULL_SENT })];
     expect(feed(acts, query({})).map((x) => x.id)).toEqual(["new"]);
     const wide = feedEntries({ activities: acts, queries: [query({})], agents: [AGENT], manuscripts: [MS], now: NOW, seenAt: null, from: 0 });
     expect(wide.map((x) => x.id)).toEqual(["new", "old"]);

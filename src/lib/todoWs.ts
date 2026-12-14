@@ -14,6 +14,8 @@
  * ⚠️ NOTES TO SELF NEVER REACH THE TRAY. A user task without a due date is a note (`isNoteTask`); only dated tasks
  *    are tasks. The board already keeps notes off its columns; `wsTasks` checks again so a note can never arrive here.
  */
+import { sendTaskTitle } from "./requestVoice";
+import { openRequestOf } from "./requestPictures";
 import type { Agent, Query, UserTask } from "../types";
 import type { TrayItem } from "./todoTray";
 import type { DueSource } from "./taskDue";
@@ -143,8 +145,9 @@ const TYPE_OF: Record<WsKind, WsType | null> = { send: "Send", rr: "Send", own: 
 export const nudgeOrCloseTitle = (kind: "nudge" | "quiet", first: string): string => (kind === "nudge" ? `Nudge ${first}` : `${poss(first)} gone quiet`);
 function titleOf(kind: WsKind, i: TrayItem, first: string, need?: AgentDataNeed): string {
   switch (kind) {
-    case "send": return `Send ${first} your ${i.query && sendKindOf(i.query) === "full" ? "full" : "partial"}`;
-    case "rr": return `Send ${first} your revision`;
+    /* Asked again v1 — the voice's words for the open request (lib/requestVoice): "Send {A} more pages" for a request for more */
+    case "send": return sendTaskTitle(i.query ? openRequestOf(i.query) : null, i.query && sendKindOf(i.query) === "full" ? "full" : "partial", first);
+    case "rr": return sendTaskTitle(null, "rr", first);
     case "offer": return `Answer ${poss(first)} offer`;
     case "nudge": case "quiet": return nudgeOrCloseTitle(kind, first);
     case "fix": return NEED_TITLE[need!](first);

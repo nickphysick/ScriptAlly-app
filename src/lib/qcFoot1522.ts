@@ -11,6 +11,8 @@
  * ⚠️ THE CLOSE RULE IS lib/queryState `closeLeads` (stamped on the row): nudged, or 8+ weeks past the reply date → Close
  *    it leads and Nudge is the link; otherwise the other way round. The list row reads the same stamp (lib/qc1512 rowAct).
  */
+import { sendTaskTitle } from "./requestVoice";
+import type { PictureRequest } from "./requestPicture";
 import { QueryStatus } from "../types";
 import { MONTHS_SHORT } from "./dates";
 import { type FootIcon } from "./qcThread152";
@@ -66,8 +68,8 @@ export interface FootCtx {
   policyClose?: boolean;
   /** agents still to tell about the offer (Deciding), or after accepting */
   toTell: number;
-  /** "Something else": what was asked for */
-  askedFor: string | null;
+  /** Asked again v1 — the open request, as the request picture reads it (its words come from lib/requestVoice) */
+  request?: Pick<PictureRequest, "kind" | "more" | "mats"> | null;
   /** when it closed, and how */
   closedMs: number | null;
   /** Query list default v1 — the writer's reminder that has come, said as a timing line while it waits on the agent */
@@ -106,9 +108,9 @@ export function footer1522(c: FootCtx): Foot1522 {
         return { ...none, icon, lead: "Revise and resubmit", sub: c.dueMs != null ? `by ${day(c.dueMs, c.nowMs)}` : `${f} hasn’t set a date`,
           button: { label: "Mark resubmitted", tone: "navy", act: "sent" } };
       }
-      const what = c.askedFor ? c.askedFor.charAt(0).toLowerCase() + c.askedFor.slice(1) : null;
-      const lead = what ? `Send ${what}` : full ? "Send your full" : "Send your partial";
-      const label = what ? "Mark sent" : full ? "Mark full sent" : "Mark partial sent";
+      /* Asked again v1 — the card's "Next" is the voice's: "Send {A} your partial / full", "Send {A} more pages" */
+      const lead = sendTaskTitle(c.request ?? null, full ? "full" : "partial", f);
+      const label = c.request?.more ? "Mark sent" : full ? "Mark full sent" : "Mark partial sent";
       let sub = "No date set", late = false;
       if (c.dueMs != null) {
         const n = calDays(c.dueMs, c.nowMs);

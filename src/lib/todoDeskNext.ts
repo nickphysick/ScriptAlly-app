@@ -8,12 +8,14 @@
  * ⚠️ The real card's own foot (QcCard152 `Foot`, footer1522) reads the SAVED query and is hidden in the preview (todoWs.css);
  *    this foot stands in its place and reads the desk's answers, so it can say what logging will make true.
  */
+import { sendTaskTitle } from "./requestVoice";
+import type { PictureRequest } from "./requestPicture";
 export type NextGlyph = "nudge" | "send" | "offer" | "close" | "clock" | "reply" | "wait";
 export interface DeskNext { glyph: NextGlyph; event: string; when: string; stage: "offer" | null }
 
 export type DeskNextIn =
   | { k: "nudge"; first: string; picked: string | null }
-  | { k: "send"; first: string; noun: "partial" | "full" | "revision"; days: number | null; ready: boolean; expectedBy: string | null }
+  | { k: "send"; first: string; noun: "partial" | "full" | "revision"; days: number | null; ready: boolean; expectedBy: string | null; request?: Pick<PictureRequest, "kind" | "more" | "mats"> | null }
   | { k: "offer"; first: string; by: string | null; ans: "yes" | "no" | "later" | null; on: string | null }
   | { k: "close"; first: string; past: string | null; act: "close" | "wait" | "replied" | null; backOn: string | null };
 
@@ -28,7 +30,7 @@ export function deskNext(x: DeskNextIn): DeskNext {
     case "send":
       return x.ready ? (x.expectedBy ? { glyph: "clock", event: "Reply expected", when: `by ${x.expectedBy}`, stage: null }
         : { glyph: "wait", event: `Wait for ${poss(x.first)} reply`, when: "no date yet", stage: null })
-        : { glyph: "send", event: `Send ${x.first} your ${x.noun}`, when: x.days != null ? daysWord(x.days) : "", stage: null };
+        : { glyph: "send", event: sendTaskTitle(x.request ?? null, x.noun === "revision" ? "rr" : x.noun, x.first), when: x.days != null ? daysWord(x.days) : "", stage: null };
     case "offer":
       if (x.ans === "yes") return { glyph: "offer", event: `Signed with ${x.first}`, when: x.on ?? "", stage: "offer" };
       if (x.ans === "no") return { glyph: "close", event: "Closed: you turned it down", when: x.on ?? "", stage: "offer" };

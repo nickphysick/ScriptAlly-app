@@ -163,6 +163,7 @@ import { manuscriptComps } from "./comps";
 import { isFirstAgentWin, isFirstQueryWin, winCopy } from "./dashFirstVisit";
 import { identifyForErrors } from "./sentry";
 import { isNotInvited, NotInvitedError } from "./notInvited";
+import { clearPictures, dropThread, listensTo, putThread } from "./requestPictures";
 
 // Connection validation test on boot as requested by skill
 async function testConnection() {
@@ -664,6 +665,18 @@ export const DbProvider: React.FC<{ children: React.ReactNode }> = ({ children }
   const [communityAgents, setCommunityAgents] = useState<CommunityAgent[]>([]);
   const [communityAgentsReady, setCommunityAgentsReady] = useState<boolean>(false);
   const [queries, setQueries] = useState<Query[]>([]);
+  /* Asked again v1 — the request picture of every open query (lib/requestPictures): one listener per open query's own
+     thread. A changed picture re-issues the queries array, so every surface that reads a query reads the new picture. */
+  const pictureUid = currentUser?.id ?? null;
+  const pictureIds = useMemo(() => queries.filter(listensTo).map((q) => q.id).sort().join("|"), [queries]);
+  useEffect(() => {
+    if (!pictureUid || !pictureIds) { clearPictures(); return undefined; }
+    const ids = pictureIds.split("|");
+    const offs = ids.map((id) => onSnapshot(collection(db, "users", pictureUid, "queries", id, "activity"),
+      (snap) => { if (putThread(id, snap.docs.map((d) => ({ id: d.id, ...(d.data() as Record<string, unknown>) })))) setQueries((qs) => [...qs]); },
+      () => dropThread(id)));
+    return () => { offs.forEach((off) => off()); ids.forEach(dropThread); };
+  }, [pictureUid, pictureIds]);
   // Boot-state flags that drive the clean dashboard load:
   //  · authReady   — false until the first onAuthStateChanged resolves (and, for a signed-in user,
   //                  the user doc loads). While false the app shows a neutral splash, never the landing.

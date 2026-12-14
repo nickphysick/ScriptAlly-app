@@ -8,6 +8,8 @@
  * (cardJourneySave `saveJourney`), so every field the journey writes is written, and Undo is its snapshot.
  * Nothing here writes.
  */
+import { deskAskLine, hawkLine } from "../../../lib/requestVoice";
+import type { PictureRequest } from "../../../lib/requestPicture";
 import { lastPagesSent } from "../../../lib/stageDates";
 import React, { useState } from "react";
 import { QueryStatus } from "../../../types";
@@ -51,7 +53,9 @@ export const sendReady = (s: SendState) => s.wentOk && s.sentMs != null && s.rep
 export const sendLeft = (s: SendState) => (s.wentOk ? 0 : 1) + (s.sentMs != null ? 0 : 1) + (s.replyOk ? 0 : 1);
 
 /** "Greg asked for 10 pages and a synopsis." — what the agent asked for, in a sentence */
-export function askSentence(s: SendState, first: string): string {
+export function askSentence(s: SendState, first: string, req?: PictureRequest | null): string {
+  /* Asked again v1 — the request picture's line (lib/requestVoice deskAskLine): what was asked for and when */
+  if (req) return deskAskLine(req, first);
   if (s.k === "rr") return `${first} asked you to revise and send it again.`;
   if (s.k === "full") return `${first} asked for the full manuscript.`;
   const words = s.asked.map((m) => { const l = matLabel(m); return m.kind === "synopsis" ? "a synopsis" : m.kind === "sample" ? l.replace(/^First /, "the first ") : l.toLowerCase(); });
@@ -92,7 +96,9 @@ function sendShape(s: SendState, c: CJCtx, today: Date) {
 }
 
 /** the desk's headline: what Where to start (v3) writes for the same task */
-export const sendHead = (f: string, k: SendState["k"]) => ({ art: COURIER, head: <>{f} is waiting for your <em>{NOUN[k]}</em>.</> });
+export const sendHead = (f: string, k: SendState["k"], req?: Pick<PictureRequest, "more"> | null) => ({ art: COURIER,
+  /* Asked again v1 — a request for more: "{A} wants to read more." (lib/requestVoice hawkLine) */
+  head: req?.more ? <>{hawkLine(req, f)!.replace(/more\.$/, "")}<em>more</em>.</> : <>{f} is waiting for your <em>{NOUN[k]}</em>.</> });
 export const offerHead = (f: string) => ({ head: <>{f} has <em>offered</em> to represent you.</> });
 
 export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: SendUi; set: (p: Partial<SendState>) => void; setUi: (p: Partial<SendUi>) => void; today: Date }> = ({ c, agency, s, ui, set, setUi, today }) => {
@@ -162,12 +168,12 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const savedRt = !!c.weeks;
   return (
     <div className="tjd" data-tj="desk" data-tj-kind="send">
-      <DeskHead {...sendHead(f, s.k)} sub="Send it yourself, then log it below." />
+      <DeskHead {...sendHead(f, s.k, c.ask?.req)} sub="Send it yourself, then log it below." />
       <DeskTimeline shape={sendShape(s, c, today)} updKey={`${sentDay ? sentDay.getTime() : ""}${s.replyOk ? `r${s.wkNone ? "u" : s.wk}` : ""}`} />
       <DeskSteps label="The steps" steps={[
         { key: "went", title: "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
           onChange: () => { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); },
-          small: s.wentOk ? <>You sent <b>{andList(went.map((x) => x.toLowerCase()))}</b>.</> : <>{askSentence(s, f)} Send it from your own email, then tick what went.</>,
+          small: s.wentOk ? <>You sent <b>{andList(went.map((x) => x.toLowerCase()))}</b>.</> : <>{askSentence(s, f, c.ask?.req)} Send it from your own email, then tick what went.</>,
           body: s.wentOk ? null : tiles },
         { key: "when", title: "When did you send it?", state: !s.wentOk ? "off" : s.sentMs != null ? "done" : "on",
           small: sentDay ? <>You sent it <b>{dayWords(sentDay, today)}</b>.</> : null,

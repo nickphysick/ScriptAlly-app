@@ -22,7 +22,7 @@
  */
 import { QueryStatus } from "../types";
 import { byEventOrder, dropSupersededProvisional, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
-import type { StepMaterial } from "./qc152Write";
+import type { StepMaterial } from "./stepMaterials";
 
 export type RequestKind = "partial" | "full" | "rr";
 export type RequestRole = "first" | "more" | "changed";
@@ -52,6 +52,8 @@ export interface PictureRequest {
   twice: { keepId: string; dupId: string; ms: number } | null;
   /** still open (rule 1) */
   open: boolean;
+  /** the send that answered it, or null */
+  answeredById: string | null;
 }
 
 export interface RequestPicture {
@@ -154,10 +156,11 @@ export function requestPicture(
         open.drawnId = s.id || open.drawnId;
         byStep.set(s.id, open);
         if (sameDay) {
-          /* rule 6: one request, recorded twice — the first stays the request; the second adds nothing it lacks */
+          /* rule 6: one request, recorded twice — its first date stays; as with any later entry (rule 2), materials it names
+             replace the earlier's (the thread draws the later step, so the drawn row and the request agree) */
           if (!open.twice) open.twice = { keepId: open.ids[0], dupId: s.id, ms: s.time };
-          if (!open.mats.length && mats.length) open.mats = mats;
-          if (!open.note && note) open.note = note;
+          if (mats.length) open.mats = mats;
+          if (note) open.note = note;
         } else {
           /* rule 2: a change to the open request — first date kept, later materials replace, change date kept */
           open.changedMs = s.time;
@@ -175,7 +178,7 @@ export function requestPicture(
         kind, status: s.status, role: sent ? "more" : "first", more: !!sent,
         ids: [s.id], drawnId: s.id || null, askedMs: s.time, changedMs: null,
         followsId: sent?.id ?? null, followsMs: sent?.ms ?? null,
-        mats, note, twice: null, open: true,
+        mats, note, twice: null, open: true, answeredById: null,
       };
       requests.push(r);
       byStep.set(s.id, r);
@@ -187,7 +190,7 @@ export function requestPicture(
     const sendKind = SEND_KIND[s.status];
     if (sendKind) lastSend[sendKind] = { id: s.id, ms: s.time };
     /* rule 1: a send answers the open request; a pass, an offer, a withdrawal (or the query closing) ends it */
-    if (open && (sendKind || CLOSERS.has(s.status))) { open.open = false; open = null; }
+    if (open && (sendKind || CLOSERS.has(s.status))) { open.open = false; if (sendKind) open.answeredById = s.id || null; open = null; }
   }
   return { requests, open, byStep, folded };
 }

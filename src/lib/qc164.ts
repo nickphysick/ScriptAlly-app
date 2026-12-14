@@ -8,14 +8,16 @@
  *
  * ⚠️ The strip's accessible name is "{Status}, step {n} of 4"; a closed query's is its status alone (it stopped).
  */
+import { stageName } from "./stageWords";
 import { STAGE_NAME, type QcRow } from "./qcSummary";
 import { slipTrack, type SlipTrack } from "./qc153";
 
 export interface StripStatus164 { name: string; track: SlipTrack; step: number; label: string }
 
-export function stripStatus164(r: Pick<QcRow, "status" | "furthest" | "history">): StripStatus164 {
+export function stripStatus164(r: Pick<QcRow, "status" | "furthest" | "history"> & { id?: string }): StripStatus164 {
   const track = slipTrack(r);
-  const name = STAGE_NAME[r.status];
+  /* Asked again v1 — "More requested" in place of the stage name while a request for more is open (rule 7) */
+  const name = stageName(r.status, r.id ? { id: r.id } : null);
   const step = track.cur + 1;
   return { name, track, step, label: track.ended ? name : `${name}, step ${step} of 4` };
 }

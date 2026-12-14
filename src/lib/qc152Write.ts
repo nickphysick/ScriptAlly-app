@@ -33,56 +33,9 @@ import { recordedNow } from "./recordedAt";
 
 const DAY = 86_400_000;
 
-/* ── the materials on a step ────────────────────────────────────────────────────────────────────────────────── */
-
-export type MatKind = "letter" | "synopsis" | "sample" | "full" | "other";
-export type SampleUnit = "chapters" | "pages" | "words";
-export interface StepMaterial {
-  kind: MatKind;
-  /** a saved letter or synopsis's name (Pro), or null for "not in QueryHawk" */
-  name?: string | null;
-  /** the synopsis's length, in pages (Free), or null for any length */
-  pages?: number | null;
-  unit?: SampleUnit;
-  n?: number;
-  /** the book version a sample or full was (Pro) */
-  versionId?: string | null;
-  text?: string;
-}
-/** the unit physics (§4.4): "the same control as the agent card", so its step, floor, default and ceiling are the agent
- *  card's own (`UNIT_CFG`, decision 11) — chapters step 1, pages 5, words 500; switching snaps to 3 / 10 / 5,000 */
-export const UNIT: Record<SampleUnit, { step: number; min: number; def: number; max: number; label: string }> = {
-  chapters: { ...UNIT_CFG.Chapters, label: "Chapters" },
-  pages: { ...UNIT_CFG.Pages, label: "Pages" },
-  words: { ...UNIT_CFG.Words, label: "Words" },
-};
-export const KIND_LABEL: Record<MatKind, string> = { letter: "Query letter", synopsis: "Synopsis", sample: "Opening sample", full: "Full manuscript", other: "Something else" };
-/** a material's chip words; versions only for Pro, and never "Original" (§4.4) */
-export function matLabel(m: StepMaterial, o: { free: boolean; versionName?: (id: string) => string | null; originalId?: string | null } = { free: false }): string {
-  const vn = !o.free && m.versionId && m.versionId !== o.originalId ? o.versionName?.(m.versionId) ?? null : null;
-  const vs = vn ? ` · ${vn}` : "";
-  switch (m.kind) {
-    case "letter": return !o.free && m.name ? m.name : "Query letter";
-    case "synopsis": return !o.free && m.name ? m.name : m.pages ? `${m.pages}-page synopsis` : "Synopsis";
-    case "sample": {
-      const n = m.n ?? UNIT[m.unit ?? "chapters"].def;
-      const w = m.unit === "pages" ? `${n} pages` : m.unit === "words" ? `${n.toLocaleString("en-GB")} words` : `First ${n} chapter${n === 1 ? "" : "s"}`;
-      return w + vs;
-    }
-    case "full": return `Full manuscript${vs}`;
-    default: return (m.text ?? "").trim() || "Something else";
-  }
-}
-/** a stored list (maps, or the strings an older writer left) → chip words */
-export function storedLabels(raw: unknown, o: Parameters<typeof matLabel>[1]): string[] {
-  if (!Array.isArray(raw)) return [];
-  return raw.map((x) => (typeof x === "string" ? x : x && typeof x === "object" && "kind" in x ? matLabel(x as StepMaterial, o) : String((x as { label?: unknown })?.label ?? "")))
-    .filter(Boolean);
-}
-/** the stored form: no undefined (Firestore refuses it inside a map) */
-export function storeMats(ms: readonly StepMaterial[]): Record<string, unknown>[] {
-  return ms.map((m) => Object.fromEntries(Object.entries(m).filter(([, v]) => v !== undefined && v !== null && v !== "")));
-}
+/* ── the materials on a step: lib/stepMaterials (moved whole, re-exported here) ─────────────────────────────── */
+export { UNIT, KIND_LABEL, matLabel, storedLabels, storeMats, type MatKind, type SampleUnit, type StepMaterial } from "./stepMaterials";
+import { UNIT, matLabel, storeMats, type MatKind, type SampleUnit, type StepMaterial } from "./stepMaterials";
 
 /* ── what a step is ─────────────────────────────────────────────────────────────────────────────────────────── */
 

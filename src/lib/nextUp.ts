@@ -20,6 +20,8 @@
  * ⚠️ NO "HE" OR "SHE" anywhere: the agent is their first name, or "the agent".
  * ⚠️ NO VERDICT WORDS (overdue, late) and no green: a number and what it counts, nothing more.
  */
+import { sendNextWords } from "./requestVoice";
+import { openRequestOf } from "./requestPictures";
 import { QueryStatus, type Agent, type Query } from "../types";
 import type { ListAction, ListItem } from "./dashList";
 import type { DrawerMode, DrawerPreset } from "./queryActions/drawerStore";
@@ -222,7 +224,8 @@ export function nextLead(item: ListItem, ctx: TaskCtx): NextLead {
       return {
         ...base,
         figure: asked != null ? dayFigure(daysSince(asked, now), "waiting") : null,
-        sentence: `Send your ${kind}.`,
+        /* Asked again v1 — the voice's words for the open request (lib/requestVoice): "Send more pages." for a request for more */
+        sentence: `${sendNextWords(q ? openRequestOf(q) : null, kind === "revision" ? "rr" : kind)}.`,
         track: track(),
         /* v1.1 — a request with no recorded date says so, rather than ending at "Full asked for" as if a date were
            missing by mistake. Nothing dates it (no request date on the query, no rung in either activity store), so

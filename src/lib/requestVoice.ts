@@ -1,0 +1,94 @@
+/**
+ * Asked again v1 · Part 2 — ONE VOICE: the only place a request, the send that answers it, or the stage a request
+ * stands on is put into words. Every surface reads the request picture (lib/requestPicture) and words it here; a
+ * request, send or stage line built anywhere else fails `requestVoiceCensus.test.ts`.
+ *
+ * | Where                      | First request                          | Asked for more                         | Changed while open                  |
+ * | thread row                 | "{A} asked for a partial" / "… your full manuscript" | "{A} asked for more"     | the first's line + "Changed {date}" |
+ * | materials under it         | the materials asked for                | the materials, or "{A} didn't say what" | the latest materials                |
+ * | card header                | the stage name                         | "More requested"                       | the stage name                      |
+ * | To-do row, desk bar, Next  | "Send {A} your partial" / "… your full" | "Send {A} more pages" (pages asked) / "Send {A} more" | as first      |
+ * | desk hawk line             | as built                               | "{A} wants to read more."              | as built                            |
+ * | desk line under it         | "{A} asked for {materials} on {date}." | the same, or "{A} asked on {date} and didn't say what to send." | "{A} asked on {first}, and changed it to {materials} on {change}." |
+ * | feed                       | as built                               | "{A} asked for more"                   | no new feed line                    |
+ *
+ * ⚠️ NO GENDERED PRONOUN FOR AN AGENT (CLAUDE.md): the brief's "He asked …" lines name the agent (their first name).
+ */
+import { QueryStatus } from "../types";
+import { matLabel, type StepMaterial } from "./stepMaterials";
+import { dayMonth } from "./dates";
+import type { PictureRequest, RequestKind } from "./requestPicture";
+
+const DM = (ms: number) => dayMonth(ms);
+const andList = (xs: readonly string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+
+export { STAGE_WORDS, MORE_REQUESTED, stageName } from "./stageWords";
+
+/** a material in a request for more: a sample of pages is "Next {n} pages" (the pages after the last sent) */
+export function requestMatLabel(m: StepMaterial, more: boolean): string {
+  if (more && m.kind === "sample" && m.unit === "pages" && m.n) return `Next ${m.n} pages`;
+  return matLabel(m);
+}
+/** the chips under a request row: the materials; a request for more that names none says "{A} didn't say what"; a first
+ *  request that names none shows none (a default is never shown as something the agent asked for) */
+export function requestMatsChips(r: Pick<PictureRequest, "mats" | "more">, first: string): string[] {
+  return r.mats.length ? r.mats.map((m) => requestMatLabel(m, r.more)) : r.more ? [`${first} didn’t say what`] : [];
+}
+/** materials inside a sentence: "the next 50 pages", "10 pages and a synopsis" */
+export function requestMatsWords(r: Pick<PictureRequest, "mats" | "more">): string {
+  return andList(r.mats.map((m) => {
+    const l = requestMatLabel(m, r.more);
+    return m.kind === "synopsis" && !m.name ? "a synopsis" : /^(Next|First) /.test(l) ? `the ${l.charAt(0).toLowerCase()}${l.slice(1)}` : m.kind === "letter" || m.kind === "synopsis" ? l : l.toLowerCase();
+  }));
+}
+
+/** the thread row (card, panel, To-do preview, phone): who asked for what */
+export function requestRowTitle(r: Pick<PictureRequest, "kind" | "more">, first: string): string {
+  if (r.more) return `${first} asked for more`;
+  return r.kind === "partial" ? `${first} asked for a partial` : r.kind === "full" ? `${first} asked for your full manuscript` : `${first} asked you to revise and resubmit`;
+}
+/** the flag beside a changed request's row */
+export const changedFlag = (r: Pick<PictureRequest, "changedMs">): string | null => (r.changedMs ? `Changed ${DM(r.changedMs)}` : null);
+export const RECORDED_TWICE = "Recorded twice";
+
+/** the To-do row, the desk bar and the card's "Next" */
+export function sendTaskTitle(r: Pick<PictureRequest, "kind" | "more" | "mats"> | null, kind: RequestKind, first: string): string {
+  if (r?.more) return r.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? `Send ${first} more pages` : `Send ${first} more`;
+  return kind === "partial" ? `Send ${first} your partial` : kind === "full" ? `Send ${first} your full` : `Send ${first} your revision`;
+}
+/** the same, where the agent is already named beside it (the Query Centre row's Next cell): "Send your partial",
+ *  "Send more pages", "Send more" */
+export function sendNextWords(r: Pick<PictureRequest, "more" | "mats"> | null, kind: RequestKind): string {
+  if (r?.more) return r.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? "Send more pages" : "Send more";
+  return kind === "partial" ? "Send your partial" : kind === "full" ? "Send your full" : "Send your revision";
+}
+/** the desk's hawk line: null keeps the built line */
+export const hawkLine = (r: Pick<PictureRequest, "more"> | null, first: string): string | null => (r?.more ? `${first} wants to read more.` : null);
+/** the desk's line under the hawk: what was asked for and when. A first request that names nothing says what kind it
+ *  was ("asked for a partial on 28 Jun"); a request for more that names nothing "didn't say what to send" */
+export function deskAskLine(r: Pick<PictureRequest, "kind" | "mats" | "more" | "askedMs" | "changedMs">, first: string): string {
+  const what = requestMatsWords(r) || (r.more ? "" : r.kind === "partial" ? "a partial" : r.kind === "full" ? "your full manuscript" : "");
+  if (r.kind === "rr" && !r.mats.length) return `${first} asked you to revise and send it again on ${DM(r.askedMs)}.`;
+  if (r.changedMs) return what ? `${first} asked on ${DM(r.askedMs)}, and changed it to ${what} on ${DM(r.changedMs)}.` : `${first} asked on ${DM(r.askedMs)}, and changed it on ${DM(r.changedMs)}.`;
+  return what ? `${first} asked for ${what} on ${DM(r.askedMs)}.` : `${first} asked on ${DM(r.askedMs)} and didn’t say what to send.`;
+}
+/** the feed: a request for more has its own words; a change makes no new line (null) */
+export function feedRequestLine(r: Pick<PictureRequest, "more" | "kind">, first: string, isChange: boolean): string | null {
+  if (isChange) return null;
+  return requestRowTitle(r, first);
+}
+/** a send that answers a request for more: "You sent {A} more pages" / "… more"; null keeps the built line */
+export function moreSentTitle(answered: Pick<PictureRequest, "more" | "mats"> | null, first: string): string | null {
+  if (!answered?.more) return null;
+  return answered.mats.some((m) => m.kind === "sample" && m.unit === "pages") ? `You sent ${first} more pages` : `You sent ${first} more`;
+}
+/** the "asked for" tick label on the send desk: nothing asked → "Tick what you send" */
+export const tickLabel = (r: Pick<PictureRequest, "mats"> | null): string => (r && !r.mats.length ? "Tick what you send" : "Tick what went");
+/** the respond step's notice while a request of that kind is open (Part 3 rule 4) */
+export const stillOpenTitle = (r: Pick<PictureRequest, "askedMs">, first: string): string => `${first}’s request from ${DM(r.askedMs)} is still open`;
+/** the correction's "sent again" note (Part 4 rule 4) */
+export const sentAgainNote = (firstMs: number): string => `Sent again. First sent ${DM(firstMs)}.`;
+/** the Housekeeping item for a request recorded twice (Part 5 rule 2) */
+export const tidyTitle = (first: string): string => `Tidy ${first}’s history`;
+export const TIDY_SUB = "One request is recorded twice";
+export const tidyDeskLine = (first: string, ms: number): string => `${first}’s request on ${DM(ms)} is recorded twice.`;

@@ -37,6 +37,8 @@ import { fieldDay, type CardStep } from "./QcQueryCard149";
 import type { QcCard152Data } from "./QcCard152";
 import { mut168 } from "./QcEdit168";
 import type { Activity } from "../../../types";
+import { isRequestStatus, requestPicture } from "../../../lib/requestPicture";
+import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle } from "../../../lib/requestVoice";
 
 export const capWord = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
@@ -145,10 +147,9 @@ export function buildCardView(i: CardViewIn) {
     /* §2.5 a close's reason, in italic: the close's first note, read as a phrase ("an offer elsewhere") */
     const reason = (() => { const r = (q.closingNotes ?? "").split(" · ")[0].trim(); return r ? r.charAt(0).toLowerCase() + r.slice(1) : null; })();
     const latestKey = (st: QueryStatus) => latestStepOf(story, (y) => y.status === st && !y.kind)?.key;
-    const stepExtras152 = (x: (typeof story)[number]): Pick<ThreadStepIn, "askedFor" | "sub" | "event"> => {
+    const stepExtras152 = (x: (typeof story)[number]): Pick<ThreadStepIn, "sub" | "event"> => {
       const e = evData(x.activityId) ?? {};
       const ev = typeof e.eventKey === "string" ? e.eventKey : null;
-      const askedFor = typeof e.askedFor === "string" && e.askedFor.trim() ? e.askedFor.trim() : null;
       let sub: string | null = null;
       if (x.status === QueryStatus.REJECTED && !x.kind) {
         const fb = typeof e.feedbackType === "string" ? e.feedbackType : null;
@@ -162,12 +163,29 @@ export function buildCardView(i: CardViewIn) {
       if ((x.status === QueryStatus.FULL_REQUESTED || x.status === QueryStatus.PARTIAL_REQUESTED) && !x.kind && q.status === x.status && latestKey(x.status) === x.key) {
         const t = anyToMs(q.expectedSendDate); if (t != null) sub = `Send by ${dayLabel152(t, now)}`;
       }
-      return { askedFor, sub, event: ev };
+      return { sub, event: ev };
     };
     /* Controls: entry v1 — a reply entry reads the request standing when it came: what a chaser chases, and whether its
        date is a Send by (with you) or a Reply expected by (with the agent) */
     const standing = new Map<string, QueryStatus | null>();
     { let at: QueryStatus | null = null; for (const y of story) { if (y.kind === "reply") standing.set(y.key, at); else if (y.status && !y.kind) at = y.status; } }
+    /* Asked again v1 — every request row, its chips, its flag and the send that answers it, from the request picture and
+       its voice (lib/requestPicture, lib/requestVoice): text is never what was asked for, only a quoted note */
+    const pic = requestPicture(trackingEvents as Record<string, unknown>[]);
+    const F1 = first.charAt(0).toUpperCase() + first.slice(1);
+    const reqOf = (x: (typeof story)[number]) => (!x.kind && x.activityId && x.status && isRequestStatus(x.status) ? pic.byStep.get(x.activityId) ?? null : null);
+    const answered = (x: (typeof story)[number]) => (!x.kind && x.activityId ? pic.requests.find((r) => r.answeredById === x.activityId) ?? null : null);
+    const voiced = (x: (typeof story)[number]): Partial<ThreadStepIn> => {
+      const r = reqOf(x);
+      if (r) {
+        const flag = [changedFlag(r), r.twice ? RECORDED_TWICE : null].filter(Boolean).join(" · ") || null;
+        return { voiceTitle: requestRowTitle(r, F1), ...(flag ? { flag } : {}),
+          chips: r.kind === "rr" && !r.mats.length ? [] : requestMatsChips(r, F1).map((label, ix) => ({ label, detail: "", icon: r.mats[ix] ? stepMaterialIcon(r.mats[ix]) : null })) };
+      }
+      const a = answered(x);
+      const t = a ? moreSentTitle(a, first) : null;
+      return t ? { voiceTitle: t } : {};
+    };
     const tSteps: ThreadStepIn[] = story.map((x) => ({
       key: x.key, activityId: x.activityId, status: x.status, kind: x.kind, ms: x.ms, ...(x.again ? { again: true } : {}),
       reply: x.kind === "reply" && x.reply ? { kind: x.reply.kind, chase: chaseOf(standing.get(x.key)), dateMs: x.reply.dateMs,
@@ -177,10 +195,11 @@ export function buildCardView(i: CardViewIn) {
       via: x.status === QueryStatus.QUERIED && !x.kind ? methodQualifier(q.sendMethod)
         : x.kind === "nudge" ? methodQualifier(q.sendMethod)
         : !x.kind && (x.status === QueryStatus.WITHDRAWN || x.status === QueryStatus.NO_RESPONSE) ? reason : null,
-      quote: quoteOf(x),
-      /* v152.2 §5 — what the step itself carries: "Something else", the kind of no, an offer's and an R&R's dates */
+      quote: quoteOf(x) ?? reqOf(x)?.note ?? null,
+      /* v152.2 §5 — what the step itself carries: the kind of no, an offer's and an R&R's dates */
       ...stepExtras152(x),
-    }));
+      ...voiced(x),
+    })).map((x) => (x.flag ? { ...x, sub: [x.flag, x.sub].filter(Boolean).join(" · "), flag: undefined } : x));
     /* §2.5 told other agents: its own steps on the log (not statuses, so the story does not carry them) */
     for (const e of trackingEvents as { id?: string; type?: string; createdAt?: unknown; toldCount?: unknown; toldDeadline?: unknown }[]) {
       if (e.type !== TOLD_TYPE || !e.id) continue;
@@ -232,7 +251,6 @@ export function buildCardView(i: CardViewIn) {
         const toTell = queries.filter((x) => x.offerRefQueryId === q.id && x.offerTold === false).length;
         const phase = q.status === QueryStatus.SIGNED ? "signed" as const
           : q.status === QueryStatus.OFFER ? (toldStep || offerEv?.tellLater === true ? "deciding" as const : "offer" as const) : null;
-        const reqStep = latestStepOf(tSteps, (x) => x.status === QueryStatus.PARTIAL_REQUESTED && !x.kind);
         return {
           fullName: ag?.name || ag?.agency || row.agentName,
           phase,
@@ -244,7 +262,7 @@ export function buildCardView(i: CardViewIn) {
           closeLeads: !!(row as { closeLeads?: boolean }).closeLeads,
           policyClose: policyCloses(q.status, nrmnRaw),
           toTell: phase === "signed" && offerEv?.tellLater !== true ? 0 : toTell,
-          askedFor: q.status === QueryStatus.PARTIAL_REQUESTED ? reqStep?.askedFor ?? null : null,
+          request: pic.open,
           closedMs: state === "closed" ? (Number.isFinite(lsc) ? lsc : lastMs) : null,
           closedHow: q.status === QueryStatus.REJECTED ? "passed" as const : q.status === QueryStatus.NO_RESPONSE ? "noresp" as const
             : q.status === QueryStatus.WITHDRAWN ? (q.closingReason === "offer_declined" ? "declined" as const : "withdrawn" as const) : null,
