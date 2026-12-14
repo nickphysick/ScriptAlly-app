@@ -55,9 +55,6 @@
 .cl26-card .cl26-row .clp2-fit { position: static; top: 0; margin: 0; font-size: 16px !important; letter-spacing: 1px; }
 .cl26-card .clr-dash { font: 400 16px/1 var(--sp-serif) !important; color: #6b6058; cursor: help; }
 
-/* ── Genres sought: up to two pills (one below a card of 960), then "+n"; never wrapping ── */
-.cl26-card .cl26-row .cl26-want { padding-right: 0; }
-.cl26-card .cl26-row .cl26-want .cl252-pills { width: 100%; justify-content: safe center; flex-wrap: nowrap; }
 
 /* ── the quiet "+ Add …" prompts: italic, darkening on row hover ── */
 .cl26-card .clr-add {
@@ -108,29 +105,31 @@
   .cl26-card .cl26-row .clp2-fit { font-size: 12px !important; }
   .cl26-card .clr-pol > b, .cl26-card .cl26-row .cl26-q .clr-rest > .clr-stage { font-size: 14px !important; }
   .cl26-card .clr-pol > small { font-size: 13px !important; white-space: normal; }
-  .cl26-card .cl26-row .cl26-want .cl252-pill { font-size: 13px !important; padding: 0 7px; }
   /* a narrow Genres sought column (54px at a 1280 window) holds the prompt on two lines rather than spilling out */
   .cl26-card .clr-add { font-size: 14px !important; white-space: normal; max-width: 100%; text-align: center; }
 }
 
 /* ══ Contact list rows v1.2 · phase 1 — larger typewriter headings on pale slate, pinned level with the filter panel ══ */
-/* the Contact list's heading tokens (pale slate; the consistency rulings' #d3deea / #1f2c40 / #b9c9da) */
-.cl26-card { --clr-head-bg: #d3deea; --clr-head-ink: #1f2c40; --clr-head-edge: #b9c9da; --clr-head-arrow: #2a3a52; }
-.cl27 .cl26-card { padding-top: 10px; }
+/* Contact list tidy v1 — THE QUIET RULE: the heading row white, 50 high, a 1.5px navy rule beneath; labels Special Elite 16px
+   #5b4f47 at every tier, the sorted column's #1c130f with its navy arrow. (v1.2's pale slate #d3deea / #1f2c40 / #b9c9da
+   retired.) The card loses its 10px rim and the frame its inner line: heading and rows run to the card's edges, radius 16. */
+.cl26-card { --clr-head-bg: #fff; --clr-head-ink: #5b4f47; --clr-head-on: #1c130f; --clr-head-edge: #2a3a52; --clr-head-arrow: #2a3a52; }
+.cl27 .cl26-card.cl26-card { padding: 0; border-radius: 16px; }
+.cl27 .cl26-card .cl26-frame.cl26-frame { border: 0; border-radius: 16px; }
 .cl26-card .cl26-th {
-  height: auto; min-height: 54px; background: var(--clr-head-bg); border-bottom: 1px solid var(--clr-head-edge);
+  height: auto; min-height: 50px; background: var(--clr-head-bg); border-bottom: 1.5px solid var(--clr-head-edge);
 }
-.cl26-card .cl26-th > span, .cl27 .cl26-card .cl26-th > span { font: 400 18px/1.2 var(--sp-type) !important; color: var(--clr-head-ink); }
+.cl26-card .cl26-th > span, .cl27 .cl26-card .cl26-th > span { font: 400 16px/1.2 var(--sp-type) !important; color: var(--clr-head-ink); }
 /* the long/short word spans inside a heading inherit its face: the brand sheet names bare spans on every route */
 .cl27 .cl26-card .cl26-th [data-clr-hl], .cl27 .cl26-card .cl26-th button { font: inherit !important; }
-.cl26-card .cl26-th button.on { color: var(--clr-head-ink); }
+.cl26-card .cl26-th button.on { color: var(--clr-head-on); }
 .cl26-card .cl26-th button.on i { color: var(--clr-head-arrow); }
 .cl26-card .cl26-th button:not(.on) i { color: var(--clr-head-ink); }
 .cl26-card .cl26-chev { text-align: center; }
 /* PINNED: the heading row alone, at the filter panel's own sticky top (`--clr-th-top`, read off the panel by
    ContactSheet26), its top corners rounded; stuck, the page's ground above it (so no row shows over it) and a soft shadow */
 .cl26-card .cl26-th.cl26-pin, .cl27 .cl26-card .cl26-th.cl26-pin { position: sticky; top: var(--clr-th-top, 12px); z-index: 6; }
-.cl26-card .cl26-th[data-stuck] { border-radius: 13px 13px 0 0; box-shadow: 0 0 0 1px var(--clr-head-edge), 0 8px 14px -10px rgba(28, 19, 15, .35); }
+.cl26-card .cl26-th[data-stuck] { border-radius: 16px 16px 0 0; box-shadow: 0 8px 14px -10px rgba(28, 19, 15, .35); }
 /* Contact list rows v1.2.1 · phase 1 — THE CAP: one opaque surface owned by the pin (the heading row's ::before, never a
    second sticky element). Stuck, it paints the page's ground from the scroller's top (the shell's top bar) down to the
    heading row's top edge — its height IS the heading's sticky top, `--clr-th-top`, read off the filter panel — and across
@@ -145,9 +144,9 @@
 .cl26-card .cl26-th[data-stuck]::before { opacity: 1; pointer-events: auto; }
 /* the frame no longer clips (the cap reaches past it); its rounded corners are drawn by its first and last rows instead */
 .cl26-card .cl26-frame.cl26-frame { overflow: visible; }
-.cl26-card .cl26-frame > :first-child { border-radius: 12px 12px 0 0; }
-.cl26-card .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 12px 0; }
-.cl26-card[data-kind="all"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child, .cl26-card[data-kind="set"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 12px 12px; }
+.cl26-card .cl26-frame > :first-child { border-radius: 16px 16px 0 0; }
+.cl26-card .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 16px 0; }
+.cl26-card[data-kind="all"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child, .cl26-card[data-kind="set"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 16px 16px; }
 /* the margin labels stick under the pinned headings */
 .cl27 .cl26-card .cl26-mgl { top: calc(var(--clr-th-top, 12px) + var(--cl26-pin-h, 54px) + 8px); }
 /* the light bar above the list no longer sticks on this page: pinned, the headings are the list's top (the ref) */
@@ -158,22 +157,49 @@
   /* the panel scrolls inside itself when the window is shorter than it (its max-height is set by ContactSheet26) */
   .cl27 .qc153-rail.fp.fp { overflow-y: auto; overscroll-behavior: contain; }
 }
-@container clr (width < 1100px) {
-  .cl26-card .cl26-th > span, .cl27 .cl26-card .cl26-th > span { font-size: 16px !important; }
-}
 
 /* ══ Contact list rows v1.2 · phase 2 — genres in lines, rate Fit from the row, plain initials, row consistency ══════ */
-/* Genres sought: lines of 2 (3 at 1250+, 1 below 900), at most two, each centred; the cell padded 6 so a tag never
-   touches a neighbouring column; a tag too long for its line ends in "…" */
+/* Contact list tidy v1 — Genres sought: ONE line of small typewriter tags, centred, fitted by measurement (GenreLine); the
+   folded tags are not drawn; "+n" after the last tag. The cell padded 6 so a tag never touches a neighbouring column. */
 .cl26-card .cl26-row .cl26-want { padding: 0 6px; box-sizing: border-box; }
-.cl26-card .clr-glines { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-width: 0; }
-.cl26-card .clr-gline { display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap; max-width: 100%; min-width: 0; }
-/* the standard text tag: 28 high, Source Serif 600 14px, padding 0 12, fully rounded; the pills' own colours */
-.cl26-card .cl26-row .clr-gline .clr-tag {
-  display: inline-block; flex: 0 1 auto; min-width: 0; box-sizing: border-box; height: 28px; padding: 0 12px; border-radius: 999px;
-  font: 600 14px/28px var(--sp-serif) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.cl26-card .clr-gline1 { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap; width: 100%; min-width: 0; }
+/* the tag: 24 high, padding 0 8, radius 7, Special Elite 400 13px, centred; the pills' own colours (cl252-pill); a lone tag
+   too long for the cell ends in "…" */
+.cl26-card .cl26-row .clr-gline1 .clr-tag {
+  display: inline-flex; align-items: center; flex: none; min-width: 0; box-sizing: border-box; height: 24px; padding: 0 8px; border-radius: 7px;
+  font: 400 13px/24px var(--sp-type) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.cl26-card .clr-gline .clr-more { flex: none; font: 400 13px/1 var(--sp-type) !important; font-style: normal; color: var(--sp-quiet); }
+.cl26-card .cl26-row .clr-gline1 .clr-tag[data-off] { display: none; }
+.cl26-card .cl26-row .clr-gline1[data-shown="1"] .clr-tag:first-child { display: block; flex: 0 1 auto; }
+.cl26-card .clr-gline1 .clr-more {
+  position: relative; flex: none; padding: 6px 2px; border: 0; border-radius: 4px; background: none; cursor: default;
+  font: 400 13px/1 var(--sp-type) !important; font-style: normal; color: var(--sp-quiet);
+}
+.cl26-card .clr-gline1 .clr-more:focus-visible { outline: 2px solid #2a3a52; outline-offset: 0; }
+/* the widest "+n", unseen and out of the flow: what the fitting reserves */
+.cl26-card .clr-gline1 .clr-ghost { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+
+/* the small white tip ("+n"'s hidden genres, the policy mark's words): above its owner, on hover or focus */
+.cl26-card .clr-tip {
+  position: absolute; z-index: 8; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%) translateY(3px); min-width: max-content;
+  padding: 9px 12px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px #e3dbcf, 0 12px 22px -12px rgba(28, 19, 15, .45);
+  font: 400 14px/1.5 var(--sp-serif) !important; color: #1c130f; text-align: left; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s;
+}
+.cl26-card :is(.clr-more, .clr-pm):is(:hover, :focus) > .clr-tip { opacity: 1; transform: translateX(-50%); }
+
+/* Response policy's mark: the 19px speech bubble 8px after the weeks (or the "+ Add reply time" prompt) */
+.cl26-card .clr-pol > b { display: inline-flex; align-items: center; gap: 8px; }
+.cl26-card .clr-pm {
+  position: relative; display: inline-grid; place-items: center; height: 22px; padding: 0; border: 0; border-radius: 6px; background: none;
+  cursor: default; color: #2a3a52;
+}
+.cl26-card .clr-pm.n { color: #7a6f66; }
+.cl26-card .clr-pm svg { display: block; }
+.cl26-card .clr-pm .clr-pm-tk { stroke: var(--tk, #fff); }
+.cl26-card .clr-pm:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+/* with hover the policy's words are the mark's tip; with none (touch), the small line under the weeks stays */
+@media (hover: hover) { .cl26-card .clr-pol > small { display: none; } }
 
 /* Fit from the row: the dash, and over it five faint stars on row hover or focus */
 .cl26-card .clr-rate { position: relative; display: inline-grid; place-items: center; }
@@ -271,7 +297,6 @@
   .cl26-card .cl26-mgl b { font-size: 16px !important; }
   .cl26-card .cl26-mgl small { display: none; }
   .cl26-card .cl26-mgl svg, .cl26-card .cl26-mgl .cl24-nq { width: 14px; height: 14px; }
-  .cl26-card .cl26-row .clr-gline .clr-tag { padding: 0 10px; }
 }
 
 /* ══ Contact list rows v1.3 · phase 1 — nothing scrolls above the slim bar ══════════════════════════════════════════════

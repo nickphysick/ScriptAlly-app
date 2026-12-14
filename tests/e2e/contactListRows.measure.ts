@@ -424,21 +424,17 @@ test("M8, M9, M11 · status centred in its space; typewriter headings; genre tag
       m8.check(`${w} · ${r.id} · status centred between policy and ›`, Math.abs(c - mid) <= 2, `centre ${c.toFixed(1)} want ${mid.toFixed(1)}`);
       const fx = byId.get(r.id!)!;
       if (fx.genres.length) {
-        const per = R.inner >= 1250 ? 3 : R.inner < 900 ? 1 : 2;
-        const shownPills = r.lines.reduce((n, ln) => n + ln.pills.length, 0);
-        m11.check(`${w} · ${fx.surname} · lines ≤ 2`, r.lines.length >= 1 && r.lines.length <= 2, `${r.lines.length} lines`);
-        m11.check(`${w} · ${fx.surname} · ${per} a line`, r.lines.every((ln) => ln.pills.length <= per) && shownPills === Math.min(fx.genres.length, per * 2),
-          `lines ${r.lines.map((ln) => ln.pills.length).join("+")} of ${fx.genres.length} (per ${per}, card ${R.inner.toFixed(0)})`);
-        const more = fx.genres.length > per * 2;
-        m11.check(`${w} · ${fx.surname} · +n on the last line`, more ? r.lines[r.lines.length - 1]?.more === true && r.lines.slice(0, -1).every((ln) => !ln.more) : r.lines.every((ln) => !ln.more), `more ${r.lines.map((ln) => ln.more)}`);
+        /* RE-POINTED by Contact list tidy v1: ONE line, fitted by measurement (v1.2's lines of `per` retired); the fit itself
+           (tags + n = total, one top) is contactListTidy.measure.ts T2. Here: one line, its tags clear of the cell, the face */
+        m11.check(`${w} · ${fx.surname} · one line`, r.lines.length === 1, `${r.lines.length} lines`);
         for (const ln of r.lines) for (const p of ln.pills) {
           m11.check(`${w} · ${fx.surname} · tag clear of the cell`, p.l >= r.gcell!.l + 6 - 0.5 && p.r <= r.gcell!.r - 6 + 0.5, `tag ${p.l.toFixed(1)}–${p.r.toFixed(1)} cell ${r.gcell!.l.toFixed(1)}–${r.gcell!.r.toFixed(1)}`);
-          m11.check(`${w} · ${fx.surname} · tag face`, Math.abs(p.h - 28) < 0.6 && /Source Serif/.test(p.family) && p.weight === "600" && p.size === 14, `h ${p.h} ${p.family.split(",")[0]} ${p.weight} ${p.size}`);
+          m11.check(`${w} · ${fx.surname} · tag face`, Math.abs(p.h - 24) < 0.6 && /Special Elite/.test(p.family) && p.weight === "400" && p.size === 13, `h ${p.h} ${p.family.split(",")[0]} ${p.weight} ${p.size}`);
         }
       }
     }
     for (const h of R.heads) {
-      const want = R.inner >= 1100 ? 18 : 16; /* v1.2.1: 18px on the wide tier */
+      const want = 16; /* RE-POINTED by Contact list tidy v1: 16px at every tier (v1.2.1's 18px wide tier retired) */
       m9.check(`${w} · heading ${h.k}`, /Special Elite/.test(h.family) && h.size === want && h.sw <= h.cw + 0.5, `${h.family.split(",")[0]} ${h.size}px (want ${want}) sw ${h.sw} cw ${h.cw}`);
     }
   }
@@ -643,6 +639,8 @@ const cmpCounts = (L: Ledger, tag: string, P: Panel, s: PanelState) => {
     /* a genre past the four quick pills, or a country while Location's list is closed, is not drawn: its count is read
        where it IS drawn (the search list, M32; the open list, M34) */
     if (!got && (k.startsWith("genre:") || k.startsWith("loc:"))) continue;
+    /* Contact list tidy v1: the include switches are drawn only while their range is set (and n > 0) */
+    if (!got && (k === "fit:unrated" ? s.fitMin == null : k === "rt:unknown" ? !s.rt : false)) continue;
     L.check(`${tag} · ${k}`, !!got && got.n === n, `got ${got ? got.n : "missing"} want ${n}`);
   }
 };
@@ -675,9 +673,11 @@ test("M17, M18, M25, M30 · the smart panel: sections, words, faceted counts; Cl
       st2 = { ...PS0, door: "open", fitMin: 4, genres: ["Crime"], prof: k === "prof:gaps" ? "gaps" : "full" };
       await fp.locator(`[data-clq-opt="${k}"]`).click(); } },
     { tag: "+ Not rated, a reply side", s: () => st3, press: async () => {
-      await fp.locator('[data-clq-opt="fit:unrated"]').click(); await page.waitForTimeout(250);
+      /* RE-POINTED by Contact list tidy v1: the not-rated switch is drawn only while it would add someone (n > 0) */
+      const drawn = (await fp.locator('[data-clq-opt="fit:unrated"]').count()) > 0;
+      if (drawn) { await fp.locator('[data-clq-opt="fit:unrated"]').click(); await page.waitForTimeout(250); }
       lastAlways = await side("always:yes", "always:no");
-      st3 = { ...st2, unrated: true, always: lastAlways === "always:yes" ? "yes" : "no" };
+      st3 = { ...st2, unrated: drawn, always: lastAlways === "always:yes" ? "yes" : "no" };
       await fp.locator(`[data-clq-opt="${lastAlways}"]`).click(); } },
   ];
   for (const st of states) {
@@ -1092,14 +1092,15 @@ test("M31 · Minimum fit: a star sets ≥ k; Not rated waits for a minimum, then
   await open(page, 1440);
   const fp = fpOf(page);
   let P = await readPanel(page);
-  m31.check("Not rated disabled until a minimum is set", P.opts["fit:unrated"]?.disabled === true, JSON.stringify(P.opts["fit:unrated"]));
+  /* RE-POINTED by Contact list tidy v1: the include switch is not drawn until a minimum is set; the readout's words */
+  m31.check("Not rated absent until a minimum is set", !P.opts["fit:unrated"], JSON.stringify(P.opts["fit:unrated"]));
   await fp.locator('[data-clq-opt="fit:4"]').click(); await page.waitForTimeout(300);
   P = await readPanel(page);
   const want4 = FX.filter((x) => (x.rating ?? 0) >= 4).map((x) => x.id).sort();
   const got4 = (await visibleRows(page).evaluateAll((rs) => rs.map((r) => r.getAttribute("data-id")))).sort();
   m31.check("4★ shows fit ≥ 4 only", JSON.stringify(got4) === JSON.stringify(want4), `got ${got4.length} want ${want4.length}`);
-  m31.check("the summary", P.fitSum === `4★ and up · ${want4.length}`, `summary ${P.fitSum}`);
-  m31.check("Not rated now enabled, with what it would add", P.opts["fit:unrated"]?.disabled === false && P.opts["fit:unrated"].n === FX.filter((x) => x.rating == null).length, JSON.stringify(P.opts["fit:unrated"]));
+  m31.check("the summary", P.fitSum === "4 stars and up", `summary ${P.fitSum}`);
+  m31.check("Not rated now drawn, with what it would add", P.opts["fit:unrated"]?.disabled === false && P.opts["fit:unrated"].n === FX.filter((x) => x.rating == null).length, JSON.stringify(P.opts["fit:unrated"]));
   await fp.locator('[data-clq-opt="fit:unrated"]').click(); await page.waitForTimeout(300);
   const gotU = await visibleRows(page).count();
   m31.check("on, it adds the unrated", gotU === want4.length + FX.filter((x) => x.rating == null).length, `${gotU} rows`);
@@ -1159,7 +1160,8 @@ test("M33 · Reply time: both handles by mouse and keyboard, never crossing; row
   const fp = fpOf(page);
   const lo = fp.locator('[data-clq="rt-lo"]'), hi = fp.locator('[data-clq="rt-hi"]');
   let P = await readPanel(page);
-  m33.check("Not known disabled until a range is set", P.opts["rt:unknown"]?.disabled === true, JSON.stringify(P.opts["rt:unknown"]));
+  /* RE-POINTED by Contact list tidy v1: the include switch is not drawn until a range is set */
+  m33.check("Not known absent until a range is set", !P.opts["rt:unknown"], JSON.stringify(P.opts["rt:unknown"]));
   /* keyboard */
   await lo.focus(); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight"); await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(300);

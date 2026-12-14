@@ -1,0 +1,72 @@
+[
+ {
+  "where": "1288 · no fit switch at rest",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1288 · no reply switch at rest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 · quick picks word then count, 36 high",
+  "ok": true,
+  "detail": "[{\"h\":36,\"word\":\"Queried\",\"n\":\"16\"},{\"h\":36,\"word\":\"Not queried\",\"n\":\"3\"},{\"h\":36,\"word\":\"Open\",\"n\":\"18\"},{\"h\":36,\"word\":\"Closed\",\"n\":\"1\"},{\"h\":30,\"word\":\"Always reply\",\"n\":\"14\"},{\"h\":30,\"word\":\"Not always\",\"n\":\"5\"},{\"h\":30,\"word\":\"Full profile\",\"n\":\"14\"},{\"h\":30,\"word\":\"Has gaps\",\"n\":\"5\"}]"
+ },
+ {
+  "where": "1288 · no quick pick cut short",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1288 · 3 stars: the switch",
+  "ok": true,
+  "detail": "{\"text\":\"Include the 5 not rated\",\"n\":\"5\",\"role\":\"switch\"}"
+ },
+ {
+  "where": "1288 · readout",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 · cleared: no switch",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 · no fit switch at rest",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 · no reply switch at rest",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · quick picks word then count, 36 high",
+  "ok": true,
+  "detail": "[{\"h\":36,\"word\":\"Queried\",\"n\":\"16\"},{\"h\":36,\"word\":\"Not queried\",\"n\":\"3\"},{\"h\":36,\"word\":\"Open\",\"n\":\"18\"},{\"h\":36,\"word\":\"Closed\",\"n\":\"1\"},{\"h\":30,\"word\":\"Always reply\",\"n\":\"14\"},{\"h\":30,\"word\":\"Not always\",\"n\":\"5\"},{\"h\":30,\"word\":\"Full profile\",\"n\":\"14\"},{\"h\":30,\"word\":\"Has gaps\",\"n\":\"5\"}]"
+ },
+ {
+  "where": "1680 · no quick pick cut short",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1680 · 3 stars: the switch",
+  "ok": true,
+  "detail": "{\"text\":\"Include the 5 not rated\",\"n\":\"5\",\"role\":\"switch\"}"
+ },
+ {
+  "where": "1680 · readout",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · cleared: no switch",
+  "ok": true,
+  "detail": "0"
+ }
+]

@@ -101,10 +101,13 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     expect(h).not.toMatch(/Missing details|Outside|No genres yet|data-clq-opt="nogenres"|data-clq-opt="abroad"/);
     expect(h).not.toMatch(/Who to query next|Have you queried them|Are they open|Ready to query|What they want/);
   });
-  it("the quick pairs: count before word, neither chosen at rest; a closed door is closed, an unknown door is neither", () => {
+  /* RE-POINTED by Contact list tidy v1: the word, then its count (v1.3's count before word retired) */
+  it("the quick pairs: word then count, neither chosen at rest; a closed door is closed, an unknown door is neither", () => {
     const h = views();
     expect([n(h, "queried:yes"), n(h, "queried:no"), n(h, "door:open"), n(h, "door:closed")]).toEqual([2, 3, 3, 1]);
-    expect(h).toMatch(/data-clq-opt="queried:no"[^>]*><b>3<\/b>Not queried<\/button>/);
+    expect(h).toMatch(/class="clr-qb"[^>]*data-clq-opt="queried:no"[^>]*><span>Not queried<\/span><i>3<\/i><\/button>/);
+    expect(h).toMatch(/data-clq-opt="always:yes"[^>]*><span><span class="clr-qpm"[^>]*><svg[^>]*data-pm="always"/);
+    expect(h).toMatch(/data-clq-opt="always:no"[^>]*><span><span class="clr-qpm n"[^>]*><svg[^>]*data-pm="nrmn"/);
     for (const k of ["queried:yes", "queried:no", "door:open", "door:closed", "always:yes", "always:no", "prof:full", "prof:gaps"]) expect(opt(h, k)).toContain('aria-pressed="false"');
   });
   it("faceted: each count is under every OTHER section's choice; a zero is disabled unless it is the choice", () => {
@@ -115,25 +118,31 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     expect(n(h, "genre:crime")).toBe(0);
     expect(opt(h, "genre:crime")).toContain("disabled");
   });
-  it("Minimum fit: star k counts fit ≥ k; Not rated is disabled until a minimum is set, then counts the unrated it adds", () => {
+  /* RE-POINTED by Contact list tidy v1: the dashed "Not rated" pill became a switch row, drawn only while a minimum is set */
+  it("Minimum fit: star k counts fit ≥ k; the not-rated switch only while a minimum is set, with the unrated it adds", () => {
     const all = [fx("r5", {}, { starRating: 5 }), fx("r4", {}, { starRating: 4 }), fx("r2", {}, { starRating: 2 }), fx("u")];
     const rest = views(E(), all);
     expect([1, 2, 3, 4, 5].map((k) => n(rest, `fit:${k}`))).toEqual([3, 3, 2, 2, 1]);
-    expect(opt(rest, "fit:unrated")).toContain("disabled");
+    expect(opt(rest, "fit:unrated")).toBe("");
     expect(rest).toMatch(/data-clq="fit-sum">Any</);
     const set = views({ ...E(), fitMin: 4 }, all);
-    expect(opt(set, "fit:unrated")).not.toContain("disabled");
+    expect(set).toMatch(/data-clq="fit-sum">4 stars and up</);
+    expect(opt(set, "fit:unrated")).toMatch(/role="switch" aria-checked="false" class="fp-sw clr-sw"/);
+    expect(set).toContain("Include the 1 not rated");
     expect(n(set, "fit:unrated")).toBe(1);
+    expect(opt(views({ ...E(), fitMin: 4 }, all.slice(0, 3)), "fit:unrated")).toBe("");
     expect(opt(set, "fit:4")).toContain('aria-checked="true"');
   });
-  it("Reply time: Any at rest with Not known disabled; once set, Not known starts on", () => {
+  /* RE-POINTED by Contact list tidy v1: the readout beside the title; the dashed "Not known" pill became a switch row */
+  it("Reply time: Any at rest and no switch; once set, the not-known switch shows and starts on", () => {
     const all = [fx("w2", {}, { responseTimeWeeks: 2 }), fx("w9", {}, { responseTimeWeeks: 9 }), fx("u", {}, { responseTimeWeeks: 0 })];
     const rest = views(E(), all);
-    expect(rest).toMatch(/data-clq="rt-label">Any</);
-    expect(opt(rest, "rt:unknown")).toContain("disabled");
+    expect(rest).toMatch(/class="clr-fh"><b>Reply time<\/b><span data-clq="rt-label">Any</);
+    expect(opt(rest, "rt:unknown")).toBe("");
     const set = views({ ...E(), rt: [2, 8] }, all);
     expect(set).toMatch(/data-clq="rt-label">2–8 wks</);
-    expect(opt(set, "rt:unknown")).toMatch(/class="clr-inc on"/);
+    expect(opt(set, "rt:unknown")).toMatch(/role="switch" aria-checked="true" class="fp-sw clr-sw is-on"/);
+    expect(set).toContain("Include the 1 not known");
     expect(n(set, "rt:unknown")).toBe(1);
   });
   it("Genres: four quick pills, the book's first; then Find another genre; no +n more pill", () => {
@@ -143,6 +152,12 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     expect(h.indexOf('data-clq-opt="genre:thriller"')).toBeLessThan(h.indexOf('data-clq-opt="genre:genre a"'));
     expect(h).toMatch(/placeholder="Find another genre"/);
     expect(h).not.toContain("genres-more");
+    /* Contact list tidy v1: the book's genre first with no tick of its own; a chosen genre carries the tick; "{n} chosen" */
+    expect(opt(h, "genre:thriller") + h.split('data-clq-opt="genre:thriller"')[1].split("</button>")[0]).not.toContain("clr-tick");
+    expect(h).not.toContain('data-clq="genres-sum"');
+    const on = views({ ...E(), genres: ["thriller"] }, [...many, fx("t", { genres: ["Thriller"] }), fx("z")]);
+    expect(on.split('data-clq-opt="genre:thriller"')[1].split("</button>")[0]).toMatch(/class="clr-tick"[\s\S]*<span>Thriller<\/span><em>1<\/em>/);
+    expect(on).toMatch(/data-clq="genres-sum">1 chosen</);
   });
   it("Location: Anywhere at rest; the picked countries' flags and names, then +n", () => {
     const all = [fx("a", {}, { country: "GB" }), fx("b", {}, { country: "US" }), fx("c", {}, { country: "IE" }), fx("d", {}, { country: "GB" })];

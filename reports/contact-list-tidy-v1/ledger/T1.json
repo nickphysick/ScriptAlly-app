@@ -1,0 +1,112 @@
+[
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1288 · heading background",
+  "ok": true,
+  "detail": "rgb(255, 255, 255)"
+ },
+ {
+  "where": "1288 · heading rule",
+  "ok": true,
+  "detail": "authored 1.5px; computed 1px solid rgb(42, 58, 82) at dpr 1"
+ },
+ {
+  "where": "1288 · heading left = card left",
+  "ok": true,
+  "detail": "th 408 card 408"
+ },
+ {
+  "where": "1288 · heading right = card right",
+  "ok": true,
+  "detail": "th 1248 card 1248"
+ },
+ {
+  "where": "1288 · labels",
+  "ok": true,
+  "detail": "5 labels"
+ },
+ {
+  "where": "1288 · agent 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1288 · fit 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1288 · genres 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1288 · policy 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1288 · status 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1680 · heading background",
+  "ok": true,
+  "detail": "rgb(255, 255, 255)"
+ },
+ {
+  "where": "1680 · heading rule",
+  "ok": true,
+  "detail": "authored 1.5px; computed 1px solid rgb(42, 58, 82) at dpr 1"
+ },
+ {
+  "where": "1680 · heading left = card left",
+  "ok": true,
+  "detail": "th 408 card 408"
+ },
+ {
+  "where": "1680 · heading right = card right",
+  "ok": true,
+  "detail": "th 1640 card 1640"
+ },
+ {
+  "where": "1680 · labels",
+  "ok": true,
+  "detail": "5 labels"
+ },
+ {
+  "where": "1680 · agent 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1680 · fit 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1680 · genres 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1680 · policy 16px",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "where": "1680 · status 16px",
+  "ok": true,
+  "detail": "16px"
+ }
+]
