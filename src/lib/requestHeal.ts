@@ -47,10 +47,17 @@ function same(have: unknown, want: unknown): boolean {
   return have === want;
 }
 
+/* a field left unset reads as its default everywhere (`revisionRound ?? 1`, an unset `hasAgentResponded` is false): the
+   same value, so the heal does not write it in */
+const DEFAULTS: Partial<Record<keyof RecomputedFields, unknown>> = { revisionRound: 1, hasAgentResponded: false };
+
 /** the stored fields that differ from the recompute: `null` = clear the field. Null when nothing differs. */
 export function healPatch(stored: Record<string, unknown>, f: RecomputedFields): Record<string, unknown> | null {
   const patch: Record<string, unknown> = {};
-  for (const k of HEALED_FIELDS) if (!same(stored[k], f[k])) patch[k] = f[k] ?? null;
+  for (const k of HEALED_FIELDS) {
+    const have = blank(stored[k]) && k in DEFAULTS ? DEFAULTS[k] : stored[k];
+    if (!same(have, f[k])) patch[k] = f[k] ?? null;
+  }
   return Object.keys(patch).length ? patch : null;
 }
 

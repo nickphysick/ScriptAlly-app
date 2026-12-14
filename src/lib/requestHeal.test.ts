@@ -76,6 +76,10 @@ describe("Asked again v1 — the one-time request heal", () => {
     expect(healPatch({ ...f }, f)).toBeNull();
     expect(Object.keys(healPatch({ ...f, partialRequestedDate: "2026-11-20T10:00:00.000Z" }, f)!)).toEqual(["partialRequestedDate"]);
     expect([...HEALED_FIELDS].sort()).toEqual(Object.keys(f).sort());
+    /* an unset field that reads as its default is not written in */
+    const quiet = computeRecomputedFields([step("q", S.QUERIED, "2026-06-01T10:00:00.000Z")]);
+    const { revisionRound: _r, hasAgentResponded: _h, ...bare } = quiet;
+    expect(healPatch(bare, quiet)).toBeNull();
   });
 
   it("every field it writes is on the query rules' update allowlist, and its marker is in an allowlisted user field", () => {
