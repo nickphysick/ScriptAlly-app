@@ -127,11 +127,13 @@ describe("one count on the page, and the badge says what it counts", () => {
     expect(w).toContain("const seq = useMemo(() => sections.flatMap((s) => s.tasks), [sections]);");
     /* RE-POINTED (To-do load v1): the tab shows no count until the tasks are in */
     /* RE-POINTED (Dashboard first days v1, Phase 4): the To do tab counts the tasks and the set-up steps left */
-    expect(w).toContain("<WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}");
+    /* RE-POINTED (To-do holding state v1): a tab change goes through the selection rule (`tabTo`) */
+    expect(w).toContain("<WsTrayHead55 tab={tab} onTab={(t) => { tabTo(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}");
     /* RE-POINTED (Tasks overview v1 · Part B): the header is the plain one; its line counts every task and the set-up steps
        left, and is blank while the tasks are not yet in (or a read is down) */
     /* RE-POINTED (To-do workspace v2 · A2): the header is the title alone; the count is the To do tab's */
-    expect(w).toContain('<TasksPlainHeader title="To-do list" className="tws-phd tph--solo" attrs={{ "data-tws": "header" }} />');
+    /* RE-POINTED (To-do holding state v1): the title closes an open task (`titleRef`, `data-tph-close`) */
+    expect(w).toContain('<TasksPlainHeader title="To-do list" className="tws-phd tph--solo" titleRef={titleRef}');
     expect(w).not.toContain("lineNode=");
     /* RE-POINTED (Tasks overview v1 · Part C): "{i} of {n}" in the desk bar, still counting `seq` */
     expect(w).toContain("<i>{seqPos + 1}</i> of <i>{seq.length}</i>");

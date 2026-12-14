@@ -2,7 +2,19 @@
 
 > Merged 22 Nov 2026 (consolidate-main-v2): the dev line's newer sections come first, then main's earlier rounds, as the dev copy's own note asked.
 
-## Current state (To-do denser list v1, 12 Dec 2026 — branch `todo-denser-list-v1`, on dev, NOT merged; refs design-refs/todo-denser-list-v1)
+## Current state (To-do holding state v1, 14 Dec 2026 — branch `todo-holding-state-v1`, on dev, NOT merged; refs design-refs/todo-holding-state-v1)
+
+The To-do list no longer always opens a task (supersedes Tasks overview v1 · Part B's "arrival opens the first task"):
+- **The rule is lib/todoHolding** (`holdStep`, `autoOpen`, `escCloses`), locked by src/lib/todoHolding.test.ts. Nothing open is a choice (`holding`): arriving with no task named, the four closes, a change of manuscript, leaving the Tasks section. A save that names no next task is NOT holding: the first task opens, as built. A task named by a link (Overview, Dashboard, a query card, search) opens as built.
+- **The holding state** (`[data-tws="hold"]`, todoHolding.css) is the desk column's content, so its box is the desk's; white card, no navy bar, no card panel: the Mentor (`mentor.webp`, 150px / 120px when the desk is 818px or narrower, i.e. the list at its 340 floor), "Select a task to get started", the counts (the category groups'; "{n} more" is every other task, set-up steps not counted), "Start at the top" (focused on arrival unless the writer is typing), "First up: {title} · {the row's chip}". Under 360px wide the drawing goes; under 300 the counts.
+- **The four closes**: the title (`data-tph-close`, pointer and hover underline, only while a task is open), the shell's current tab clicked on /todo (a capture listener on `[data-shell="tab"]`: the shell is untouched), the cross after the desk bar's arrows (`data-tws="close-task"`, not on the housekeeping batch's own band), Esc (the page's keydown, only with no Escape layer, no modal, not typing).
+- **Snoozed and Done** park the open To do task (`tabTo`) and hold with their own words; To do again reopens it if still listed. An empty tab changes nothing. Rows on those tabs cannot be picked (none could before).
+- **Empty To do list**: the built "Nothing to do yet" desk and its words are kept; "See your {n} snoozed tasks" is added under it when there are any.
+- Below 1459px, nothing open = the list unfolded (the built fold keys on `selKey`), so the header returns; the « strip stays the writer's choice. So at 1288 the holding box (466/154, 782×482) is not the open desk's (234/118, 1014×518, beside the rail); at 1512 they are equal (520.4/154, 951.6×682).
+- The title is lifted over the workspace while a task is open (tasksPlainHeader.css, `position: relative; z-index: 3`): the desk's rise puts the workspace's box over the header, which otherwise took the click.
+- Measured by tests/e2e/todoHolding.measure.ts (H1–H8 at 1288×660 and 1512×860; H8's one write is put back from the document read before it). The rail's Tasks button lands on the Overview, so H1 goes on through the To-do list tab.
+
+## Earlier state (To-do denser list v1, 12 Dec 2026 — branch `todo-denser-list-v1`, on dev, NOT merged; refs design-refs/todo-denser-list-v1)
 
 More rows in view on `/todo` at 768px wide and up (todoDenserList.css, loaded after todoWorkspace2.css; tasksPlainHeader.css `tph--solo`):
 - **No breakdown bar** in the list card, and no click-to-filter: `pileOnly`, the "Showing … only" line and the bar's CSS are deleted. `pilesInOrder` and `breakdownOf` stay (the Overview reads them).
