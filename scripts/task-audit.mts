@@ -8,6 +8,9 @@
  *   (with neither, it asks for the email and the password)
  *   … --as-before <backup.json>                                  lay a repair backup's "before" fields over the read, in memory only
  *
+ * R13–R15 (Thread truth lock v1) run lib/threadTruth over every query: R13 the header and nothing hidden (I1, I2), R14 the
+ *   task's cause and its desk (I3, I4), R15 order and the latest step in view (I6, I7). I5 is R4.
+ *
  * Prints a Markdown report to standard out: the account's email and totals, failures per rule, then every failure with
  * the query id, the agent, the two values that disagree and where each came from.
  *
@@ -65,6 +68,7 @@ const { trayItem, groupFor, SWEEP_NEED } = await imp("lib/todoTray.ts");
 const { wsTasks, wsSections, breakdownOf, trayFigure } = await imp("lib/todoWs.ts");
 const { sendAskMs, deskCount } = await imp("components/todo/ws/wsStartDays.ts");
 const { matLabel } = await imp("lib/qc152Write.ts");
+const { threadTruth } = await imp("lib/threadTruth.ts");
 
 /* ── sign in ── */
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -363,6 +367,14 @@ for (const [, as] of byName) if (as.length > 1) {
   fail("R11", null, as.map((a) => `"${a.name}" (agents/${a.id}, ${rows.filter((t) => t.agent?.id === a.id).length} rows)`).join(" + "), "one name, more than one record (case and spacing ignored)");
 }
 
+/* R13–R15 — THE THREAD TRUTH LOCK (lib/threadTruth, Thread truth lock v1): what the card draws, what the header says and
+   what the task asks, by the app's own functions. I5 (stored against the thread) is R4 above, so it is not repeated. */
+const TRUTH_RULE: Record<string, string> = { I1: "R13", I2: "R13", I3: "R14", I4: "R14", I6: "R15", I7: "R15" };
+for (const q of queries) {
+  const d = threadTruth({ log: logs.get(q.id) ?? [], stored: q, agent: agentById.get(q.agentId) ?? null, feed: activities.filter((a) => a.queryId === q.id), nowMs: NOW });
+  for (const x of d) if (TRUTH_RULE[x.inv]) fail(TRUTH_RULE[x.inv], q, x.a, x.b, `${x.inv} ${x.what}`);
+}
+
 /* R10 — the counts. What each is meant to count (Part A of the report): */
 const sections = wsSections(rows, "category");
 const pileSum = sections.reduce((n: number, s: Row) => n + s.tasks.length, 0);
@@ -384,6 +396,7 @@ const RULES: [string, string][] = [
   ["R1", "task against thread"], ["R2", "task against stage"], ["R3", "two tasks, one query"], ["R4", "stored stage against thread"],
   ["R5", "next action against task"], ["R6", "dates"], ["R7", "the two stores"], ["R8", "answered steps"], ["R9", "materials"],
   ["R10", "counts"], ["R11", "agents"], ["R12", "one agent, two rows (added)"],
+  ["R13", "thread truth: header and nothing hidden (I1, I2)"], ["R14", "thread truth: the task's cause and its desk (I3, I4)"], ["R15", "thread truth: order and latest in view (I6, I7)"],
 ];
 const hit = new Set(fails.filter((f) => f.qid !== "—").map((f) => f.qid));
 const p = (s = "") => console.log(s);
