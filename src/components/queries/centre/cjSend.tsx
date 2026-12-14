@@ -65,7 +65,9 @@ function requestOf(c: CJCtx, k: SentKind): { mats: StepMaterial[]; ms: number } 
   const row = latestStepOf(c.log, (x) => REQ.includes(String((x as { resultingStatus?: string }).resultingStatus ?? "")));
   const raw = (row as { materials?: unknown } | undefined)?.materials;
   const stored = Array.isArray(raw) ? raw.filter((x): x is StepMaterial => !!x && typeof x === "object" && "kind" in x) : [];
-  const ms = requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? c.nowMs;
+  /* the thread's request, where the desk has read it: its day and its materials are the ones the card draws */
+  const ms = c.ask?.ms ?? requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? c.nowMs;
+  if (c.ask?.mats.length) return { mats: c.ask.mats.map((m) => ({ ...m })), ms };
   if (stored.length) return { mats: stored.map((m) => ({ ...m })), ms };
   if (k !== "partial") return { mats: [{ kind: "full" }], ms };
   const u = String(q.materialsRequestedType ?? "").toLowerCase(), n = Number(q.materialsRequestedQuantity);

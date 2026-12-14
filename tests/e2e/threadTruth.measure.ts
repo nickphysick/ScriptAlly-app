@@ -16,13 +16,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { openRoute } from "./measure";
 import { CARD, openCard169, openQc169 } from "./qc169Lib";
 
-test.setTimeout(900_000);
+test.setTimeout(420_000);
 const OUT = process.env.TTL_OUT ?? "reports/thread-truth-lock-v1";
 const SIZES = [{ width: 1288, height: 660 }, { width: 1512, height: 860 }];
 const PHONE = { width: 390, height: 844 };
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const lab = (ago: number) => { const d = new Date(); d.setDate(d.getDate() - ago); return `${d.getDate()} ${MON[d.getMonth()]}`; };
-const G = { q: 170, ask1: 167, sent: 61, ask2: 26 }, R = { q: 200, ask: 150, sent1: 148, rr: 90, sent2: 30 };
+const G = { q: 170, ask1: 167, sent: 61, ask2: 26 }, R = { q: 200, ask: 150, sent1: 148, rr: 90, sent2: 30 }, D = { imp: 172 };
 
 type Check = { where: string; ok: boolean; detail: string };
 const rows: Check[] = [];
@@ -65,6 +65,7 @@ function judge(where: string, shape: "greg" | "rev", t: { msgs: { status: string
 
 test("Thread truth lock v1 · Part 5 — every surface draws the step the app acts on", async ({ page }) => {
   mkdirSync(OUT, { recursive: true });
+  page.setDefaultTimeout(30_000); /* a missing element fails the check, never hangs the slot */
   console.log(execSync("node tests/e2e/seedTtl1.mjs", { encoding: "utf8", stdio: "pipe", timeout: 60_000, killSignal: "SIGKILL" }).trim());
   await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"); localStorage.setItem("bw1.hint.seen", "1"); } catch { /* */ } });
 
@@ -109,6 +110,36 @@ test("Thread truth lock v1 · Part 5 — every surface draws the step the app ac
     check(`${sz} To-do: the card header names the stage`, /Partial requested|asked for a partial/i.test(pv.text), pv.text.slice(0, 200));
     check(`${sz} To-do desk: names the request day ${lab(G.ask2)} and never the first request's ${lab(G.ask1)} as the ask`, desk.includes(lab(G.ask2)) && !new RegExp(`asked[^.]{0,20}${lab(G.ask1)}`, "i").test(desk), desk.slice(0, 400));
     check(`${sz} To-do desk: its count is from the 2nd request (${G.ask2} days)`, new RegExp(`\\b${G.ask2}\\b`).test(desk) || new RegExp(`\\b${G.ask2}\\b`).test(rowText), `${rowText} || ${desk.slice(0, 200)}`);
+
+    /* ── Daniel's shape (Dorian): an imported request, "date needed", with no feed copy and no date on the query. Nick,
+       14 Dec: count from the day the card draws, the import's day; the desk names what the step records ── */
+    {
+      /* at a narrow width, opening a desk folds the list into the rail again: unfold it */
+      if (!(await page.locator('[data-tws="list"]').first().isVisible().catch(() => false))) {
+        await page.locator('[data-twr="unfold"]').first().click({ timeout: 10_000 }).catch(() => {});
+        await page.locator('[data-tws="list"]').first().waitFor({ timeout: 15_000 }).catch(() => {});
+      }
+      const drow = page.locator("[data-tws-row]").filter({ hasText: "Dorian" }).first();
+      const found = await drow.waitFor({ state: "attached", timeout: 15_000 }).then(() => true, () => false);
+      if (!found) {
+        const listed = await page.locator("[data-tws-row]").evaluateAll((els) => els.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, " ").trim()).filter((t) => /dorian|send /i.test(t)));
+        check(`${sz} To-do: Dorian's row is listed`, false, `send rows: ${listed.join(" | ")} · page: ${(await page.locator("body").innerText()).match(/.{0,80}Dorian.{0,80}/)?.[0] ?? "no Dorian anywhere"}`);
+      }
+      await drow.scrollIntoViewIfNeeded({ timeout: 10_000 }).catch(() => {});
+      await page.waitForTimeout(1200); /* the undated request's thread is read once the list knows it (useThreadAsks) */
+      const dRowText = (await drow.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+      check(`${sz} To-do: Dorian's row counts from the import day (${D.imp} days)`, /Send Dorian your partial/i.test(dRowText) && new RegExp(`\\b${D.imp} days\\b`).test(dRowText), dRowText);
+      await drow.click({ timeout: 10_000 }).catch(() => {});
+      await page.waitForTimeout(2200);
+      const dDesk = (await page.locator('[data-tws="desk"]').first().evaluate((el) => { const c = el.cloneNode(true) as HTMLElement; c.querySelectorAll('[data-tws="preview"]').forEach((x) => x.remove()); document.body.appendChild(c); const t = c.innerText; c.remove(); return t; }).catch(() => "")).replace(/\s+/g, " ");
+      await shot(page, `todo-dan-${sz}`);
+      check(`${sz} To-do desk (Dorian): asked on the import day ${lab(D.imp)}, ${D.imp} days waiting`, dDesk.includes(lab(D.imp)) && new RegExp(`\\b${D.imp}\\b`).test(dDesk), dDesk.slice(0, 400));
+      check(`${sz} To-do desk (Dorian): names what the step records (a letter and a synopsis), not the query's old "pages"`, /synopsis/i.test(dDesk) && /letter/i.test(dDesk) && !/\bpages\b/i.test(dDesk), dDesk.slice(0, 500));
+      const dpvL = page.locator('[data-tws="preview-card"]').first();
+      const dpv = await dpvL.waitFor({ timeout: 15_000 }).then(() => readThread(dpvL, "[data-qc152='msg']"), () => ({ msgs: [], overflowX: 0, text: "" }));
+      const dLast = dpv.msgs.filter((m) => m.status && !m.kind).at(-1);
+      check(`${sz} To-do preview (Dorian): the last row is the request, ${lab(D.imp)} — the day the desk counts from`, !!dLast && dLast.status === "Partial Requested" && dLast.text.includes(lab(D.imp)), dLast?.text ?? "(none)");
+    }
 
     /* ── the Query Centre's slide-in card, both shapes ── */
     await openQc169(page, vp);

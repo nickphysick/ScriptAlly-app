@@ -64,6 +64,9 @@ export interface CJCtx {
   otherIds?: readonly string[];
   /** this query's feed rows, oldest first */
   log: readonly Activity[];
+  /** the thread's standing request (lib/threadAsk), where the thread is read: the send desk's day and materials come from
+   *  it before the query's fields and the feed (Thread truth lock v1 — the desk names the step the card draws) */
+  ask?: import("../../../lib/threadAsk").ThreadAsk | null;
   /** the book's queries now (the numbers) */
   book_queries: readonly Query[];
 }

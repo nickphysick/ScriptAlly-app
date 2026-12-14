@@ -18,7 +18,9 @@ import { setUpHiddenFor, setUpPathOf, setUpRows, setUpShown } from "../../../lib
 import { WS_GROUPINGS, stageVars, wsSections, wsStage, type WsGroupId, type WsGrouping, type WsTask } from "../../../lib/todoWs";
 import { RAIL_GROUPS } from "./WsRail";
 import { tuckFigure } from "../../../lib/todoArrival";
-import { QueryStatus } from "../../../types";
+import { QueryStatus, type Query } from "../../../types";
+import { requestAskedAt } from "../../../lib/stageDates";
+import { useThreadAsks } from "./useThreadAsks";
 import { NUDGE_MARK } from "../../queries/centre/QcBubble152";
 import { StatusDot } from "../../StatusDot";
 import { FORM, QUIET_MARK, TICK } from "./WsControls";
@@ -30,7 +32,17 @@ const initialsOf = (n: string) => { const w = n.trim().split(/\s+/).filter(Boole
 
 /** v3.1 · Phase 2 — the one day count: each task's, as its own desk's timeline draws it (moved from TodoWorkspace) */
 export function useDeskCounts(all: readonly WsTask[], now: number, today: Date, quietFacts: (t: WsTask) => QuietFacts) {
-  const { activities } = useScriptAllyDb();
+  const { activities, currentUser } = useScriptAllyDb();
+  /* Thread truth lock v1 — a request task whose query holds no request date counts from the day its thread draws (the
+     import's day, Nick 14 Dec): only those threads are read (useThreadAsks); every other count reads the same day off the
+     query. The open send desk reads its own query's thread (TodoWorkspace `jAsk`). */
+  const askQueries = useMemo(() => {
+    const out: Query[] = [];
+    for (const t of all) if (t.query && (t.kind === "send" || t.kind === "rr") && requestAskedAt(t.query) == null) out.push(t.query);
+    return out;
+  }, [all]);
+  const asks = useThreadAsks(currentUser?.id, askQueries);
+  const askOf = (id: string) => asks.get(id)?.ms;
   const logs = useMemo(() => {
     const m = new Map<string, typeof activities>();
     for (const a of activities) { if (!a.queryId) continue; const l = m.get(a.queryId); if (l) l.push(a); else m.set(a.queryId, [a]); }
@@ -39,10 +51,10 @@ export function useDeskCounts(all: readonly WsTask[], now: number, today: Date, 
   }, [activities]);
   const counts = useMemo(() => {
     const m = new Map<string, DeskCount | null>();
-    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+    for (const t of all) m.set(t.key, deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], askOf, quietFacts }));
     return m;
-  }, [all, logs, today, now, quietFacts]);
-  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], quietFacts }));
+  }, [all, logs, asks, today, now, quietFacts]); // eslint-disable-line react-hooks/exhaustive-deps
+  const countOf = (t: WsTask): DeskCount | null => (counts.has(t.key) ? counts.get(t.key) ?? null : deskCount(t, { today, nowMs: now, logOf: (id) => logs.get(id) ?? [], askOf, quietFacts }));
   const daysOf = (t: WsTask): number | null => countOf(t)?.days ?? null;
   return { counts, countOf, daysOf };
 }

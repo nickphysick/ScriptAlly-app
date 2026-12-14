@@ -31,6 +31,7 @@
  *    Never edit an invariant to pass.
  */
 import { latestStepOf } from "./stepOf";
+import { threadAskOf } from "./threadAsk";
 import { Activity, Agent, Query, QueryStatus } from "../types";
 import { buildTimelineRows, type RowSpec } from "../components/reading-pane/QueryTimeline";
 import { orderSteps, type ThreadStepIn } from "./qcThread152";
@@ -113,13 +114,16 @@ export function threadTruth(t: TruthIn): Disagreement[] {
   /* I3 visible cause, I4 desk */
   const tasks: StageTaskType[] = stageTasksFor(t.stored, t.feed as Activity[]);
   /* the desks read the journey's context: the feed as `buildJourneyCtx` orders it */
-  const ctx = tasks.length ? buildJourneyCtx(t.stored.id, { queries: [t.stored], agents: t.agent ? [t.agent] : [], manuscripts: [], activities: t.feed as Activity[] }, t.nowMs) : null;
+  const ask = threadAskOf(t.log, t.stored, t.agent);
+  const ctx0 = tasks.length ? buildJourneyCtx(t.stored.id, { queries: [t.stored], agents: t.agent ? [t.agent] : [], manuscripts: [], activities: t.feed as Activity[] }, t.nowMs) : null;
+  /* the To-do desk reads the thread's request (useThreadAsks → ctx.ask, sendAskMs's third argument) */
+  const ctx = ctx0 ? { ...ctx0, ask } : null;
   for (const task of tasks) {
     const want = CAUSE_STATUS[task];
     const cause = latestStepOf(drawn, (r) => r.status === want) ?? null;
     if (!cause) { push("I3", `${task}: its cause, a ${want} step, is not drawn`, task, `drawn: ${drawn.map((r) => r.status).join(" → ")}`); continue; }
     if (cause !== last) push("I3", `${task}: its cause is not the step the stage stands on`, `${cause.status} · ${day(cause.timeMs)}`, `last drawn: ${last?.status} · ${day(last?.timeMs)}`);
-    const deskMs = task === "offer_received" ? (ctx ? offerCameMs(ctx) : null) : sendAskMs(t.stored, t.nowMs);
+    const deskMs = task === "offer_received" ? (ctx ? offerCameMs(ctx) : null) : sendAskMs(t.stored, t.nowMs, ask?.ms);
     const causeDay = cause.activityId && noDate.has(cause.activityId) ? "—" : day(cause.timeMs);
     if (day(deskMs) !== causeDay) push("I3", `${task}: the day the task and its desk count from is not the cause's day`, day(deskMs), causeDay);
     if (task === "partial_requested" || task === "full_requested") {

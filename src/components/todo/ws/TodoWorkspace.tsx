@@ -14,6 +14,7 @@
  *    badge and every To-do surface reads; this page only expands a housekeeping sweep into one row per agent.
  * ⚠️ EVERY WRITE IS AN EXISTING ONE (see `wsFlows`): nothing here writes a status, a flag or a task any other way.
  */
+import { threadAskOf } from "../../../lib/threadAsk";
 import { WsOwnDesk } from "./WsOwnDesk";
 import { deskNext, type DeskNextIn } from "../../../lib/todoDeskNext";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -689,11 +690,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const jKind: "send" | "offer" | null = !view || !deskT?.query ? null
     : (view.kind === "send" || view.kind === "rr") && cardJourneyHosted("send") ? "send"
     : view.kind === "offer" && deskT.query.status === QueryStatus.OFFER && cardJourneyHosted("offer") ? "offer" : null;
-  const jCtx = useMemo(() => (jKind && deskT?.query ? buildJourneyCtx(deskT.query.id, { queries, agents, manuscripts, activities, versions: db.versions as never }, Date.now()) : null),
-    [jKind, view?.key, !!sel]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* Thread truth lock v1 — the send desk's request is the one the thread draws (its day and its materials), once read */
+  const jAsk = useMemo(() => (jKind === "send" && deskT?.query && view?.kind !== "batch" && qLog.length
+    ? threadAskOf(qLog.map((r) => ({ id: String(r.id ?? ""), data: r })), deskT.query, deskT.agent ?? null) : null), [jKind, deskT?.query, view?.kind, qLog]); // eslint-disable-line react-hooks/exhaustive-deps
+  const jCtx = useMemo(() => (jKind && deskT?.query ? { ...buildJourneyCtx(deskT.query.id, { queries, agents, manuscripts, activities, versions: db.versions as never }, Date.now()), ask: jAsk } : null),
+    [jKind, view?.key, !!sel, jAsk]); // eslint-disable-line react-hooks/exhaustive-deps
   /* To-do desks v1.1 · ruling 1 — with a reply time saved for the agent, "When might {First} reply?" starts answered (the
      journey's own `replyOk`, at the saved weeks): it folds like a finished step and counts for nothing; Change opens it */
-  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.nowMs), ...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined) } : null;
+  const jSend: SendState | null = jKind === "send" && jCtx ? { ...SEND_SPEC.init(jCtx), askMs: sendAskMs(jCtx.q, jCtx.nowMs, jCtx.ask?.ms), ...(jCtx.weeks ? { replyOk: true } : {}), ...(A.cj as Partial<SendState> | undefined) } : null;
   const jOffer: OfferState | null = jKind === "offer" && jCtx ? { ...OFFER_SPEC.init(jCtx), ...(A.cj as Partial<OfferState> | undefined) } : null;
   const setJ = (p: Record<string, unknown>) => setA((a) => ({ ...a, cj: { ...((a.cj as object | undefined) ?? {}), ...p } }));
   const jUi = (A.ui as Record<string, unknown> | undefined) ?? {};

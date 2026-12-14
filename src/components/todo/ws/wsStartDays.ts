@@ -33,8 +33,10 @@ const anyMs = (v: unknown): number | null => {
  * request row can carry another date than the log's (18 Nov on the feed against 28 Jun in the log), and the desk then
  * disagreed with the card's "With you since".
  */
-export function sendAskMs(q: Query, nowMs: number): number {
-  return requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? nowMs;
+export function sendAskMs(q: Query, nowMs: number, threadAskMs?: number | null): number {
+  /* Thread truth lock v1 — the thread's request day (lib/threadAsk) first, where it has been read: an imported request
+     gives the query no date, and the card draws the import's day (Nick, 14 Dec: count from it) */
+  return threadAskMs ?? requestAskedAt(q) ?? anyMs(q.lastStatusChange) ?? anyMs(q.dateSent) ?? nowMs;
 }
 
 /**
@@ -52,6 +54,8 @@ export interface DeskDayFacts {
   nowMs: number;
   /** a query's feed, oldest first (as `buildJourneyCtx` orders it) */
   logOf: (queryId: string) => readonly Activity[];
+  /** the thread's request day for a query whose thread has been read (useThreadAsks), else undefined */
+  askOf?: (queryId: string) => number | null | undefined;
   quietFacts: (t: WsTask) => QuietFacts;
 }
 
@@ -72,7 +76,7 @@ export function deskCount(t: WsTask, f: DeskDayFacts): DeskCount | null {
     return d == null || !fig ? null : { days: d, words: tuckFigure(fig).rest };
   };
   switch (t.kind) {
-    case "send": case "rr": return t.query ? as(since(sendAskMs(t.query, f.nowMs)), "waiting") : listed();
+    case "send": case "rr": return t.query ? as(since(sendAskMs(t.query, f.nowMs, f.askOf?.(t.query.id))), "waiting") : listed();
     case "nudge": {
       if (!t.query) return listed();
       const n = nudgeFacts(t.query, t.agent ?? null, t.first);
