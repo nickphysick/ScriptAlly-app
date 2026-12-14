@@ -123,3 +123,16 @@ export const snoozedLink = (n: number): string => (n === 1 ? "See your snoozed t
 export function holdFit(width: number): { art: boolean; chips: boolean } {
   return { art: width >= 360, chips: width >= 300 };
 }
+
+/* ── the list's fold (To-do holding state v1.1) ──────────────────────────────────────────────────────────────────── */
+
+/**
+ * The list beside the desk. With a task open the fold is as built: the rail below the breakpoint (`narrowOpen`), else
+ * the writer's remembered « strip (`slim`), else open. With NOTHING open (any holding state) the list is open at its
+ * full width, whatever was remembered: there is nothing to make room for, and the « arrow is hidden (`arrow: false`).
+ * The remembered choice is not changed: opening a task folds the list again.
+ */
+export function listFold(o: { nothingOpen: boolean; narrowOpen: boolean; slim: boolean }): { fold: "open" | "strip" | "rail"; arrow: boolean } {
+  if (o.nothingOpen) return { fold: "open", arrow: false };
+  return { fold: o.narrowOpen ? "rail" : o.slim ? "strip" : "open", arrow: true };
+}

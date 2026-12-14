@@ -4,25 +4,33 @@
  *
  * To-do holding state v1 (design-refs/todo-holding-state-v1, 14 Dec) — THE DESK WITH NOTHING OPEN. It fills exactly the
  * box the desk fills (it IS the desk column's content: same left, top, width and height, rising beside the title as
- * built), on the desk's white card with its corners and shadow (todoJourneys.css `.tws-ws > .tws-desk`). No navy bar, no
- * card panel. One centred column: the Mentor, the heading, the counts, "Start at the top", the First up line.
+ * built). v1.1: straight on the page, with no card (below). One centred column: the Mentor, the heading, the counts, "Start at the top", the First up line.
  * The narrower sizes go with the list at its narrower built width (todoWs57.css `clamp(340px, 29%, 396px)`: the list is
  * at 340 while the desk beside it is 818px or less). Under 360px the drawing goes, then (under 300) the counts.
  * Loaded after todoDenserList.css.
  */
 @media (min-width: 768px) {
-  .tws .tws-desk:has(> [data-tws="hold"]) { padding: 0; background: #fff; }
+  /* v1.1 (design-refs/todo-holding-state-v1-1) — ON THE PAGE, NOT IN A PANE: the desk column keeps its box (so the content
+     is centred where the open desk will be, and nothing jumps), but draws no card, shadow, outline or ground */
+  .tws .tws-ws > .tws-desk:has(> [data-tws="hold"]) { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
   .tws .twh {
-    flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; overflow: hidden; container-type: inline-size;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: #fff;
+    flex: 1; min-width: 0; min-height: 0; box-sizing: border-box; overflow: hidden; container-type: inline-size; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: none;
   }
-  .tws .twh > * { max-width: 100%; }
+  /* the page's pattern faded out behind the words: a soft patch of the page's own colour (`--ws-page-rgb`), 640 × 470 */
+  .tws .twh::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 640px; height: 470px; max-width: 100%; transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgb(var(--ws-page-rgb)) 62%, rgba(var(--ws-page-rgb), 0)); pointer-events: none;
+  }
+  .tws .twh > * { position: relative; max-width: 100%; }
+  .tws .twh .twh-bt { margin-top: 18px; justify-content: center; }
+  .tws .twh .tws-tov { margin: 12px 0 0; }
   .tws .twh-art { height: 150px; width: auto; margin: 0 0 18px; flex: none; }
   .tws .twh .twh-h { margin: 0; font: 400 26px/1.15 var(--tw-type) !important; color: var(--tw-ink); }
   .tws .twh .twh-p { margin: 8px 0 0; font: 17px/1.4 var(--tw-serif); color: var(--sp-muted); max-width: 360px; }
   .tws .twh-chips { margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 520px; }
   .tws .twh-chip {
-    height: 30px; padding: 0 12px; border: 0; border-radius: 15px; background: #f4f0e8; box-shadow: inset 0 0 0 1px #e2dacd;
+    height: 30px; padding: 0 12px; border: 0; border-radius: 15px; background: #fff; box-shadow: inset 0 0 0 1px #ddd5c8;
     display: inline-flex; align-items: center; gap: 6px; font: 15px var(--tw-serif); color: var(--tw-ink); cursor: pointer; white-space: nowrap;
   }
   .tws .twh-chip:hover { box-shadow: inset 0 0 0 1.5px var(--tw-navy); }

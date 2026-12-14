@@ -24,7 +24,8 @@ describe("Phase 1 — the rail", () => {
   });
   it("the rail is the fold's third state: one derivation, one grid column, no second mechanism", () => {
     const src = readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8");
-    expect(src).toContain('const fold: "open" | "strip" | "rail" =');
+    /* RE-POINTED (To-do holding state v1.1): one derivation, now lib/todoHolding `listFold` (nothing open: open) */
+    expect(src).toContain("const { fold, arrow: foldArrow } = listFold({ nothingOpen, narrowOpen: deskRail, slim });");
     expect(src).toContain('data-slim={fold === "strip" ? "" : undefined} data-rail={fold === "rail" ? "" : undefined}');
     const css = readFileSync("src/components/todo/ws/todoStart.css", "utf8");
     /* Tasks overview v1.1: 108 wide (room for "Housekeeping"), and the wide page's fold is the same rail */
