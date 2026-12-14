@@ -22,7 +22,7 @@ import { MaterialIcon } from "../../shared/MaterialIcon";
 import { SampleControl } from "../../queryActions/controls";
 import { DASH_ART, artUrl } from "../../../lib/dashArt";
 import type { CJCtx } from "../../queries/centre/QcCardJourney";
-import { SEND_SPEC, wentWords, type SendState } from "../../queries/centre/cjSend";
+import { SEND_SPEC, wentWords, askedExtras, sameMat, otherMat, type SendState } from "../../queries/centre/cjSend";
 import { WsReplyTime } from "./WsReplyTime";
 import { type OfferState } from "../../queries/centre/cjOffer";
 import { offerCameMs } from "./wsStartDays";
@@ -105,13 +105,14 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
   const w = s.went;
   /* the tiles: what was asked (ticked to start), then the free "something else" line */
   const askedSyn = s.asked.some((m) => m.kind === "synopsis");
-  const askedX = s.asked.filter((m) => m.kind === "other").map((m) => (m.text ?? "").trim()).filter(Boolean);
+  /* what the request named with no box of its own (a letter, free text): each whole, on the same tile (I8) */
+  const askedX = askedExtras(s.k, s.asked);
   const mainLabel = s.k === "partial" ? "Sample" : s.k === "rr" ? "Revised manuscript" : "Full manuscript";
   const mainIcon = s.k === "partial" ? materialIconKind({ material: SAMPLE_MATERIAL, type: s.wsamp.unit } as never) ?? "pages" : null;
   const setOther = (text: string | null) => {
-    const x = w.x.filter((y) => y !== ui.other);
+    const x = w.x.filter((y) => !(ui.other != null && sameMat(y, otherMat(ui.other))));
     const t = (text ?? "").slice(0, OTHER_MAX);
-    set({ went: { ...w, x: t.trim() ? [...x, t] : x } });
+    set({ went: { ...w, x: t.trim() ? [...x, otherMat(t)] : x } });
     setUi({ other: t.trim() ? t : null });
   };
   const tile = (k: string, on: boolean, label: string, sub: React.ReactNode, icon: React.ReactNode, toggle: () => void, extra?: React.ReactNode) => (
@@ -128,7 +129,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
           () => set({ went: { ...w, main: !w.main } }),
           s.k === "partial" && w.main && !s.wentOk ? <button type="button" className="tjs-chg" data-tj="sample-change" aria-expanded={smpOpen} onClick={() => setSmpOpen(!smpOpen)}>{smpOpen ? "Done" : "Change"}</button> : null)}
         {askedSyn ? tile("syn", w.syn, "Synopsis", null, <MaterialIcon kind="synopsis" />, () => set({ went: { ...w, syn: !w.syn } })) : null}
-        {askedX.map((x) => tile(`x:${x}`, w.x.includes(x), x, null, <span className="tjm-doc" />, () => set({ went: { ...w, x: w.x.includes(x) ? w.x.filter((y) => y !== x) : [...w.x, x] } })))}
+        {askedX.map((x, i) => { const on = w.x.some((y) => sameMat(y, x)); const label = x.kind === "other" ? (x.text ?? "").trim() : matLabel(x); return tile(`x:${i}:${label}`, on, label, null, <span className="tjm-doc" />, () => set({ went: { ...w, x: on ? w.x.filter((y) => !sameMat(y, x)) : [...w.x, x] } })); })}
         {ui.other ? tile("else", true, ui.other, "Something else", <span className="tjm-doc" />, () => setOther(null),
           !s.wentOk ? <button type="button" className="tjs-chg" data-tj="else-change" aria-expanded={elseOpen} onClick={() => setElseOpen(!elseOpen)}>{elseOpen ? "Done" : "Change"}</button> : null)
           : !s.wentOk ? <button type="button" className="tjm-add" data-tj="else-add" aria-expanded={elseOpen} onClick={() => setElseOpen(true)}>+ Something else went too</button> : null}

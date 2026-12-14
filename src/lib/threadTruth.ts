@@ -26,6 +26,9 @@
  *   I6 order           drawn rows are in event order, and the card's steps never run backwards (a negative gap would read
  *                      "Same day", hiding the misorder)
  *   I7 latest in view  the card's last step — the one its fold always keeps in view — is the newest dated row
+ *   I8 starting ticks  a send desk's "Tick what went" starts on exactly the materials the request step names (Nick, 14 Dec),
+ *                      and logging it unchanged saves each under the kind and version it was asked for; a request that names
+ *                      none (or only free text) keeps the desk's own starting ticks
  *
  * ⚠️ Change a thread, header, task or desk rule and this must stay green (threadTruth.test.ts and its generated run).
  *    Never edit an invariant to pass.
@@ -42,9 +45,9 @@ import { byEventOrder, getActivityTime, normalizeResultingStatus } from "./query
 import { stageTasksFor, CAUSE_STATUS, type StageTaskType } from "./stageTasks";
 import { sendAskMs, offerCameMs } from "../components/todo/ws/wsStartDays";
 import { buildJourneyCtx } from "../components/queries/centre/cardJourneySave";
-import { SEND_SPEC } from "../components/queries/centre/cjSend";
+import { SEND_SPEC, wentMats } from "../components/queries/centre/cjSend";
 
-export type Invariant = "I1" | "I2" | "I3" | "I4" | "I5" | "I6" | "I7";
+export type Invariant = "I1" | "I2" | "I3" | "I4" | "I5" | "I6" | "I7" | "I8";
 export interface Disagreement { inv: Invariant; what: string; a: string; b: string }
 export interface TruthIn {
   /** the thread: the query's `activity` subcollection, as `{ id, data }` */
@@ -63,6 +66,30 @@ const matKey = (m: unknown): string => {
   return [x.kind, x.unit ?? "", x.n ?? "", String(x.text ?? x.name ?? "").trim()].join(":");
 };
 const matsKey = (ms: readonly unknown[]): string => ms.map(matKey).sort().join(" + ");
+
+/* I8 — a requested material, as the save must keep it: its kind; a sample's unit (and size, where the request names one);
+   a letter's or synopsis's name; a sample's or full's version (where the request names one); an "other"'s words */
+const tickKey = (m: Record<string, unknown>, asked?: Record<string, unknown>): string => {
+  const a = asked ?? m;
+  const txt = (v: unknown) => String(v ?? "").trim();
+  return [m.kind,
+    m.kind === "sample" ? txt(m.unit) : "",
+    m.kind === "sample" && a.n != null ? txt(m.n) : "",
+    (m.kind === "sample" || m.kind === "full") && a.versionId != null ? txt(m.versionId) : "",
+    (m.kind === "letter" || m.kind === "synopsis") && a.name != null ? txt(m.name) : "",
+    m.kind === "other" ? txt(m.text) : ""].join(":");
+};
+const ticksKey = (ms: readonly Record<string, unknown>[]): string => ms.map((m) => tickKey(m)).sort().join(" + ") || "nothing";
+/** null when `saved` holds each asked material once (by the fields the request names) and nothing else */
+export function startTickMismatch(asked: readonly Record<string, unknown>[], saved: readonly Record<string, unknown>[]): string | null {
+  const left = [...saved];
+  for (const a of asked) {
+    const i = left.findIndex((m) => tickKey(m, a) === tickKey(a));
+    if (i < 0) return `${tickKey(a)} is not saved as asked`;
+    left.splice(i, 1);
+  }
+  return left.length ? `${left.map((m) => tickKey(m)).join(" + ")} saved but not asked for` : null;
+}
 
 /** the rows every thread draws, and the ids among them that have no date (the card leaves those undated) */
 export function drawnThread(t: Pick<TruthIn, "log" | "stored" | "agent">): { rows: RowSpec[]; noDate: Set<string> } {
@@ -132,6 +159,19 @@ export function threadTruth(t: TruthIn): Disagreement[] {
       if (day(s.askMs) !== causeDay) push("I4", `${task}: the send desk's "asked" day is not the cause's day`, day(s.askMs), causeDay);
       const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
       if (Array.isArray(own) && own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
+    }
+    /* I8 starting ticks: logged as it opens, the send desk saves exactly what the request step names, each under the kind
+       and version it was asked for (a request naming nothing, or only free text, keeps the desk's own ticks: not judged) */
+    if ((task === "partial_requested" || task === "full_requested" || task === "revise_resubmit") && ctx) {
+      const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
+      const asked = (Array.isArray(own) ? own : []).filter((m): m is Record<string, unknown> => !!m && typeof m === "object" && typeof (m as { kind?: unknown }).kind === "string");
+      if (asked.some((m) => m.kind !== "other")) {
+        const s = SEND_SPEC.init(ctx);
+        const synName = ctx.synopses.find((x) => x.id === s.synId)?.name ?? null;
+        const saved = wentMats(s, synName) as unknown as Record<string, unknown>[];
+        const miss = startTickMismatch(asked, saved);
+        if (miss) push("I8", `${task}: the send desk's starting ticks are not the request's materials (${miss})`, ticksKey(saved), ticksKey(asked));
+      }
     }
   }
 

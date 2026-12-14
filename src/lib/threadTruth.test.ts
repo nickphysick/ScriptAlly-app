@@ -19,6 +19,9 @@
 import { describe, it, expect, vi } from "vitest";
 vi.mock("./firebase", () => ({ db: {}, auth: {}, app: {}, handleFirestoreError: () => {}, OperationType: {} }));
 import { threadTruth, drawnThread, type Disagreement, type TruthIn } from "./threadTruth";
+import { buildJourneyCtx } from "../components/queries/centre/cardJourneySave";
+import { SEND_SPEC, wentMats } from "../components/queries/centre/cjSend";
+import { threadAskOf } from "./threadAsk";
 import { genThread, assemble, GEN_NOW, type GenThread } from "./threadTruthGen";
 import { ledgerSentence } from "./ledgerSentence";
 import { msgTitle } from "./qcThread152";
@@ -47,8 +50,10 @@ function shrink(g: GenThread, inv: string): GenThread {
 /* ── the two findings that are not the thread rule (see the header) ── */
 const without = (g: GenThread, drop: (d: RawActivityDoc) => boolean) => assemble(g.seed, g.stored.id, g.log.filter((d) => !drop(d)), String(g.stored.dateSent));
 const KNOWN: { id: string; invs: string[]; drop: (d: RawActivityDoc) => boolean }[] = [
-  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4"], drop: (d) => d.data.reconstructed === true },
-  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
+  /* I8 joins I4 here: a desk that reads the wrong request also starts on the wrong ticks; the thread must still pass
+     whole once the step is removed */
+  { id: "F1 reconstructed step dated after a real one", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true },
+  { id: "F2 provisional import rungs read from the feed", invs: ["I1", "I3", "I4", "I8"], drop: (d) => d.data.reconstructed === true || d.data.dateProvisional === true },
 ];
 function explained(g: GenThread, d: Disagreement[]): string | null {
   for (const k of KNOWN) if (d.every((x) => k.invs.includes(x.inv)) && g.log.some(k.drop) && threadTruth(without(g, k.drop)).length === 0) return k.id;
@@ -140,6 +145,32 @@ describe("thread truth — named cases", () => {
     expect(drawnOf(DANIEL).at(-1)).toEqual([S.PARTIAL_REQUESTED, "2026-06-25", false]);
   });
 
+  it("I8 on Daniel's thread: the send desk starts on the letter and the synopsis he asked for, and saves each under its kind and name", () => {
+    expect(threadTruth(DANIEL).filter((x) => x.inv === "I8").map((x) => `${x.what} · ${x.a} ≠ ${x.b}`)).toEqual([]);
+    const ctx = { ...buildJourneyCtx(DANIEL_Q.id, { queries: [DANIEL_Q], agents: [], manuscripts: [], activities: DANIEL_FEED }, DANIEL.nowMs), ask: threadAskOf(DANIEL_LOG, DANIEL_Q) };
+    const s = SEND_SPEC.init(ctx);
+    expect(wentMats(s, null).map((m) => `${m.kind}:${m.name ?? m.text ?? ""}`).sort()).toEqual(["letter:Covering letter 4", "synopsis:One-page"]);
+    expect(s.went.main).toBe(false);
+    /* unticked, it is not saved; ticked again, it keeps its kind */
+    const letter = s.went.x[0];
+    const off = { ...s, went: { ...s.went, x: [] } };
+    expect(wentMats(off, null).map((m) => m.kind)).toEqual(["synopsis"]);
+    const on = { ...off, went: { ...off.went, x: [letter] } };
+    expect(wentMats(on, null).map((m) => m.kind).sort()).toEqual(["letter", "synopsis"]);
+  });
+
+  it("I8: a request naming nothing, or only free text, keeps the desk's own starting ticks; typed free text saves as \"other\"", () => {
+    const q = { ...DANIEL_Q, status: S.PARTIAL_REQUESTED, materialsRequestedType: "pages", materialsRequestedQuantity: 10 } as unknown as Query;
+    const bare = { ...buildJourneyCtx(q.id, { queries: [q], agents: [], manuscripts: [], activities: [] }, DANIEL.nowMs), ask: null };
+    const s0 = SEND_SPEC.init(bare);
+    expect(s0.went.main).toBe(true);
+    expect(wentMats(s0, null).map((m) => `${m.kind}:${m.unit}:${m.n}`)).toEqual(["sample:pages:10"]);
+    const textOnly = { ...bare, ask: { ms: 1, activityId: "x", mats: [{ kind: "other" as const, text: "Author bio" }] } };
+    const s1 = SEND_SPEC.init(textOnly);
+    expect(s1.went.main).toBe(true);
+    expect(wentMats(s1, null).map((m) => `${m.kind}:${m.text ?? ""}`).sort()).toEqual(["other:Author bio", "sample:"]);
+  });
+
   it("a thread whose only repeat is consecutive: one row, at the latest of the run (the day the stage and the desk read)", () => {
     const t = hand([[S.QUERIED, "2026-01-01"], [S.PARTIAL_REQUESTED, "2026-02-01"], [S.PARTIAL_REQUESTED, "2026-03-15"]]);
     expect(threadTruth(t)).toEqual([]);
@@ -162,7 +193,7 @@ describe("thread truth — the generated run", () => {
       else unexplained.push(`seed ${seed}`);
     }
     expect(unexplained, `the smallest failing threads:\n${unexplained.join("\n\n")}`).toEqual([]);
-  });
+  }, 120_000); /* 2,500 threads: ~2s alone, over 5s under a full-suite load */
 
   it("the generator covers every kind of step and every shape the lock is for", () => {
     const seen = new Set<string>();
@@ -184,7 +215,7 @@ describe("thread truth — the generated run", () => {
     for (const s of [...Object.values(QueryStatus), "returns after a different step", "provisional", "reconstructed", "nudge", "holding reply", "same-time duplicate", "no query step", "R&R with two full sends"]) {
       expect(seen.has(s), s).toBe(true);
     }
-  });
+  }, 120_000);
 });
 
 describe("thread truth — the two listed findings still reproduce (remove the entry when one is fixed)", () => {
