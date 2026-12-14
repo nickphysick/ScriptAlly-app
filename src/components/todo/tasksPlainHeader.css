@@ -79,4 +79,11 @@
   .mph.tph.tph.tph--solo { margin: 44px 0 10px; padding: 8px 2px 6px; width: var(--tph-w, auto); max-width: 100%; box-sizing: border-box; }
   .mph.tph.tph--solo .mph-t { display: block; }
   .mph.tph.tph--solo .mph-t > .mph-h { font: 400 22px/24px var(--sp-type) !important; }
+  /* To-do holding state v1 — with a task open the title closes it (back to the holding state): a pointer, and an
+     underline on hover. `data-tph-close` is set only while there is a task to close. */
+  /* the desk rises beside the title (todoWorkspace2.css `--tw2-rise`), so the workspace's box lies over the header: the
+     title is lifted above it, or the workspace takes its click */
+  .mph.tph.tph--solo[data-tph-close] { position: relative; z-index: 3; }
+  .mph.tph.tph--solo[data-tph-close] .mph-t > .mph-h { cursor: pointer; text-underline-offset: 4px; }
+  .mph.tph.tph--solo[data-tph-close] .mph-t > .mph-h:hover { text-decoration: underline; }
 }

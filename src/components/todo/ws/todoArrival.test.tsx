@@ -48,19 +48,25 @@ afterEach(() => { store.userTasks = []; forgetTodoTask(); });
    and, with nothing asked for, the first task in the list's order is put on the desk by a layout effect (before paint). A
    static render runs no effect, so it shows the frame that effect fills: the open list and the desk's outline. */
 describe("arrival (the page)", () => {
-  it("with tasks: the list is open, nothing says Where to start, and the desk waits for the first task", () => {
+  /* RE-POINTED (To-do holding state v1, 14 Dec): ARRIVING WITH NO TASK NAMED HOLDS THE DESK — "Select a task to get
+     started", no row highlighted, Start at the top (lib/todoHolding; its own lock is src/lib/todoHolding.test.ts) */
+  it("with tasks: the list is open, nothing says Where to start, and the desk holds with no row highlighted", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];
     const html = render();
     expect(html).not.toContain("Where to start");
     expect(html).toContain('data-tws-row="t1"');
     expect(html, "the list is open, not the rail").not.toContain('data-twr="rail"');
-    expect(html, "the desk's outline, never all caught up").toContain('data-twl-out="desk"');
+    expect(html, "the holding state").toContain('data-tws="hold" data-twh="none"');
+    expect(html).toContain("Select a task to get started");
+    expect(html).toContain("First up: <b>Tighten the synopsis</b>");
+    expect(html, "no row highlighted").not.toContain('aria-current="true"');
     expect(html).not.toContain("You’re all caught up.");
   });
-  it("the effect opens the first task in the list's order when nothing is chosen or asked for (source)", () => {
-    expect(wsSrc).toMatch(/if \(!selKey\) \{ openFromStart\(firstT\.key\); return undefined; \}/);
+  it("the effect opens the first task only when the writer did not choose to hold (source)", () => {
+    expect(wsSrc).toContain("const a = autoOpen({ key: selKey, holding, parked }, { found: !!sel, first: firstT?.key ?? null, saving: !!fillHold || !!askHold });");
+    expect(wsSrc).toContain('if (a === "now") { openFromStart(firstT.key); return undefined; }');
     expect(wsSrc).toContain("const firstT = order[0] ?? seq[0] ?? all.find(needsYou) ?? null;");
-    expect(wsSrc).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(location\.pathname !== TODO_PATH \|\| !loaded \|\| suOpen \|\| sel \|\| !firstT/);
+    expect(wsSrc).toMatch(/useLayoutEffect\(\(\) => \{\s*if \(location\.pathname !== TODO_PATH \|\| !loaded \|\| suOpen \|\| deskMode/);
   });
   it("coming back in the same visit reopens the task that was open", () => {
     store.userTasks = [own("t1", "Tighten the synopsis"), own("t2", "Print the pages")];

@@ -76,7 +76,7 @@ import "./todoWs57.css";
 import "./todoWs58.css";
 import { WsGroupIcon, WsTrayHead55, SVG_EXPAND } from "./WsTrayHead55";
 import { shortDate } from "../../../lib/todoNudgeDesk";
-import { deskMode, needsYou, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope } from "../../../lib/todoArrival";
+import { deskMode, forgetTodoTask, needsYou, rememberTodoTask, rememberedTodoTask, selectedTask, todoTaskScope, tuckFigure } from "../../../lib/todoArrival";
 import { cardJourneyHosted } from "../../../lib/queryPanelStore";
 import { buildJourneyCtx, saveJourney } from "../../queries/centre/cardJourneySave";
 import { SEND_SPEC, type SendState } from "../../queries/centre/cjSend";
@@ -117,6 +117,8 @@ import "./todoDesks.css";
    uncoloured icons. Loaded last. */
 import "./todoWorkspace2.css";
 import "./todoDenserList.css";
+import "./todoHolding.css";
+import { autoOpen, chipTarget, escCloses, holdChips, holdStep, snoozedLink, type DeskSel, type HoldChipId, type HoldEvent } from "../../../lib/todoHolding";
 import { stageThread, stepsToGo, threadVars } from "../../../lib/todoDeskParts";
 
 const MENTOR = "/images/todo/mentor.webp";
@@ -308,7 +310,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
      every group, Housekeeping's one-row-per-agent included, a collapsed group too. ‹ › still step only the open groups. */
   const seq = useMemo(() => sections.flatMap((s) => s.tasks), [sections]);
   useEscapeLayer(menu, () => setMenuState(false), ESC_LEVEL.page);
-  const openSearch = () => { setTab("todo"); setMenuState(false); setSearching(true); };
+  const openSearch = () => { tabTo("todo"); setMenuState(false); setSearching(true); };
   const closeSearch = () => { setSearching(false); setFilters((f) => ({ ...f, q: "" })); };
 
   /* ── selection ──
@@ -320,6 +322,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const [selKey, setSelKey] = useState<string | null>(() => rememberedTodoTask(arrScope));
   const selRef = useRef<string | null>(null);
   selRef.current = selKey;
+  /* To-do holding state v1 (lib/todoHolding) — NOTHING OPEN IS A CHOICE. Arriving with no task named, or any of the four
+     closes, holds the desk ("Select a task to get started"); nothing opens by itself while `holding`. A save that names
+     no next task is not holding: the first task opens, as built. `parked` is the To do task the Snoozed or Done tab set
+     aside, reopened on the way back if it is still listed. */
+  const [holding, setHolding] = useState<boolean>(() => !rememberedTodoTask(arrScope));
+  const [parked, setParked] = useState<string | null>(null);
+  const holdRef = useRef({ holding, parked });
+  holdRef.current = { holding, parked };
   /* To-do housekeeping v1 — "Fill in what you sent" one at a time: from its first save the desk holds the task as it was
      opened, because every save takes a query off the board (and the row itself changes name at one, and goes at none) */
   const [fillHold, setFillHold] = useState<{ task: WsTask; next: WsTask | null } | null>(null);
@@ -404,8 +414,26 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     setFadeKey(key && !selRef.current ? key : null);
     setNudgeOther(false);
     setSelKey(key); setSuKey(null); setA({}); setQi(0); setMile(null); setPop(null); setLinkPicking(false); batch.resetSkip(); setBatchView(null); setBatchFocus(null);
+    /* holding state v1: every move through here is a pick or the built move on (lib/todoHolding `pick`, `moved`) */
+    setHolding(false); setParked(null);
     if (key) requestAnimationFrame(() => revealRow(key));
   }, []);
+  /** holding state v1: an event through the one rule (lib/todoHolding `holdStep`); a changed key goes through `go`, so
+   *  closing treats the desk's answers exactly as switching to another task does */
+  const step = (e: HoldEvent) => {
+    const was: DeskSel = { key: selRef.current, ...holdRef.current };
+    const n = holdStep(was, e);
+    if (n.key !== was.key) go(n.key);
+    setHolding(n.holding); setParked(n.parked);
+  };
+  const closeTask = () => step({ k: "close" });
+  /** every tab change on this page: the Snoozed and Done tabs park the open To do task (lib/todoHolding `tab`) */
+  const tabTo = (to: "todo" | "snoozed" | "done") => {
+    if (to === tab) return;
+    const empty = to === "snoozed" ? snoozed.length === 0 : to === "done" ? doneRows.length + setAsideRows.length === 0 : false;
+    step({ k: "tab", from: tab, to, empty, listed: (k) => all.some((x) => x.key === k) });
+    setTab(to);
+  };
   const move = (dir: 1 | -1) => {
     if (!order.length) return;
     /* from "Where to start" (nothing open): next opens the first task, previous the last */
@@ -416,10 +444,39 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   /* a switch of book (the bar's switcher replays the stage's entrance) closes the open task: the page opens on
      "Where to start" for the new book */
   useEffect(() => {
-    const off = () => go(null);
+    const off = () => step({ k: "manuscript" });
     window.addEventListener(STAGE_REPLAY_EVENT, off);
     return () => window.removeEventListener(STAGE_REPLAY_EVENT, off);
-  }, [go]);
+  });
+
+  /* To-do holding state v1 — LEAVING THE TASKS SECTION forgets the open task (back from outside, the desk holds); back to
+     the list from the Overview or the Corkboard reopens it only if it is still listed. ⚠️ DECLARED ABOVE the arrival
+     effect, so a task named on the way in (its own effect, below) is picked after this has run. */
+  const lastPath = useRef(location.pathname);
+  useEffect(() => {
+    const was = lastPath.current, now = location.pathname;
+    lastPath.current = now;
+    if (was === now) return;
+    const inTasks = (p: string) => p === TODO_PATH || p.startsWith(`${TODO_PATH}/`);
+    if (!inTasks(now)) { if (inTasks(was)) { step({ k: "leave" }); forgetTodoTask(); } return; }
+    const k = selRef.current;
+    if (now === TODO_PATH && inTasks(was) && k && !all.some((x) => x.key === k) && !fillHold && !askHold) step({ k: "close" });
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* the four closes, two of them here: the page title, and the "To-do list" tab clicked while on it (the shell's
+     current tab, read by its probe hook: the shell itself is untouched) */
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const h = titleRef.current;
+    const onTitle = () => { if (selRef.current) closeTask(); };
+    h?.addEventListener("click", onTitle);
+    const onTab = (e: MouseEvent) => {
+      if (location.pathname !== TODO_PATH) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest?.('[data-shell="tab"]') && selRef.current) closeTask();
+    };
+    document.addEventListener("click", onTab, true);
+    return () => { h?.removeEventListener("click", onTitle); document.removeEventListener("click", onTab, true); };
+  });
 
   /* arrival: the Corkboard's "open this task", and "+ New task" from elsewhere */
   useEffect(() => {
@@ -664,7 +721,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   };
   const bringBack = async (a: SetAsideItem) => {
     const w = await core.bringBackWrite(a);
-    if (w.toTodo) setTab("todo");
+    if (w.toTodo) tabTo("todo");
     flash(w.msg, w.undo);
   };
 
@@ -961,8 +1018,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const disRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
+      /* To-do holding state v1 — Esc closes the open task, only with nothing open over it (a drawer, menu, picker or card
+         each push an Escape layer, and the stack hears the key first) and the writer not typing (lib/todoHolding) */
+      if (e.key === "Escape" && location.pathname === TODO_PATH && !e.defaultPrevented
+        && escCloses({ open: !!selRef.current, tab, layers: escapeDepth(), modal: modalOpen(), typing: isEditableTarget(e.target) || isEditableTarget(document.activeElement) })) {
+        e.preventDefault(); closeTask(); return;
+      }
       if (location.pathname !== "/todo" || isEditableTarget(e.target) || escapeDepth() > 0 || e.metaKey || e.ctrlKey || e.altKey) return;
-      /* Tasks overview v1 · Part B — Esc on a desk does nothing (it went back to "Where to start", which is gone) */
       /* To-do nudge desk v1 · Phase 2: 1, 2 and 3 pick the nudge desk's answers (no text field has focus: the guard above) */
       /* To-do nudge desk v2: only while step 2 is unlocked (step 1 confirmed); 3 opens Another day's picker */
       if (sel && nd && nd.sent && tab === "todo" && !held && !addOpen && !pop && ["1", "2", "3"].includes(e.key)) {
@@ -1145,12 +1207,14 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     try { return !!sessionStorage.getItem(TODO_OPEN_TASK_KEY); } catch { return false; }
   };
   useLayoutEffect(() => {
-    if (location.pathname !== TODO_PATH || !loaded || suOpen || sel || !firstT || deskMode({ loaded, all, selected: false }) !== "run" || linkAsked()) return undefined;
-    if (!selKey) { openFromStart(firstT.key); return undefined; }
-    if (fillHold || askHold) return undefined;
+    if (location.pathname !== TODO_PATH || !loaded || suOpen || deskMode({ loaded, all, selected: false }) !== "run" || linkAsked()) return undefined;
+    /* To-do holding state v1 — only when the writer did not choose to hold (lib/todoHolding `autoOpen`) */
+    const a = autoOpen({ key: selKey, holding, parked }, { found: !!sel, first: firstT?.key ?? null, saving: !!fillHold || !!askHold });
+    if (!a || !firstT) return undefined;
+    if (a === "now") { openFromStart(firstT.key); return undefined; }
     const t = window.setTimeout(() => openFromStart(firstT.key), GONE_MS);
     return () => window.clearTimeout(t);
-  }, [location.pathname, location.search, loaded, suOpen, !!sel, selKey, firstT?.key, !!fillHold, !!askHold]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.pathname, location.search, loaded, suOpen, !!sel, selKey, firstT?.key, !!fillHold, !!askHold, holding]); // eslint-disable-line react-hooks/exhaustive-deps
   const jump = (id: string) => {
     setShut((x) => { const n = new Set(x); n.delete(id); return n; });
     /* the TRAY scrolls, never the page: its own scrollTop, never scrollIntoView */
@@ -1165,7 +1229,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
 
 
   /* v54 (D1): "Quick fill" opens the "Fill in what you sent" batch (there is one: v51.1 folds every gap into it) */
-  const quickFill = () => { setTab("todo"); go("materials-batch"); setBatchView("table"); };
+  const quickFill = () => { tabTo("todo"); go("materials-batch"); setBatchView("table"); };
   const hasBatch = all.some((x) => x.key === "materials-batch");
   /* D9: a pick is remembered (todoPrefs.batchView, one leaf) and used from then on */
   const savedBatchView = (currentUser?.todoPrefs as { batchView?: BatchView } | undefined)?.batchView ?? null;
@@ -1314,6 +1378,49 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     if (!all.length) return suLeft.length ? <SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /> : <div className="tws-empty">Nothing to do yet.</div>;
     return <>{sectionsBody}{/* Phase 4: always the last pile */}<SetUpPile rows={suRows} path={suPath} open={suOpen} onOpen={openSu} /></>;
   })();
+  /* ── To-do holding state v1: what the desk holds with nothing open (lib/todoHolding) ──
+     "none": the To do tab's holding state; "snoozed" / "done": those tabs' own, until a row there is picked. Never while a
+     link's task is on its way (the built outline shows for that moment) or before the tasks are in. */
+  const holdKind: "none" | "snoozed" | "done" | null = !loaded || suOpen || sel || !holding ? null
+    : tab !== "todo" ? tab
+    : deskMode({ loaded, all, selected: false }) === "run" && !linkAsked() ? "none" : null;
+  const holdStart = useRef<HTMLButtonElement>(null);
+  /* on arrival (and after a close) the keyboard is on "Start at the top", unless the writer is already typing somewhere */
+  useEffect(() => {
+    if (holdKind !== "none" || location.pathname !== TODO_PATH) return;
+    if (isEditableTarget(document.activeElement)) return;
+    holdStart.current?.focus({ preventScroll: true });
+  }, [holdKind, location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  const holdDesk = (() => {
+    if (!holdKind) return null;
+    const art = <img className="twh-art" src={MENTOR} alt="" draggable={false} />;
+    if (holdKind !== "none") return (
+      <div className="twh" data-tws="hold" data-twh={holdKind}>
+        {art}
+        {holdKind === "snoozed" ? <><h2 className="twh-h">Select a snoozed task to see it</h2><p className="twh-p">Each one comes back to your list on its date.</p></>
+          : <><h2 className="twh-h">Select a finished task to look back</h2><p className="twh-p">You’ve finished {clearedN} so far.</p></>}
+      </div>
+    );
+    const chips = holdChips(Object.fromEntries(catSections.map((x) => [x.id, x.tasks.length])));
+    const pickChip = (id: HoldChipId) => { const t = chipTarget(seq, id); if (t) openFromStart(t.key); };
+    const first = firstT;
+    const fig = first && first.group !== "house" ? startFigure(first, countOf(first), now) : null;
+    const days = fig ? (() => { const f = tuckFigure(fig); return [f.n, f.unit].filter(Boolean).join(" "); })() : null;
+    return (
+      <div className="twh" data-tws="hold" data-twh="none">
+        {art}
+        <h2 className="twh-h">Select a task to get started</h2>
+        {chips.length ? (
+          <div className="twh-chips" data-twh="chips">
+            {chips.map((c) => <button key={c.id} type="button" className="twh-chip" data-twh-chip={c.id} onClick={() => pickChip(c.id)}><b>{c.n}</b> {c.words}</button>)}
+          </div>
+        ) : null}
+        <button ref={holdStart} type="button" className="twh-go" data-twh="start" onClick={() => { if (first) openFromStart(first.key); }}>Start at the top</button>
+        {first ? <p className="twh-first" data-twh="first">First up: <b>{first.title}</b>{days ? ` · ${days}` : ""}</p> : null}
+      </div>
+    );
+  })();
+
   /* ── render: the desk ── */
   const desk = (() => {
     /* B1: nor does the desk — no "Nothing to do yet", no "You're all caught up." before the tasks are in; its navy bar
@@ -1323,6 +1430,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
     /* Phase 4: a set-up step's desk (picked from the pile, or the first step left when the list holds nothing else) */
     if (suOpen) return <WsSetUpDesk rows={suRows} path={suPath} step={suOpen} onGo={suGo} onHide={suHide}
       ctx={setUpPartsCtx({ path: suPath, agents, queries, versions: db.versions ?? [], activeManuscript: suMs })} />;
+    if (holdDesk) return holdDesk;
     const mode = deskMode({ loaded, all, selected: !!sel });
     /* Tasks overview v1 · Part B: the empty states keep today's words and add the way to the Overview */
     const toOverview = <p className="tws-tov"><button type="button" className="tws-lnk" data-tws="to-overview" onClick={() => navigate(TODO_OVERVIEW_PATH)}>See your Tasks overview</button></p>;
@@ -1332,7 +1440,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
           <img src={MENTOR} alt="" />
           <div><h2>Nothing to do yet</h2><p>Tasks show up here when something needs doing. You pick one from the tray and finish it right here.</p>
             <div className="tws-bt"><button type="button" className="tws-btn" data-k="k" onClick={() => openQueryDrawer({ mode: "log" } as never)}>+ Log a query</button><button type="button" className="tws-btn" data-k="o" onClick={(e) => openAddFrom("task", e.currentTarget)}>+ Add a task</button></div>
-            {toOverview}</div>
+            {toOverview}
+            {/* To-do holding state v1 — the way to the Snoozed tab, only when there are any */}
+            {snoozed.length ? <p className="tws-tov"><button type="button" className="tws-lnk" data-twh="to-snoozed" onClick={() => tabTo("snoozed")}>{snoozedLink(snoozed.length)}</button></p> : null}</div>
         </div></div>
       );
     }
@@ -1655,6 +1765,10 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             {chip ? <span className="tws-dchip" data-late={chip.late ? "" : undefined}><b>{chip.b}</b>{chip.s ? ` ${chip.s}` : ""}</span> : null}
             <button type="button" className="tws-wb" aria-label="Previous task (K)" title="Previous (K)" onClick={() => move(-1)}>‹</button>
             <button type="button" className="tws-wb" aria-label="Next task (J)" title="Next (J)" onClick={() => move(1)}>›</button>
+            {/* To-do holding state v1 — the cross: closes the task, back to the holding state (as Esc, the title, the tab) */}
+            <button type="button" className="tws-wb twh-x" data-tws="close-task" aria-label="Close this task" title="Close this task (Esc)" onClick={closeTask}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
           </div>
           <div className="tws-wbody">
             <div className="tws-wcol" data-tws="qcol">
@@ -1684,13 +1798,13 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
             <aside className="tws-tray" data-tws="tray" aria-label="Your tasks" data-tj={over ? "list-over" : undefined}
               role={over ? "dialog" : undefined} aria-modal={over ? false : undefined}>
               <div className="tws55-th">
-                <WsTrayHead55 tab={tab} onTab={(t) => { setTab(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}
+                <WsTrayHead55 tab={tab} onTab={(t) => { tabTo(t); setMenuState(false); }} todo={loaded ? all.length + suLeft.length : null}
                   done={loaded ? clearedN : null}
                   searching={searching} q={filters.q} onQ={(q) => setFilters((f) => ({ ...f, q }))} onOpenSearch={openSearch} onCloseSearch={closeSearch}
                   onCollapse={() => (over ? closeOver() : setSlim(true))}
                   /* To-do denser list v1 — Group is an icon in the tabs row (the breakdown bar and the "Group:" row are gone) */
                   group={tab === "todo" ? (
-                    <WsGroupIcon open={menu} onOpen={setMenu} grouping={grouping} onGroup={(g) => { setTab("todo"); setGrouping(g); }} groupings={WS_GROUPINGS} btnRef={filtRef}
+                    <WsGroupIcon open={menu} onOpen={setMenu} grouping={grouping} onGroup={(g) => { tabTo("todo"); setGrouping(g); }} groupings={WS_GROUPINGS} btnRef={filtRef}
                       extra={<button type="button" className="tws-mlink" data-tws="tags-open" onClick={() => { setMenuState(false); setTagsOpen(true); }}>Manage your tags</button>} />
                   ) : null} />
                 {!loaded && load.still ? <TrayStill /> : null}
@@ -1715,7 +1829,8 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
               To-do workspace v2 · A1–A3: the title alone (`tph--solo`), as wide as the list column, at every height: no
               count line, no "+ Add a task" (the list's foot has the buttons); the desk rises beside it (todoWorkspace2.css).
               `data-tws="header"` keeps the narrow fold (todoJourneys.css) folding it while a task is open. */}
-          <TasksPlainHeader title="To-do list" className="tws-phd tph--solo" attrs={{ "data-tws": "header" }} />
+          <TasksPlainHeader title="To-do list" className="tws-phd tph--solo" titleRef={titleRef}
+            attrs={{ "data-tws": "header", ...(selKey ? { "data-tph-close": "" } : {}) }} />
 
           {/* To-do load v1 — the workspace is always drawn: while loading it carries aria-busy and one polite message, and a
               failed read shows in the tray (R7), never "Nothing to do yet." (overnight fixes v1, Part 2) */}

@@ -1629,7 +1629,8 @@
     "design-refs/todo-denser-list-v1/todo-denser-list-v1.html": "dfd9e854938f55f1558a3c7a9eba5f5590ffc05b5754d0d621470549c1fa0e85",
     "design-refs/todo-denser-list-v1/screens/01-1288x660.png": "93106c7ca59855bd9128f9a1a3f190adb869c52901a1882c427683aa01758aa5",
     "design-refs/todo-denser-list-v1/screens/02-1512x860.png": "a28fb701d09e00e51fb7b7f54e815ae74a1ee792750adbb1baa237ad84af07cb",
-    "design-refs/todo-denser-list-v1/screens/03-1920x1000.png": "06765a2788becad668d50e4aaf8f872efd71280f628e9110b53632ad1a751370"
+    "design-refs/todo-denser-list-v1/screens/03-1920x1000.png": "06765a2788becad668d50e4aaf8f872efd71280f628e9110b53632ad1a751370",
+    "design-refs/todo-holding-state-v1/todo-holding-state-v1.html": "1c5d6973be5ad2169badcc3b10168269e82ed661c229dedfeb930a67ac60275b"
   },
   "superseded": {
     "design-refs/manuscripts/manuscripts-v12.html": "Superseded 3 Oct by design-refs/manuscripts/manuscripts-v13.html (manuscripts v13, the shelf); kept for history — its hero and empty state carry forward.",
