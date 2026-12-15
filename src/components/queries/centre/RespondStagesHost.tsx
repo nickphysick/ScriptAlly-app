@@ -75,7 +75,9 @@ export const RespondStagesHost: React.FC<{
     const cur = latestVersion(bvs)?.id ?? null;
     const nums = new Map(readVersions(ms).map((v) => [v.id, v.original ? "Original" : `V${v.num}`]));
     const vs = [...bvs].sort((x, y) => y.createdDate.localeCompare(x.createdDate)).map((b) => ({ id: b.id, name: b.name, current: b.id === cur, short: nums.get(b.id) }));
-    return { book: bookOf(ms?.wordCount), synopses, versions: vs, weeks: a?.responseTimeWeeks && a.responseTimeWeeks > 0 ? a.responseTimeWeeks : null, othersN: othersFor(q as Query, queries as Query[], isLive).length };
+    return { book: bookOf(ms?.wordCount), synopses, versions: vs, weeks: a?.responseTimeWeeks && a.responseTimeWeeks > 0 ? a.responseTimeWeeks : null, othersN: othersFor(q as Query, queries as Query[], isLive).length,
+      /* Asked again v1.2 — "How much more" reads what already went from the thread's send steps */
+      thread: localLog(q as Query), wordCount: ms?.wordCount ?? null };
   };
 
   /* the plans, with the log as the page has it (the save reads the authoritative log again before it writes) */

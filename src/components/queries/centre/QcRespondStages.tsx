@@ -35,9 +35,12 @@ import { calMonth, monthLong, addNote, editNote, deleteNote, notesToSave, type B
 import { materialIconKind } from "../../../lib/materialIcon";
 import {
   ALL_KINDS, EXTRAS, KIND, STAGE_LABEL, likelyKindsFor, replyKindWords, addDaysMs, askedList, daysSince, dm, extrasAsked, headline, plural, sampleWords, sod,
-  recordedCopy, stagesOf, taskLine, toneOf, toneStatus, w3dm, wdm, wentList, whenWord, type RKind, type RStage, type RespAnswers, type RespCounts,
+  recordedCopy, SENT_STAGES, stagesOf, taskLine, toneOf, toneStatus, w3dm, wdm, wentList, whenWord, type RKind, type RStage, type RespAnswers, type RespCounts,
 } from "../../../lib/queryActions/respondStages";
 import { ICON, useReducedMotion } from "./QcLogStages";
+import { QcHowMuchMore, hmmFresh, hmmInput, type HmmAnswers } from "./QcHowMuchMore";
+import { howMuchMore, NOTHING_SENT, sentSoFar, type HmmResult } from "../../../lib/howMuchMore";
+import { openStepCorrection } from "../../../lib/queryPanelStore";
 import "./qcv158.css";
 import "../../queryActions/queryDrawer.css";
 import "../../../marketing/heroCard.css";
@@ -66,6 +69,11 @@ export interface RespCtx {
   weeks: number | null;
   /** the other open queries an offer can tell */
   othersN: number;
+  /** Asked again v1.2 — the query's thread (its activity docs, with their step materials): what already went
+   *  (lib/howMuchMore `sentSoFar`), for "How much more". Absent: nothing is known to have gone. */
+  thread?: readonly object[];
+  /** the manuscript's word count, the only length stored (lib/howMuchMore `totalIn`) */
+  wordCount?: number | null;
 }
 /** what a save hands back */
 export interface RespSaved { undo: () => Promise<void>; openCard: () => void; counts: RespCounts | null }
@@ -110,6 +118,8 @@ interface RState {
   rrNext: RespAnswers["rrNext"]; rrWk: number; rrNone: boolean; rrOk: boolean;
   ofDays: number; ofNone: boolean; ofOk: boolean; others: "task" | "no" | null;
   notes: JourneyNote[]; noteOpen: boolean; draft: string; noteEdit: { id: string; text: string } | null;
+  /** Asked again v1.2 — "How much more" (QcHowMuchMore), on a request for more on the desktop */
+  hmm: HmmAnswers;
 }
 const fresh = (nowMs: number, qid: string | null): RState => ({
   step: qid ? "reply" : "who", dir: "", find: "", hi: 0, qid, kind: null, more: false,
@@ -118,8 +128,22 @@ const fresh = (nowMs: number, qid: string | null): RState => ({
   sub: "ask", went: null, wsamp: null, synId: null, verId: null, wentOk: false, wOpen: { main: true, syn: true },
   sentQ: null, sentAt: "today", byDays: 3, byNone: false, wk: 8, wkNone: false, nudge: true, sentOk: false,
   words: "", wordsOk: false, rrNext: null, rrWk: 4, rrNone: false, rrOk: false, ofDays: 14, ofNone: false, ofOk: false, others: null,
-  notes: [], noteOpen: false, draft: "", noteEdit: null,
+  notes: [], noteOpen: false, draft: "", noteEdit: null, hmm: hmmFresh(),
 });
+
+/** Asked again v1.2 — what "How much more" asked for, as the journey's own picks: the "what went" step and the review
+ *  read them as they read every request (the saved materials are the control's own, through `RespAnswers.more`) */
+const askOfMore = (r: HmmResult, o: RState): Partial<RState> => {
+  const smp = r.mats.find((m) => m.kind === "sample");
+  const xs = r.mats.filter((m) => m.kind === "other").map((m) => (m.name || m.text || "").trim()).filter(Boolean);
+  return {
+    ask: { sample: !!smp, full: r.asFull, syn: r.mats.some((m) => m.kind === "synopsis"), other: xs.length > 0, none: r.mats.length === 0 },
+    extras: xs, otherTx: "",
+    samp: smp ? { unit: smp.unit ?? "pages", amt: smp.n ?? 1, from: smp.from ?? 1, sect: (smp.from ?? 1) > 1, fu: smp.fromUnit ?? null } : o.samp,
+  };
+};
+const moreList = (r: HmmResult): string[] => [...(r.asFull ? ["Full manuscript"] : r.ask ? [r.ask] : []), ...r.plus.map((x) => x.replace(/^./, (c) => c.toUpperCase()))];
+
 
 /** the step answered? (the design's `done`) */
 function isDone(s: RState, k: RStage): boolean {
@@ -175,13 +199,21 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   /* the agent's own reply time is where the slider starts, once a query is picked */
   useEffect(() => { if (ctx?.weeks && ctx.weeks >= 1 && ctx.weeks <= 26) setS((o) => (o.wk === 8 && !touched.current ? { ...o, wk: ctx.weeks! } : o)); }, [ctx]);
 
+  /* ── Asked again v1.2 — "How much more": a request for more on the desktop (a send went, no request open) ── */
+  const qNow = p.queries.find((x) => x.id === s.qid) ?? null;
+  const isMore = !p.phone && s.kind === "pr" && !!qNow && SENT_STAGES.has(String(qNow.status)) && !(qNow ? openRequestOf({ id: qNow.id }) : null);
+  const sentNow = useMemo(() => (ctx?.thread ? sentSoFar(ctx.thread) : NOTHING_SENT), [ctx]);
+  const hmmR = howMuchMore(hmmInput(s.hmm, qNow?.first ?? "the agent", sentNow, ctx?.wordCount));
+  /* reaching the end in words is a full request (rule 3): logged through the full request's own path */
+  const kindNow: RKind | null = isMore && hmmR.asFull ? "fr" : s.kind;
+
   /* ── the answers, as the model reads them ── */
   const sentMs = s.sentAt === "yesterday" ? yday : today;
   const expectBy = s.wkNone ? null : addDaysMs(sentMs, s.wk * 7);
   const synName = ctx?.synopses.find((x) => x.id === s.synId)?.name ?? null;
   const verName = ctx?.versions.find((x) => x.id === s.verId)?.name ?? null;
   const answers = (): RespAnswers | null => (s.kind && s.when != null ? {
-    kind: s.kind, when: s.when, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp,
+    kind: kindNow ?? s.kind, when: s.when, more: isMore ? { mats: hmmR.mats, list: moreList(hmmR) } : null, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp,
     sentQ: s.sentQ, sentMs, went: s.went, wsamp: s.wsamp, synName, verId: s.verId,
     sendBy: s.byNone ? null : addDaysMs(today, s.byDays), expectBy, nudgeOn: s.nudge && expectBy != null ? expectBy : null,
     words: s.words.trim(), rrNext: s.rrNext, rrBy: s.rrNone ? null : addDaysMs(today, s.rrWk * 7),
@@ -363,13 +395,22 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
         onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
     </>
   );
-  const askedNow = () => (s.kind ? askedList({ kind: s.kind, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp }) : []);
+  const askedNow = () => (s.kind ? askedList({ kind: s.kind, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp, more: isMore ? { mats: hmmR.mats, list: moreList(hmmR) } : null }) : []);
   const askedBody = () => {
     const a = s.ask;
     /* "didn't say" is exclusive of every other pick (Part 3 rule 2) */
     const tog = (k: keyof RState["ask"]) => () => set({ ask: k === "none"
       ? { sample: false, full: false, syn: false, other: false, none: !a.none }
       : { ...a, [k]: !a[k], none: false } });
+    if (isMore) return (
+      <>
+        <h2 className="laq-qh">{first} asked for more</h2>
+        <p className="laq-qs">It stays on {first}’s query, so you know exactly what to send.</p>
+        <div data-rar="asked" data-more="1">
+          <QcHowMuchMore first={first} sent={sentNow} wordCount={ctx?.wordCount} value={s.hmm} result={hmmR} onChange={(h) => set({ hmm: h })} />
+        </div>
+      </>
+    );
     return (
       <>
         <h2 className="laq-qh">What did {first} ask for?</h2>
@@ -387,7 +428,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   };
 
   /* ── Have you sent it yet? ── */
-  const noun = s.kind === "fr" ? "your full" : "your partial";
+  const noun = kindNow === "fr" ? "your full" : "your partial";
   const slider = (k: "wk" | "byDays" | "rrWk" | "ofDays") => {
     const def = {
       wk: { label: "Reply time", min: 1, max: 26, none: "wkNone" as const, noneLabel: "Unknown", ends: ["1 week", "26 weeks"] as const, read: (n: number) => plural(n, "week"),
@@ -450,7 +491,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const wentBody = () => {
     const w = s.went;
     if (!w) return null;
-    const full = s.kind === "fr";
+    const full = kindNow === "fr";
     const ver = ctx?.versions.length ? <>
       <div className="laq-gh laq-verh"><b>Which version is it from?</b></div>
       {opts("ver", ctx.versions, s.verId, (id) => set({ verId: id }))}
@@ -700,6 +741,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     if (k === "who") return first;
     if (k === "reply") return s.kind ? KIND[s.kind].short : "";
     if (k === "when") return s.when != null ? whenWord(s.when, nowMs) : "";
+    if (k === "asked" && isMore) return hmmR.asFull ? "Full" : hmmR.ask ?? (hmmR.mats.length ? plural(hmmR.mats.length, "thing") : "Didn’t say");
     if (k === "asked") {
       const l = askedNow();
       if (s.kind === "fr" && s.ask.full) return `Full${l.length > 1 ? ` +${l.length - 1}` : ""}`;
@@ -800,9 +842,18 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     : <button type="button" className="laq-lnk" data-rar="back" onClick={() => go(sg[Math.max(0, idx - 1)])}>Back</button>;
   const carry = (act: string, run: () => void, label = "Carry on") => <button type="button" className="laq-btn" data-rar={act} onClick={run}>{label} {ICON.arrow}</button>;
   const hint = (t: string) => <span className="laq-hint" data-rar="hint">{t}</span>;
-  const wentAny = s.went ? wentList({ kind: s.kind!, went: s.went, wsamp: s.wsamp, synName }).length > 0 : false;
+  const wentAny = s.went ? wentList({ kind: kindNow!, went: s.went, wsamp: s.wsamp, synName }).length > 0 : false;
   const foot = (() => {
     if (s.step === "who") return <>{backBtn}<span className="laq-sp" />{hint("↑ ↓ and ↵")}</>;
+    if (s.step === "asked" && isMore) {
+      /* rule 6: only things already sent — no new step; the card opens on that send's "I sent it again" */
+      if (hmmR.button === "I sent it again" && hmmR.resendStepId && s.qid) {
+        const qid = s.qid, stepId = hmmR.resendStepId;
+        return <>{backBtn}<span className="laq-sp" />{carry("asked-again", () => { p.onClose(); openStepCorrection(qid, stepId); }, "I sent it again")}</>;
+      }
+      return <>{backBtn}<span className="laq-sp" />{hmmR.blocked ? hint("Pick a later amount to carry on")
+        : carry("asked-go", () => answer((o) => ({ ...askOfMore(hmmR, o), askOk: true, went: null, wentOk: false })))}</>;
+    }
     if (s.step === "asked") return <>{backBtn}<span className="laq-sp" />{askedNow().length ? carry("asked-go", () => answer({ askOk: true, went: null, wentOk: false })) : hint("Pick at least one to carry on")}</>;
     if (s.step === "sent" && s.sub === "went") return <><button type="button" className="laq-lnk" data-rar="went-back" onClick={() => setS((o) => ({ ...o, sub: "ask", dir: "back" }))}>Back</button><span className="laq-sp" />{wentAny ? carry("went-go", () => answer({ wentOk: true, sentOk: true })) : hint("Pick at least one to carry on")}</>;
     if (s.step === "sent") return <>{backBtn}<span className="laq-sp" />{s.sentQ ? carry("sent-go", () => {

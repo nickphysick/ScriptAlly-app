@@ -45,7 +45,7 @@ const stepsOf = (plans: ReturnType<typeof planOfResponse>) => plans.flatMap((p) 
 describe("M1 · the likely replies first", () => {
   it("by the query's status, as the brief lists them", () => {
     expect(likelyKinds(QueryStatus.QUERIED)).toEqual(["pr", "fr", "no"]);
-    expect(likelyKinds(QueryStatus.PARTIAL_SENT)).toEqual(["fr", "no", "rr"]);
+    expect(likelyKinds(QueryStatus.PARTIAL_SENT)).toEqual(["fr", "pr", "no", "rr"]);
     expect(likelyKinds(QueryStatus.FULL_SENT)).toEqual(["of", "rr", "no"]);
     expect(likelyKinds(QueryStatus.PARTIAL_REQUESTED)).toEqual(["no"]);
     expect(otherKinds(QueryStatus.QUERIED)).toEqual(["rr", "of"]);

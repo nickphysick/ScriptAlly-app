@@ -66,6 +66,26 @@ function stepWhenReady(id: string, req: OpenRequest): void {
 export interface PanelBack { agentId: string; first: string }
 let back: PanelBack | null = null;
 export const queryPanelBack = (): PanelBack | null => back;
+
+/**
+ * Asked again v1.2 — "I SENT IT AGAIN" FROM "HOW MUCH MORE" (rule 6). When everything picked already went and no amount is
+ * asked, the journey makes no new step: it opens the query's card on the existing correction for the send step that
+ * carried it (QcStepEdit1522's "I sent it again"). The card takes the step id once (`takeStepCorrection`).
+ */
+let pendingFix: { queryId: string; stepId: string } | null = null;
+const fixSubs = new Set<() => void>();
+export function openStepCorrection(queryId: string, stepId: string): void {
+  pendingFix = { queryId, stepId };
+  openQueryPanel(queryId);
+  for (const f of [...fixSubs]) f();
+}
+export function takeStepCorrection(queryId: string | null | undefined): string | null {
+  if (!queryId || pendingFix?.queryId !== queryId) return null;
+  const s = pendingFix.stepId;
+  pendingFix = null;
+  return s;
+}
+export function subscribeStepCorrection(f: () => void): () => void { fixSubs.add(f); return () => { fixSubs.delete(f); }; }
 export function openQueryPanelFromAgent(id: string, from: PanelBack): void {
   spyJourney({ via: "query-card", mode: "open", queryId: id, back: from.first });
   back = from;

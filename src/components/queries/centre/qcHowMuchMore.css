@@ -1,0 +1,57 @@
+/* Asked again v1.2 (design-refs/how-much-more-v1) — "How much more" (QcHowMuchMore). The ref is a drawing of the app's
+   parts: the values here are the journey's own (qcLogStages.css / qcRespondStages.css / qcv152edit.css), not the ref's.
+     navy        #2a3a52  the journey's selected colour (--laq-sel)          → already sent
+     navy tint   #2a3a52 at 45% on white                                       → this request (the same navy, lighter)
+     sand track  #efe5d8  the app's progress track (queryPanel .qpn-progbar)  → the rest
+     panel       #f6f3ee  the journey's paper (--laq-paper) */
+.hmm { --hmm-navy: var(--laq-sel, #2a3a52); --hmm-tint: color-mix(in srgb, var(--laq-sel, #2a3a52) 45%, #fff); --hmm-sand: #efe5d8;
+  display: flex; flex-direction: column; gap: 0; }
+.hmm .hmm-lab { margin: 4px 0 8px; font: 600 11.5px/1.2 var(--laq-tw, var(--sp-type)); letter-spacing: .12em; text-transform: uppercase; color: var(--laq-mut, #6f645b); }
+
+/* the row: the switch, the number, the unit */
+.hmm .hmm-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hmm .hmm-seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--hmm-sand); }
+.hmm .hmm-seg > button { all: unset; box-sizing: border-box; cursor: pointer; height: 34px; padding: 0 13px; border-radius: 8px; font: 600 14px/34px var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
+.hmm .hmm-seg > button.on { background: #fff; color: var(--laq-ink, #1c130f); box-shadow: 0 1px 2px rgba(28, 19, 15, .16); }
+.hmm .hmm-seg > button:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; }
+.hmm .qad-typed.hmm-n { all: unset; box-sizing: border-box; width: 84px; height: 40px; padding: 0 10px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2;
+  font: 400 18px/40px var(--laq-tw, var(--sp-type)); text-align: center; color: var(--laq-ink, #1c130f); }
+.hmm .qad-typed.hmm-n:focus { box-shadow: inset 0 0 0 1.5px var(--hmm-navy); }
+/* the unit: the app's own menu (QcEdit152 MenuField); its trigger as the journey's fields are drawn */
+.hmm .hmm-u .qc152-qsel { position: relative; display: inline-block; }
+.hmm .hmm-u .qc152-qsb { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 104px; height: 40px; padding: 0 12px;
+  border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 600 15px/1 var(--laq-se, var(--sp-serif)); color: var(--laq-ink, #1c130f); white-space: nowrap; }
+.hmm .hmm-u .qc152-qsb:hover { box-shadow: inset 0 0 0 1px #b9ad9e; }
+.hmm .hmm-u .qc152-qsb[aria-expanded="true"], .hmm .hmm-u .qc152-qsb:focus-visible { box-shadow: inset 0 0 0 1.5px var(--hmm-navy); }
+
+/* Common */
+.hmm .hmm-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.hmm .hmm-quick > span { margin-right: 2px; font: 400 14px/1 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
+
+/* the tinted panel */
+.hmm-res { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--laq-paper, #f6f3ee); }
+.hmm-res .hmm-big { margin: 0; font: 400 17px/1.35 var(--laq-tw, var(--sp-type)); color: var(--laq-ink, #1c130f); }
+.hmm-res.is-bad .hmm-big { color: var(--sp-rust, #8a3a28); }
+.hmm-res .hmm-sub { margin: 4px 0 0; font: italic 400 14px/1.4 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
+.hmm-res .hmm-bar { display: flex; height: 9px; margin-top: 12px; overflow: hidden; border-radius: 99px; background: var(--hmm-sand, #efe5d8); }
+.hmm-res .hmm-bar > i { display: block; height: 100%; }
+.hmm-res .hmm-bar > i.s { background: var(--hmm-navy, #2a3a52); }
+.hmm-res .hmm-bar > i.a { background: var(--hmm-tint, #9aa3b0); }
+.hmm-res .hmm-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font: 400 13.5px/1.35 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
+.hmm-res .hmm-key b { font-weight: 700; color: var(--laq-ink, #1c130f); }
+.hmm-res .hmm-key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; vertical-align: -0.5px; background: var(--hmm-navy, #2a3a52); }
+.hmm-res .hmm-key i.a { background: var(--hmm-tint, #9aa3b0); }
+.hmm-res .hmm-plus { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed rgba(28, 19, 15, .18); font: 400 14px/1.4 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
+.hmm-res .hmm-plus b { font-weight: 700; color: var(--laq-ink, #1c130f); }
+/* outside the journey (the To-do desk) the panel takes the same values */
+.hmm-res { --hmm-navy: #2a3a52; --hmm-tint: color-mix(in srgb, #2a3a52 45%, #fff); --hmm-sand: #efe5d8; }
+.hmm .hmm-res { --hmm-navy: var(--laq-sel, #2a3a52); --hmm-tint: color-mix(in srgb, var(--laq-sel, #2a3a52) 45%, #fff); }
+
+/* "+ {Agent} asked for something else too" and the picks */
+.hmm .hmm-more { all: unset; cursor: pointer; align-self: flex-start; margin-top: 14px; font: 600 15px/1.3 var(--laq-se, var(--sp-serif)); color: var(--laq-ink, #1c130f);
+  text-decoration: underline; text-underline-offset: 3px; }
+.hmm .hmm-more:focus-visible { outline: 2px solid var(--sp-anthracite); outline-offset: 2px; border-radius: 2px; }
+.hmm > .hmm-lab:not(:first-child) { margin-top: 16px; }
+.hmm .hmm-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hmm .hmm-pill small { font-size: 12px; opacity: .75; }
+.hmm .hmm-t { margin-top: 10px; }

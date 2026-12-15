@@ -212,7 +212,7 @@ import { QcList132, QcList132Skeleton, QcDeadEnd } from "./queries/centre/QcList
    the page's own loading cover holds the frame now. It survives for its spec and for a future use. */
 import { QcOpenCard } from "./queries/centre/QcOpenCard";
 import { QueryPanelHost } from "./queries/QueryPanelHost";
-import { claimRightPanel, closeQueryPanel, currentQueryPanel, openCardJourney, openQueryPanel, openQueryPanelFromAgent, queryPanelBack, openResponse, type CardJourneyKind, releaseRightPanel, responseSaved, setPipResponder, subscribeQueryPanel, subscribeRightPanel, type PanelBack, type PanelOrigin, type ResponseRequest } from "../lib/queryPanelStore";
+import { claimRightPanel, closeQueryPanel, currentQueryPanel, openCardJourney, openQueryPanel, openQueryPanelFromAgent, queryPanelBack, openResponse, type CardJourneyKind, releaseRightPanel, responseSaved, setPipResponder, subscribeQueryPanel, subscribeStepCorrection, takeStepCorrection, subscribeRightPanel, type PanelBack, type PanelOrigin, type ResponseRequest } from "../lib/queryPanelStore";
 import { QC155_LOAD, useQcLoad } from "./queries/centre/useQcLoad";
 import { padLiveQueries } from "./queries/centre/qcReviewAid";
 import {
@@ -1853,6 +1853,12 @@ export const Queries: React.FC<{
   const whoPickedRef = useRef<string | null>(null);
   /* Log a query v1.1 — a query opened from the list's "Add date": its first undated step's editor opens with the card */
   const qc1522EditPending = useRef<string | null>(null);
+  /* Asked again v1.2 — a correction asked for while this query's card is already open */
+  const fixCardRef = useRef<string | null>(null);
+  useEffect(() => subscribeStepCorrection(() => {
+    const fix = takeStepCorrection(fixCardRef.current);
+    if (fix) { setQc1522J(null); setQc1522Draft(null); setQc1522Toast(null); setQc1522Edit(fix); }
+  }), []); // eslint-disable-line react-hooks/exhaustive-deps
   /* v152.2 §1.6 — a list row's button opens that query's card with its composer (the footer's own journey) */
   const qc1522Pending = useRef<{ id: string; a: FootAct; reply?: ReplyType | null } | null>(null);
   /* v149.1 B3 — the row's "add date" opens the card in edit mode at its undated step */
@@ -3023,6 +3029,7 @@ export const Queries: React.FC<{
    */
   /* the store's wins while it is set: it is what the reader last pressed */
   const cardQueryId = extPanel?.id ?? beCard ?? selectedQueryId;
+  fixCardRef.current = cardQueryId ?? null;
   cardIdFor1522.current = cardQueryId;
   /* To-do card thread v1 — THE ACTIVITY LISTENER FOLLOWS THE CARD'S QUERY. Every reader of `trackingEvents` pairs it with
      `activeQuery` (this id). It used to follow `selectedQueryId` only, so a card opened from another page (the To-do desk,
@@ -3048,6 +3055,8 @@ export const Queries: React.FC<{
     const pj = qc1522Pending.current;
     if (pj && pj.id === cardQueryId) { qc1522Pending.current = null; open1522(pj.a, pj.reply ?? null); }
     if (qc1522EditPending.current && qc1522EditPending.current === cardQueryId) { qc1522EditPending.current = null; setQc1522Edit("__undated"); }
+    /* Asked again v1.2 — "I sent it again" from How much more: the card opens on that send step's correction */
+    { const fix = takeStepCorrection(cardQueryId); if (fix) setQc1522Edit(fix); }
     if (p && p.id === cardQueryId) {
       /* v152.2 §5 — on the desktop "respond" is the card's composer, "What did they say?" */
       if (p.mode === "respond" && qcDesk) { setQcCardMode("view"); open1522("resp"); } else setQcCardMode(p.mode);

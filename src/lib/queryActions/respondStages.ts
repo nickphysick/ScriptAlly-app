@@ -59,7 +59,8 @@ export const stagesOf = (k: RKind | null): readonly RStage[] => (k ? KIND[k].sta
 export function likelyKinds(status: QueryStatus | string): RKind[] {
   switch (status) {
     case QueryStatus.QUERIED: return ["pr", "fr", "no"];
-    case QueryStatus.PARTIAL_SENT: return ["fr", "no", "rr"];
+    /* Asked again v1.2 (baked): the full manuscript stays first, "{A} asked for more" is second */
+    case QueryStatus.PARTIAL_SENT: return ["fr", "pr", "no", "rr"];
     case QueryStatus.FULL_SENT: case QueryStatus.RESUBMITTED: return ["of", "rr", "no"];
     case QueryStatus.PARTIAL_REQUESTED: case QueryStatus.FULL_REQUESTED: case QueryStatus.REVISE_RESUBMIT: return ["no"];
     default: return [...ALL_KINDS];

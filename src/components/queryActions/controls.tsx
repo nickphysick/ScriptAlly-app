@@ -234,14 +234,30 @@ function Calendar({ value, dir, onPick }: { value: Date | null; dir: DateDir; on
 
 /** v54 (D7): a typed whole number in a stepper's middle; the shown value keeps its comma, and a typed one is committed
  *  on blur or Enter (rewriting the box mid-keystroke would throw the caret about) */
-function TypedWhole({ value, show, cls, label, onSet }: { value: number; show: string; cls?: string; label: string; onSet: (n: number) => void }) {
+export function TypedWhole({ value, show, cls, label, onSet, allowEmpty, onStep, data }: {
+  value: number; show: string; cls?: string; label: string; onSet: (n: number) => void;
+  /** Asked again v1.2 (QcHowMuchMore): an emptied box commits 0 ("no amount") instead of springing back */
+  allowEmpty?: boolean;
+  /** Asked again v1.2: ↑ / ↓ step the amount by the unit's own step (the picker's `bump`) */
+  onStep?: (d: 1 | -1) => void;
+  data?: string;
+}) {
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => { setDraft(null); }, [value]);
-  const commit = () => { if (draft == null) return; const n = typedWhole(draft); setDraft(null); if (n != null && n !== value) onSet(n); };
+  const commit = () => {
+    if (draft == null) return;
+    const n = allowEmpty && draft.trim() === "" ? 0 : typedWhole(draft);
+    setDraft(null);
+    if (n != null && n !== value) onSet(n);
+  };
   return (
-    <input className={`qad-typed${cls ? ` ${cls}` : ""}`} type="text" inputMode="numeric" aria-label={label} value={draft ?? show}
+    <input className={`qad-typed${cls ? ` ${cls}` : ""}`} type="text" inputMode="numeric" aria-label={label} value={draft ?? show} data-hmm={data}
       onChange={(e) => setDraft(e.target.value)} onBlur={commit}
-      onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); commit(); } else if (e.key === "Escape" && draft != null) { e.stopPropagation(); setDraft(null); } }} />
+      onKeyDown={(e) => {
+        if (e.key === "Enter") { e.preventDefault(); commit(); }
+        else if (e.key === "Escape" && draft != null) { e.stopPropagation(); setDraft(null); }
+        else if (onStep && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); setDraft(null); onStep(e.key === "ArrowUp" ? 1 : -1); }
+      }} />
   );
 }
 
