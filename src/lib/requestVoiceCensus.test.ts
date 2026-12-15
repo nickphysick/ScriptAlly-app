@@ -92,7 +92,7 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.requestRowTitle(first, "Greg")).toBe("Greg asked for a partial");
     expect(v.requestRowTitle({ kind: "full", more: false }, "Greg")).toBe("Greg asked for your full manuscript");
     expect(v.requestRowTitle(more, "Greg")).toBe("Greg asked for more");
-    expect(v.requestMatsChips(more, "Greg")).toEqual(["Next 50 pages"]);
+    expect(v.requestMatsChips(more, "Greg")).toEqual(["The next 50 pages"]); /* v1.2: no `from` = the next N */
     expect(v.requestMatsChips(none, "Greg")).toEqual(["Greg didn’t say what"]);
     expect(v.requestMatsChips(first, "Greg")).toEqual([]);
     expect(v.stageName("Partial Requested")).toBe("Partial requested"); /* v1.2: no "More requested" — the stored stage */

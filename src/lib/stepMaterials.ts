@@ -17,6 +17,11 @@ export interface StepMaterial {
   pages?: number | null;
   unit?: SampleUnit;
   n?: number;
+  /** Asked again v1.2 (ruling 16 Dec) — where a sample starts, the query's v54 shape (QueryMaterial `from`/`fromUnit`).
+   *  ABSENT for a sample from the opening (a send or a first request), so every earlier step reads as before. On a request
+   *  for more: absent = the next N after what was sent; 1 = up to N; more than 1 = that range (lib/howMuchMore). */
+  from?: number;
+  fromUnit?: "chapter" | "page" | "word";
   /** the book version a sample or full was (Pro) */
   versionId?: string | null;
   text?: string;
@@ -43,6 +48,14 @@ export function matLabel(m: StepMaterial, o: { free: boolean; versionName?: (id:
     case "synopsis": return !o.free && m.name ? m.name : m.pages ? `${m.pages}-page synopsis` : "Synopsis";
     case "sample": {
       const n = m.n ?? UNIT[m.unit ?? "chapters"].def;
+      /* v1.2 — a sample from further in names where it starts ("Pages 11 to 60"); one from the opening reads as before */
+      if (typeof m.from === "number" && m.from > 1) {
+        const one = m.unit === "pages" ? "page" : m.unit === "words" ? "word" : "chapter";
+        const f = Math.round(m.from), to = f + n - 1, g = (x: number) => x.toLocaleString("en-GB");
+        const w = m.fromUnit && m.fromUnit !== one ? `${g(n)} ${n === 1 ? one : `${one}s`} from ${m.fromUnit} ${g(f)}`
+          : n === 1 ? `${one[0].toUpperCase()}${one.slice(1)} ${g(f)}` : `${one[0].toUpperCase()}${one.slice(1)}s ${g(f)} to ${g(to)}`;
+        return w + vs;
+      }
       const w = m.unit === "pages" ? `${n} pages` : m.unit === "words" ? `${n.toLocaleString("en-GB")} words` : `First ${n} chapter${n === 1 ? "" : "s"}`;
       return w + vs;
     }

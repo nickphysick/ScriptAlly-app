@@ -23,7 +23,7 @@ import { dayIso } from "./dates";
 import { writerExpectedUnknownWrite } from "../expectedDate";
 import { MONTHS_SHORT } from "../dates";
 import { WEEKDAY } from "./logStages";
-import { capFirst, sampleName, type Sample } from "./sample";
+import { capFirst, defFromUnit, sampleName, type Sample } from "./sample";
 import { STAGE_COLOURS, lightBand, stageOf } from "../stageColours";
 import { liveCount } from "../dashBreakdown";
 import { isRequest, isResponse } from "../packageMetrics";
@@ -98,6 +98,9 @@ export interface RespAnswers {
   extras: readonly string[];
   otherTx: string;
   samp: Sample;
+  /** Asked again v1.2 — a request for more entered through "How much more" (QcHowMuchMore, lib/howMuchMore): what the
+   *  step saves and how the review lists it. Absent everywhere else (a first request, the phone). */
+  more?: { mats: readonly StepMaterial[]; list: readonly string[] } | null;
   /* sent */
   sentQ: "yes" | "no" | null;
   sentMs: number;
@@ -134,7 +137,8 @@ export const sampleWords = (s: Sample): string => capFirst(sampleName(s));
 export const EXTRAS = ["Author bio", "Series outline", "Comp titles", "Chapter outline"] as const;
 
 /** what was asked for, as the review's tiles and the "what was asked" card list it */
-export function askedList(a: Pick<RespAnswers, "kind" | "ask" | "extras" | "otherTx" | "samp">): string[] {
+export function askedList(a: Pick<RespAnswers, "kind" | "ask" | "extras" | "otherTx" | "samp" | "more">): string[] {
+  if (a.more) return a.more.list.length ? [...a.more.list] : [DIDNT_SAY];
   if (a.ask.none) return [DIDNT_SAY];
   const l: string[] = [];
   if (a.kind === "pr" && a.ask.sample) l.push(sampleWords(a.samp));
@@ -161,11 +165,15 @@ export function wentList(a: Pick<RespAnswers, "kind" | "went" | "wsamp" | "synNa
 /* ── the materials on the steps (the step's own `materials`, lib/qc152Write StepMaterial) ─────────────────────── */
 
 const unitOf = (s: Sample): "chapters" | "pages" | "words" => (s.unit === "pages" ? "pages" : s.unit === "words" ? "words" : "chapters");
+/** v1.2 (ruling 16 Dec) — a section further in keeps where it starts on the step (the query's v54 shape); a sample from the
+ *  opening writes neither key, so it is the record it always was */
+const fromOf = (s: Sample): Pick<StepMaterial, "from" | "fromUnit"> => (s.sect && s.from > 1 ? { from: s.from, fromUnit: s.fu ?? defFromUnit(s.unit) } : {});
 export function askedMaterials(a: RespAnswers): StepMaterial[] {
   /* "didn't say" saves none; the typed words still go, as text the writer's check keeps as the reply's note */
   if (a.ask.none) return a.otherTx.trim() ? [{ kind: "other", text: a.otherTx.trim().slice(0, 80) }] : [];
   const m: StepMaterial[] = [];
-  if (a.kind === "pr" && a.ask.sample) m.push({ kind: "sample", unit: unitOf(a.samp), n: a.samp.amt });
+  if (a.more) return a.more.mats.map((x) => ({ ...x }));
+  if (a.kind === "pr" && a.ask.sample) m.push({ kind: "sample", unit: unitOf(a.samp), n: a.samp.amt, ...fromOf(a.samp) });
   if (a.kind === "fr" && a.ask.full) m.push({ kind: "full" });
   if (a.ask.syn) m.push({ kind: "synopsis" });
   /* a picked chip is a material (its words as `name`, and as `text` for every reader that words an "other"); the typed
@@ -178,7 +186,7 @@ export function wentMaterials(a: RespAnswers): StepMaterial[] {
   const w = a.went;
   if (!w) return [];
   const m: StepMaterial[] = [];
-  if (w.main) m.push(a.kind === "fr" ? { kind: "full", versionId: a.verId } : { kind: "sample", unit: unitOf(a.wsamp ?? a.samp), n: (a.wsamp ?? a.samp).amt, versionId: a.verId });
+  if (w.main) m.push(a.kind === "fr" ? { kind: "full", versionId: a.verId } : { kind: "sample", unit: unitOf(a.wsamp ?? a.samp), n: (a.wsamp ?? a.samp).amt, ...fromOf(a.wsamp ?? a.samp), versionId: a.verId });
   if (w.syn) m.push({ kind: "synopsis", name: a.synName });
   for (const x of w.x) m.push({ kind: "other", text: x.slice(0, 80) });
   return m;
@@ -223,7 +231,14 @@ export function planOfResponse(c: PlanCtx & { feed: RawActivityDoc[] }, a: RespA
   const tell = a.kind === "of" && a.others === "task" && others.length > 0;
   const reply = planRecord({ ...c, existing }, kind, a.when, askedMaterials(a), { replyNote: a.words, resp: resp as never, ...(tell ? { step: { tellLater: true } } : {}) });
   /* a partial's own request fields (the drawer's `saveResponse` writes these): the synopsis asked for, and a section */
-  if (a.kind === "pr") {
+  if (a.kind === "pr" && a.more) {
+    /* v1.2 — a request for more: the synopsis asked for, and where the range starts (only past the opening) */
+    const q = c.q;
+    const s = a.more.mats.find((m) => m.kind === "sample");
+    reply.query.requestSynopsis = a.more.mats.some((m) => m.kind === "synopsis");
+    if (s && typeof s.from === "number" && s.from > 1) { reply.query.requestFrom = s.from; reply.query.requestFromUnit = s.fromUnit ?? defFromUnit(s.unit ?? "chapters"); }
+    else { if (q.requestFrom != null) reply.query.requestFrom = undefined; if (q.requestFromUnit) reply.query.requestFromUnit = undefined; }
+  } else if (a.kind === "pr") {
     const q = c.q;
     reply.query.requestSynopsis = a.ask.syn;
     if (a.ask.sample && a.samp.sect) { reply.query.requestFrom = a.samp.from; reply.query.requestFromUnit = a.samp.fu ?? (a.samp.unit === "pages" ? "page" : "chapter"); }

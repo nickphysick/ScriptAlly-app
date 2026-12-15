@@ -57,7 +57,7 @@ describe("16 Dec — a picked extra is a material, saved, reloaded and ticked", 
   it("the saved step names the next 50 pages and the author bio as materials; the typed line is its note", () => {
     const log = saveAndReload(answers(["Author bio"], "call when it suits"));
     const st = newStep(log);
-    expect(storedLabels(st.data.materials, { free: false })).toEqual(["50 pages", "Author bio"]);
+    expect(storedLabels(st.data.materials, { free: false })).toEqual(["Pages 11 to 60", "Author bio"] /* v1.2: the step keeps where the range starts */);
     expect(JSON.stringify(st.data.materials)).not.toContain("call when it suits");
     expect(String(st.data.replyNote ?? "")).toContain("call when it suits");
   });
@@ -71,7 +71,7 @@ describe("16 Dec — a picked extra is a material, saved, reloaded and ticked", 
   it("every chip survives: all four extras are materials on the step and ticks on the desk", () => {
     const four = ["Author bio", "Series outline", "Comp titles", "Chapter outline"];
     const log = saveAndReload(answers(four, ""));
-    expect(storedLabels(newStep(log).data.materials, { free: false })).toEqual(["50 pages", ...four]);
+    expect(storedLabels(newStep(log).data.materials, { free: false })).toEqual(["Pages 11 to 60", ...four]);
     expect(wentWords(deskOf(log), null)).toEqual(["Pages 11 to 60", ...four]);
   });
   it("typed words alone stay a note: the desk names nothing typed", () => {

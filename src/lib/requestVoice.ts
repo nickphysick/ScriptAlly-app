@@ -17,6 +17,7 @@
  */
 import { QueryStatus } from "../types";
 import { matLabel, type StepMaterial } from "./stepMaterials";
+import { moreSampleLabel } from "./howMuchMore";
 import { dayMonth, MONTHS_SHORT } from "./dates";
 import type { PictureRequest, RequestKind } from "./requestPicture";
 
@@ -25,9 +26,10 @@ const andList = (xs: readonly string[]) => (xs.length <= 1 ? xs.join("") : `${xs
 
 export { STAGE_WORDS, stageName } from "./stageWords";
 
-/** a material in a request for more: a sample of pages is "Next {n} pages" (the pages after the last sent) */
+/** a material in a request for more (v1.2, lib/howMuchMore): "The next 3 chapters" (no `from`), "Up to chapter 3"
+ *  (`from` 1), "Pages 11 to 60" (a range) — never "First 3 chapters" */
 export function requestMatLabel(m: StepMaterial, more: boolean): string {
-  if (more && m.kind === "sample" && m.unit === "pages" && m.n) return `Next ${m.n} pages`;
+  if (more && m.kind === "sample") return moreSampleLabel(m) ?? matLabel(m);
   return matLabel(m);
 }
 /** the chips under a request row: the materials; a request for more that names none says "{A} didn't say what"; a first
@@ -39,7 +41,7 @@ export function requestMatsChips(r: Pick<PictureRequest, "mats" | "more">, first
 export function requestMatsWords(r: Pick<PictureRequest, "mats" | "more">): string {
   return andList(r.mats.map((m) => {
     const l = requestMatLabel(m, r.more);
-    return m.kind === "synopsis" && !m.name ? "a synopsis" : /^(Next|First) /.test(l) ? `the ${l.charAt(0).toLowerCase()}${l.slice(1)}` : m.kind === "letter" || m.kind === "synopsis" ? l : l.toLowerCase();
+    return m.kind === "synopsis" && !m.name ? "a synopsis" : /^(Next|First) /.test(l) ? `the ${l.charAt(0).toLowerCase()}${l.slice(1)}` : m.kind === "letter" || m.kind === "synopsis" ? l : `${l.charAt(0).toLowerCase()}${l.slice(1)}`;
   }));
 }
 
