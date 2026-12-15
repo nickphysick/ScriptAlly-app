@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContactSheet26, abroadOf, policyWords, replyWindowWords } from "./ContactSheet26";
+import { ContactSheet26, abroadOf, replyWindowWords } from "./ContactSheet26";
 import { emptyContactFilters, type AgentFacts } from "../../../lib/contactList";
 
 const read = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
@@ -25,11 +25,13 @@ const sheet = (pool: AgentFacts[]) => renderToStaticMarkup(
 const row = (h: string, id: string) => h.slice(h.indexOf(`data-id="${id}"`), h.indexOf('data-clr="chev"', h.indexOf(`data-id="${id}"`)));
 
 describe("Contact list rows v1 · Phase 1 — the columns and cells", () => {
-  it("the headings: Agent · Fit · Genres sought · Response policy · Query status, each with its short word where it has one", () => {
+  it("the headings: Agent · Fit · Genres sought · Response time · Query status, each with its short word where it has one", () => {
     const h = sheet([fx("a")]);
     expect([...h.matchAll(/data-clr-h="(\w+)"/g)].map((m) => m[1])).toEqual(["agent", "fit", "genres", "policy", "status"]);
     expect(h).toContain('<span data-clr-hl="l">Genres sought</span><span data-clr-hl="s">Genres</span>');
-    expect(h).toContain('<span data-clr-hl="l">Response policy</span><span data-clr-hl="s">Response</span>');
+    /* RE-POINTED by Contact list tidy v2: "Response policy" is renamed "Response time" (still sorted by reply time) */
+    expect(h).toContain('<span data-clr-hl="l">Response time</span><span data-clr-hl="s">Response</span>');
+    expect(h).not.toContain("Response policy");
     expect(h).not.toContain("What they want");
   });
   it("every row: six cells in the headings' order", () => {
@@ -60,17 +62,18 @@ describe("Contact list rows v1 · Phase 1 — the columns and cells", () => {
     expect(row(h, "none")).toContain('<button type="button" class="clr-add" data-clr="add" data-k="genres">+ Add genres</button>');
     expect(h).not.toContain("No genres yet");
   });
-  it("Response policy: Up to n weeks (1 week), or + Add reply time; then the mark; the policy line only when recorded", () => {
+  /* RE-POINTED by Contact list tidy v2: the policy's speech-bubble mark, its tip and the no-hover policy line are retired —
+     the cell is the reply window alone, or the prompt to add it (the agent card still shows the policy) */
+  it("Response time: Up to n weeks (1 week), or + Add reply time — and nothing else, whatever the policy", () => {
     expect([replyWindowWords(1), replyWindowWords(8), replyWindowWords(0), replyWindowWords(undefined)]).toEqual(["Up to 1 week", "Up to 8 weeks", null, null]);
-    expect([policyWords(false), policyWords(true), policyWords(undefined)]).toEqual(["Always replies", "No response means no", null]);
-    /* RE-POINTED by Contact list tidy v1: the mark follows the weeks (or the prompt) inside the same line; the small line stays
-       in the markup for no-hover devices (CSS hides it with hover); no policy, no mark */
     const h = sheet([fx("w", { responseTimeWeeks: 6, noResponseMeansNo: true }), fx("a", { noResponseMeansNo: false }), fx("n")]);
-    expect(row(h, "w")).toMatch(/<b>Up to 6 weeks<button type="button" class="clr-pm n" data-clr="policy-mark" data-policy="nrmn" aria-label="No response means no">[\s\S]*?<\/button><\/b><small data-clr="policy-line">No response means no<\/small>/);
-    expect(row(h, "a")).toMatch(/data-k="reply">\+ Add reply time<\/button><button type="button" class="clr-pm" data-clr="policy-mark" data-policy="always" aria-label="Always replies">/);
+    expect(row(h, "w")).toContain('data-clr="policy"><b>Up to 6 weeks</b></span>');
+    expect(row(h, "a")).toContain('data-k="reply">+ Add reply time</button></b></span>');
     expect(row(h, "n")).toContain('data-k="reply">+ Add reply time</button></b></span>');
-    expect(row(h, "n")).not.toContain("policy-mark");
-    expect(read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "")).toContain("@media (hover: hover) { .cl26-card .clr-pol > small { display: none; } }");
+    expect(h).not.toMatch(/policy-mark|policy-line|clr-pm|Always replies|No response means no/);
+    const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(css).not.toMatch(/\.clr-pm|clr-pol > small|@media \(hover: hover\)/);
+    expect(read("./ContactRowParts.tsx")).not.toMatch(/PolicyMark|PolicyBubble|POLICY_WORDS/);
   });
   it("the columns are the card's container query, fixed widths, spare width last — never fr shares between columns", () => {
     const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -90,7 +93,7 @@ import { FIND_AGENT } from "./ContactBar";
 describe("Contact list rows v1 · Phase 3 — sorting and search", () => {
   const st = (id: string, stand: AgentFacts["stand"], status14: string, agent: Record<string, unknown> = {}) =>
     fx(id, { name: `Ann ${id}`, ...agent }, { stand, status14 } as Partial<AgentFacts>);
-  it("the headings that sort: Agent, Fit, Response policy, Query status — and not Genres sought", () => {
+  it("the headings that sort: Agent, Fit, Response time, Query status — and not Genres sought", () => {
     expect(HEADING_SORTS).toEqual(["surname", "rating", "reply", "status"]);
     const h = sheet([fx("a", { starRating: 3 })]);
     expect([...h.matchAll(/data-clr-h="(\w+)"[^>]*>\s*<button[^>]*data-key="(\w+)"/g)].map((m) => `${m[1]}:${m[2]}`)).toEqual(["agent:surname", "fit:rating", "policy:reply", "status:status"]);
@@ -136,16 +139,21 @@ describe("Contact list rows v1.2 · Phase 1 — the pin", () => {
     expect(src).toContain('const t = getComputedStyle(rail).top;');
     const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
     expect(css).toContain("position: sticky; top: var(--clr-th-top, 12px);");
-    /* RE-POINTED by Contact list tidy v1: the quiet rule (white, #5b4f47 labels, a navy rule); no rim, no frame line */
-    expect(css).toContain("--clr-head-bg: #fff; --clr-head-ink: #5b4f47; --clr-head-on: #1c130f; --clr-head-edge: #2a3a52;");
-    expect(css).toContain("min-height: 50px; background: var(--clr-head-bg); border-bottom: 1.5px solid var(--clr-head-edge);");
+    /* RE-POINTED by Contact list tidy v2: the tinted heading (#faf8f4, a 1px #e9e0d4 line, Source Serif 600 13.5px #6b6058
+       labels, 12px arrows; tidy v1's navy rule and 16px Special Elite labels retired); still no rim, no frame line */
+    expect(css).toContain("--clr-head-bg: #faf8f4; --clr-head-ink: #6b6058; --clr-head-on: #1c130f; --clr-head-edge: #e9e0d4; --clr-head-arrow: #1c130f;");
+    expect(css).toContain("min-height: 40px; background: var(--clr-head-bg); border-bottom: 1px solid var(--clr-head-edge);");
+    expect(css).toContain("{ font: 600 13.5px/1.2 var(--sp-serif) !important; color: var(--clr-head-ink); }");
+    expect(css).toContain(".cl26-card .cl26-th button i { font-size: 12px; }");
+    expect(css).toContain('.cl26-card .cl26-th > [data-clr-h="agent"] { padding-left: 58px; }');
+    expect(css).toContain('@container clr (width < 900px) { .cl26-card .cl26-th > [data-clr-h="agent"] { padding-left: 50px; } }');
+    expect(css).not.toMatch(/1\.5px solid var\(--clr-head-edge\)|min-height: 50px; background: var\(--clr-head-bg\)/);
     expect(css).toContain(".cl27 .cl26-card.cl26-card { padding: 0; border-radius: 16px; }");
     expect(css).toContain(".cl27 .cl26-card .cl26-frame.cl26-frame { border: 0; border-radius: 16px; }");
-    expect(css).not.toContain("#d3deea");
   });
 });
 
-import { GenreLine, FitRater, PolicyMark } from "./ContactRowParts";
+import { GenreLine, FitRater } from "./ContactRowParts";
 describe("Contact list rows v1.2 · Phase 2 — the cells", () => {
   /* RE-POINTED by Contact list tidy v1: v1.2's lines of `per` retired; one line, fitted by measuring the cell on the page
      (tests/e2e/contactListTidy.measure.ts proves the fit). Here: the order, every tag in the markup, the ghost "+n" */
@@ -167,12 +175,6 @@ describe("Contact list rows v1.2 · Phase 2 — the cells", () => {
       for (const t of line.querySelectorAll<HTMLElement>('[data-clr="tag"], [data-clr="more-ghost"]')) ro.observe(t);`);
     expect(src).toContain('fonts?.addEventListener?.("loadingdone", fit)');
     expect(src).not.toMatch(/per: 1 \| 2 \| 3/);
-  });
-  it("the policy mark: a solid bubble with a tick, a dashed outline, or nothing", () => {
-    const yes = renderToStaticMarkup(<PolicyMark nrmn={false} />), no = renderToStaticMarkup(<PolicyMark nrmn={true} />);
-    expect(yes).toMatch(/aria-label="Always replies"[\s\S]*fill="currentColor"[\s\S]*class="clr-pm-tk"[\s\S]*class="clr-tip" aria-hidden="true">Always replies</);
-    expect(no).toMatch(/aria-label="No response means no"[\s\S]*fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.3 1.9"/);
-    expect(renderToStaticMarkup(<PolicyMark nrmn={undefined} />)).toBe("");
   });
   it("no \"!\" on the initials; the disc keeps navy / dotted / stone", () => {
     const src = read("./ContactSheet26.tsx");

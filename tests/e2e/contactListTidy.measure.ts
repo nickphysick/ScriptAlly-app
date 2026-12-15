@@ -5,18 +5,13 @@
  * Contact list tidy v1 (design-refs/contact-list-tidy-v1) — THE MEASUREMENT, on the rendered page, over the emulator's
  * 19-agent fixture account (tests/e2e/clrFixture.mjs), at window widths 1288 and 1680.
  *
- *   T1  the heading: white, a 1.5px navy rule beneath, labels 16px; its left edge is the card's (±1)
+ *   T1  RETIRED by Contact list tidy v2 (the tinted heading: tests/e2e/contactListTidy2.measure.ts, V1)
  *   T2  genres: in every row with genres, the visible tags share one top (±1) and none passes the cell's right edge; where
  *       "+n" shows, visible tags + n = the agent's genres (and "+n" names the hidden ones). At least one row has "+n"
  *       before anything is asserted about it.
- *   T3  policy: a row with a policy has exactly one mark and (with hover) no policy text line; a row with none has no mark
+ *   T3  RETIRED by Contact list tidy v2 (the row's policy mark is gone: contactListTidy2's V2 proves no row shows a policy)
  *   T4  the panel: no "Include…" switch at rest; 3 stars shows "Include the {n} not rated"; clearing hides it
- *   T5  the Queries page's filter panel, pixel for pixel, against a baseline taken from a build of the base commit (before
- *       this change): `CLT_BASELINE=1` writes it there
- *
- * ⚠️ THE 1.5px RULE: Chromium computes (and paints) a 1.5px border as 1px, at a device pixel ratio of 1 AND of 2 (measured;
- *    the ref's own rule does the same in Chromium). T1 reads the AUTHORED width off the heading's own rule and the computed
- *    colour and style; the computed width is recorded, and must be Chromium's snap (1px) or the 1.5px itself.
+ *   T5  MOVED to contactListTidy2 (V3q), against a baseline from tidy v2's own base commit
  * ⚠️ EMULATOR ONLY: `npm run e2e:emu -- tests/e2e/contactListTidy.measure.ts --project=measure`.
  * ⚠️ POPULATION FIRST: every lock asserts the rows it measures exist (19) before it asserts anything about them.
  */
@@ -68,57 +63,27 @@ test.beforeAll(() => {
   process.env.SA_E2E_EMAIL = CLR_EMAIL;
 });
 
-test("T1–T3 · the quiet heading, genres on one fitted line, the policy mark — at 1288 and 1680", async ({ page }) => {
+test("T2 · genres on one fitted line — at 1288 and 1680", async ({ page }) => {
   test.setTimeout(240_000);
-  const t1 = new Ledger("T1"), t2 = new Ledger("T2"), t3 = new Ledger("T3");
+  const t2 = new Ledger("T2");
   for (const w of WIDTHS) {
     await open(page, w);
     const R = await page.evaluate(() => {
       const shown = (e: Element | null): e is HTMLElement => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0.5 && r.height > 0.5; };
       const b = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; };
       const card = [...document.querySelectorAll<HTMLElement>('[data-cl26="card"]')].find(shown)!;
-      const th = card.querySelector<HTMLElement>('[data-cl26="heads"]')!;
-      const ts = getComputedStyle(th);
-      const labels = [...th.querySelectorAll<HTMLElement>("[data-clr-h]")].map((h) => {
-        const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-        let lab: HTMLElement = h;
-        for (let t = tw.nextNode(); t; t = tw.nextNode()) { const pe = t.parentElement!; if ((t.textContent ?? "").trim() && shown(pe) && !/[↑↓↕]/.test(t.textContent ?? "")) { lab = pe; break; } }
-        return { k: h.dataset.clrH, size: getComputedStyle(lab).fontSize, colour: getComputedStyle(lab).color };
-      });
       const rows = [...card.querySelectorAll<HTMLElement>('[data-cl26="row"]')].filter(shown).map((row) => {
         const cell = row.querySelector<HTMLElement>('[data-clr="genres"]')!;
         const line = cell.querySelector<HTMLElement>('[data-clr="gline"]');
         const tags = line ? [...line.querySelectorAll<HTMLElement>('[data-clr="tag"]')].filter(shown).map((t) => ({ ...b(t), text: (t.textContent ?? "").replace(/^✓ /, "").trim() })) : [];
         const more = line?.querySelector<HTMLElement>('[data-clr="more"]');
-        const pol = row.querySelector<HTMLElement>('[data-clr="policy"]')!;
-        const small = pol.querySelector<HTMLElement>('[data-clr="policy-line"]');
         return {
           id: row.dataset.id!, cell: b(cell), tags, total: line ? Number(line.dataset.total) : 0, dShown: line ? Number(line.dataset.shown) : 0,
           more: more && shown(more) ? { ...b(more), n: Number(more.dataset.n), label: more.getAttribute("aria-label"), tab: more.tabIndex } : null,
-          marks: [...pol.querySelectorAll<HTMLElement>('[data-clr="policy-mark"]')].filter(shown).map((m) => ({ kind: m.dataset.policy, label: m.getAttribute("aria-label") })),
-          small: !!small && shown(small),
         };
       });
-      return {
-        card: b(card), th: b(th), bg: ts.backgroundColor, bw: ts.borderBottomWidth, bc: ts.borderBottomColor, bs: ts.borderBottomStyle, labels, rows,
-        hover: matchMedia("(hover: hover)").matches, dpr: devicePixelRatio,
-        /* the width asked for by the rule whose colour won (the computed colour is --clr-head-edge's navy, and one shorthand
-           sets both): a matching rule that names --clr-head-edge for the bottom border, read from its text (a var() in a
-           shorthand leaves the CSSOM's longhands empty) */
-        authored: [...document.styleSheets].flatMap((ss) => { try { return [...ss.cssRules]; } catch { return []; } })
-          .filter((r): r is CSSStyleRule => r instanceof CSSStyleRule && /border-bottom:[^;]*var\(--clr-head-edge\)/.test(r.style.cssText) && (() => { try { return th.matches(r.selectorText); } catch { return false; } })())
-          .map((r) => /border-bottom:\s*([\d.]+px)/.exec(r.style.cssText)?.[1] ?? null).pop() ?? null,
-      };
+      return { rows };
     });
-    t1.check(`${w} · population`, R.rows.length === 19, `${R.rows.length} rows`);
-    t1.check(`${w} · heading background`, R.bg === "rgb(255, 255, 255)", R.bg);
-    t1.check(`${w} · heading rule`, R.authored === "1.5px" && (R.bw === "1.5px" || R.bw === "1px") && R.bs === "solid" && R.bc === "rgb(42, 58, 82)",
-      `authored ${R.authored}; computed ${R.bw} ${R.bs} ${R.bc} at dpr ${R.dpr}`);
-    t1.check(`${w} · heading left = card left`, Math.abs(R.th.l - R.card.l) <= 1, `th ${R.th.l} card ${R.card.l}`);
-    t1.check(`${w} · heading right = card right`, Math.abs(R.th.r - R.card.r) <= 1, `th ${R.th.r} card ${R.card.r}`);
-    t1.check(`${w} · labels`, R.labels.length === 5, `${R.labels.length} labels`);
-    for (const l of R.labels) t1.check(`${w} · ${l.k} 16px`, l.size === "16px", l.size);
-
     t2.check(`${w} · population`, R.rows.length === 19, `${R.rows.length} rows`);
     const withMore = R.rows.filter((r) => r.more);
     t2.check(`${w} · at least one row folds into +n`, withMore.length >= 1, `${withMore.length} rows with +n`);
@@ -142,34 +107,19 @@ test("T1–T3 · the quiet heading, genres on one fitted line, the policy mark �
       }
     }
 
-    t3.check(`${w} · population`, R.rows.length === 19, `${R.rows.length} rows`);
-    t3.check(`${w} · the browser has hover`, R.hover, `${R.hover}`);
-    for (const r of R.rows) {
-      const fx = byId.get(r.id)!;
-      if (fx.nrmn == null) { t3.check(`${w} · ${fx.surname} no policy, no mark`, r.marks.length === 0, JSON.stringify(r.marks)); continue; }
-      const kind = fx.nrmn ? "nrmn" : "always";
-      t3.check(`${w} · ${fx.surname} one mark`, r.marks.length === 1 && r.marks[0].kind === kind
-        && r.marks[0].label === (fx.nrmn ? "No response means no" : "Always replies"), JSON.stringify(r.marks));
-      t3.check(`${w} · ${fx.surname} no policy line`, !r.small, `${r.small}`);
-    }
-
-    /* the tips: "+n" and a policy mark, hovered — shown, white */
+    /* the tip: "+n", hovered — shown, white */
     const more = page.locator('[data-cl26="card"] [data-clr="more"]').filter({ visible: true }).first();
     await more.hover(); await page.waitForTimeout(300);
     const tipM = await more.evaluate((m) => { const t = m.querySelector<HTMLElement>(".clr-tip")!; const s = getComputedStyle(t); return { o: s.opacity, bg: s.backgroundColor, text: t.innerText }; });
     t2.check(`${w} · +n tip on hover`, tipM.o === "1" && tipM.bg === "rgb(255, 255, 255)" && tipM.text.length > 0, JSON.stringify(tipM));
     mkdirSync(DIR, { recursive: true });
     await page.screenshot({ path: `${DIR}/tip-more-${w}.png` });
-    const mark = page.locator('[data-cl26="card"] [data-clr="policy-mark"]').filter({ visible: true }).first();
-    await mark.focus(); await page.waitForTimeout(300);
-    const tipP = await mark.evaluate((m) => { const t = m.querySelector<HTMLElement>(".clr-tip")!; return { o: getComputedStyle(t).opacity, text: t.innerText, label: m.getAttribute("aria-label") }; });
-    t3.check(`${w} · policy tip on focus`, tipP.o === "1" && tipP.text === tipP.label, JSON.stringify(tipP));
     await page.mouse.move(2, 2);
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.waitForTimeout(300);
     await page.screenshot({ path: `${DIR}/page-${w}.png` });
   }
-  t1.done(20); t2.done(60); t3.done(50);
+  t2.done(60);
 });
 
 test("T4 · the panel: no include switch at rest; 3 stars shows it; clearing hides it", async ({ page }) => {
@@ -184,7 +134,8 @@ test("T4 · the panel: no include switch at rest; 3 stars shows it; clearing hid
     t4.check(`${w} · no fit switch at rest`, (await sw.count()) === 0, `${await sw.count()}`);
     t4.check(`${w} · no reply switch at rest`, (await fp.locator('[data-clq-opt="rt:unknown"]').count()) === 0, "");
     const quick = await fp.evaluate((el) => [...el.querySelectorAll<HTMLElement>(".clr-qb")].map((q) => ({ h: q.getBoundingClientRect().height, word: q.querySelector("span")!.textContent, n: q.querySelector("i")!.textContent })));
-    t4.check(`${w} · quick picks word then count, 36 high`, quick.length === 8 && quick.filter((q) => !/reply|always|profile|gaps/i.test(q.word ?? "")).every((q) => Math.abs(q.h - 36) <= 0.5) && quick.every((q) => /^\d+$/.test(q.n ?? "")), JSON.stringify(quick));
+    /* RE-POINTED by Contact list tidy v2: the bottom pairs are drop-downs now; the four quick picks are all 36 high */
+    t4.check(`${w} · quick picks word then count, 36 high`, quick.length === 4 && quick.every((q) => Math.abs(q.h - 36) <= 0.5) && quick.every((q) => /^\d+$/.test(q.n ?? "")), JSON.stringify(quick));
     /* no word is cut short in any quick pick or pill */
     const cut = await fp.evaluate((el) => [...el.querySelectorAll<HTMLElement>(".clr-qb > span")].filter((sp) => sp.scrollWidth > sp.clientWidth + 0.5).map((sp) => sp.textContent));
     t4.check(`${w} · no quick pick cut short`, cut.length === 0, JSON.stringify(cut));
@@ -198,18 +149,4 @@ test("T4 · the panel: no include switch at rest; 3 stars shows it; clearing hid
     t4.check(`${w} · cleared: no switch`, (await sw.count()) === 0, `${await sw.count()}`);
   }
   t4.done(12);
-});
-
-test("T5 · the Queries page's filter panel is unchanged by this change", async ({ page }) => {
-  test.setTimeout(120_000);
-  await openRoute(page, "/queries", { width: 1440, height: H });
-  await page.evaluate(async () => { await document.fonts.ready; });
-  await page.waitForTimeout(1000);
-  const panel = page.getByRole("complementary", { name: "Filter your queries" }).filter({ visible: true }).first();
-  await expect(panel).toBeVisible({ timeout: 30_000 });
-  await page.mouse.move(2, 2);
-  mkdirSync(DIR, { recursive: true });
-  await panel.screenshot({ path: `${DIR}/queries-panel-1440${process.env.CLT_BASELINE ? "-before" : "-after"}.png` });
-  if (process.env.CLT_BASELINE) return;
-  await expect(panel).toHaveScreenshot("t5-queries-panel-1440.png", { maxDiffPixels: 0 });
 });

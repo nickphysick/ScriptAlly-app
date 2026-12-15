@@ -15,15 +15,20 @@
  *   Genres sought   the four genres most carried on this list (the book's first, ticked) — their order FIXED once the panel
  *                   opens; a genre picked from search joins after them. "Find another genre": the matches open INLINE in
  *                   the panel (never a popover), at most 168 high, then scrolling; ↑ ↓ Enter Esc, Backspace on an empty
- *                   field removes the last pick
+ *                   field removes the last pick. Contact list tidy v2: the field is HIDDEN AT REST — a 28px magnifier at the
+ *                   right of the title row opens it under the pills, focused (180ms fade-down); a pick keeps it open and
+ *                   focused; Esc, or leaving it empty, closes it and gives the focus back to the magnifier
  *   Reply time      a two-handle range 1–16+ weeks (handles never cross; keyboard too); its readout beside the title; while
  *                   the range is narrowed and some agents' reply time is not known, a switch row "Include the {n} not
  *                   known", ON from the moment a range is set (as built)
- *   Location        a dropdown: "Anywhere", or the picked countries; its list opens inline below the row: every country with
- *                   an agent on this list (tickbox, flag, name, count), by count then name, rows 28, growing to five then
- *                   scrolling inside itself. Replaces "Outside {home}".
- *   pairs           Always reply · Not always (each with the rows' speech bubble before its word); Full profile · Has gaps
- *                   (List health's own gap rule: `lhGaps`)
+ *   drop-downs      Contact list tidy v2 (design-refs/contact-list-tidy-v2) — three fields, in this order, replacing tidy v1's
+ *                   Location row and its two bottom pairs:
+ *                     Always replies   Any · Yes (`alwaysReply: "yes"`) · No (`"no"`)
+ *                     Profile health   Any · Complete (`profile: "full"`) · Gaps (`"gaps"`; List health's own rule, `lhGaps`)
+ *                     Location         Any · each country with an agent on this list, its flag first (`countries`)
+ *                   Each opens its options directly beneath it, in the panel's flow; one open at a time; choosing closes it;
+ *                   Esc closes it and gives the focus back to the field. Any clears that filter. What each counts and
+ *                   matches is unchanged (lib/contactPanel `panelCounts`, lib/contactList `matchesContactFilters`).
  *
  * ⚠️ ONE FILTER STATE: every control writes `ContactFilters` through `onFilters`; every count is lib/contactPanel
  *    `panelCounts`, FACETED. A chosen option clicked again clears it.
@@ -38,10 +43,9 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { createPortal } from "react-dom";
 import type { AgentFacts, ContactFilters } from "../../../lib/contactList";
 import { RT_MAX, RT_MIN, rtWords } from "../../../lib/contactList";
-import { panelCounts, panelSummary } from "../../../lib/contactPanel";
+import { panelCounts, panelSummary, type PanelCounts } from "../../../lib/contactPanel";
 import { railOn, toggleGenre, type Sets } from "../../../lib/contactV27";
 import { FILTER_TICK, FilterPanel } from "../../shell/FilterPanel";
-import { PolicyBubble } from "./ContactRowParts";
 import { flagFor } from "../../../lib/territory";
 import "flag-icons/css/flag-icons.min.css";
 import "../../queries/centre/qcv153.css";
@@ -83,15 +87,60 @@ const HeadSummary: React.FC<{ text: string | null }> = ({ text }) => {
   return (<><span ref={probe} hidden />{head && text ? createPortal(<small className="clr-sum" data-clq="summary" aria-live="polite">{text}</small>, head) : null}</>);
 };
 
-interface PairOpt { k: string; label: string; n: number; on: boolean; press: () => void; mark?: React.ReactNode }
+interface PairOpt { k: string; label: string; n: number; on: boolean; press: () => void }
 /** Contact list tidy v1 — a row of two quick-pick buttons: the word on the left, its count on the right; a chosen one pressed
- *  again clears it; a zero is not pressable unless it is the choice */
-const Pair: React.FC<{ label: string; opts: [PairOpt, PairOpt]; loading: boolean; pills?: boolean }> = ({ label, opts, loading, pills }) => (
-  <div className={pills ? "clr-q clr-q--pills" : "clr-q"} role="group" aria-label={label}>
+ *  again clears it; a zero is not pressable unless it is the choice. Tidy v2: word and count on one line at every width */
+const Pair: React.FC<{ label: string; opts: [PairOpt, PairOpt]; loading: boolean }> = ({ label, opts, loading }) => (
+  <div className="clr-q" role="group" aria-label={label}>
     {opts.map((o) => (
       <button key={o.k} type="button" aria-pressed={o.on} className={`clr-qb${o.on ? " on" : ""}${o.n === 0 ? " zero" : ""}`} data-clq-opt={o.k} data-n={o.n}
-        disabled={loading || (o.n === 0 && !o.on)} onClick={o.press}><span>{o.mark}{o.label}</span><i>{o.n}</i></button>
+        disabled={loading || (o.n === 0 && !o.on)} onClick={o.press}><span>{o.label}</span><i>{o.n}</i></button>
     ))}
+  </div>
+);
+
+/** Contact list tidy v2 — one drop-down field's options: "Any" first (that filter cleared), then each choice with its count */
+export interface SelOpt { k: string; label: string; n: number; on: boolean; mark?: React.ReactNode }
+export type SelKey = "always" | "prof" | "loc";
+/** the three drop-downs' choices (after "Any"), from the panel's own faceted counts: Location lists every country with an
+ *  agent on this list (`panelCounts`' order); a country reads chosen when it is the one picked */
+export function selChoices(c: Pick<PanelCounts, "always" | "profile" | "countries">, f: ContactFilters): Record<SelKey, SelOpt[]> {
+  const picked = f.countries ?? [];
+  return {
+    always: [
+      { k: "always:yes", label: "Yes", n: c.always.yes, on: f.alwaysReply === "yes" },
+      { k: "always:no", label: "No", n: c.always.no, on: f.alwaysReply === "no" },
+    ],
+    prof: [
+      { k: "prof:full", label: "Complete", n: c.profile.full, on: f.profile === "full" },
+      { k: "prof:gaps", label: "Gaps", n: c.profile.gaps, on: f.profile === "gaps" },
+    ],
+    loc: c.countries.map((x) => ({ k: `loc:${x.code}`, label: x.name, n: x.n, on: picked.length === 1 && picked[0] === x.code })),
+  };
+}
+const CHEV = <svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4" /></svg>;
+/** Contact list tidy v2 — a drop-down field ("Title: Value" and a chevron; a 1.5px navy ring and the value in navy while
+ *  set) whose options open directly beneath it, in the panel's flow (never a popover) */
+const Sel: React.FC<{
+  k: SelKey; title: string; value: React.ReactNode; isSet: boolean; opts: readonly SelOpt[]; open: boolean; loading: boolean;
+  onToggle: () => void; onAny: () => void; onPick: (o: SelOpt) => void;
+}> = ({ k, title, value, isSet, opts, open, loading, onToggle, onAny, onPick }) => (
+  <div className="clr-selw" data-clq-sel={k}>
+    <button type="button" className={`clr-sel${isSet ? " is-set" : ""}`} data-clq={`sel:${k}`} aria-haspopup="listbox" aria-expanded={open}
+      aria-controls={`clr-selm-${k}`} disabled={loading} onClick={onToggle}>
+      <span>{title}:</span><b>{value}</b>{CHEV}
+    </button>
+    {open ? (
+      <div id={`clr-selm-${k}`} className="clr-selm" data-clq={`selm:${k}`} role="listbox" aria-label={title}>
+        <button type="button" role="option" aria-selected={!isSet} data-clq-opt={`${k}:any`} onClick={onAny}><span>Any</span></button>
+        {opts.map((o) => (
+          <button key={o.k} type="button" role="option" aria-selected={o.on} className={o.n === 0 ? "zero" : undefined} data-clq-opt={o.k} data-n={o.n}
+            disabled={o.n === 0 && !o.on} onClick={() => onPick(o)}>
+            <span>{o.mark}{o.label}</span><i>{o.n}</i>
+          </button>
+        ))}
+      </div>
+    ) : null}
   </div>
 );
 /** Contact list tidy v1 — an include switch row (the panel's `.fp-sw`): drawn only while its range is set and n > 0 */
@@ -129,10 +178,23 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
   for (const k of f.genres) if (!pillKeys.includes(k)) pillKeys.push(k);
   const [term, setTerm] = useState("");
   const [sugOpen, setSugOpen] = useState(false);
+  /* tidy v2 — the field is hidden at rest; the magnifier opens it (and the open field takes the focus as it mounts) */
+  const [gFind, setGFind] = useState(false);
   const findRef = useRef<HTMLInputElement>(null);
   const sugRef = useRef<HTMLDivElement>(null);
+  const gIcoRef = useRef<HTMLButtonElement>(null);
+  const gFindShown = gFind || !!term;
+  const closeFind = () => { setTerm(""); setSugOpen(false); setGFind(false); gIcoRef.current?.focus(); };
+  useLayoutEffect(() => { if (gFind) findRef.current?.focus(); }, [gFind]);
   const sugs = term.trim() ? ordered.filter((g) => !f.genres.includes(g.key) && g.n > 0 && g.label.toLowerCase().includes(term.trim().toLowerCase())) : [];
-  const pick = (k: string) => { p.onFilters(toggleGenre(f, k)); setTerm(""); setSugOpen(false); findRef.current?.focus(); };
+  /* a pick keeps the field open and focused */
+  const pick = (k: string) => { p.onFilters(toggleGenre(f, k)); setTerm(""); setSugOpen(false); setGFind(true); findRef.current?.focus(); };
+  /* leaving the field empty closes it — unless the focus went to its own matches or the magnifier (which toggles it) */
+  const onFindBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const to = e.relatedTarget as HTMLElement | null;
+    if (term.trim() || (to && (sugRef.current?.contains(to) || to === gIcoRef.current))) return;
+    setSugOpen(false); setGFind(false);
+  };
 
   /* Reply time: the range, and the handle being moved */
   const rt: [number, number] = f.rt ?? [RT_MIN, RT_MAX];
@@ -145,17 +207,24 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
   };
   const pct = (v: number) => `${((v - RT_MIN) / (RT_MAX - RT_MIN)) * 100}%`;
 
-  /* Location */
-  const [locOpen, setLocOpen] = useState(false);
+  /* tidy v2 — the three drop-downs: one open at a time; choosing closes it; Esc closes it and gives the field the focus */
+  const [selOpen, setSelOpen] = useState<SelKey | null>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const focusSel = (k: SelKey) => panelRef.current?.closest(".fp")?.querySelector<HTMLElement>(`[data-clq="sel:${k}"]`)?.focus();
+  const choose = (k: SelKey, patch: Partial<ContactFilters>) => { set(patch); setSelOpen(null); focusSel(k); };
   const picked = f.countries ?? [];
-  const locWords = picked.length === 0 ? "Anywhere" : null;
+  const choices = selChoices(c, f);
   useEffect(() => {
-    if (!locOpen && !sugOpen) return undefined;
-    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setLocOpen(false); setSugOpen(false); } };
+    if (!selOpen) return undefined;
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { const k = selOpen; setSelOpen(null); focusSel(k); } };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
-  }, [locOpen, sugOpen]);
+  }, [selOpen]);
   const flag = (code: string) => { const cl = flagFor(code); return cl ? <span className={`clr-flg ${cl}`} data-clq="flag" aria-hidden="true" /> : null; };
+  const countryOf = (code: string) => c.countries.find((x) => x.code === code)?.name ?? code;
+  const locValue: React.ReactNode = picked.length === 0 ? "Any" : (
+    <>{flag(picked[0])}{countryOf(picked[0])}{picked.length > 1 ? ` +${picked.length - 1}` : null}</>
+  );
 
   return (
     <FilterPanel hook="data-clq" label="Filter your agents" on={on} onClear={p.onReset} loading={loading} foot={null}>
@@ -189,7 +258,14 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
       </section>
 
       <section className="clr-fs" data-clq-sec="genres" aria-label="Genres sought">
-        <Head title="Genres sought">{f.genres.length ? <span data-clq="genres-sum">{f.genres.length} chosen</span> : null}</Head>
+        <Head title="Genres sought">
+          {f.genres.length ? <span data-clq="genres-sum">{f.genres.length} chosen</span> : null}
+          <button ref={gIcoRef} type="button" className="clr-gico" data-clq="genre-search" aria-label="Find another genre" title="Find another genre"
+            aria-expanded={gFindShown} aria-controls="clr-gfind" disabled={loading}
+            onClick={() => { if (gFindShown) closeFind(); else setGFind(true); }}>
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6" /><path d="M10.6 10.6L14 14" /></svg>
+          </button>
+        </Head>
         <div className="clr-gpills" role="group" aria-label="Genres sought">
           {pillKeys.map((k) => {
             const g = byKey.get(k); if (!g) return null;
@@ -201,19 +277,21 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
             );
           })}
         </div>
-        <label className="clr-gfind" data-clq="genre-find">
-          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" /></svg>
-          <input ref={findRef} value={term} placeholder="Find another genre" aria-label="Find another genre" autoComplete="off" disabled={loading}
-            role="combobox" aria-expanded={sugOpen && !!term.trim()} aria-controls="clr-gsugs"
-            onChange={(e) => { setTerm(e.target.value); setSugOpen(!!e.target.value.trim()); }}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown" && sugs.length) { e.preventDefault(); sugRef.current?.querySelector<HTMLElement>("button")?.focus(); }
-              else if (e.key === "Enter" && sugs.length) { e.preventDefault(); pick(sugs[0].key); }
-              else if (e.key === "Escape") { setSugOpen(false); }
-              else if (e.key === "Backspace" && !term && f.genres.length) { e.preventDefault(); p.onFilters(toggleGenre(f, f.genres[f.genres.length - 1])); }
-            }} />
-        </label>
-        {sugOpen && term.trim() ? (
+        {gFindShown ? (
+          <label id="clr-gfind" className="clr-gfind" data-clq="genre-find">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="9" cy="9" r="6" /><path d="m14 14 4 4" /></svg>
+            <input ref={findRef} value={term} placeholder="Find another genre" aria-label="Find another genre" autoComplete="off" disabled={loading}
+              role="combobox" aria-expanded={sugOpen && !!term.trim()} aria-controls="clr-gsugs" onBlur={onFindBlur}
+              onChange={(e) => { setTerm(e.target.value); setSugOpen(!!e.target.value.trim()); }}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowDown" && sugs.length) { e.preventDefault(); sugRef.current?.querySelector<HTMLElement>("button")?.focus(); }
+                else if (e.key === "Enter" && sugs.length) { e.preventDefault(); pick(sugs[0].key); }
+                else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeFind(); }
+                else if (e.key === "Backspace" && !term && f.genres.length) { e.preventDefault(); p.onFilters(toggleGenre(f, f.genres[f.genres.length - 1])); }
+              }} />
+          </label>
+        ) : null}
+        {gFindShown && sugOpen && term.trim() ? (
           <div ref={sugRef} id="clr-gsugs" className="clr-sugs" data-clq="genre-sugs" role="listbox" aria-label="Matching genres" style={{ maxHeight: SUGS_MAX }}
             onKeyDown={(e) => {
               const items = [...(sugRef.current?.querySelectorAll<HTMLElement>("button") ?? [])];
@@ -248,43 +326,20 @@ export const ContactViews: React.FC<ContactViewsProps> = (p) => {
         ) : null}
       </section>
 
-      <section className="clr-fl" data-clq-sec="loc" aria-label="Location">
-        <div className="clr-fh clr-flrow">
-          <b>Location</b>
-          <button type="button" className={`clr-ldd${locOpen ? " open" : ""}`} data-clq="loc" aria-expanded={locOpen} aria-controls="clr-llist" disabled={loading}
-            onClick={() => setLocOpen((v) => !v)}>
-            <span className="clr-lsum">{locWords ?? picked.slice(0, 2).map((code, i) => (
-              <React.Fragment key={code}>{i ? ", " : null}{flag(code)}{c.countries.find((x) => x.code === code)?.name ?? code}</React.Fragment>
-            ))}{picked.length > 2 ? ` +${picked.length - 2}` : null}</span>
-            <i aria-hidden="true">▾</i>
-          </button>
-        </div>
-        {locOpen ? (
-          <div id="clr-llist" className="clr-llist" data-clq="loc-list" role="group" aria-label="Location">
-            {c.countries.map((x) => (
-              <button key={x.code} type="button" role="checkbox" aria-checked={x.on} className={`clr-lrow${x.on ? " on" : ""}`} data-clq-opt={`loc:${x.code}`} data-n={x.n}
-                disabled={loading || (x.n === 0 && !x.on)}
-                onClick={() => set({ countries: x.on ? picked.filter((k) => k !== x.code) : [...picked, x.code] })}>
-                <span className="clr-box" aria-hidden="true">{x.on ? "✓" : ""}</span>{flag(x.code)}<span className="clr-lname">{x.name}</span><em>{x.n}</em>
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </section>
-
-      <section className="clr-fq clr-fq--b" data-clq-sec="pairs2" aria-label="Replies and profile">
-        {/* the bottom pairs wrap as pills (the ref's Response policy and Profile pills): "Always reply" with its bubble, or
-            "Full profile 12", overflow half the panel's width */}
-        <Pair label="Replies" loading={loading} pills opts={[
-          { k: "always:yes", label: "Always reply", n: c.always.yes, on: f.alwaysReply === "yes", press: () => set({ alwaysReply: f.alwaysReply === "yes" ? "any" : "yes" }),
-            mark: <span className="clr-qpm" aria-hidden="true"><PolicyBubble kind="always" /></span> },
-          { k: "always:no", label: "Not always", n: c.always.no, on: f.alwaysReply === "no", press: () => set({ alwaysReply: f.alwaysReply === "no" ? "any" : "no" }),
-            mark: <span className="clr-qpm n" aria-hidden="true"><PolicyBubble kind="nrmn" /></span> },
-        ]} />
-        <Pair label="Profile" loading={loading} pills opts={[
-          { k: "prof:full", label: "Full profile", n: c.profile.full, on: f.profile === "full", press: () => set({ profile: f.profile === "full" ? "any" : "full" }) },
-          { k: "prof:gaps", label: "Has gaps", n: c.profile.gaps, on: f.profile === "gaps", press: () => set({ profile: f.profile === "gaps" ? "any" : "gaps" }) },
-        ]} />
+      {/* tidy v2 — the three drop-downs (they drive the same filters tidy v1's pairs and Location row did) */}
+      <section className="clr-sels" data-clq-sec="sels" aria-label="Replies, profile and location" ref={panelRef}>
+        <Sel k="always" title="Always replies" loading={loading} open={selOpen === "always"} onToggle={() => setSelOpen((v) => (v === "always" ? null : "always"))}
+          isSet={f.alwaysReply === "yes" || f.alwaysReply === "no"} value={f.alwaysReply === "yes" ? "Yes" : f.alwaysReply === "no" ? "No" : "Any"}
+          onAny={() => choose("always", { alwaysReply: "any" })} onPick={(o) => choose("always", { alwaysReply: o.k === "always:yes" ? "yes" : "no" })}
+          opts={choices.always} />
+        <Sel k="prof" title="Profile health" loading={loading} open={selOpen === "prof"} onToggle={() => setSelOpen((v) => (v === "prof" ? null : "prof"))}
+          isSet={f.profile === "full" || f.profile === "gaps"} value={f.profile === "full" ? "Complete" : f.profile === "gaps" ? "Gaps" : "Any"}
+          onAny={() => choose("prof", { profile: "any" })} onPick={(o) => choose("prof", { profile: o.k === "prof:full" ? "full" : "gaps" })}
+          opts={choices.prof} />
+        <Sel k="loc" title="Location" loading={loading} open={selOpen === "loc"} onToggle={() => setSelOpen((v) => (v === "loc" ? null : "loc"))}
+          isSet={picked.length > 0} value={locValue}
+          onAny={() => choose("loc", { countries: [] })} onPick={(o) => choose("loc", { countries: [o.k.slice(4)] })}
+          opts={choices.loc.map((o) => ({ ...o, mark: flag(o.k.slice(4)) }))} />
       </section>
     </FilterPanel>
   );

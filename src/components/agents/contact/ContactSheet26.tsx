@@ -32,7 +32,7 @@ import { AppliedRow } from "../../shell/AppliedRow";
 import { STAGE_NAME } from "../../../lib/qcSummary";
 import { NQ_RING, SetGlyph } from "./ContactSheet24";
 import { Track } from "../../shared/agentRowParts";
-import { FitRater, GenreLine, PolicyMark } from "./ContactRowParts";
+import { FitRater, GenreLine } from "./ContactRowParts";
 import { rowActionOf } from "../../../lib/contactListRows";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { FIT_WORDS } from "../card/agentPills";
@@ -255,7 +255,7 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
               ...(findText ? [{ key: "find", label: `\u201c${findText}\u201d`, onRemove: () => p.onSearch("") }] : []),
             ]} />
           ) : null}
-          {/* Contact list rows v1 — Agent · Fit · Genres sought · Response policy · Query status, on the rows' own template
+          {/* Contact list rows v1 — Agent · Fit · Genres sought · Response time (tidy v2; was Response policy) · Query status, on the rows' own template
               (contactListRows.css). Below a card of 900 the two long headings shorten (both words are in the DOM; the
               container query shows one). */}
           <div className="cl26-th cl26-pin" role="row" data-cl26="heads" data-stuck={stuck ? "" : undefined} ref={pinRef}>
@@ -279,7 +279,7 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
             {/* quickest first, unknown last either way (sortFacts "reply") */}
             <span role="columnheader" data-clr-h="policy" data-cl26="head-policy" aria-sort={sortOf("reply")}>
               <button type="button" className={p.sortKey === "reply" ? "on" : undefined} data-cl26="head" data-key="reply" onClick={() => sortBy("reply")}>
-                <span data-clr-hl="l">Response policy</span><span data-clr-hl="s">Response</span>{headArrow("reply")}
+                <span data-clr-hl="l">Response time</span><span data-clr-hl="s">Response</span>{headArrow("reply")}
               </button>
             </span>
             <span role="columnheader" data-clr-h="status" data-clr-c="" aria-sort={sortOf("status")}>
@@ -399,15 +399,11 @@ export function abroadOf(a: { country?: string; city?: string }, home: string | 
   return { title: city ? `${city}, ${country}` : country, flag };
 }
 
-/** Contact list rows v1 — line 1 of Response policy: "Up to 1 week", "Up to 8 weeks"; null when not stated (the quick-add
+/** Contact list rows v1 — Response time's words: "Up to 1 week", "Up to 8 weeks"; null when not stated (the quick-add
  *  stub 0 is "not stated" too, as the sort reads it) */
 export function replyWindowWords(weeks: number | null | undefined): string | null {
   if (typeof weeks !== "number" || !Number.isFinite(weeks) || weeks <= 0) return null;
   return `Up to ${weeks} ${weeks === 1 ? "week" : "weeks"}`;
-}
-/** line 2: the agent's silence policy, or nothing when it is not recorded */
-export function policyWords(nrmn: boolean | undefined): string | null {
-  return nrmn === true ? "No response means no" : nrmn === false ? "Always replies" : null;
 }
 
 const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props }> = ({ x, p }) => {
@@ -417,7 +413,6 @@ const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props }> = ({ x, p }) =>
   const agency = (a.name ?? "").trim() ? (a.agency ?? "").trim() : "";
   const abroad = abroadOf(a, p.homeCountry);
   const reply = replyWindowWords(a.responseTimeWeeks);
-  const policy = policyWords(a.noResponseMeansNo);
   const genres = a.genres ?? [];
   const qw = queryWords(x);
   const act = rowActionOf(x, p.nowMs ?? Date.now());
@@ -468,11 +463,10 @@ const Row26: React.FC<{ x: AgentFacts; p: ContactSheet26Props }> = ({ x, p }) =>
           ? <GenreLine genres={genres} hit={p.genreHit} word={p.genreWord} />
           : <button type="button" className="clr-add" data-clr="add" data-k="genres" onClick={() => p.onAddDetail?.(a.id, "genres")}>+ Add genres</button>}
       </span>
-      {/* Response policy: the reply window, then 8px after it the policy's mark (its words in a tip). The small policy line
-          under it is drawn only with no hover (contactListRows.css, tidy v1), where there is no tip to explain the mark */}
+      {/* Response time (tidy v2): the reply window alone, or the prompt to add it — the policy's mark and line are retired from
+          the row (the agent card still shows the policy) */}
       <span role="cell" className="clr-pol" data-clr="policy">
-        <b>{reply ?? <button type="button" className="clr-add" data-clr="add" data-k="reply" onClick={() => p.onAddDetail?.(a.id, "reply")}>+ Add reply time</button>}<PolicyMark nrmn={a.noResponseMeansNo} /></b>
-        {policy ? <small data-clr="policy-line">{policy}</small> : null}
+        <b>{reply ?? <button type="button" className="clr-add" data-clr="add" data-k="reply" onClick={() => p.onAddDetail?.(a.id, "reply")}>+ Add reply time</button>}</b>
       </span>
       {/* Contact list rows v1.2 · phase 3 — at rest, the track and stage word, centred both ways. With a mouse, on row hover or
           focus, the status fades out (up 4px) and the action fades in at the same centre (from 4px below). With no hover

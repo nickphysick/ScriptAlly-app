@@ -8,8 +8,8 @@ import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ContactHeaderQc, CLQ_ARCH, CLQ_RING, QC_ART_W } from "./ContactHeaderQc";
-import { ContactViews, GENRES_SHOWN } from "./ContactViews";
-import { panelSummary } from "../../../lib/contactPanel";
+import { ContactViews, GENRES_SHOWN, selChoices } from "./ContactViews";
+import { panelCounts, panelSummary } from "../../../lib/contactPanel";
 import { ContactBar } from "./ContactBar";
 import { emptyContactFilters, type AgentFacts, type ContactFilters } from "../../../lib/contactList";
 import { appliedChoices, railOn, toggleReady } from "../../../lib/contactV27";
@@ -96,8 +96,9 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
      sought, Reply time, Location, then the bottom pairs; faceted counts; include pills disabled until their range is set */
   it("its sections, in order; Missing details, Outside and No genres yet are gone", () => {
     const h = views();
-    expect([...h.matchAll(/data-clq-sec="(\w+)"/g)].map((m) => m[1])).toEqual(["pairs", "fit", "genres", "reply", "loc", "pairs2"]);
-    expect([...h.matchAll(/class="clr-fh[^"]*"><b>([^<]+)<\/b>/g)].map((m) => m[1])).toEqual(["Minimum fit", "Genres sought", "Reply time", "Location"]);
+    /* RE-POINTED by Contact list tidy v2: the Location row and the bottom pairs became the three drop-downs ("sels") */
+    expect([...h.matchAll(/data-clq-sec="(\w+)"/g)].map((m) => m[1])).toEqual(["pairs", "fit", "genres", "reply", "sels"]);
+    expect([...h.matchAll(/class="clr-fh[^"]*"><b>([^<]+)<\/b>/g)].map((m) => m[1])).toEqual(["Minimum fit", "Genres sought", "Reply time"]);
     expect(h).not.toMatch(/Missing details|Outside|No genres yet|data-clq-opt="nogenres"|data-clq-opt="abroad"/);
     expect(h).not.toMatch(/Who to query next|Have you queried them|Are they open|Ready to query|What they want/);
   });
@@ -106,9 +107,24 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     const h = views();
     expect([n(h, "queried:yes"), n(h, "queried:no"), n(h, "door:open"), n(h, "door:closed")]).toEqual([2, 3, 3, 1]);
     expect(h).toMatch(/class="clr-qb"[^>]*data-clq-opt="queried:no"[^>]*><span>Not queried<\/span><i>3<\/i><\/button>/);
-    expect(h).toMatch(/data-clq-opt="always:yes"[^>]*><span><span class="clr-qpm"[^>]*><svg[^>]*data-pm="always"/);
-    expect(h).toMatch(/data-clq-opt="always:no"[^>]*><span><span class="clr-qpm n"[^>]*><svg[^>]*data-pm="nrmn"/);
-    for (const k of ["queried:yes", "queried:no", "door:open", "door:closed", "always:yes", "always:no", "prof:full", "prof:gaps"]) expect(opt(h, k)).toContain('aria-pressed="false"');
+    for (const k of ["queried:yes", "queried:no", "door:open", "door:closed"]) expect(opt(h, k)).toContain('aria-pressed="false"');
+    /* tidy v2: word and count on one line at every width */
+    expect(read("./contactPanel.css")).toContain(".cl27 .fp.fp .clr-qb { padding: 0 9px; gap: 4px; font-size: 14px !important; white-space: nowrap; }");
+  });
+  /* Contact list tidy v2 — the three drop-downs replace tidy v1's bottom pairs (and their speech bubbles) and the Location row */
+  it("the drop-downs: Always replies · Profile health · Location, each Any at rest, a listbox field; no speech bubble", () => {
+    const h = views();
+    expect([...h.matchAll(/data-clq="sel:(\w+)"/g)].map((m) => m[1])).toEqual(["always", "prof", "loc"]);
+    const field = (k: string, hh = h) => hh.match(new RegExp(`<button[^>]*data-clq="sel:${k}"[^>]*>[\\s\\S]*?</button>`))?.[0] ?? "";
+    expect(field("always")).toMatch(/class="clr-sel" data-clq="sel:always" aria-haspopup="listbox" aria-expanded="false"[^>]*><span>Always replies:<\/span><b>Any<\/b><svg/);
+    expect(field("prof")).toMatch(/<span>Profile health:<\/span><b>Any<\/b>/);
+    expect(field("loc")).toMatch(/<span>Location:<\/span><b>Any<\/b>/);
+    expect(h).not.toMatch(/clr-qpm|data-pm=|clr-pm|data-clq-opt="(always|prof|loc):/);
+    const set = views({ ...E(), alwaysReply: "yes", profile: "gaps" });
+    expect(field("always", set)).toMatch(/class="clr-sel is-set"[\s\S]*<b>Yes<\/b>/);
+    expect(field("prof", set)).toMatch(/class="clr-sel is-set"[\s\S]*<b>Gaps<\/b>/);
+    expect(field("loc", set)).toMatch(/class="clr-sel"[^>]*>/);
+    expect(views({ ...E(), alwaysReply: "no" })).toMatch(/data-clq="sel:always"[\s\S]*?<b>No<\/b>/);
   });
   it("faceted: each count is under every OTHER section's choice; a zero is disabled unless it is the choice", () => {
     const h = views({ ...E(), queried: "no" });
@@ -150,7 +166,9 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     const h = views(E(), [...many, fx("t", { genres: ["Thriller"] }), fx("z")]);
     expect(h.match(/data-clq-opt="genre:[^"]+"/g)).toHaveLength(GENRES_SHOWN);
     expect(h.indexOf('data-clq-opt="genre:thriller"')).toBeLessThan(h.indexOf('data-clq-opt="genre:genre a"'));
-    expect(h).toMatch(/placeholder="Find another genre"/);
+    /* RE-POINTED by Contact list tidy v2: the field is hidden at rest; the magnifier at the title row's right opens it */
+    expect(h).not.toMatch(/placeholder="Find another genre"|data-clq="genre-find"/);
+    expect(h).toMatch(/<b>Genres sought<\/b><button type="button" class="clr-gico" data-clq="genre-search" aria-label="Find another genre"[^>]*aria-expanded="false"/);
     expect(h).not.toContain("genres-more");
     /* Contact list tidy v1: the book's genre first with no tick of its own; a chosen genre carries the tick; "{n} chosen" */
     expect(opt(h, "genre:thriller") + h.split('data-clq-opt="genre:thriller"')[1].split("</button>")[0]).not.toContain("clr-tick");
@@ -159,15 +177,21 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
     expect(on.split('data-clq-opt="genre:thriller"')[1].split("</button>")[0]).toMatch(/class="clr-tick"[\s\S]*<span>Thriller<\/span><em>1<\/em>/);
     expect(on).toMatch(/data-clq="genres-sum">1 chosen</);
   });
-  it("Location: Anywhere at rest; the picked countries' flags and names, then +n", () => {
+  /* RE-POINTED by Contact list tidy v2: Location is the third drop-down — Any, or the one country picked, its flag first */
+  it("Location: Any at rest; one picked country by flag and name (a remembered several: the first, then +n); every country with an agent", () => {
     const all = [fx("a", {}, { country: "GB" }), fx("b", {}, { country: "US" }), fx("c", {}, { country: "IE" }), fx("d", {}, { country: "GB" })];
-    expect(views(E(), all)).toMatch(/data-clq="loc"[^>]*>[\s\S]*?Anywhere/);
-    const h = views({ ...E(), countries: ["GB", "US", "IE"] }, all);
-    expect(h).toMatch(/United Kingdom, [\s\S]*United States \+1/);
+    expect(views(E(), all)).toMatch(/data-clq="sel:loc"[\s\S]*?<b>Any<\/b>/);
+    expect(views({ ...E(), countries: ["US"] }, all)).toMatch(/data-clq="sel:loc"[\s\S]*?<b><span class="clr-flg fi fi-us"[^>]*><\/span>United States<\/b>/);
+    expect(views({ ...E(), countries: ["GB", "US", "IE"] }, all)).toMatch(/<b><span class="clr-flg[^>]*><\/span>United Kingdom \+2<\/b>/);
+    const c = panelCounts(all, E(), null, () => true, (_k, raw) => raw);
+    expect(selChoices(c, { ...E(), countries: ["US"] }).loc.map((o) => `${o.k}:${o.n}:${o.on}`)).toEqual(["loc:GB:2:false", "loc:IE:1:false", "loc:US:1:true"]);
   });
-  it("the bottom pairs read List health's gaps (lhGaps)", () => {
-    const h = views(E(), [fx("a", { lhGaps: 2 } as Partial<AgentFacts>), fx("b", { lhGaps: 0 } as Partial<AgentFacts>, { noResponseMeansNo: false })]);
-    expect([n(h, "prof:full"), n(h, "prof:gaps"), n(h, "always:yes"), n(h, "always:no")]).toEqual([1, 1, 1, 1]);
+  /* RE-POINTED by Contact list tidy v2: the bottom pairs' counts are the drop-downs' options, the same faceted counts */
+  it("Always replies and Profile health count as tidy v1's pairs did: Yes / No, and List health's gaps (lhGaps)", () => {
+    const all = [fx("a", { lhGaps: 2 } as Partial<AgentFacts>), fx("b", { lhGaps: 0 } as Partial<AgentFacts>, { noResponseMeansNo: false })];
+    const ch = selChoices(panelCounts(all, E(), null, () => true, (_k, raw) => raw), E());
+    expect([...ch.always, ...ch.prof].map((o) => `${o.k}:${o.label}:${o.n}`)).toEqual(["always:yes:Yes:1", "always:no:No:1", "prof:full:Complete:1", "prof:gaps:Gaps:1"]);
+    expect(selChoices(panelCounts(all, { ...E(), alwaysReply: "yes" }, null, () => true, (_k, raw) => raw), { ...E(), alwaysReply: "yes" }).always[0].on).toBe(true);
   });
   it("no stage colour anywhere in the panel", () => {
     const h = views({ ...E(), queried: "no" }).toLowerCase();

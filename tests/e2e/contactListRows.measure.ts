@@ -106,9 +106,12 @@ const MUTATIONS: Record<string, string> = {
   m28: `.clv-group.cl27 > .qc156-slim[data-shown]::after { content: none !important; }`,
   m15: `@media (hover: none) { .cl26-card .cl26-q > .clr-act { display: inline-flex !important; opacity: 1 !important; } .cl26-card .cl26-chev[data-has] > .clr-act-end { display: none !important; } }`,
 };
-async function open(page: Page, width: number, view?: { group26: "none" | "letter" }) {
+/* RE-POINTED by Contact list tidy v2: with nothing remembered the list now opens grouped Queried or not, by Fit (V4 in
+   contactListTidy2 locks that). These locks measure the rows themselves, so every one opens on a REMEMBERED choice —
+   ungrouped, A to Z, unless the test names a grouping — exactly the list they measured before. */
+async function open(page: Page, width: number, view: { group26: "none" | "queried" | "status" | "location" } = { group26: "none" }) {
   /* a remembered view, written before the app reads it (qh.cl.view, lib/contactListMemory) */
-  if (view) await page.addInitScript((g) => { try { localStorage.setItem("qh.cl.view", JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: g })); } catch { /* none */ } }, view.group26);
+  await page.addInitScript((g) => { try { localStorage.setItem("qh.cl.view", JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: g, chosen: true })); } catch { /* none */ } }, view.group26);
   await openRoute(page, "/agents", { width, height: H });
   for (const m of MUTATE) if (MUTATIONS[m]) await page.addStyleTag({ content: MUTATIONS[m] });
   await expect(page.locator('[data-cl26="row"]').filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
@@ -156,8 +159,10 @@ const readList = (page: Page) => page.evaluate(() => {
     /* lines: the distinct tops of its TEXT only (an element box and its text line differ by a pixel and are one line) */
     const tops = new Set<number>();
     const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+    /* RE-POINTED by Contact list tidy v2: the arrows are 12px beside 13.5px words, so their midline differs by a pixel —
+       the lines are counted on the WORDS (an arrow never wraps alone: the cell's scroll width still catches overflow) */
     for (let t = tw.nextNode(); t; t = tw.nextNode()) {
-      if (!(t.textContent ?? "").trim()) continue;
+      if (!(t.textContent ?? "").trim() || /^[↑↓↕]$/.test((t.textContent ?? "").trim())) continue;
       const rg = document.createRange(); rg.selectNodeContents(t);
       for (const r of rg.getClientRects()) if (r.width > 0) tops.add(Math.round(r.top + r.height / 2));
     }
@@ -189,7 +194,7 @@ const readList = (page: Page) => page.evaluate(() => {
   const inner = card.getBoundingClientRect().width - ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]
     .reduce((s, k) => s + (parseFloat(cs[k as "paddingLeft"]) || 0), 0);
   return {
-    card: { ...box(card), w: inner }, heads, rows,
+    card: { ...box(card), w: inner }, heads, rows, grouped: !!card.querySelector('[data-cl26="group-head"]'),
     chip: chip ? { field: chip.querySelector('[data-sc="field"]')?.textContent ?? null, dir: chip.querySelector('[data-sc="dir"]')?.textContent ?? null } : null,
     placeholder: find?.querySelector("input")?.getAttribute("placeholder") ?? null,
     kbd: !!kbd && shown(kbd),
@@ -271,7 +276,7 @@ test("M1–M4 · columns, cells, centring, the flag — at 1280, 1440, 1600, 192
       if (row0 && i >= 0 && row0.cells[i]) m1.check(`${w} · heading ${h.k} on its column`, Math.abs(h.l - row0.cells[i].l) <= 1, `heading l ${h.l.toFixed(1)} cell l ${row0.cells[i].l.toFixed(1)}`);
     }
     const short = L.card.w < 900;
-    const want = short ? ["Agent", "Fit", "Genres", "Response", "Query status"] : ["Agent", "Fit", "Genres sought", "Response policy", "Query status"];
+    const want = short ? ["Agent", "Fit", "Genres", "Response", "Query status"] : ["Agent", "Fit", "Genres sought", "Response time", "Query status"] /* RE-POINTED by Contact list tidy v2: Response policy renamed */;
     m2.check(`${w} · heading words`, JSON.stringify(L.heads.map((h) => h.text)) === JSON.stringify(want), `${JSON.stringify(L.heads.map((h) => h.text))} (card ${L.card.w.toFixed(0)})`);
     if (!MUTATE.size) await page.screenshot({ path: `${DIR}/shots/rest-${w}.png` });
   }
@@ -311,7 +316,7 @@ function ordered(xs: string[], ok: (a: Fx, b: Fx) => boolean): string | null {
 test("M6 · heading sorts, both ways; the chip agrees", async ({ page }) => {
   test.setTimeout(180_000);
   const m6 = new Ledger("M6");
-  /* v1.2 — ungrouped: grouped by Letter the status sort draws one section a stage (5.2), so the pure order is read here */
+  /* v1.2 — ungrouped, so the pure order is read here (tidy v2: and remembered, so the first-visit opening never applies) */
   await open(page, 1600, { group26: "none" });
   let L = (await readList(page)) as List;
   m6.check("population", L.rows.length === 19, `${L.rows.length} rows`);
@@ -358,13 +363,15 @@ test("M6 · heading sorts, both ways; the chip agrees", async ({ page }) => {
   m6.done(36);
 });
 
-test("M7 · opens A to Z; the search's words", async ({ page }) => {
+/* RE-POINTED by Contact list tidy v2: "opens A to Z" is now the REMEMBERED choice of None by surname (the first-visit
+   opening is V4's) */
+test("M7 · a remembered None by surname opens A to Z; the search's words", async ({ page }) => {
   test.setTimeout(120_000);
   const m7 = new Ledger("M7");
   await open(page, 1440);
   const L = (await readList(page)) as List;
   m7.check("population", L.rows.length === 19, `${L.rows.length} rows`);
-  m7.check("opens A to Z", JSON.stringify(ids(L)) === JSON.stringify(AZ), surnames(ids(L)));
+  m7.check("opens A to Z, ungrouped", !L.grouped && JSON.stringify(ids(L)) === JSON.stringify(AZ), surnames(ids(L)));
   m7.check("chip says Surname ↑", L.chip?.field === "Surname" && L.chip?.dir === "↑", `chip ${JSON.stringify(L.chip)}`);
   m7.check("agent heading active", L.heads.find((h) => h.k === "agent")?.sort === "ascending", `aria-sort ${L.heads.find((h) => h.k === "agent")?.sort}`);
   m7.check("placeholder", L.placeholder === "Filter by name or agency", `placeholder ${JSON.stringify(L.placeholder)}`);
@@ -434,8 +441,8 @@ test("M8, M9, M11 · status centred in its space; typewriter headings; genre tag
       }
     }
     for (const h of R.heads) {
-      const want = 16; /* RE-POINTED by Contact list tidy v1: 16px at every tier (v1.2.1's 18px wide tier retired) */
-      m9.check(`${w} · heading ${h.k}`, /Special Elite/.test(h.family) && h.size === want && h.sw <= h.cw + 0.5, `${h.family.split(",")[0]} ${h.size}px (want ${want}) sw ${h.sw} cw ${h.cw}`);
+      const want = 13.5; /* RE-POINTED by Contact list tidy v2: Source Serif 4 13.5px at every tier (tidy v1's Special Elite 16px retired) */
+      m9.check(`${w} · heading ${h.k}`, /Source Serif 4/.test(h.family) && h.size === want && h.sw <= h.cw + 0.5, `${h.family.split(",")[0]} ${h.size}px (want ${want}) sw ${h.sw} cw ${h.cw}`);
     }
   }
   m8.done(19 * 4); m9.done(20); m11.done(60);
@@ -622,10 +629,12 @@ const readPanel = (page: Page) => page.evaluate(() => {
   /* a genre option is keyed by its words ("genre:crime"), not the app's genre key */
   const keyOf = (o: HTMLElement) => { const k = o.dataset.clqOpt ?? ""; return k.startsWith("genre:") ? `genre:${(o.dataset.label ?? "").toLowerCase()}` : k; };
   const opts = Object.fromEntries([...fp.querySelectorAll<HTMLElement>("[data-clq-opt]")].filter(shown).map((o) => [keyOf(o),
-    { n: Number(o.dataset.n), on: o.getAttribute("aria-pressed") === "true" || o.getAttribute("aria-checked") === "true", disabled: (o as HTMLButtonElement).disabled }]));
+    { n: Number(o.dataset.n), on: o.getAttribute("aria-pressed") === "true" || o.getAttribute("aria-checked") === "true" || o.getAttribute("aria-selected") === "true", disabled: (o as HTMLButtonElement).disabled }]));
   const t = (sel: string) => { const e = fp.querySelector<HTMLElement>(sel); return e && shown(e) ? (e.textContent ?? "").trim() : null; };
   return { opts, clear: !!fp.querySelector('[data-clq="clear"]') && shown(fp.querySelector('[data-clq="clear"]')), summary: t('[data-clq="summary"]'),
-    fitSum: t('[data-clq="fit-sum"]'), rtLabel: t('[data-clq="rt-label"]'), loc: t('[data-clq="loc"]'),
+    fitSum: t('[data-clq="fit-sum"]'), rtLabel: t('[data-clq="rt-label"]'), loc: t('[data-clq="sel:loc"] > b'),
+    /* Contact list tidy v2 — the three drop-downs' values */
+    sels: [...fp.querySelectorAll<HTMLElement>('[data-clq^="sel:"]')].filter(shown).map((b) => `${b.dataset.clq}=${(b.querySelector("b")?.textContent ?? "").trim()}`),
     sections: [...fp.querySelectorAll<HTMLElement>("[data-clq-sec]")].filter(shown).map((s) => s.dataset.clqSec),
     heads: [...fp.querySelectorAll<HTMLElement>("[data-clq-sec] > .clr-fh > b, [data-clq-sec] .clr-fh b")].filter(shown).map((h) => (h.textContent ?? "").trim()),
     box: (() => { const b = fp.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right }; })(), sh: fp.scrollHeight, ch: fp.clientHeight };
@@ -639,12 +648,24 @@ const cmpCounts = (L: Ledger, tag: string, P: Panel, s: PanelState) => {
     /* a genre past the four quick pills, or a country while Location's list is closed, is not drawn: its count is read
        where it IS drawn (the search list, M32; the open list, M34) */
     if (!got && (k.startsWith("genre:") || k.startsWith("loc:"))) continue;
+    /* Contact list tidy v2: the drop-downs' options are drawn only while their field is open (read there: `openSel`) */
+    if (!got && (k.startsWith("always:") || k.startsWith("prof:"))) continue;
     /* Contact list tidy v1: the include switches are drawn only while their range is set (and n > 0) */
     if (!got && (k === "fit:unrated" ? s.fitMin == null : k === "rt:unknown" ? !s.rt : false)) continue;
     L.check(`${tag} · ${k}`, !!got && got.n === n, `got ${got ? got.n : "missing"} want ${n}`);
   }
 };
 const fpOf = (page: Page) => page.locator(".qc153-rail.fp").filter({ visible: true });
+/* Contact list tidy v2 — a drop-down: open it (its options drawn under it), and choose an option (which closes it) */
+const openSel = async (page: Page, k: "always" | "prof" | "loc") => { await fpOf(page).locator(`[data-clq="sel:${k}"]`).click(); await page.waitForTimeout(250); };
+const choose = async (page: Page, k: "always" | "prof" | "loc", opt: string) => { await openSel(page, k); await fpOf(page).locator(`[data-clq-opt="${opt}"]`).click(); await page.waitForTimeout(300); };
+/* the side the fixture can show (a zero option is disabled), read off the open drop-down, then chosen */
+const chooseSide = async (page: Page, k: "always" | "prof", a: string, b: string) => {
+  await openSel(page, k);
+  const Q = await readPanel(page); const pick = (Q.opts[a]?.n ?? 0) > 0 ? a : b;
+  await fpOf(page).locator(`[data-clq-opt="${pick}"]`).click(); await page.waitForTimeout(300);
+  return pick;
+};
 
 test("M17, M18, M25, M30 · the smart panel: sections, words, faceted counts; Clear all", async ({ page }) => {
   test.setTimeout(240_000);
@@ -652,33 +673,39 @@ test("M17, M18, M25, M30 · the smart panel: sections, words, faceted counts; Cl
   await open(page, 1440);
   const fp = fpOf(page);
   let P = await readPanel(page);
-  m30.check("sections in the ref's order", JSON.stringify(P.sections) === JSON.stringify(["pairs", "fit", "genres", "reply", "loc", "pairs2"]), JSON.stringify(P.sections));
-  m30.check("headings", JSON.stringify(P.heads) === JSON.stringify(["Minimum fit", "Genres sought", "Reply time", "Location"]), JSON.stringify(P.heads));
-  m30.check("summaries at rest", P.fitSum === "Any" && P.rtLabel === "Any" && /Anywhere/.test(P.loc ?? ""), `fit ${P.fitSum} rt ${P.rtLabel} loc ${P.loc}`);
+  /* RE-POINTED by Contact list tidy v2: the Location row and the bottom pairs are the three drop-downs ("sels") */
+  m30.check("sections in the ref's order", JSON.stringify(P.sections) === JSON.stringify(["pairs", "fit", "genres", "reply", "sels"]), JSON.stringify(P.sections));
+  m30.check("headings", JSON.stringify(P.heads) === JSON.stringify(["Minimum fit", "Genres sought", "Reply time"]), JSON.stringify(P.heads));
+  m30.check("summaries at rest", P.fitSum === "Any" && P.rtLabel === "Any" && JSON.stringify(P.sels) === JSON.stringify(["sel:always=Any", "sel:prof=Any", "sel:loc=Any"]), `fit ${P.fitSum} rt ${P.rtLabel} sels ${P.sels}`);
   m25.check("no Outside or No genres yet pill; no Missing details", !["abroad", "nogenres", "missing"].some((k) => k in P.opts), Object.keys(P.opts).join(","));
-  m25.check("pairs neither chosen at rest", ["queried:yes", "queried:no", "door:open", "door:closed", "always:yes", "always:no", "prof:full", "prof:gaps"].every((k) => P.opts[k] && !P.opts[k].on), "");
+  m25.check("pairs neither chosen at rest", ["queried:yes", "queried:no", "door:open", "door:closed"].every((k) => P.opts[k] && !P.opts[k].on), "");
   m18.check("Clear all and the summary hidden at rest", !P.clear && P.summary === null, `clear ${P.clear} summary ${P.summary}`);
   cmpCounts(m17, "rest", P, PS0);
+  /* tidy v2: each drop-down's counts, read open (Esc closes it) */
+  for (const k of ["always", "prof", "loc"] as const) {
+    await openSel(page, k);
+    const O = await readPanel(page);
+    const want = handCounts(PS0);
+    for (const [ok, n] of Object.entries(want)) if (ok.startsWith(`${k}:`)) m17.check(`rest · ${ok} (open)`, O.opts[ok]?.n === n && O.opts[ok].on === false, `got ${O.opts[ok]?.n} want ${n}`);
+    await page.keyboard.press("Escape"); await page.waitForTimeout(200);
+  }
   /* three combinations, each faceted. ⚠️ A pair option with no agents under the others is DISABLED (the panel's rule): a
      combination picks the side the fixture can show, read off the panel, so a click never waits on a disabled button. */
   page.setDefaultTimeout(8000);
-  const side = async (a: string, b: string) => { const Q = await readPanel(page); return (Q.opts[a]?.n ?? 0) > 0 ? a : b; };
   let st2: PanelState = { ...PS0 }, st3: PanelState = { ...PS0 };
   let lastAlways = "always:yes";
   const states: { tag: string; s: () => PanelState; press: () => Promise<void> }[] = [
     { tag: "Open + 4★", s: () => ({ ...PS0, door: "open", fitMin: 4 }), press: async () => { await fp.locator('[data-clq-opt="door:open"]').click(); await fp.locator('[data-clq-opt="fit:4"]').click(); } },
     { tag: "+ Crime + a profile side", s: () => st2, press: async () => {
       await fp.locator('[data-clq-opt^="genre:"][data-label="Crime"]').click(); await page.waitForTimeout(250);
-      const k = await side("prof:gaps", "prof:full");
-      st2 = { ...PS0, door: "open", fitMin: 4, genres: ["Crime"], prof: k === "prof:gaps" ? "gaps" : "full" };
-      await fp.locator(`[data-clq-opt="${k}"]`).click(); } },
+      const k = await chooseSide(page, "prof", "prof:gaps", "prof:full");
+      st2 = { ...PS0, door: "open", fitMin: 4, genres: ["Crime"], prof: k === "prof:gaps" ? "gaps" : "full" }; } },
     { tag: "+ Not rated, a reply side", s: () => st3, press: async () => {
       /* RE-POINTED by Contact list tidy v1: the not-rated switch is drawn only while it would add someone (n > 0) */
       const drawn = (await fp.locator('[data-clq-opt="fit:unrated"]').count()) > 0;
       if (drawn) { await fp.locator('[data-clq-opt="fit:unrated"]').click(); await page.waitForTimeout(250); }
-      lastAlways = await side("always:yes", "always:no");
-      st3 = { ...st2, unrated: drawn, always: lastAlways === "always:yes" ? "yes" : "no" };
-      await fp.locator(`[data-clq-opt="${lastAlways}"]`).click(); } },
+      lastAlways = await chooseSide(page, "always", "always:yes", "always:no");
+      st3 = { ...st2, unrated: drawn, always: lastAlways === "always:yes" ? "yes" : "no" }; } },
   ];
   for (const st of states) {
     await st.press(); await page.waitForTimeout(350);
@@ -689,57 +716,55 @@ test("M17, M18, M25, M30 · the smart panel: sections, words, faceted counts; Cl
     m30.check(`${st.tag} · the list is exactly the matching agents`, JSON.stringify(got) === JSON.stringify(want), `got ${got.join(",")} want ${want.join(",")}`);
     m18.check(`${st.tag} · the summary`, P.summary === `${want.length} of 19` && P.clear, `summary ${P.summary} clear ${P.clear}`);
   }
-  /* a chosen option clicked again clears it */
-  await fp.locator(`[data-clq-opt="${lastAlways}"]`).click(); await page.waitForTimeout(250);
+  /* RE-POINTED by Contact list tidy v2: a drop-down's "Any" clears its filter (a pill pressed again did, in tidy v1) */
+  await choose(page, "always", "always:any");
   P = await readPanel(page);
-  m30.check("clicking a chosen option again clears it", P.opts[lastAlways]?.on === false, `${lastAlways} ${P.opts[lastAlways]?.on}`);
+  m30.check("a drop-down's Any clears it", P.sels.includes("sel:always=Any"), `${P.sels}`);
   await fp.locator('[data-clq="clear"]').click(); await page.waitForTimeout(300);
   P = await readPanel(page);
-  m18.check("Clear all resets every section", Object.values(P.opts).every((o) => !o.on) && P.fitSum === "Any", Object.entries(P.opts).filter(([, o]) => o.on).map(([k]) => k).join(","));
+  m18.check("Clear all resets every section", Object.values(P.opts).every((o) => !o.on) && P.fitSum === "Any" && P.sels.every((v) => v.endsWith("=Any")), Object.entries(P.opts).filter(([, o]) => o.on).map(([k]) => k).join(",") + ` ${P.sels}`);
   m18.check("Clear all hides itself and the summary", !P.clear && P.summary === null, `clear ${P.clear} summary ${P.summary}`);
   m18.check("the whole list is back", (await visibleRows(page).count()) === 19, "");
   if (!MUTATE.size) await fp.screenshot({ path: `${DIR}/shots/panel-rest.png` });
   m17.done(15); m18.done(7); m25.done(2); m30.done(30);
 });
 
-test("M19 · 1280 Letter grouping shows a full tag; one Queried section; Nudge due its own section above Full sent", async ({ page }) => {
+/* RE-POINTED by Contact list tidy v2: the Letter grouping, its margin and the status sort's stage sections (with v1.3's
+   Nudge due) are retired. M19 now reads the grouping that replaced the stage sections — Query status — at 1280: every row
+   still shows a full tag (no margin column any more), and the groups are the app's stages in order, Not queried first,
+   Closed last, each headed by its status's mark. */
+const STAGE_KEYS = ["none", "queried", "pr", "ps", "fr", "fs", "rr", "resub", "offer", "signed", "closed"];
+test("M19 · 1280 grouped by Query status: a full tag in every row; one group a stage, in stage order", async ({ page }) => {
   test.setTimeout(180_000);
   const m19 = new Ledger("M19");
-  await open(page, 1280);
+  await open(page, 1280, { group26: "status" });
   const R = await page.evaluate(() => {
     const shown = (e: Element | null): e is HTMLElement => !!e && e.getBoundingClientRect().width > 0.5;
     const card = [...document.querySelectorAll<HTMLElement>('[data-cl26="card"]')].find(shown)!;
-    const mg = card.querySelector<HTMLElement>('[data-cl26="margin"]');
-    return { grouped: !!card.querySelector('[data-cl26="index"]'), margin: mg ? mg.getBoundingClientRect().width : null,
+    return {
+      secs: [...card.querySelectorAll<HTMLElement>('[data-cl26="section"]')].filter(shown).map((s) => {
+        const h = s.querySelector<HTMLElement>('[data-cl26="group-head"]');
+        return { k: s.dataset.k ?? "", head: h ? (h.querySelector("b")?.textContent ?? "").trim() : null, mark: h?.querySelector('[data-cl26="group-mark"]')?.getAttribute("data-k") ?? null,
+          svg: !!h?.querySelector('[data-cl26="group-mark"] svg'), n: s.querySelectorAll('[data-cl26="row"]').length };
+      }),
       rows: [...card.querySelectorAll<HTMLElement>('[data-cl26="row"]')].filter(shown).map((r) => {
         const cell = r.querySelector<HTMLElement>('[data-clr="genres"]')!.getBoundingClientRect();
         const pills = [...r.querySelectorAll<HTMLElement>('[data-cl252="pill"]')].filter(shown);
         const full = pills.filter((p) => { const b = p.getBoundingClientRect(); return p.scrollWidth <= p.clientWidth + 1 && b.left >= cell.left && b.right <= cell.right; }).length;
-        return { id: r.dataset.id, full, any: pills.length > 0, cellW: cell.width, need: pills.map((p) => p.scrollWidth).join("/") };
+        return { id: r.dataset.id, full, cellW: cell.width, need: pills.map((p) => p.scrollWidth).join("/") };
       }) };
   });
-  m19.check("precondition: grouped by Letter", R.grouped, `index ${R.grouped}`);
-  m19.check("the letter margin's width (reported)", R.margin != null, `margin ${R.margin}px`);
+  m19.check("population", R.rows.length === 19, `${R.rows.length}`);
+  m19.check("precondition: grouped, two or more groups", R.secs.length >= 2 && R.secs.every((s) => s.head), JSON.stringify(R.secs.map((s) => s.head)));
   const withG = R.rows.filter((r) => (byId.get(r.id!)?.genres.length ?? 0) > 0);
   m19.check("population: rows with genres", withG.length > 0, `${withG.length}`);
   for (const r of withG) m19.check(`${byId.get(r.id!)!.surname} · a full tag at 1280`, r.full >= 1, `${r.full} full tags · cell ${r.cellW.toFixed(1)} · tags need ${r.need}`);
-  /* the status sort */
-  await page.locator('[data-cl26="card"] [data-clr-h="status"] button').filter({ visible: true }).first().click();
-  await page.waitForTimeout(400);
-  const S = await page.evaluate(() => {
-    const shown = (e: Element | null): e is HTMLElement => !!e && e.getBoundingClientRect().width > 0.5;
-    const card = [...document.querySelectorAll<HTMLElement>('[data-cl26="card"]')].find(shown)!;
-    return [...card.querySelectorAll<HTMLElement>('[data-cl26="section"]')].map((s) => ({ k: s.dataset.k, ids: [...s.querySelectorAll<HTMLElement>('[data-cl26="row"]')].map((r) => r.dataset.id) }));
-  });
-  const queried = S.filter((s) => /queried$/.test(s.k ?? "") && !/none|nq/.test(s.k ?? ""));
-  m19.check("one Queried section", queried.length === 1, `sections ${S.map((s) => s.k).join(" ")}`);
-  /* RE-POINTED by v1.3 (3.3): the nudge due has its own section, after your move's stages and directly above Full sent */
-  const ks = S.map((s) => s.k ?? "");
-  const nudge = S.find((s) => s.k === "t:nudge");
-  m19.check("a Nudge due section holding the nudge due (Ferris), not inside Queried", !!nudge && nudge.ids.includes("clr-ferris") && !queried[0]?.ids.includes("clr-ferris"), `sections ${ks.join(" ")}`);
-  const fsAt = ks.indexOf("t:fs"), nAt = ks.indexOf("t:nudge");
-  m19.check("Nudge due sits above Full sent and below every your-move stage", nAt >= 0 && (fsAt < 0 || nAt === fsAt - 1)
-    && ks.slice(0, nAt).every((k) => ["t:offer", "t:rr", "t:fr", "t:pr"].includes(k)), `sections ${ks.join(" ")}`);
+  const ks = R.secs.map((s) => s.k.replace(/^g:/, ""));
+  const at = ks.map((k) => STAGE_KEYS.indexOf(k));
+  m19.check("one group a stage, in the app's stage order", at.every((i, j) => i >= 0 && (j === 0 || i > at[j - 1])), ks.join(" "));
+  m19.check("Not queried first, Closed last (when present)", ks[0] === "none" && (!ks.includes("closed") || ks[ks.length - 1] === "closed"), ks.join(" "));
+  m19.check("each stage group headed by its status's mark (the ring for Not queried)", R.secs.every((s) => s.svg && s.mark === "stage"), JSON.stringify(R.secs.map((s) => [s.k, s.mark, s.svg])));
+  m19.check("every row in a group", R.secs.reduce((n, s) => n + s.n, 0) === 19, "");
   m19.done(7);
 });
 
@@ -1121,6 +1146,8 @@ test("M32 · Genres: the quick pills keep their order; the search list is inline
   page.setDefaultTimeout(8000);
   /* ⚠️ a zero pair is disabled; Not always is the side this fixture keeps above zero under Open + 5★ */
   for (const press of ['[data-clq-opt="door:open"]', '[data-clq-opt="fit:5"]', '[data-clq-opt="always:no"]']) {
+    /* tidy v2: Always replies is a drop-down */
+    if (press.includes("always:")) await openSel(page, "always");
     await fp.locator(press).click(); await page.waitForTimeout(300);
     const o = await order();
     m32.check(`order unchanged after ${press}`, JSON.stringify(o.slice(0, 4)) === JSON.stringify(o0), JSON.stringify(o));
@@ -1128,6 +1155,8 @@ test("M32 · Genres: the quick pills keep their order; the search list is inline
   await fp.locator('[data-clq="clear"]').click(); await page.waitForTimeout(300);
   /* keyboard only: type, arrows, Enter, Esc, Backspace */
   const input = fp.locator('[data-clq="genre-find"] input');
+  /* RE-POINTED by Contact list tidy v2: the field is hidden at rest; the magnifier opens it, focused */
+  await fp.locator('[data-clq="genre-search"]').click(); await page.waitForTimeout(250);
   await input.focus(); await page.keyboard.type("i");
   await page.waitForTimeout(250);
   const G = await page.evaluate(() => {
@@ -1147,7 +1176,9 @@ test("M32 · Genres: the quick pills keep their order; the search list is inline
   m32.check("ArrowDown + Enter picks the first match", picked.length === 1, picked.join(","));
   await input.focus(); await page.keyboard.type("x"); await page.keyboard.press("Escape"); await page.waitForTimeout(200);
   m32.check("Esc closes the list", (await fp.locator('[data-clq="genre-sugs"]').filter({ visible: true }).count()) === 0, "");
-  await input.fill(""); await input.focus(); await page.keyboard.press("Backspace"); await page.waitForTimeout(300);
+  /* tidy v2: Esc closed the field too; the magnifier opens it again, empty */
+  await fp.locator('[data-clq="genre-search"]').click(); await page.waitForTimeout(250);
+  await input.focus(); await page.keyboard.press("Backspace"); await page.waitForTimeout(300);
   P = await readPanel(page);
   m32.check("Backspace on an empty field removes the last pick", Object.entries(P.opts).every(([k, o]) => !k.startsWith("genre:") || !o.on), "");
   m32.done(9);
@@ -1195,73 +1226,77 @@ test("M33 · Reply time: both handles by mouse and keyboard, never crossing; row
   m33.done(8);
 });
 
-test("M26, M34 · Location: exactly the countries present; grows to five then scrolls; never pushes anything out of reach", async ({ page }) => {
+/* RE-POINTED by Contact list tidy v2: Location is the panel's third drop-down — its options open under it in the panel's
+   flow (the ref's list has no height of its own: the panel scrolls), one country at a time; v1.3's tickbox list, its 28px
+   rows and its own five-row scroll are retired */
+test("M26, M34 · Location: exactly the countries present; one picked names the field; never pushes anything out of reach", async ({ page }) => {
   test.setTimeout(240_000);
   const m26 = new Ledger("M26"), m34 = new Ledger("M34");
   const setCountry = (who: string, c: string) => execFileSync("node", ["tests/e2e/clrRead.mjs", who, "--country", c], { encoding: "utf8", timeout: 60_000 });
   const readLoc = () => page.evaluate(() => {
     const fp = [...document.querySelectorAll<HTMLElement>(".qc153-rail.fp")].find((e) => e.getBoundingClientRect().width > 0)!;
-    const l = fp.querySelector<HTMLElement>('[data-clq="loc-list"]');
-    const rows = l ? [...l.querySelectorAll<HTMLElement>("[data-clq-opt^='loc:']")] : [];
-    return { open: !!l && l.getBoundingClientRect().height > 0, inside: !!l && l.closest(".qc153-rail") === fp,
-      rows: rows.map((r) => ({ k: r.dataset.clqOpt, n: Number(r.dataset.n), flag: !!r.querySelector(".fi, [data-clq='flag']"), words: (r.textContent ?? "").replace(/\d+$/, "").trim(), h: r.getBoundingClientRect().height })),
-      sh: l?.scrollHeight ?? 0, ch: l?.clientHeight ?? 0 };
+    const l = fp.querySelector<HTMLElement>('[data-clq="selm:loc"]');
+    const rows = l ? [...l.querySelectorAll<HTMLElement>("[data-clq-opt^='loc:']")].filter((r) => r.dataset.clqOpt !== "loc:any") : [];
+    return { open: !!l && l.getBoundingClientRect().height > 0, inside: !!l && l.closest(".qc153-rail") === fp, any: !!l?.querySelector('[data-clq-opt="loc:any"]'),
+      rows: rows.map((r) => ({ k: r.dataset.clqOpt, n: Number(r.dataset.n), flag: !!r.querySelector(".fi, [data-clq='flag']"), words: (r.textContent ?? "").replace(/\d+$/, "").trim() })) };
   });
   try {
     await open(page, 1440);
     const fp = fpOf(page);
-    await fp.locator('[data-clq="loc"]').click(); await page.waitForTimeout(300);
+    await openSel(page, "loc");
     let L = await readLoc();
     const want = [...new Set(FX.map((x) => x.country))].sort((a, b) => FX.filter((x) => x.country === b).length - FX.filter((x) => x.country === a).length || a.localeCompare(b));
     m34.check("opens inline, inside the panel", L.open && L.inside, JSON.stringify({ open: L.open, inside: L.inside }));
-    m34.check("exactly the countries present, by count", JSON.stringify(L.rows.map((r) => r.k)) === JSON.stringify(want.map((c) => `loc:${c}`)), JSON.stringify(L.rows.map((r) => r.k)));
+    m34.check("Any first, then exactly the countries present, by count", L.any && JSON.stringify(L.rows.map((r) => r.k)) === JSON.stringify(want.map((c) => `loc:${c}`)), JSON.stringify(L.rows.map((r) => r.k)));
     m34.check("each with its flag, full name and count", L.rows.every((r) => r.flag && r.n === FX.filter((x) => `loc:${x.country}` === r.k).length) && L.rows.some((r) => r.words.includes("United Kingdom")), JSON.stringify(L.rows));
-    m34.check("rows 28 high", L.rows.every((r) => Math.abs(r.h - 28) <= 1), L.rows.map((r) => r.h).join(","));
-    m34.check(`${L.rows.length} countries: no scroll`, L.sh <= L.ch + 1, `${L.sh}/${L.ch}`);
     if (!MUTATE.size) await fp.screenshot({ path: `${DIR}/shots/panel-location-open.png` });
-    /* M26 (re-pointed): the label follows the picks */
+    /* M26 (re-pointed): the field names the pick, and choosing closes the list */
     await fp.locator('[data-clq-opt="loc:US"]').click(); await page.waitForTimeout(300);
     const P = await readPanel(page);
-    m26.check("the picked country names the button", /United States/.test(P.loc ?? ""), `loc ${P.loc}`);
+    m26.check("the picked country names the field", P.loc === "United States", `loc ${P.loc}`);
     m26.check("and the list follows", (await visibleRows(page).count()) === FX.filter((x) => x.country === "US").length, "");
-    await fp.locator('[data-clq="loc"]').click(); await page.waitForTimeout(200);
-    m34.check("a second click closes it", !(await readLoc()).open, "");
-    /* six-plus countries: it scrolls inside itself; at 1280×640 the panel still reaches Has gaps */
+    m34.check("choosing closes it", !(await readLoc()).open, "");
+    await openSel(page, "loc"); await fp.locator('[data-clq="sel:loc"]').click(); await page.waitForTimeout(200);
+    m34.check("a second click on the field closes it", !(await readLoc()).open, "");
+    await choose(page, "loc", "loc:any");
+    /* six-plus countries: at 1280×640, open, the panel scrolls to its last option */
     for (const [who, c] of [["Achebe", "FR"], ["Blackwood", "DE"], ["Carey", "AU"], ["Lang", "CA"]] as const) setCountry(who, c);
     await page.setViewportSize({ width: 1280, height: 640 });
     await open(page, 1280);
     await page.setViewportSize({ width: 1280, height: 640 });
     await page.waitForTimeout(500);
-    await fpOf(page).locator('[data-clq="loc"]').click(); await page.waitForTimeout(300);
+    await openSel(page, "loc");
     L = await readLoc();
-    m34.check(`${L.rows.length} countries: it scrolls inside itself`, L.rows.length >= 6 && L.sh > L.ch + 1 && L.ch <= 5 * 28 + 8, `${L.rows.length} rows ${L.sh}/${L.ch}`);
+    m34.check(`${L.rows.length} countries listed`, L.rows.length >= 6, `${L.rows.length} rows`);
     const reach = await page.evaluate(() => {
       const fp = [...document.querySelectorAll<HTMLElement>(".qc153-rail.fp")].find((e) => e.getBoundingClientRect().width > 0)!;
       fp.scrollTop = fp.scrollHeight;
-      const g = fp.querySelector<HTMLElement>('[data-clq-opt="prof:gaps"]')!.getBoundingClientRect(), f = fp.getBoundingClientRect();
+      const opts = fp.querySelectorAll<HTMLElement>('[data-clq="selm:loc"] [role="option"]');
+      const g = opts[opts.length - 1].getBoundingClientRect(), f = fp.getBoundingClientRect();
       return { inView: g.bottom <= f.bottom + 0.5 && g.top >= f.top - 0.5, overscroll: getComputedStyle(fp).overscrollBehaviorY, scrolls: fp.scrollHeight > fp.clientHeight };
     });
-    m34.check("at 1280×640 with it open, scrolling the panel reaches Has gaps", reach.inView && reach.scrolls, JSON.stringify(reach));
+    m34.check("at 1280×640 with it open, scrolling the panel reaches the last country", reach.inView && reach.scrolls, JSON.stringify(reach));
     m34.check("overscroll contained", reach.overscroll === "contain", reach.overscroll);
     if (!MUTATE.size) await fpOf(page).screenshot({ path: `${DIR}/shots/panel-1280x640-scrolled.png` });
   } finally {
     for (const [who, c] of [["Achebe", "GB"], ["Blackwood", "GB"], ["Carey", "GB"], ["Lang", "GB"]] as const) setCountry(who, c);
   }
-  m26.done(2); m34.done(9);
+  m26.done(2); m34.done(7);
 });
 
 test("M35 · an agent with no genres has gaps (List health's own rule), never a full profile", async ({ page }) => {
   test.setTimeout(120_000);
   const m35 = new Ledger("M35");
   await open(page, 1440);
-  const fp = fpOf(page);
+  /* RE-POINTED by Contact list tidy v2: Profile health is a drop-down — read open, chosen from its list */
+  await openSel(page, "prof");
   const P = await readPanel(page);
   const wantGaps = FX.filter(gapsOf).length;
   m35.check("Has gaps counts List health's rule", P.opts["prof:gaps"]?.n === wantGaps && P.opts["prof:full"]?.n === 19 - wantGaps, `gaps ${P.opts["prof:gaps"]?.n} full ${P.opts["prof:full"]?.n} want ${wantGaps}/${19 - wantGaps}`);
-  await fp.locator('[data-clq-opt="prof:gaps"]').click(); await page.waitForTimeout(300);
+  await fpOf(page).locator('[data-clq-opt="prof:gaps"]').click(); await page.waitForTimeout(300);
   const gapIds = await visibleRows(page).evaluateAll((rs) => rs.map((r) => r.getAttribute("data-id")));
   m35.check("Carey and Lang (no genres) are under Has gaps", gapIds.includes("clr-carey") && gapIds.includes("clr-lang"), gapIds.join(","));
-  await fp.locator('[data-clq-opt="prof:full"]').click(); await page.waitForTimeout(300);
+  await choose(page, "prof", "prof:full");
   const fullIds = await visibleRows(page).evaluateAll((rs) => rs.map((r) => r.getAttribute("data-id")));
   m35.check("and never under Full profile", !fullIds.includes("clr-carey") && !fullIds.includes("clr-lang") && fullIds.length === 19 - wantGaps, fullIds.join(","));
   m35.done(3);

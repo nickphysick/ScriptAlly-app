@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Contact list rows v1.2 · Phase 2 — two of the row's own parts:
+ * Contact list rows v1.2 · Phase 2 — two of the row's own parts (tidy v2 retired the third, the policy's speech-bubble mark):
  *
  *   GenreLine    Contact list tidy v1 (design-refs/contact-list-tidy-v1) — Genres sought as small typewriter tags on ONE
  *                line: whole tags only, as many as the cell holds, MEASURED from the rendered cell (a ResizeObserver on the
@@ -10,9 +10,6 @@
  *                always shows; a lone tag too long for the cell ends in "…". The book's genres first. "+n" is focusable and
  *                shows the hidden genres in a small tip on hover or focus, and names them in its aria-label.
  *                (Retires v1.2's GenreLines: lines of 2 or 3 by a `per` from the card's width, at most two lines.)
- *   PolicyMark   the Response policy's mark: a speech bubble, solid with a tick for "Always replies", a dashed outline
- *                for "No response means no"; nothing when no policy is recorded. Focusable; its words in a tip and its
- *                aria-label. `PolicyBubble` is the bare drawing (the filter panel's Replies pills carry it too).
  *   FitRater     an unrated agent's quiet dash, which becomes five faint stars on row hover or focus. A star sets the
  *                agent's Fit through the page's `onRate` — the agent card's own setter (its `edit.save({ rating })`) and its
  *                own toast. A radio group: ← → move between the stars, Enter or Space chooses.
@@ -87,42 +84,6 @@ export const GenreLine: React.FC<{
       ) : null}
       <span className="clr-more clr-ghost" data-clr="more-ghost" aria-hidden="true">+{total}</span>
     </span>
-  );
-};
-
-/** the policy's words, as the row's tip and the panel say them */
-export const POLICY_WORDS = { always: "Always replies", nrmn: "No response means no" } as const;
-/** the bare speech bubble, 19px: `always` solid with a tick (the tick takes `--tk`), `nrmn` a dashed outline */
-export const PolicyBubble: React.FC<{ kind: "always" | "nrmn" }> = ({ kind }) => {
-  switch (kind) {
-    case "always":
-      return (
-        <svg width="19" height="19" viewBox="0 0 18 18" aria-hidden="true" data-pm="always">
-          <path d="M3 3h12a1.6 1.6 0 0 1 1.6 1.6v6.3A1.6 1.6 0 0 1 15 12.5H8.6L5 15.6v-3.1H3a1.6 1.6 0 0 1-1.6-1.6V4.6A1.6 1.6 0 0 1 3 3z" fill="currentColor" />
-          <path className="clr-pm-tk" d="M5.9 7.9l2.1 2 4-4.1" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "nrmn":
-      return (
-        <svg width="19" height="19" viewBox="0 0 18 18" aria-hidden="true" data-pm="nrmn">
-          <path d="M3 3h12a1.6 1.6 0 0 1 1.6 1.6v6.3A1.6 1.6 0 0 1 15 12.5H8.6L5 15.6v-3.1H3a1.6 1.6 0 0 1-1.6-1.6V4.6A1.6 1.6 0 0 1 3 3z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeDasharray="2.3 1.9" strokeLinejoin="round" />
-        </svg>
-      );
-    default: {
-      const unhandled: never = kind;
-      return unhandled;
-    }
-  }
-};
-/** the row's mark: nothing when no policy is recorded (`noResponseMeansNo` undefined) */
-export const PolicyMark: React.FC<{ nrmn: boolean | undefined }> = ({ nrmn }) => {
-  if (nrmn !== true && nrmn !== false) return null;
-  const kind = nrmn ? "nrmn" : "always";
-  const words = POLICY_WORDS[kind];
-  return (
-    <button type="button" className={`clr-pm${nrmn ? " n" : ""}`} data-clr="policy-mark" data-policy={kind} aria-label={words}>
-      <PolicyBubble kind={kind} /><span className="clr-tip" aria-hidden="true">{words}</span>
-    </button>
   );
 };
 
