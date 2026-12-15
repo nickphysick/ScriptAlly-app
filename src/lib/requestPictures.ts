@@ -82,6 +82,18 @@ export function feedRequestOf(a: FeedRow, rows: readonly FeedRow[], cache: Map<s
 }
 
 /**
+ * Asked again v1.2 — A QUERY'S OPEN REQUEST, FROM THE FEED THE APP ALREADY HOLDS (no further read): what the To-do row's
+ * second line names ("{Agent name} · Pages 11 to 60, synopsis"). Null when nothing is open.
+ */
+export function openRequestFromFeed(qid: string, rows: readonly FeedRow[]): PictureRequest | null {
+  if (!qid) return null;
+  const l = rows.filter((x) => x.queryId === qid && x.resultingStatus);
+  if (!l.some((x) => isRequestStatus(x.resultingStatus))) return null;
+  return requestPicture(l.map((x) => ({ id: x.logEntryId || x.id, type: x.resultingStatus, resultingStatus: x.resultingStatus, createdAt: x.date, materials: x.materials })),
+    { distinct: distinctIds }).open;
+}
+
+/**
  * Asked again v1 · Part 5 rule 2 — A REQUEST RECORDED TWICE, FROM THE FEED THE APP ALREADY HOLDS (no further read).
  * "They were two different requests" is the writer's answer for good: a task flag of type TWICE_TASK keyed on the later
  * step's id (`queryId` holds that step id), resolved. A later step on the query never brings the question back, and the

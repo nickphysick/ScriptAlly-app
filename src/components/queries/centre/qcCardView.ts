@@ -39,6 +39,7 @@ import { mut168 } from "./QcEdit168";
 import type { Activity } from "../../../types";
 import { isRequestStatus, requestPicture } from "../../../lib/requestPicture";
 import { distinctNow } from "../../../lib/requestPictures";
+import { againOf, requestInAll, sentSoFar } from "../../../lib/howMuchMore";
 import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle, sentAgainFirstMs, sentAgainNote } from "../../../lib/requestVoice";
 
 export const capWord = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
@@ -180,8 +181,13 @@ export function buildCardView(i: CardViewIn) {
       const r = reqOf(x);
       if (r) {
         const flag = [changedFlag(r), r.twice ? RECORDED_TWICE : null].filter(Boolean).join(" · ") || null;
-        return { voiceTitle: requestRowTitle(r, F1), ...(flag ? { flag } : {}),
-          chips: r.kind === "rr" && !r.mats.length ? [] : requestMatsChips(r, F1).map((label, ix) => ({ label, detail: "", icon: r.mats[ix] ? stepMaterialIcon(r.mats[ix]) : null })) };
+        /* Asked again v1.2 — a request for more reads against what had gone before it: "Synopsis, again", and the
+           quiet total "60 of about 344 pages in all" (lib/howMuchMore) */
+        const before = r.more ? sentSoFar(trackingEvents as object[], { before: r.ids[0] ?? null }) : null;
+        const inAll = before ? requestInAll(r.mats, before, ms?.wordCount) : null;
+        const sub = [stepExtras152(x).sub, inAll].filter(Boolean).join(" · ") || null;
+        return { voiceTitle: requestRowTitle(r, F1), ...(flag ? { flag } : {}), ...(inAll ? { sub } : {}),
+          chips: r.kind === "rr" && !r.mats.length ? [] : requestMatsChips(r, F1, before ? againOf(before) : null).map((label, ix) => ({ label, detail: "", icon: r.mats[ix] ? stepMaterialIcon(r.mats[ix]) : null })) };
       }
       const a = answered(x);
       const t = a ? moreSentTitle(a, first) : null;

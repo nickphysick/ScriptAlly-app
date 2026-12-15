@@ -44,7 +44,7 @@ export function buildJourneyCtx(queryId: string, st: JourneyStores, nowMs: numbe
   const vs = [...bvs].sort((x, y) => y.createdDate.localeCompare(x.createdDate)).map((b) => ({ id: b.id, name: b.name, current: b.id === cur, short: nums.get(b.id) }));
   const log = st.activities.filter((x) => x.queryId === q.id).sort((x, y) => String(x.date).localeCompare(String(y.date)));
   return {
-    q, first: firstOfAgent(a, "the agent"), nowMs, book: bookOf(ms?.wordCount), synopses, versions: vs,
+    q, first: firstOfAgent(a, "the agent"), nowMs, book: bookOf(ms?.wordCount), wordCount: ms?.wordCount ?? null, synopses, versions: vs,
     weeks: a?.responseTimeWeeks && a.responseTimeWeeks > 0 ? a.responseTimeWeeks : null,
     othersN: othersFor(q, st.queries as Query[], isLive).length, otherIds: othersFor(q, st.queries as Query[], isLive).map((o) => o.id), log,
     book_queries: (st.queries as Query[]).filter((x) => x.manuscriptId === q.manuscriptId),

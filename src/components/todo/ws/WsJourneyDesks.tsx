@@ -24,6 +24,8 @@ import { SAMPLE_MATERIAL } from "../../../lib/sentSample";
 import { MaterialIcon } from "../../shared/MaterialIcon";
 import { SampleControl } from "../../queryActions/controls";
 import { DASH_ART, artUrl } from "../../../lib/dashArt";
+import { answersOfRequest, howMuchMore } from "../../../lib/howMuchMore";
+import { HmmPanel } from "../../queries/centre/QcHowMuchMore";
 import type { CJCtx } from "../../queries/centre/QcCardJourney";
 import { SEND_SPEC, wentWords, askedExtras, sameMat, otherMat, type SendState } from "../../queries/centre/cjSend";
 import { WsReplyTime } from "./WsReplyTime";
@@ -129,6 +131,13 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
       </button>{extra}
     </span>
   );
+  /* Asked again v1.2 — a request for more: the same panel as "How much more", worded "Once sent, {A} will have …", read
+     back from the request step's own materials and what had gone before it (lib/howMuchMore `answersOfRequest`) */
+  const moreAns = s.more && c.ask?.sent ? answersOfRequest(s.asked, c.ask.sent) : null;
+  const morePanel = moreAns && c.ask?.sent ? (() => {
+    const r = howMuchMore({ first: f, sent: c.ask.sent, wordCount: c.wordCount, ...moreAns });
+    return r.state === "ok" || r.state === "aboutWhole" || r.state === "keeps" || r.state === "hasFull" ? <HmmPanel r={{ ...r, sub: r.state === "aboutWhole" ? null : r.sub }} first={f} once data="desk-panel" /> : null;
+  })() : null;
   const tiles = (
     <div className="tjm" data-tj="tiles" role="group" aria-label="What went">
       <div className="tjm-row">
@@ -176,7 +185,7 @@ export const WsSendDesk: React.FC<{ c: CJCtx; agency: string; s: SendState; ui: 
         { key: "went", title: s.more && !s.asked.length && !s.wentOk ? TICK_WHAT_YOU_SEND : "Tick what went", state: s.wentOk ? "done" : "on", right: sentBtn,
           onChange: () => { set({ wentOk: false, sentMs: null, replyOk: false }); setUi({ when: null }); },
           small: s.wentOk ? <>You sent <b>{andList(went.map((x) => x.toLowerCase()))}</b>.</> : <>{askSentence(s, f, c.ask?.req)} Send it from your own email, then tick what went.</>,
-          body: s.wentOk ? null : tiles },
+          body: s.wentOk ? null : <>{morePanel}{tiles}</> },
         { key: "when", title: "When did you send it?", state: !s.wentOk ? "off" : s.sentMs != null ? "done" : "on",
           small: sentDay ? <>You sent it <b>{dayWords(sentDay, today)}</b>.</> : null,
           onChange: () => { set({ sentMs: null, replyOk: false }); setUi({ when: null }); },

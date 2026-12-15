@@ -16,8 +16,8 @@
  * ⚠️ NO GENDERED PRONOUN FOR AN AGENT (CLAUDE.md): the brief's "He asked …" lines name the agent (their first name).
  */
 import { QueryStatus } from "../types";
-import { matLabel, type StepMaterial } from "./stepMaterials";
-import { moreSampleLabel } from "./howMuchMore";
+import { isPickedOther, matLabel, type StepMaterial } from "./stepMaterials";
+import { AUTHOR_BIO, moreSampleLabel } from "./howMuchMore";
 import { dayMonth, MONTHS_SHORT } from "./dates";
 import type { PictureRequest, RequestKind } from "./requestPicture";
 
@@ -28,14 +28,26 @@ export { STAGE_WORDS, stageName } from "./stageWords";
 
 /** a material in a request for more (v1.2, lib/howMuchMore): "The next 3 chapters" (no `from`), "Up to chapter 3"
  *  (`from` 1), "Pages 11 to 60" (a range) — never "First 3 chapters" */
-export function requestMatLabel(m: StepMaterial, more: boolean): string {
+export function requestMatLabel(m: StepMaterial, more: boolean, again?: Again | null): string {
   if (more && m.kind === "sample") return moreSampleLabel(m) ?? matLabel(m);
+  /* v1.2 — on a request for more, a material that had already gone reads ", again" ("Synopsis, again") */
+  if (more && again && ((m.kind === "synopsis" && again.syn) || (isAuthorBio(m) && again.bio))) return `${matLabel(m)}, again`;
   return matLabel(m);
 }
+/** which of the request's picks had already gone before it was asked (lib/howMuchMore `againOf` over `sentSoFar`) */
+export interface Again { syn: boolean; bio: boolean }
+const isAuthorBio = (m: StepMaterial): boolean => isPickedOther(m) && String(m.name).trim().toLowerCase() === AUTHOR_BIO.toLowerCase();
 /** the chips under a request row: the materials; a request for more that names none says "{A} didn't say what"; a first
  *  request that names none shows none (a default is never shown as something the agent asked for) */
-export function requestMatsChips(r: Pick<PictureRequest, "mats" | "more">, first: string): string[] {
-  return r.mats.length ? r.mats.map((m) => requestMatLabel(m, r.more)) : r.more ? [`${first} didn’t say what`] : [];
+export function requestMatsChips(r: Pick<PictureRequest, "mats" | "more">, first: string, again?: Again | null): string[] {
+  return r.mats.length ? r.mats.map((m) => requestMatLabel(m, r.more, again)) : r.more ? [`${first} didn’t say what`] : [];
+}
+/** v1.2 — the To-do row's second line for a request for more: "{Agent name} · Pages 11 to 60, synopsis"; just the name
+ *  when the agent named nothing (a list row never says "again": the thread step does) */
+export function sendRowLine(r: Pick<PictureRequest, "mats" | "more"> | null, name: string): string {
+  if (!r?.more || !r.mats.length) return name;
+  const what = r.mats.map((m, i) => { const l = requestMatLabel(m, true); return i ? `${l.charAt(0).toLowerCase()}${l.slice(1)}` : l; }).join(", ");
+  return name ? `${name} · ${what}` : what;
 }
 /** materials inside a sentence: "the next 50 pages", "10 pages and a synopsis" */
 export function requestMatsWords(r: Pick<PictureRequest, "mats" | "more">): string {

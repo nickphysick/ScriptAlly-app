@@ -347,3 +347,26 @@ export function requestInAll(mats: readonly StepMaterial[], sent: SentSoFar, wor
   if (m.fromUnit && m.fromUnit !== sing(m.unit)) return null;
   return `${ofTotal(Math.max(from, 1) + Math.round(m.n) - 1, m.unit, t)} in all`;
 }
+
+/**
+ * v1.2 · Part 4 — A SAVED REQUEST FOR MORE, READ BACK INTO THE CONTROL'S ANSWERS: the To-do desk draws the same panel
+ * ("Once sent, {A} will have …") from the request step's own materials. Read back through `howMuchMore` and kept only when
+ * it gives the same sample (a range that no longer follows what went, or a sample the control never writes, draws none).
+ */
+export function answersOfRequest(mats: readonly StepMaterial[], sent: SentSoFar): Pick<HmmInput, "mode" | "unit" | "n" | "bio" | "syn" | "other" | "otherText"> | null {
+  const smp = mats.find((m) => m.kind === "sample");
+  const bio = mats.some((m) => isPickedOther(m) && String(m.name).trim().toLowerCase() === AUTHOR_BIO.toLowerCase());
+  const typed = mats.find((m) => m.kind === "other" && !isPickedOther(m) && String(m.text ?? "").trim());
+  const extras = { bio, syn: mats.some((m) => m.kind === "synopsis"), other: !!typed, otherText: typed ? String(typed.text).trim() : "" };
+  if (!smp) return mats.some((m) => m.kind === "full") ? null : { mode: "next", unit: "pages", n: 0, ...extras };
+  if (!isUnit(smp.unit) || !smp.n) return null;
+  const thru = throughOf(sent);
+  const from = typeof smp.from === "number" ? smp.from : null;
+  const a = from == null ? { mode: "next" as const, unit: smp.unit, n: smp.n }
+    : from === 1 ? { mode: "upto" as const, unit: smp.unit, n: smp.n }
+    : thru && thru.unit === smp.unit && from === thru.to + 1 ? { mode: "next" as const, unit: smp.unit, n: smp.n } : null;
+  if (!a) return null;
+  const back = howMuchMore({ first: "", sent, wordCount: null, ...a, ...extras }).mats.find((m) => m.kind === "sample");
+  const same = !!back && back.unit === smp.unit && back.n === smp.n && (back.from ?? null) === from;
+  return same || (from == null && thru && thru.unit === smp.unit) ? { ...a, ...extras } : null;
+}

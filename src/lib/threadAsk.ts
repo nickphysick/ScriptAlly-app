@@ -11,6 +11,7 @@
  * thread draws), when that step is a request. Its day is the day the card draws; its materials are the step's own.
  * null when the thread stands on anything else, or the step has no readable date.
  */
+import { sentSoFar, type SentSoFar } from "./howMuchMore";
 import { distinctNow } from "./requestPictures";
 import { QueryStatus, type Agent, type Query } from "../types";
 import { buildTimelineRows } from "../components/reading-pane/QueryTimeline";
@@ -32,6 +33,9 @@ export interface ThreadAsk {
   /** Part 4 rule 2 — for a request for more: the pages already sent (the page samples of every send before it, in turn),
    *  so "the next 50 pages" starts after them. 0 when none went as pages. */
   pagesSent?: number;
+  /** Asked again v1.2 — for a request for more: what had gone before it was asked (lib/howMuchMore `sentSoFar`), for the
+   *  desk's "Once sent, {A} will have …" panel */
+  sent?: SentSoFar;
 }
 
 const REQUESTS: readonly QueryStatus[] = [QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT];
@@ -59,5 +63,5 @@ export function threadAskOf(log: readonly { id: string; data: Record<string, unk
       for (const m of e.materials as StepMaterial[]) if (m?.kind === "sample" && m.unit === "pages" && typeof m.n === "number" && m.n > 0) pagesSent += m.n;
     }
   }
-  return { ms, mats, activityId: last.activityId ?? null, req: open, pagesSent };
+  return { ms, mats, activityId: last.activityId ?? null, req: open, pagesSent, ...(open.more ? { sent: sentSoFar(log, { before: open.ids[0] ?? null }) } : {}) };
 }

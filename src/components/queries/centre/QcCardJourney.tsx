@@ -54,6 +54,8 @@ export interface CJCtx {
   first: string;
   nowMs: number;
   book: Book;
+  /** Asked again v1.2 — the manuscript's stored word count (`book` falls back to a default; the totals never do) */
+  wordCount?: number | null;
   synopses: readonly Choice[];
   versions: readonly BookChoice[];
   /** the agent's stated reply time, weeks */

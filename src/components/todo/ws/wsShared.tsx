@@ -131,12 +131,14 @@ export function listGlyph(t: WsTask, stage: QueryStatus | null): React.ReactNode
   );
 }
 
-export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: number; glyph?: React.ReactNode }> = ({ t, count, nowMs, glyph }) => {
+export const RowFace: React.FC<{ t: WsTask; count: DeskCount | null; nowMs: number; glyph?: React.ReactNode;
+  /** Asked again v1.2 — a send row on a request for more: "{Agent name} · Pages 11 to 60, synopsis" (requestVoice `sendRowLine`) */
+  sub?: string | null }> = ({ t, count, nowMs, glyph, sub }) => {
   const fig = startFigure(t, count, nowMs);
   return (
     <>
       {glyph ?? taskGlyph(t)}
-      <span className="tws-tx"><b>{t.title}</b><span>{t.kind === "own" ? "Your task" : t.agency || t.agentName || ""}</span></span>
+      <span className="tws-tx"><b>{t.title}</b><span data-tws="row-sub">{sub ?? (t.kind === "own" ? "Your task" : t.agency || t.agentName || "")}</span></span>
       {t.group === "house" ? <span className="tws-qf" data-tws="quick-fill">Quick fill</span>
         : fig ? (() => { const f = tuckFigure(fig); const full = [fig.n, fig.words].filter(Boolean).join(" "); return (
             <span className="tws-du tjl-chip" data-tws="figure" data-late={fig.late ? "" : undefined} title={full} aria-label={full} role="img">

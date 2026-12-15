@@ -112,7 +112,9 @@ const extraLabel = (m: StepMaterial): string => (m.kind === "other" ? (m.text ??
 /** what went, as materials on the send's step */
 export function wentMats(s: SendState, synName: string | null): StepMaterial[] {
   const m: StepMaterial[] = [];
-  if (s.went.main) m.push(s.k === "partial" ? { kind: "sample", unit: s.wsamp.unit === "words" ? "words" : s.wsamp.unit === "pages" ? "pages" : "chapters", n: s.wsamp.amt, versionId: s.verId } : { kind: "full", versionId: s.verId });
+  /* v1.2 (ruling 16 Dec) — a sample further in keeps where it starts (the query's v54 shape), so what went reads back */
+  const wfrom = s.wsamp.sect && s.wsamp.from > 1 ? { from: s.wsamp.from, fromUnit: s.wsamp.fu ?? (s.wsamp.unit === "words" ? "word" as const : s.wsamp.unit === "pages" ? "page" as const : "chapter" as const) } : {};
+  if (s.went.main) m.push(s.k === "partial" ? { kind: "sample", unit: s.wsamp.unit === "words" ? "words" : s.wsamp.unit === "pages" ? "pages" : "chapters", n: s.wsamp.amt, ...wfrom, versionId: s.verId } : { kind: "full", versionId: s.verId });
   /* the synopsis as asked: its name, unless the writer picked one of theirs */
   const askedSyn = s.asked.find((y) => y.kind === "synopsis");
   if (s.went.syn) m.push({ kind: "synopsis", name: synName ?? askedSyn?.name ?? undefined, ...(askedSyn?.pages != null ? { pages: askedSyn.pages } : {}) });
@@ -149,13 +151,16 @@ export const SEND_SPEC: CJSpec<SendState> = {
     const r = requestOf(c, k);
     const samp = r.mats.find((m) => m.kind === "sample");
     /* Part 4 rule 2 — "the next 50 pages": a request for more in pages starts after the pages already sent */
-    const next = r.more && samp?.unit === "pages" && samp.n && r.pagesSent > 0 ? r.pagesSent + 1 : 1;
+    /* v1.2 — a request saved by "How much more" says where it starts (`from`): a range starts there, "up to" from the
+       opening; an older request for more in pages (no `from`) still starts after the pages already sent */
+    const next = typeof samp?.from === "number" && samp.from >= 1 ? samp.from
+      : r.more && samp?.unit === "pages" && samp.n && r.pagesSent > 0 ? r.pagesSent + 1 : 1;
     const askedMain = r.mats.find((m) => m.kind === MAIN_KIND[k]);
     const askedSyn = r.mats.find((m) => m.kind === "synopsis");
     /* the sample as asked: with no stored size, the unit's own default — the size "What {First} asked for" names (matLabel) */
     const unit = samp?.unit === "words" ? "words" : samp?.unit === "pages" ? "pages" : "chapters";
     const wunit = samp ? unit : "pages";
-    const wsamp: Sample = { unit: wunit, amt: samp?.n ?? UNIT[wunit].def, from: next, sect: next > 1, fu: next > 1 ? "page" : null };
+    const wsamp: Sample = { unit: wunit, amt: samp?.n ?? UNIT[wunit].def, from: next, sect: next > 1, fu: next > 1 ? (samp?.fromUnit ?? (wunit === "words" ? "word" : wunit === "pages" ? "page" : "chapter")) : null };
     /* the version the request names, where it names one; else the current one */
     const verId = askedMain?.versionId ?? c.versions.find((v) => v.current)?.id ?? c.versions[0]?.id ?? null;
     /* the synopsis the request names, where it is one of the writer's; a named one that is not starts on none (saved by

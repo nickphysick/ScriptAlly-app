@@ -14,7 +14,8 @@
  *    badge and every To-do surface reads; this page only expands a housekeeping sweep into one row per agent.
  * ⚠️ EVERY WRITE IS AN EXISTING ONE (see `wsFlows`): nothing here writes a status, a flag or a task any other way.
  */
-import { openRequestOf } from "../../../lib/requestPictures";
+import { openRequestFromFeed, openRequestOf } from "../../../lib/requestPictures";
+import { sendRowLine } from "../../../lib/requestVoice";
 import { threadAskOf } from "../../../lib/threadAsk";
 import { WsOwnDesk } from "./WsOwnDesk";
 import { deskNext, type DeskNextIn } from "../../../lib/todoDeskNext";
@@ -1252,6 +1253,9 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
   const avatar = (t: WsTask, cls?: string) => taskGlyph(t, cls);
 
   /** `onOpen` (Where to start's "Then"): the same row, opening through it, with no quick actions and no list hook */
+  /* Asked again v1.2 — a send row on a request for more names what was asked for, from the feed the page holds */
+  const moreRowLine = (t: WsTask): string | null => (t.kind === "send" && t.query && openRequestOf(t.query)?.more
+    ? sendRowLine(openRequestFromFeed(t.query.id, activities as never), t.agentName || t.first) : null);
   const row = (t: WsTask, onOpen?: (key: string) => void) => {
     /* v3.1: a "Then" row is the list's row on its desk's own count */
     /* v3.1: a "Then" row on its desk's own count; v3.2: every row */
@@ -1264,7 +1268,7 @@ export const TodoWorkspace: React.FC<{ onNavigate: (tab: string, sub?: string, o
         data-ticked={held?.task.key === t.key ? "" : undefined} data-leaving={held?.task.key === t.key && held.phase === "leave" ? "" : undefined}
         onClick={() => (onOpen ?? go)(t.key)} onKeyDown={(e) => { if (e.key === "Enter") (onOpen ?? go)(t.key); }} title={t.title}>
         {/* Tasks overview v1: the glyph, the words and the chip are wsShared's `RowFace` (moved), which the overview draws too */}
-        <RowFace t={t} count={countOf(t)} nowMs={now} glyph={listGlyph(t, stage)} />
+        <RowFace t={t} count={countOf(t)} nowMs={now} glyph={listGlyph(t, stage)} sub={moreRowLine(t)} />
         {onOpen ? null : <span className="tws-qact">
           {/* To-do desks v1.1 · ruling 5 — Snooze only on the rows whose desks have it (send, own, housekeeping) */}
           {snoozeHere(t) ? <span role="button" tabIndex={0} aria-label={t.kind === "own" ? "Move it" : "Snooze"} title={t.kind === "own" ? "Move it" : "Snooze"}

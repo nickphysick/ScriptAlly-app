@@ -123,6 +123,48 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect([sw.STAGE_ASKED["Partial Requested" as never], sw.STAGE_ASKED_FOR["Full Requested" as never], sw.STAGE_REQ_DOT["Partial Requested" as never], sw.STAGE_REQ["Full Requested" as never]]).toEqual(["Partial asked", "Full asked for", "Partial req.", "Full req"]);
     expect(sw.stageName("Partial Requested", sw.STAGE_ASKED as never)).toBe("Partial asked");
   });
+
+  /* Asked again v1.2 · Part 4 — every surface that renders a request for more reads the saved range (lib/howMuchMore) */
+  it("v1.2: the thread step, the To-do row and the desk read the saved range", async () => {
+    const v = await import("./requestVoice");
+    const h = await import("./howMuchMore");
+    const S = (await import("../types")).QueryStatus;
+    const st = (id: string, status: string, d: number, extra: Record<string, unknown> = {}) =>
+      ({ id, data: { type: status, resultingStatus: status, createdAt: new Date(Date.UTC(2026, 6, d, 12)).toISOString(), ...extra } });
+    const before = h.sentSoFar([st("a0", S.QUERIED, 1), st("a1", S.PARTIAL_SENT, 2, { materials: [{ kind: "sample", unit: "pages", n: 10 }, { kind: "synopsis" }] })]);
+    const range = { kind: "partial" as const, more: true, mats: [{ kind: "sample" as const, unit: "pages" as const, n: 50, from: 11, fromUnit: "page" as const }, { kind: "synopsis" as const }] };
+    /* the thread step's chips and its quiet line */
+    expect(v.requestMatsChips(range, "Greg", h.againOf(before))).toEqual(["Pages 11 to 60", "Synopsis, again"]);
+    expect(v.requestMatsChips(range, "Greg")).toEqual(["Pages 11 to 60", "Synopsis"]);
+    expect(h.requestInAll(range.mats, before, 86000)).toBe("60 of about 344 pages in all");
+    expect(h.requestInAll(range.mats, before, null)).toBeNull();
+    /* v1's wording is gone: "The next", never "Next" or "First" */
+    expect(v.requestMatsChips({ ...range, mats: [{ kind: "sample", unit: "chapters", n: 3 }] }, "Greg")).toEqual(["The next 3 chapters"]);
+    expect(v.requestMatsChips({ ...range, mats: [{ kind: "sample", unit: "words", n: 5000 }] }, "Greg")).toEqual(["The next 5,000 words"]);
+    expect(v.requestMatsChips({ ...range, mats: [{ kind: "sample", unit: "chapters", n: 3, from: 1, fromUnit: "chapter" }] }, "Greg")).toEqual(["Up to chapter 3"]);
+    /* the To-do row's second line */
+    expect(v.sendRowLine(range, "Greg Lane")).toBe("Greg Lane · Pages 11 to 60, synopsis");
+    expect(v.sendRowLine({ ...range, mats: [] }, "Greg Lane")).toBe("Greg Lane");
+    expect(v.sendRowLine({ ...range, more: false }, "Greg Lane")).toBe("Greg Lane");
+    /* the desk's panel, read back from the step */
+    const ans = h.answersOfRequest(range.mats, before);
+    expect(ans).toMatchObject({ mode: "next", unit: "pages", n: 50, syn: true });
+    expect(h.howMuchMore({ first: "Greg", sent: before, wordCount: 86000, ...ans! }).big).toBe("Greg will have 60 of about 344 pages");
+    const { HmmPanel } = await import("../components/queries/centre/QcHowMuchMore");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const React = await import("react");
+    const r = h.howMuchMore({ first: "Greg", sent: before, wordCount: 86000, ...ans! });
+    expect(renderToStaticMarkup(React.createElement(HmmPanel, { r, first: "Greg", once: true }))).toContain("Once sent, Greg will have 60 of about 344 pages");
+  });
+  it("v1.2: the send desk starts on the asked range and keeps where it starts when it saves", () => {
+    const send = readFileSync("src/components/queries/centre/cjSend.tsx", "utf8");
+    expect(send).toMatch(/const next = typeof samp\?\.from === "number" && samp\.from >= 1 \? samp\.from/);
+    expect(send).toMatch(/n: s\.wsamp\.amt, \.\.\.wfrom, versionId/);
+    const desk = readFileSync("src/components/todo/ws/WsJourneyDesks.tsx", "utf8");
+    expect(desk).toMatch(/<HmmPanel [^>]*once data="desk-panel"/);
+    expect(readFileSync("src/components/todo/ws/TodoWorkspace.tsx", "utf8")).toMatch(/sub=\{moreRowLine\(t\)\}/);
+    expect(readFileSync("src/components/queries/centre/qcCardView.ts", "utf8")).toMatch(/requestMatsChips\(r, F1, before \? againOf\(before\) : null\)/);
+  });
 });
 
 /*
