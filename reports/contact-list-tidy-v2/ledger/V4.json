@@ -1,0 +1,117 @@
+[
+ {
+  "where": "the fixture has both kinds",
+  "ok": true,
+  "detail": "3 not queried of 19"
+ },
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19"
+ },
+ {
+  "where": "1288 · two group headings, \"Not yet queried\" first",
+  "ok": true,
+  "detail": "[{\"label\":\"Not yet queried\",\"n\":\"3 agents\"},{\"label\":\"Queried\",\"n\":\"16 agents\"}]"
+ },
+ {
+  "where": "1288 · the first group is the not-queried agents",
+  "ok": true,
+  "detail": "clr-ellison,clr-pemberton,clr-whitfield"
+ },
+ {
+  "where": "1288 · counts",
+  "ok": true,
+  "detail": "[\"3 agents\",\"16 agents\"]"
+ },
+ {
+  "where": "1288 · Fit never rises through the first group",
+  "ok": true,
+  "detail": "5,4,0"
+ },
+ {
+  "where": "1288 · nor through the second",
+  "ok": true,
+  "detail": "5,5,5,4,4,4,4,4,3,3,2,2,0,0,0,0"
+ },
+ {
+  "where": "1288 · the Fit heading shows the sort",
+  "ok": true,
+  "detail": "on true aria-sort ascending"
+ },
+ {
+  "where": "1288 · sorted by Agent: still two groups, each A to Z",
+  "ok": true,
+  "detail": "[[\"clr-ellison\",\"clr-pemberton\",\"clr-whitfield\"],[\"clr-achebe\",\"clr-blackwood\",\"clr-carey\",\"clr-ferris\",\"clr-holt\",\"clr-hussain\",\"clr-lang\",\"clr-morrow\",\"clr-okafor\",\"clr-pryce\",\"clr-quinn\",\"clr-reed\",\"clr-sandhu\",\"clr-stirling\",\"clr-tan\",\"clr-vane-coe\"]]"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19"
+ },
+ {
+  "where": "1680 · two group headings, \"Not yet queried\" first",
+  "ok": true,
+  "detail": "[{\"label\":\"Not yet queried\",\"n\":\"3 agents\"},{\"label\":\"Queried\",\"n\":\"16 agents\"}]"
+ },
+ {
+  "where": "1680 · the first group is the not-queried agents",
+  "ok": true,
+  "detail": "clr-ellison,clr-pemberton,clr-whitfield"
+ },
+ {
+  "where": "1680 · counts",
+  "ok": true,
+  "detail": "[\"3 agents\",\"16 agents\"]"
+ },
+ {
+  "where": "1680 · Fit never rises through the first group",
+  "ok": true,
+  "detail": "5,4,0"
+ },
+ {
+  "where": "1680 · nor through the second",
+  "ok": true,
+  "detail": "5,5,5,4,4,4,4,4,3,3,2,2,0,0,0,0"
+ },
+ {
+  "where": "1680 · the Fit heading shows the sort",
+  "ok": true,
+  "detail": "on true aria-sort ascending"
+ },
+ {
+  "where": "1680 · sorted by Agent: still two groups, each A to Z",
+  "ok": true,
+  "detail": "[[\"clr-ellison\",\"clr-pemberton\",\"clr-whitfield\"],[\"clr-achebe\",\"clr-blackwood\",\"clr-carey\",\"clr-ferris\",\"clr-holt\",\"clr-hussain\",\"clr-lang\",\"clr-morrow\",\"clr-okafor\",\"clr-pryce\",\"clr-quinn\",\"clr-reed\",\"clr-sandhu\",\"clr-stirling\",\"clr-tan\",\"clr-vane-coe\"]]"
+ },
+ {
+  "where": "1288 · all queried: population",
+  "ok": true,
+  "detail": "16"
+ },
+ {
+  "where": "1288 · all queried: no headings",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1288 · all queried: surnames A to Z",
+  "ok": true,
+  "detail": "clr-achebe,clr-blackwood,clr-carey,clr-ferris,clr-holt,clr-hussain,clr-lang,clr-morrow,clr-okafor,clr-pryce,clr-quinn,clr-reed,clr-sandhu,clr-stirling,clr-tan,clr-vane-coe"
+ },
+ {
+  "where": "1680 · all queried: population",
+  "ok": true,
+  "detail": "16"
+ },
+ {
+  "where": "1680 · all queried: no headings",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 · all queried: surnames A to Z",
+  "ok": true,
+  "detail": "clr-achebe,clr-blackwood,clr-carey,clr-ferris,clr-holt,clr-hussain,clr-lang,clr-morrow,clr-okafor,clr-pryce,clr-quinn,clr-reed,clr-sandhu,clr-stirling,clr-tan,clr-vane-coe"
+ }
+]

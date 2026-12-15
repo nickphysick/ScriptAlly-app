@@ -1,0 +1,82 @@
+[
+ {
+  "where": "1288 · precondition: two groups",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1288 · the column headings are pinned",
+  "ok": true,
+  "detail": "th 204.0 sticky 204.0"
+ },
+ {
+  "where": "1288 · the second group's heading is pinned directly under them (±1)",
+  "ok": true,
+  "detail": "gh 244.0 th bottom 244.0 (Queried)"
+ },
+ {
+  "where": "1288 · just above it, the column heading — not a row",
+  "ok": true,
+  "detail": "{\"head\":true,\"row\":false}"
+ },
+ {
+  "where": "1288 · just below the line, the group heading (no row between)",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1288 · under the column headings in the stacking order",
+  "ok": true,
+  "detail": "gh 5 th 6"
+ },
+ {
+  "where": "1288 · the first group's heading has been pushed away",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1288 · opaque slate band",
+  "ok": true,
+  "detail": "rgb(233, 237, 243)"
+ },
+ {
+  "where": "1680 · precondition: two groups",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "where": "1680 · the column headings are pinned",
+  "ok": true,
+  "detail": "th 204.0 sticky 204.0"
+ },
+ {
+  "where": "1680 · the second group's heading is pinned directly under them (±1)",
+  "ok": true,
+  "detail": "gh 244.0 th bottom 244.0 (Queried)"
+ },
+ {
+  "where": "1680 · just above it, the column heading — not a row",
+  "ok": true,
+  "detail": "{\"head\":true,\"row\":false}"
+ },
+ {
+  "where": "1680 · just below the line, the group heading (no row between)",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1680 · under the column headings in the stacking order",
+  "ok": true,
+  "detail": "gh 5 th 6"
+ },
+ {
+  "where": "1680 · the first group's heading has been pushed away",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "where": "1680 · opaque slate band",
+  "ok": true,
+  "detail": "rgb(233, 237, 243)"
+ }
+]

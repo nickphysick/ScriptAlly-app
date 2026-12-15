@@ -1,0 +1,152 @@
+[
+ {
+  "where": "1288 · no genre field at rest",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1288 · the magnifier opens it under the pills, focused, with the open tint",
+  "ok": true,
+  "detail": "{\"shown\":true,\"focused\":true,\"under\":true,\"expanded\":\"true\",\"tint\":\"rgb(238, 241, 245)\",\"anim\":\"clr-fpin 0.18s\"}"
+ },
+ {
+  "where": "1288 · a pick keeps the field open, empty and focused",
+  "ok": true,
+  "detail": "{\"open\":true,\"focused\":true,\"value\":\"\"}"
+ },
+ {
+  "where": "1288 · Esc removes it; the focus is back on the magnifier",
+  "ok": true,
+  "detail": "{\"field\":false,\"focus\":\"genre-search\"}"
+ },
+ {
+  "where": "1288 · blurred while empty, it closes",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1288 · three drop-downs, in order, Any at rest",
+  "ok": true,
+  "detail": "[{\"k\":\"sel:always\",\"title\":\"Always replies:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:prof\",\"title\":\"Profile health:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:loc\",\"title\":\"Location:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"}]"
+ },
+ {
+  "where": "1288 · 40 high, radius 12, a listbox field",
+  "ok": true,
+  "detail": "[{\"k\":\"sel:always\",\"title\":\"Always replies:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:prof\",\"title\":\"Profile health:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:loc\",\"title\":\"Location:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"}]"
+ },
+ {
+  "where": "1288 · its options open directly beneath it, in the panel's flow",
+  "ok": true,
+  "detail": "{\"under\":true,\"bg\":\"rgb(250, 247, 242)\",\"roles\":[\"option:Any\",\"option:Yes\",\"option:No\"],\"pos\":\"static\"}"
+ },
+ {
+  "where": "1288 · one open at a time",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 · Esc closes it; the focus is back on its field",
+  "ok": true,
+  "detail": "{\"open\":false,\"focus\":\"sel:loc\"}"
+ },
+ {
+  "where": "1288 · \"Yes\" shows exactly tidy v1's \"Always reply\" rows (noResponseMeansNo false)",
+  "ok": true,
+  "detail": "got clr-achebe,clr-carey,clr-ferris,clr-holt,clr-lang,clr-morrow,clr-okafor,clr-pemberton,clr-pryce,clr-quinn,clr-reed,clr-stirling,clr-tan,clr-vane-coe want clr-achebe,clr-carey,clr-ferris,clr-holt,clr-lang,clr-morrow,clr-okafor,clr-pemberton,clr-pryce,clr-quinn,clr-reed,clr-stirling,clr-tan,clr-vane-coe"
+ },
+ {
+  "where": "1288 · choosing closes it; set, a navy ring and the value in navy",
+  "ok": true,
+  "detail": "{\"open\":false,\"value\":\"Yes\",\"ring\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"ink\":\"rgb(42, 58, 82)\"}"
+ },
+ {
+  "where": "1288 · Any clears it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 · \"Not queried\" and its count on one line",
+  "ok": true,
+  "detail": "{\"words\":\"Not queried\",\"lines\":1,\"countOnLine\":true,\"h\":36,\"cut\":false}"
+ },
+ {
+  "where": "1288 · no speech bubble in the panel",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · no genre field at rest",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 · the magnifier opens it under the pills, focused, with the open tint",
+  "ok": true,
+  "detail": "{\"shown\":true,\"focused\":true,\"under\":true,\"expanded\":\"true\",\"tint\":\"rgb(238, 241, 245)\",\"anim\":\"clr-fpin 0.18s\"}"
+ },
+ {
+  "where": "1680 · a pick keeps the field open, empty and focused",
+  "ok": true,
+  "detail": "{\"open\":true,\"focused\":true,\"value\":\"\"}"
+ },
+ {
+  "where": "1680 · Esc removes it; the focus is back on the magnifier",
+  "ok": true,
+  "detail": "{\"field\":false,\"focus\":\"genre-search\"}"
+ },
+ {
+  "where": "1680 · blurred while empty, it closes",
+  "ok": true,
+  "detail": "0"
+ },
+ {
+  "where": "1680 · three drop-downs, in order, Any at rest",
+  "ok": true,
+  "detail": "[{\"k\":\"sel:always\",\"title\":\"Always replies:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:prof\",\"title\":\"Profile health:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:loc\",\"title\":\"Location:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"}]"
+ },
+ {
+  "where": "1680 · 40 high, radius 12, a listbox field",
+  "ok": true,
+  "detail": "[{\"k\":\"sel:always\",\"title\":\"Always replies:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:prof\",\"title\":\"Profile health:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"},{\"k\":\"sel:loc\",\"title\":\"Location:\",\"value\":\"Any\",\"pop\":\"listbox\",\"h\":40,\"r\":\"12px\"}]"
+ },
+ {
+  "where": "1680 · its options open directly beneath it, in the panel's flow",
+  "ok": true,
+  "detail": "{\"under\":true,\"bg\":\"rgb(250, 247, 242)\",\"roles\":[\"option:Any\",\"option:Yes\",\"option:No\"],\"pos\":\"static\"}"
+ },
+ {
+  "where": "1680 · one open at a time",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · Esc closes it; the focus is back on its field",
+  "ok": true,
+  "detail": "{\"open\":false,\"focus\":\"sel:loc\"}"
+ },
+ {
+  "where": "1680 · \"Yes\" shows exactly tidy v1's \"Always reply\" rows (noResponseMeansNo false)",
+  "ok": true,
+  "detail": "got clr-achebe,clr-carey,clr-ferris,clr-holt,clr-lang,clr-morrow,clr-okafor,clr-pemberton,clr-pryce,clr-quinn,clr-reed,clr-stirling,clr-tan,clr-vane-coe want clr-achebe,clr-carey,clr-ferris,clr-holt,clr-lang,clr-morrow,clr-okafor,clr-pemberton,clr-pryce,clr-quinn,clr-reed,clr-stirling,clr-tan,clr-vane-coe"
+ },
+ {
+  "where": "1680 · choosing closes it; set, a navy ring and the value in navy",
+  "ok": true,
+  "detail": "{\"open\":false,\"value\":\"Yes\",\"ring\":\"rgb(42, 58, 82) 0px 0px 0px 1.5px inset\",\"ink\":\"rgb(42, 58, 82)\"}"
+ },
+ {
+  "where": "1680 · Any clears it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · \"Not queried\" and its count on one line",
+  "ok": true,
+  "detail": "{\"words\":\"Not queried\",\"lines\":1,\"countOnLine\":true,\"h\":36,\"cut\":false}"
+ },
+ {
+  "where": "1680 · no speech bubble in the panel",
+  "ok": true,
+  "detail": ""
+ }
+]

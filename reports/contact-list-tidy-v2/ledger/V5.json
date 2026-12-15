@@ -1,0 +1,17 @@
+[
+ {
+  "where": "the fixture has agents in two or more countries",
+  "ok": true,
+  "detail": "GB,US,IE"
+ },
+ {
+  "where": "two or more countries: the four, in order",
+  "ok": true,
+  "detail": "[\"None\",\"Queried or not\",\"Query status\",\"Location\"]"
+ },
+ {
+  "where": "one country: no Location",
+  "ok": true,
+  "detail": "[\"None\",\"Queried or not\",\"Query status\"]"
+ }
+]

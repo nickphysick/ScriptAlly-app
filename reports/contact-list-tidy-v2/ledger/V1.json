@@ -1,0 +1,112 @@
+[
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1288 · heading background",
+  "ok": true,
+  "detail": "rgb(250, 248, 244)"
+ },
+ {
+  "where": "1288 · heading at least 40 high, a 1px #e9e0d4 line beneath",
+  "ok": true,
+  "detail": "40px 40 1px solid rgb(233, 224, 212)"
+ },
+ {
+  "where": "1288 · five labels",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "where": "1288 · agent 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1288 · fit 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1288 · genres 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1288 · policy 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1288 · status 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1288 · one heading reads \"Response time\" (or its short word), none \"Response policy\"",
+  "ok": true,
+  "detail": "[\"Agent↑\",\"Fit↕\",\"Genres\",\"Response\",\"Query status↕\"]"
+ },
+ {
+  "where": "1288 · the Agent label's left edge = the first name's left edge (±1)",
+  "ok": true,
+  "detail": "label 480.0 name 480.0 (card 840)"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19 rows"
+ },
+ {
+  "where": "1680 · heading background",
+  "ok": true,
+  "detail": "rgb(250, 248, 244)"
+ },
+ {
+  "where": "1680 · heading at least 40 high, a 1px #e9e0d4 line beneath",
+  "ok": true,
+  "detail": "40px 40 1px solid rgb(233, 224, 212)"
+ },
+ {
+  "where": "1680 · five labels",
+  "ok": true,
+  "detail": "5"
+ },
+ {
+  "where": "1680 · agent 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1680 · fit 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1680 · genres 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1680 · policy 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1680 · status 13.5px 600 Source Serif",
+  "ok": true,
+  "detail": "13.5px 600 \"Source Serif 4\""
+ },
+ {
+  "where": "1680 · one heading reads \"Response time\" (or its short word), none \"Response policy\"",
+  "ok": true,
+  "detail": "[\"Agent↑\",\"Fit↕\",\"Genres sought\",\"Response time\",\"Query status↕\"]"
+ },
+ {
+  "where": "1680 · the Agent label's left edge = the first name's left edge (±1)",
+  "ok": true,
+  "detail": "label 488.0 name 488.0 (card 1232)"
+ }
+]

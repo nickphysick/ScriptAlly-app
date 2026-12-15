@@ -1,0 +1,407 @@
+[
+ {
+  "where": "the fixture records a policy for some agents",
+  "ok": true,
+  "detail": "17 of 19"
+ },
+ {
+  "where": "1288 · population",
+  "ok": true,
+  "detail": "19"
+ },
+ {
+  "where": "1288 · Achebe no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Achebe the reply time alone",
+  "ok": true,
+  "detail": "\"+ Add reply time\""
+ },
+ {
+  "where": "1288 · Blackwood no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Blackwood the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1288 · Carey no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Carey the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · Ellison no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Ellison the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 4 weeks\""
+ },
+ {
+  "where": "1288 · Ferris no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Ferris the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1288 · Holt no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Holt the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 10 weeks\""
+ },
+ {
+  "where": "1288 · Hussain no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Hussain the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1288 · Lang no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Lang the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · Morrow no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Morrow the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1288 · Okafor no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Okafor the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1288 · Pemberton no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Pemberton the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · Pryce no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Pryce the reply time alone",
+  "ok": true,
+  "detail": "\"+ Add reply time\""
+ },
+ {
+  "where": "1288 · Quinn no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Quinn the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · Reed no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Reed the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1288 · Sandhu no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Sandhu the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 10 weeks\""
+ },
+ {
+  "where": "1288 · Stirling no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Stirling the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1288 · Tan no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Tan the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · Vane-Coe no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Vane-Coe the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 5 weeks\""
+ },
+ {
+  "where": "1288 · Whitfield no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1288 · Whitfield the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1288 · the loaded list has agents who always reply (a recorded policy)",
+  "ok": true,
+  "detail": "yes 14 no 5"
+ },
+ {
+  "where": "1680 · population",
+  "ok": true,
+  "detail": "19"
+ },
+ {
+  "where": "1680 · Achebe no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Achebe the reply time alone",
+  "ok": true,
+  "detail": "\"+ Add reply time\""
+ },
+ {
+  "where": "1680 · Blackwood no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Blackwood the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1680 · Carey no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Carey the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · Ellison no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Ellison the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 4 weeks\""
+ },
+ {
+  "where": "1680 · Ferris no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Ferris the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1680 · Holt no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Holt the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 10 weeks\""
+ },
+ {
+  "where": "1680 · Hussain no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Hussain the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1680 · Lang no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Lang the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · Morrow no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Morrow the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1680 · Okafor no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Okafor the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1680 · Pemberton no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Pemberton the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · Pryce no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Pryce the reply time alone",
+  "ok": true,
+  "detail": "\"+ Add reply time\""
+ },
+ {
+  "where": "1680 · Quinn no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Quinn the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · Reed no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Reed the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 6 weeks\""
+ },
+ {
+  "where": "1680 · Sandhu no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Sandhu the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 10 weeks\""
+ },
+ {
+  "where": "1680 · Stirling no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Stirling the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 12 weeks\""
+ },
+ {
+  "where": "1680 · Tan no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Tan the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · Vane-Coe no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Vane-Coe the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 5 weeks\""
+ },
+ {
+  "where": "1680 · Whitfield no policy mark or words",
+  "ok": true,
+  "detail": "0 marks, words false"
+ },
+ {
+  "where": "1680 · Whitfield the reply time alone",
+  "ok": true,
+  "detail": "\"Up to 8 weeks\""
+ },
+ {
+  "where": "1680 · the loaded list has agents who always reply (a recorded policy)",
+  "ok": true,
+  "detail": "yes 14 no 5"
+ }
+]
