@@ -11,6 +11,7 @@
  *    `writerExpectedSetAt`, or the Unknown stamp (`writerExpectedUnknownWrite`) — the card then shows "No date yet" — and
  *    `nudgeDate`, cleared when no reminder is wanted.
  */
+import { isPickedOther } from "../../../lib/stepMaterials";
 import { askedTail, CHOOSE_PAGES, TICK_WHAT_YOU_SEND } from "../../../lib/requestVoice";
 import { openRequestOf } from "../../../lib/requestPictures";
 import { requestAskedAt } from "../../../lib/stageDates";
@@ -102,7 +103,7 @@ export function askedExtras(k: SentKind, asked: readonly StepMaterial[]): StepMa
  *  ("didn't say") starts with NOTHING ticked; a first request that names nothing starts on its kind's own box (a first
  *  partial's sample with its size unset, "Choose pages"; the full) */
 export function startWent(k: SentKind, asked: readonly StepMaterial[], more = false): SendState["went"] {
-  const named = asked.some((m) => m.kind !== "other");
+  const named = asked.some((m) => m.kind !== "other" || isPickedOther(m));
   if (!named) return more ? { main: false, syn: false, x: [] } : { main: true, syn: false, x: [] };
   return { main: asked.some((m) => m.kind === MAIN_KIND[k]), syn: asked.some((m) => m.kind === "synopsis"), x: askedExtras(k, asked) };
 }

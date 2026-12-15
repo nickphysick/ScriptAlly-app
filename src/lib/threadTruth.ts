@@ -45,6 +45,7 @@
  * ⚠️ Change a thread, header, task or desk rule and this must stay green (threadTruth.test.ts and its generated run).
  *    Never edit an invariant to pass.
  */
+import { isPickedOther } from "./stepMaterials";
 import { latestStepOf } from "./stepOf";
 import { threadAskOf } from "./threadAsk";
 import { Activity, Agent, Query, QueryStatus } from "../types";
@@ -174,7 +175,7 @@ export function threadTruth(t: TruthIn): Disagreement[] {
       /* Asked again v1 — rule 5: what was asked for is the step's REAL materials; its typed text is a note, which the desk
          never names as asked (the new invariant I10 judges that) */
       const own0 = t.log.find((d) => d.id === cause.activityId)?.data.materials;
-      const own = Array.isArray(own0) ? own0.filter((m) => !!m && typeof m === "object" && (m as { kind?: unknown }).kind !== "other") : [];
+      const own = Array.isArray(own0) ? own0.filter((m) => !!m && typeof m === "object" && ((m as { kind?: unknown }).kind !== "other" || isPickedOther(m as { kind?: unknown; name?: unknown }))) : [];
       if (own.length && matsKey(s.asked) !== matsKey(own)) push("I4", `${task}: what the desk says was asked for is not the cause step's materials`, matsKey(s.asked), matsKey(own));
     }
     /* I8 starting ticks: logged as it opens, the send desk saves exactly what the request step names, each under the kind
@@ -182,7 +183,7 @@ export function threadTruth(t: TruthIn): Disagreement[] {
     if ((task === "partial_requested" || task === "full_requested" || task === "revise_resubmit") && ctx) {
       const own = t.log.find((d) => d.id === cause.activityId)?.data.materials;
       const asked = (Array.isArray(own) ? own : []).filter((m): m is Record<string, unknown> => !!m && typeof m === "object" && typeof (m as { kind?: unknown }).kind === "string");
-      if (asked.some((m) => m.kind !== "other")) {
+      if (asked.some((m) => m.kind !== "other" || isPickedOther(m))) {
         const s = SEND_SPEC.init(ctx);
         const synName = ctx.synopses.find((x) => x.id === s.synId)?.name ?? null;
         const saved = wentMats(s, synName) as unknown as Record<string, unknown>[];
@@ -217,7 +218,7 @@ export function threadTruth(t: TruthIn): Disagreement[] {
     if (kinds.some((k) => k !== want)) push("I10", "the surfaces name different kinds of request", `stored ${sr} · picture ${picKind} · desk ${deskKind} · drawn ${lastKind}`, want);
     if (s) {
       /* I11 no text as asked */
-      const txt = s.asked.filter((m) => m.kind === "other");
+      const txt = s.asked.filter((m) => m.kind === "other" && !isPickedOther(m));
       if (txt.length) push("I11", "the send desk names typed text as asked for", matsKey(txt), "only materials");
       /* I12 desk ⊆ request */
       const own = new Set((pic.open?.mats ?? []).map(matKey));
