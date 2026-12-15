@@ -17,7 +17,7 @@
  * else. Offer: `offerResponseDeadline`. `namedEndFor` is deliberately not used: it prefers a nudge
  * reminder, and a reminder is not an expected date.
  */
-import { STAGE_WORDS } from "./stageWords";
+import { STAGE_WORDS, stageName } from "./stageWords";
 import { MONTHS_SHORT } from "./dates";
 import { Activity, Agent, Query, QueryStatus } from "../types";
 import { agentAgencyLine, agentInitials, agentPrimary } from "./agentDisplay";
@@ -615,7 +615,7 @@ export function factLine(row: QcRow, nowMs: number): string {
 /** The card footer's two lines: where it stands, in words. */
 export function standLine(row: QcRow): string {
   const first = row.agentName.split(" ")[0] || row.agentName;
-  if (row.court === "closed") return STAGE_NAME[row.status];
+  if (row.court === "closed") return stageName(row.status, { id: row.id });
   if (row.court === "offer") return `${first} has offered representation`;
   if (row.court === "you") {
     const what = row.status === QueryStatus.PARTIAL_REQUESTED ? "partial" : row.status === QueryStatus.FULL_REQUESTED ? "full" : "revisions";

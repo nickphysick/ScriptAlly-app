@@ -22,6 +22,7 @@ import { STAGE_NAME } from "../../lib/qcSummary";
 import { lockLine } from "../../lib/packagesPage";
 import { editionNumber, ordinal } from "../../lib/packageEditions";
 import { EditionResults, dayMonth, rateLine, rowWord, sentSpan } from "../../lib/packageResults";
+import { stageName } from "../../lib/stageWords";
 
 export interface SlotView { name: string; words: number | null }
 
@@ -168,7 +169,7 @@ export const PkgCard: React.FC<PkgCardProps> = ({ pkg, active, letter, synopsis,
                 <button type="button" data-q={row.id} onClick={() => onOpenQuery?.(row.id)}>
                   <span className="a" aria-hidden="true">{w.initials}</span>
                   <span className="n">{w.name}</span>
-                  {row.status ? <span className="s"><StatusDot status={row.status} overrideSize={12} decorative />{STAGE_NAME[row.status]}</span> : <span className="s">Based on it</span>}
+                  {row.status ? <span className="s"><StatusDot status={row.status} overrideSize={12} decorative />{stageName(row.status, { id: row.id })}</span> : <span className="s">Based on it</span>}
                   <small>{row.status ? `${rowWord(row.status)} ${dayMonth(row.latestMs)}`.trim() : ""}</small>
                 </button>
               </li>

@@ -27,6 +27,7 @@ import { BAND_NAVY } from "../../../lib/qcFoot1522";
 import "./qcv152card.css";
 import "./qcv1522card.css";
 import "./qcWhoReplied.css";
+import { stageName } from "../../../lib/stageWords";
 
 const SEARCH = <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#2a3a52" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" /><path d="M12.8 12.8l4 4" /></svg>;
 const ARW = <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" /></svg>;
@@ -99,7 +100,7 @@ export const QcWhoReplied: React.FC<{
         data-qcrr="row" data-id={r.id} data-group={r.group} data-i={k} onMouseMove={() => { if (hi !== k) setHi(k); }} onClick={() => onPick(r.id)}>
         <span className="qc152-disc" aria-hidden="true">{r.initials}</span>
         <span className="qcrr-nm"><b>{r.name}</b><span data-qcrr="line">{r.agency ? `${r.agency} · ` : ""}{r.step}</span></span>
-        <span className="qc152-pill" data-qcrr="pill"><span className="qc152-cap" style={{ background: STATUS_FILL[statusKind(r.status)] }}><StatusDot status={r.status} overrideSize={15} decorative /></span><span>{STAGE_NAME[r.status]}</span></span>
+        <span className="qc152-pill" data-qcrr="pill"><span className="qc152-cap" style={{ background: STATUS_FILL[statusKind(r.status)] }}><StatusDot status={r.status} overrideSize={15} decorative /></span><span>{stageName(r.status, { id: r.id })}</span></span>
       </button>
     );
   };

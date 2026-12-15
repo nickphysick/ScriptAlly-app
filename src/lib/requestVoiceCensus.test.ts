@@ -125,3 +125,69 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(sw.stageName("Partial Requested", { open: { more: true, status: "Partial Requested" } }, sw.STAGE_ASKED as never)).toBe("More requested");
   });
 });
+
+/*
+ * The 16 Dec ruling — A STAGE LOOKED UP BY STATUS. One query's stage, or one step's in a history, is named through
+ * lib/stageWords `stageName` / `stepStageName` (which say "More requested"); a stage named in general keeps the stored name.
+ * This fails on any `STAGE_NAME[…]` / `STAGE_WORDS[…]` looked up by a value (a cast included) outside lib/stageWords,
+ * beyond the exact count each file below holds. A constant key (`STAGE_WORDS[QueryStatus.FULL_REQUESTED]`) builds a
+ * register table and is not a lookup. Not caught: a surface's own table keyed by status (`STEP_WORD[s]`).
+ *   rule 2 — a stage in general: a filter, a group heading, a chart or tally category, a picker that sets a stage
+ *   rule 3 — neither clearly one query nor clearly general (each says what it shows)
+ */
+const LOOKUP = /\b(?:STAGE_NAME|STAGE_WORDS)\b(?:\s+as\s+[^)]*\))?\s*\[(?!\s*QueryStatus\.[A-Z_]+\s*\])/g;
+const LOOKUP_ALLOW: Record<string, { n: number; rule: 2 | 3; shows: string }> = {
+  "src/components/Queries.tsx": { n: 1, rule: 2, shows: "the applied stage filter's chip" },
+  "src/components/queries/centre/QcWorkspace.tsx": { n: 1, rule: 2, shows: "the Stage filter button, naming the stage filtered on" },
+  "src/components/todo/ToDoPage.tsx": { n: 1, rule: 2, shows: "the To-do v2 board's stage facet and filter value" },
+  "src/components/onboarding/v9/DeckQuestions.tsx": { n: 1, rule: 2, shows: "the import deck's stage picker" },
+  "src/lib/qcCalView.ts": { n: 3, rule: 2, shows: "the calendar list's stage group headings (live and closed)" },
+  "src/lib/qc150.ts": { n: 1, rule: 2, shows: "Birds-eye's stage group heading" },
+  "src/lib/qcBirdsDrawer.ts": { n: 1, rule: 2, shows: "the Birds-eye drawer's stage group heading" },
+  "src/lib/qcSummary.ts": { n: 2, rule: 2, shows: "the Query Centre's stage filter options and its filter sentence" },
+  "src/lib/importSummary.ts": { n: 1, rule: 2, shows: "the import summary's count per stage" },
+  "src/components/queries/phone/EditQueryPhone.tsx": { n: 1, rule: 2, shows: "the phone's 'add a stage' picker" },
+  "src/components/letters/v5/LettersV5.tsx": { n: 1, rule: 3, shows: "a stage pill given a status only" },
+  "src/components/emailImport/EmailDropPhone.tsx": { n: 2, rule: 3, shows: "a step read out of a dropped email, not yet saved (name and its tick's label)" },
+  "src/components/queries/centre/QcQueryCard149.tsx": { n: 1, rule: 3, shows: "the four-step stage track, given a status only" },
+  "src/components/queries/centre/PhonePreviewCard.tsx": { n: 1, rule: 3, shows: "the logging journey's preview of the stage about to be saved" },
+  "src/components/queries/centre/cjReopen.tsx": { n: 1, rule: 3, shows: "the stage a closed query goes back to on reopening ('It goes back to …')" },
+  "src/components/shared/agentRowParts.tsx": { n: 1, rule: 3, shows: "an agent row's stage, given a status only" },
+  "src/components/todo/v2/V2Rows.tsx": { n: 1, rule: 3, shows: "a To-do v2 row's stage, given a status only" },
+  "src/components/phone/pages/ResponsesPhone.tsx": { n: 1, rule: 3, shows: "the stage a reply asked for (its answer), not the query's" },
+  "src/components/onboarding/ScatterSettleLoader.tsx": { n: 1, rule: 3, shows: "an import row being read, before it is a query" },
+  "src/lib/importTimeline.ts": { n: 1, rule: 3, shows: "an import step's tile, given a status only" },
+  "src/lib/birdsWorld.ts": { n: 1, rule: 3, shows: "the phone Birds-eye sheet's steps, worded 'Partial asked for' (a swap would read 'More asked for')" },
+  "src/lib/contactBook.ts": { n: 1, rule: 3, shows: "the contact book's step word, given a status only" },
+  "src/lib/qc153.ts": { n: 1, rule: 3, shows: "standWords: fed both history spans and bare statuses" },
+  "src/lib/deskBirds.ts": { n: 1, rule: 3, shows: "the desk Birds-eye peek and tooltip, given a status only" },
+  "src/lib/analyticsV21.ts": { n: 2, rule: 3, shows: "what an analytics row's first reply was, given statuses only" },
+  "src/lib/dashTaskCard.ts": { n: 1, rule: 3, shows: "a send card's request step when the history holds no dated request" },
+  "src/lib/contactRow254.ts": { n: 1, rule: 3, shows: "a contact row's one-line stage, given a status only" },
+  "src/lib/deskBars.ts": { n: 1, rule: 3, shows: "a desk bar's past piece in its tooltip" },
+};
+
+describe("Asked again v1 — the 16 Dec ruling: a stage looked up by status", () => {
+  it("only the allowlisted general (rule 2) and listed (rule 3) sites look a stage's name up by status", () => {
+    const files = execSync("git ls-files src", { encoding: "utf8" }).trim().split("\n")
+      .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !/^src\/test\//.test(f) && f !== "src/lib/stageWords.ts");
+    const found: Record<string, number> = {};
+    for (const f of files) {
+      const n = (strip(readFileSync(f, "utf8")).match(LOOKUP) ?? []).length;
+      if (n) found[f] = n;
+    }
+    expect(found).toEqual(Object.fromEntries(Object.entries(LOOKUP_ALLOW).map(([f, a]) => [f, a.n])));
+  });
+  it("the allowlist holds 13 rule-2 and 20 rule-3 sites", () => {
+    const sum = (r: 2 | 3) => Object.values(LOOKUP_ALLOW).filter((a) => a.rule === r).reduce((t, a) => t + a.n, 0);
+    expect([sum(2), sum(3)]).toEqual([13, 20]);
+  });
+  it("the pattern catches a lookup by value and a cast, and passes a constant key", () => {
+    const hits = (src: string) => (src.match(LOOKUP) ?? []).length;
+    expect(hits("STAGE_NAME[r.status]")).toBe(1);
+    expect(hits("(STAGE_NAME as Record<string, string>)[c.status]")).toBe(1);
+    expect(hits("STAGE_WORDS[s]")).toBe(1);
+    expect(hits("STAGE_WORDS[QueryStatus.FULL_REQUESTED]")).toBe(0);
+  });
+});
+

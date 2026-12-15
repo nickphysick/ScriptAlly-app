@@ -22,6 +22,7 @@ import { tileCourt, STAGE_NAME, type QcRow } from "./qcSummary";
 import type { ComingUp } from "./qcComingUp";
 import { keptTracking, longSilence, nextDoor, nextWords } from "./queryActions/entry";
 import { nudgePhase } from "./nudgeWindow";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 const WEEKDAY = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
@@ -97,14 +98,14 @@ export function nextLine(r: QcRow, c: ComingUp | null, nowMs: number): NextLine 
 
   if (isClosed(r) || court == null) {
     const when = r.stageStartMs != null ? ` ${upDate(r.stageStartMs, nowMs)}` : "";
-    return { phrase: STAGE_NAME[r.status], line: `${STAND_VERB[r.status].toUpperCase()}${when}`, hot: false };
+    return { phrase: stageName(r.status, { id: r.id }), line: `${STAND_VERB[r.status].toUpperCase()}${when}`, hot: false };
   }
 
   /* ⚠️ THE PHRASE IS THE ROW'S ONE NEXT MOVE (`nextWords`, lib/queryActions/entry) — the same decision the tray's
      button and the panel's primary state. The board's card no longer chooses it. The second line is the dates. */
   /* v141.1 — on the line's own clock, so the phrase and the line cannot read two different days */
   const move = nextDoor(r, nowMs);
-  const phrase = nextWords(r, nowMs) ?? STAGE_NAME[r.status];
+  const phrase = nextWords(r, nowMs) ?? stageName(r.status, { id: r.id });
 
   if (court === "you") {
     const hot = left != null && (over || left <= 2);

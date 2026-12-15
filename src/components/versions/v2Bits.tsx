@@ -14,6 +14,7 @@ import { MONTHS_SHORT } from "../../lib/dates";
 import { STAGE_NAME } from "../../lib/qcSummary";
 import { agentPrimary, agentSecondary } from "../../lib/agentDisplay";
 import { StatusDot } from "../StatusDot";
+import { stageName } from "../../lib/stageWords";
 
 export const BookMark = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
@@ -58,7 +59,7 @@ export function agentLine(q: Query, agents: Map<string, Agent>): AgentLine {
 }
 
 /** The status word the ref writes beside a query ("Passed", "Full requested"). */
-export const statusWord = (q: Pick<Query, "status">): string => STAGE_NAME[q.status as QueryStatus] ?? String(q.status);
+export const statusWord = (q: Pick<Query, "status" | "id">): string => stageName(q.status, { id: q.id });
 
 /** The app's StatusDot at the ref's size — never a drawn dot. */
 export const Dot: React.FC<{ status: QueryStatus | string; size: number; ghost?: boolean }> = ({ status, size, ghost }) => (

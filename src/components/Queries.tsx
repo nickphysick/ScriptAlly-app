@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { STAGE_WORDS, stageName } from "../lib/stageWords";
+import { STAGE_WORDS, stageName, stepStageName } from "../lib/stageWords";
 import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
@@ -6323,8 +6323,9 @@ export const Queries: React.FC<{
         const depName = (d: LogStep) => { const s0 = steps1522.find((x) => x.activityId === d.id); return s0 ? stepTitle152(s0, first) : STEP_LABEL[d.t]; };
         /* where the card goes back to: the latest status step left, in the thread's own order (undated ones by stage) */
         const gone = new Set([ed.activityId, ...deps.map((d) => d.id)]);
-        const rest = orderSteps152(steps1522.filter((x) => !x.kind && x.status && !gone.has(x.activityId ?? ""))).pop();
-        const backTo = rest?.status ? STAGE_NAME[rest.status] ?? null : null;
+        const restAll = orderSteps152(steps1522.filter((x) => !x.kind && x.status && !gone.has(x.activityId ?? "")));
+        const rest = restAll[restAll.length - 1];
+        const backTo = rest?.status ? stepStageName(restAll.map((x) => x.status), restAll.length - 1) : null;
         const deleteText = `Delete this step? ${deps.length ? `${deps.map((d) => depName(d)).join(", ")} ${deps.length === 1 ? "depends" : "depend"} on it, so ${deps.length === 1 ? "it goes" : "they go"} too. ` : ""}${backTo ? `${first}’s card goes back to ${backTo}.` : "This removes the whole query."}`;
         /* Controls: entry v1 — a reply that moved nothing: nothing depends on it, and the status stays where it is */
         const deleteText1 = ed.kind === "reply" ? `Delete this step? ${first}’s card stays at ${stageName(q.status, { id: q.id })}.` : deleteText;

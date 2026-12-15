@@ -18,6 +18,7 @@ import { QueryStatus } from "../types";
    `qcCalView` does not import this module, so there is no cycle; one constant, two surfaces. */
 import { CLOSE_OVER_DAYS } from "./qcCalView";
 import { STAGE_NAME, isWithYou, tileCourt, type QcRow } from "./qcSummary";
+import { stageName, stepStageName } from "./stageWords";
 
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;
@@ -238,7 +239,7 @@ const shortDate = (ms: number): string => { const d = new Date(ms); return `${d.
  * date" for the writer's own move are different absences and read differently; neither is a zero.
  */
 export function currentWords(row: QcRow, nowMs: number): string {
-  const name = STAGE_NAME[row.status];
+  const name = stageName(row.status, { id: row.id });
   const court = tileCourt(row.status);
   if (row.expectedMs == null) return `${name} · ${court === "you" ? "no send-by date" : "no date promised"}`;
   const when = shortDate(row.expectedMs);
@@ -284,11 +285,12 @@ export function tlRow(row: QcRow, nowMs: number): TlRow {
   for (const s of row.history.spans) {
     if (s.current) continue;
     const to = atLeastADay(s.startMs, s.endMs ?? today);
+    const name = stepStageName(row.history.spans.map((x) => x.status), row.history.spans.indexOf(s));
     bars.push({
       key: `${row.id}:${s.status}`, status: s.status, current: false,
       fromMs: s.startMs, toMs: to, overFromMs: null, aheadFromMs: null,
-      you: isWithYou(s.status), torn: null, words: "", label: STAGE_NAME[s.status],
-      title: `${STAGE_NAME[s.status]} · ${shortDate(s.startMs)} → ${shortDate(s.endMs ?? today)}`,
+      you: isWithYou(s.status), torn: null, words: "", label: name,
+      title: `${name} · ${shortDate(s.startMs)} → ${shortDate(s.endMs ?? today)}`,
     });
   }
   /**
@@ -326,9 +328,9 @@ export function tlRow(row: QcRow, nowMs: number): TlRow {
       you: isWithYou(row.status), torn,
       /* §B3 — the start's own wording; the end keeps `currentWords`' "no send-by date" / "no date
          promised", which already names which date is missing and whose it is. */
-      words: noStart ? `${STAGE_NAME[row.status]} · date not recorded` : currentWords(row, nowMs),
-      label: STAGE_NAME[row.status],
-      title: noStart ? `${STAGE_NAME[row.status]} · date not recorded` : currentWords(row, nowMs),
+      words: noStart ? `${stageName(row.status, { id: row.id })} · date not recorded` : currentWords(row, nowMs),
+      label: stageName(row.status, { id: row.id }),
+      title: noStart ? `${stageName(row.status, { id: row.id })} · date not recorded` : currentWords(row, nowMs),
     });
   }
   /* §8.7 — the chip is AGENT-SIDE ONLY: a nudge is a thing you send someone who owes you a reply */

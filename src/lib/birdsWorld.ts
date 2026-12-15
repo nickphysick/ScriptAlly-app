@@ -28,7 +28,7 @@
  * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks over" (v1.2).
  */
 import { askedTailShort } from "./requestVoice";
-import { STAGE_ASKED } from "./stageWords";
+import { STAGE_ASKED, stageName, stepStageName } from "./stageWords";
 import { QueryStatus } from "../types";
 import { statusBand, statusEdge, statusRing } from "./stageColours";
 import { STAGE_NAME, tileCourt } from "./qcSummary";
@@ -85,7 +85,7 @@ export interface BwRow {
 const dayOf = (ms: number, today: number): number => Math.round((startOfDay(ms) - today) / DAY);
 const isOffer = (s: string) => s === QueryStatus.OFFER || s === QueryStatus.SIGNED;
 /** a closed query's outcome, said short (STAGE_NAME, with "Closed with no reply" as "No reply") */
-export const outcomeWord = (status: string): string => (status === QueryStatus.NO_RESPONSE ? "No reply" : STAGE_NAME[status as QueryStatus] ?? "Closed");
+export const outcomeWord = (status: string): string => (status === QueryStatus.NO_RESPONSE ? "No reply" : status ? stageName(status) : "Closed"); /* a closed query's outcome: no closed stage is a request, so no query is needed */
 
 /** one row from the desktop's line (`beLine`); `closed` from the phone's own court (V3Query.court) */
 export function bwRow(e: EyeRow, nowMs: number, closed = false): BwRow {
@@ -566,7 +566,7 @@ export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number
   if (!ev.length) return null;
   if (day < ev[0].d) return "Not sent yet";
   const last = ev[ev.length - 1];
-  const stageAt = (): string => { let e = ev[0]; for (const x of ev) if (x.d <= day) e = x; return STAGE_NAME[e.status as QueryStatus] ?? e.status; };
+  const stageAt = (): string => { let k = 0; ev.forEach((x, j) => { if (x.d <= day) k = j; }); return stepStageName(ev.map((x) => x.status), k); };
   if (r.closed) return day >= last.d ? `Closed: ${r.outcome.toLowerCase()}` : stageAt();
   if (day > 0) {
     if (r.due != null && day <= r.due) return `${r.you ? "Send by" : "Waiting, expect reply by"} ${dm(r.due, nowMs)}`;

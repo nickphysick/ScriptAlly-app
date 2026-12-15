@@ -164,7 +164,7 @@ export type State155 = { kind: "first" } | { kind: "loading"; show: boolean }
   | { kind: "error"; words: string; busy: boolean; retry: () => void };
 
 /* ── the status track (v151 §7) ── */
-export const Track151: React.FC<{ row: Pick<QcRow, "status" | "furthest"> }> = ({ row }) => {
+export const Track151: React.FC<{ row: Pick<QcRow, "status" | "furthest" | "id"> }> = ({ row }) => {
   const t = trackOf(row);
   return (
     <span className={`qc151-trk${t.closed ? " qc151-trk--x" : ""}`} title={t.title} data-qc151="track" data-n={t.steps.length}>

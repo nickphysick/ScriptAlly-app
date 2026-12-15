@@ -52,6 +52,7 @@ import { PI } from "../../phone/phoneIcons";
 import { MobileSheet } from "../../shell/MobileSheet";
 import { useToast } from "../../toast/ToastProvider";
 import "./packagesPhone.css";
+import { stageName } from "../../../lib/stageWords";
 
 export const PACKAGES_PATH = "/queries/packages";
 const HB = "#1d4b63"; // Harbour — the packages' colour (PACKAGE_COLOURS[0])
@@ -462,7 +463,7 @@ const PackagePage: React.FC<{ model: Pk26Model; p: SubmissionPackage; nav: Retur
               const a = agents.find((x) => x.id === q.agentId);
               return (
                 <button key={q.id} type="button" className="pa4-tap" data-pa5="pkg-sent-row" data-id={q.id} onClick={() => nav.navigate({ pathname: "/queries", search: `?q=${encodeURIComponent(q.id)}` })}>
-                  <span className="pa4-x"><b>{a?.name || a?.agency || "An agent no longer on file"}</b><span className="pa4-s">{STAGE_NAME[q.status] ?? String(q.status)}</span></span><Chev />
+                  <span className="pa4-x"><b>{a?.name || a?.agency || "An agent no longer on file"}</b><span className="pa4-s">{stageName(q.status, { id: q.id })}</span></span><Chev />
                 </button>
               );
             })}
@@ -513,7 +514,7 @@ const QueryRows: React.FC<{ ids: readonly string[]; model: Pk26Model }> = ({ ids
         return (
           <button key={id} type="button" className="pa-mslot" data-pa="pk-q" onClick={() => navigate({ pathname: "/queries", search: `?q=${encodeURIComponent(id)}` })}>
             <PhoneDisc status={q.status} size={36} />
-            <span className="t"><b>{a?.name || a?.agency || "Agent"}</b><small>{[STAGE_NAME[q.status] ?? String(q.status), a?.name && a.agency ? a.agency : null].filter(Boolean).join(" · ")}</small></span>
+            <span className="t"><b>{a?.name || a?.agency || "Agent"}</b><small>{[stageName(q.status, { id: q.id }), a?.name && a.agency ? a.agency : null].filter(Boolean).join(" · ")}</small></span>
             <span className="pa-chev">{PI.chev}</span>
           </button>
         );

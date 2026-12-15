@@ -11,6 +11,7 @@
 import { STAGE_NAME } from "./qcSummary";
 import type { QueryStatus } from "../types";
 import type { TrayItem } from "./todoTray";
+import { stageName } from "./stageWords";
 
 export interface RowLines { bold: string; italic: string; agentLed: boolean }
 
@@ -19,7 +20,7 @@ export function rowLines(i: TrayItem): RowLines {
   const name = (i.agent?.name ?? "").trim();
   if (i.userTask || i.sweep || !i.agent || !name) return { bold: i.deed, italic: i.sub, agentLed: false };
   const agency = (i.agent.agency ?? "").trim();
-  const status = i.query?.status ? STAGE_NAME[i.query.status as QueryStatus] ?? String(i.query.status) : "";
+  const status = i.query?.status ? stageName(i.query.status, { id: i.query.id }) : "";
   const what = i.bucket === "chase" ? `Nudge${status ? ` · ${status}` : ""}`
     : i.bucket === "close" ? `Consider closing${status ? ` · ${status}` : ""}`
     : i.deed;

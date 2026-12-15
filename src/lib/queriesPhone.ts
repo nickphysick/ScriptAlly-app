@@ -25,6 +25,7 @@ import { nextDoor, nextWords } from "./queryActions/entry";
 import { dayWords, stripOf, type Strip } from "./qcCardStory";
 import { nudgePhase } from "./nudgeWindow";
 import { dayMonth } from "./dates";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 export const startOfDay = (ms: number): number => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -65,7 +66,7 @@ const join = (...xs: (string | null | undefined)[]): string => xs.filter(Boolean
 export function subLine(r: QcRow, nowMs: number): string {
   const w = whereItStands(r, nowMs);
   if (w === "you") return join(yourWords(r, nowMs), agencyOf(r));
-  const stage = STAGE_NAME[r.status as QueryStatus] ?? String(r.status);
+  const stage = stageName(r.status, { id: r.id });
   if (w === "agent") return join(stage, agencyOf(r));
   const when = r.stageStartMs ?? r.sentMs;
   return join(when != null ? `${stage} ${dayWords(when, nowMs)}` : stage, agencyOf(r));
@@ -199,7 +200,7 @@ const weekStart = (ms: number): number => { const d = new Date(startOfDay(ms)); 
 export function comingSentence(r: QcRow, nowMs: number): ComingEntry {
   const first = r.agentName.trim().split(/\s+/)[0] || r.agentName;
   const w = whereItStands(r, nowMs);
-  const stage = STAGE_NAME[r.status as QueryStatus] ?? String(r.status);
+  const stage = stageName(r.status, { id: r.id });
   const since = r.stageStartMs ?? r.sentMs;
   if (r.status === QueryStatus.OFFER) return { row: r, sentence: `Answer ${r.agentName}’s offer`, sub: agencyOf(r) };
   if (r.status === QueryStatus.PARTIAL_REQUESTED) return { row: r, sentence: `${sendNextWords(openRequestOf({ id: r.id }), "partial")} to ${first}`, sub: agencyOf(r) };
@@ -340,7 +341,7 @@ const dm = (ms: number) => dayMonth(ms);
  */
 export function nextDateLine(r: QcRow, nowMs: number): { text: string; mine: boolean } {
   const w = whereItStands(r, nowMs);
-  if (w === "closed") return { text: `${STAGE_NAME[r.status as QueryStatus] ?? String(r.status)} ${dm(r.lastMs)}`, mine: false };
+  if (w === "closed") return { text: `${stageName(r.status, { id: r.id })} ${dm(r.lastMs)}`, mine: false };
   if (w === "you") {
     /* your move is a send (a request), an answer (an offer), or — on a query still in the agent's court whose reply
        date has passed — a nudge */

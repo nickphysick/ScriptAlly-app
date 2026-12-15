@@ -17,6 +17,7 @@
  * first (`stageStartMs`, the day it reached the closing stage — never `lastMs`).
  */
 import { STAGE_NAME, tileCourt, type QcRow, type TileCourt } from "./qcSummary";
+import { stageName } from "./stageWords";
 
 export const FACE_CAP: Record<TileCourt, number> = { you: 3, agent: 3, closed: 2 };
 export const FACE_COURT_WORDS: Record<TileCourt, string> = { you: "with you", agent: "with agents", closed: "closed" };
@@ -42,7 +43,7 @@ export function facesFor(rows: readonly QcRow[], nowMs: number, cap: Record<Tile
   const agent = of("agent").sort((a, b) => b.lastMs - a.lastMs || byId(a, b));
   const closed = of("closed").sort((a, b) => (b.stageStartMs ?? 0) - (a.stageStartMs ?? 0) || b.lastMs - a.lastMs || byId(a, b));
   const take = (list: QcRow[], court: TileCourt): Face[] => list.slice(0, cap[court]).map((r) => ({
-    id: r.id, court, initials: r.initials, name: r.agentName, line: `${STAGE_NAME[r.status]} · ${FACE_COURT_WORDS[court]}`,
+    id: r.id, court, initials: r.initials, name: r.agentName, line: `${stageName(r.status, { id: r.id })} · ${FACE_COURT_WORDS[court]}`,
   }));
   const faces = [...take(you, "you"), ...take(agent, "agent"), ...take(closed, "closed")];
   const n = (c: TileCourt) => faces.filter((f) => f.court === c).length;

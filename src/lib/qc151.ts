@@ -14,6 +14,7 @@ import { STAGE_NAME, whereItStands, type QcRow, type WhereKey } from "./qcSummar
 import { STATE_LABEL, STATE_ORDER, stateOf } from "./queryState";
 import { nextDoor, nextWords } from "./queryActions/entry";
 import { MONTHS_SHORT } from "./dates";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 const sod = (ms: number): number => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -44,18 +45,18 @@ const CLOSED_WORD: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.REJECTED]: "Passed", [QueryStatus.NO_RESPONSE]: "No reply", [QueryStatus.WITHDRAWN]: "Withdrawn",
 };
 
-export function trackOf(r: Pick<QcRow, "status" | "furthest">): Track {
+export function trackOf(r: Pick<QcRow, "status" | "furthest" | "id">): Track {
   if (isClosedRow(r)) {
     const lv = REACHED_LEVEL[r.furthest] ?? 0;
     const steps: TrackStep[] = [];
     for (let i = 0; i <= lv; i++) steps.push({ status: REACHED_GLYPH[i], state: i === lv ? "end" : "past" });
-    return { steps, title: `${CLOSED_WORD[r.status] ?? STAGE_NAME[r.status]} at ${STAGE_WORD[lv]} stage`, closed: true };
+    return { steps, title: `${CLOSED_WORD[r.status] ?? stageName(r.status, { id: r.id })} at ${STAGE_WORD[lv]} stage`, closed: true };
   }
   const i = liveLevel(r.status);
   const glyphs = [QueryStatus.QUERIED, i === 1 ? r.status : QueryStatus.PARTIAL_SENT, i === 2 ? r.status : QueryStatus.FULL_SENT, i === 3 ? r.status : QueryStatus.OFFER];
   return {
     steps: glyphs.map((status, k) => ({ status, state: k === i ? "cur" : k < i ? "past" : "future" })),
-    title: STAGE_NAME[r.status],
+    title: stageName(r.status, { id: r.id }),
     closed: false,
   };
 }

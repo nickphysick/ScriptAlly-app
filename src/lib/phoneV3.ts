@@ -26,6 +26,7 @@ import { span } from "./qcCardStory";
 import { dayMonth } from "./dates";
 import { anyToMs } from "./qcStages";
 import { WS_GROUPS, type WsGroupId, type WsTask } from "./todoWs";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 
@@ -78,7 +79,7 @@ function asked(status: QueryStatus | string): string {
 }
 
 function statusWords(r: QcRow): string {
-  return STAGE_NAME[r.status as QueryStatus] ?? String(r.status);
+  return stageName(r.status, { id: r.id });
 }
 
 function lineAndStep(r: QcRow & Stamped, state: QueryState, nowMs: number, email: string | null): { short: string; step: V3Step | null } {

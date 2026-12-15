@@ -31,6 +31,7 @@ import type { AgentCardField, AgentCardTab } from "../../../lib/agentCardStore";
 import { ContactPeek } from "./ContactPeek";
 import { AddContact, CopyEmail, DateAdded, Website } from "./ContactCells";
 import { CONTACT_FS, CONTACT_GAP, fitContactColumns, type ContactColumnFit } from "../../../lib/contactColumns";
+import { stageName } from "../../../lib/stageWords";
 
 export interface ContactRowsProps {
   groups: ContactGroup[];
@@ -293,7 +294,7 @@ const Row: React.FC<{
             <span className="clv-ql" data-cl17="stage">
               {x.q && <StatusDot status={x.q.status as QueryStatus} overrideSize={11} />}
               {/* Help system v1 D — every status name is a defined word, its card drawing the row's own StatusDot */}
-              {x.q ? <Term id={statusTermId(x.q.status)} status={x.q.status}>{STAGE_NAME[x.q.status as keyof typeof STAGE_NAME] ?? String(x.q.status)}</Term> : ""}
+              {x.q ? <Term id={statusTermId(x.q.status)} status={x.q.status}>{stageName(x.q.status, { id: x.q.id })}</Term> : ""}
             </span>
             {track ? (
               <span className="cl17-track" data-cl17="track" data-closed={track.closed || undefined} aria-hidden="true">

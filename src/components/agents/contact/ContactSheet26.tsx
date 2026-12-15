@@ -44,6 +44,7 @@ import "./contactPrinciples.css";
 import "flag-icons/css/flag-icons.min.css";
 import "./contactListRows.css";
 import { countryName, flagFor, normaliseCountry } from "../../../lib/territory";
+import { stageName } from "../../../lib/stageWords";
 
 /* QC layout v1 — GROUP26_LABEL moved with the Group chip to ContactBar */
 export { GROUP26_LABEL } from "./ContactBar";
@@ -101,7 +102,7 @@ export interface ContactSheet26Props {
 export function queryWords(x: AgentFacts): { kind: "nq" | "shut" | "stage"; words: string; status?: QueryStatus } {
   const q = x.q;
   if (!q || x.stand === "none") return x.door === "closed" ? { kind: "shut", words: "Closed to queries" } : { kind: "nq", words: "Not queried" };
-  return { kind: "stage", words: STAGE_NAME[q.status as QueryStatus] ?? String(q.status), status: q.status as QueryStatus };
+  return { kind: "stage", words: stageName(q.status, { id: q.id }), status: q.status as QueryStatus };
 }
 
 /** the pin's sticky top as laid out — `var(--pin-cover, 12px)` resolved (12 when it cannot be read) */

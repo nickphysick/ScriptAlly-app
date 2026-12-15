@@ -38,6 +38,7 @@ import { NUDGE_GRACE_DAYS } from "./taskPrecedence";
 import { CLOSE_UNDATED_DAYS } from "./nudgeWindow";
 import { dbPieceEnd } from "./deskBirds";
 import type { PileKey } from "./birdsPiles";
+import { stageName } from "./stageWords";
 
 export type DbPieceK = "stage" | "ahead" | "past" | "quiet" | "opast";
 export interface DbPiece {
@@ -191,5 +192,5 @@ export function dbDayState(bar: DbBar, r: BwRow, day: number, quietDays: number,
   if (!p.cur) return STAGE_NAME[p.st as QueryStatus] ?? p.st;
   if (p.k === "past") return "Past its reply date";
   if (p.k === "quiet") return "Gone quiet";
-  return p.due != null ? wait(p.due) : STAGE_NAME[p.st as QueryStatus] ?? p.st;
+  return p.due != null ? wait(p.due) : stageName(p.st, { id: r.id });
 }

@@ -44,6 +44,7 @@ import { TimelineStrip } from "./v9/TimelineStrip";
 import { DatePick } from "./v9/DatePick";
 import { cardCalendarStart } from "../../lib/importTimeline";
 import { localToday } from "../../lib/importTypedDate";
+import { stageName } from "../../lib/stageWords";
 
 /** The review list's words (import review v1; ref design-refs/onboarding/import-review-v1/
  *  review-agents.dc.html). A row the writer leaves out stays in its place, says so, and can be undone. */
@@ -479,7 +480,7 @@ export const QueryRow: React.FC<QueryRowProps> = ({ query, agentName, origin, op
           {out
             ? <OutEnd onUndo={() => onUndo?.()} />
             : <>
-                <span className="im-rwpst" data-im="row-status"><b>{STAGE_NAME[query.status]}</b><small>{dateStr ? fmtDate(dateStr) : "Undated"}</small></span>
+                <span className="im-rwpst" data-im="row-status"><b>{stageName(query.status, { id: query.id })}</b><small>{dateStr ? fmtDate(dateStr) : "Undated"}</small></span>
                 <LiveEnd open={open} added={!!added} onToggleOpen={onToggleOpen} onDelete={onDelete} />
               </>}
         </PhoneRowShell>
@@ -488,7 +489,7 @@ export const QueryRow: React.FC<QueryRowProps> = ({ query, agentName, origin, op
       <div className="im-rwtext">
         <b className="im-rwname">{agentName}</b>
         {/* the build's own line: where it came from, its status, its date */}
-        <small className="im-rwsub">{origin} · {STAGE_NAME[query.status]} · {dateStr ? fmtDate(dateStr) : "Undated"}</small>
+        <small className="im-rwsub">{origin} · {stageName(query.status, { id: query.id })} · {dateStr ? fmtDate(dateStr) : "Undated"}</small>
       </div>
       {out
         ? <OutEnd onUndo={() => onUndo?.()} />
@@ -496,7 +497,7 @@ export const QueryRow: React.FC<QueryRowProps> = ({ query, agentName, origin, op
           /* while the strip is open, Done is the one way out */
           ? <div className="im-rwend"><button type="button" className="sf-btn sf-btn--sm" onClick={onToggleOpen} aria-expanded data-im="row-action">{ROW_WORDS.done}</button></div>
           : <LiveEnd open={open} added={!!added} onToggleOpen={onToggleOpen} onDelete={onDelete} label={ROW_WORDS.editQuery}
-              lead={<span className="im-stat" data-im="row-status"><StatusDot status={query.status} overrideSize={18} />{STAGE_NAME[query.status]}</span>} />}
+              lead={<span className="im-stat" data-im="row-status"><StatusDot status={query.status} overrideSize={18} />{stageName(query.status, { id: query.id })}</span>} />}
       </>)}
 
       {/* Edit opens the timeline strip inline under the row; status follows its latest step. */}
