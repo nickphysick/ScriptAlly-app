@@ -143,7 +143,7 @@ export const QcOpenCard: React.FC<{
           )}
         </div>
         <p className="qcv-open-line">
-          <span className="qcv-open-pill"><StatusDot status={row.status} overrideSize={14} decorative />{stageName(row.status, { id: row.id })}</span>
+          <span className="qcv-open-pill"><StatusDot status={row.status} overrideSize={14} decorative />{stageName(row.status)}</span>
           {dayLine && <span className="qcv-open-day" data-qcv="open-day">{dayLine}</span>}
         </p>
         {/* over a page that does not already name the manuscript, one muted caption says which book this is */}

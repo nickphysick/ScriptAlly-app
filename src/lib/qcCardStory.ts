@@ -24,7 +24,7 @@
  *
  * ⚠️ NO GENDERED PRONOUN FOR AN AGENT: the sentences name the agent ("Nudge Sophie"), never "her" or "him".
  */
-import { STAGE_WORDS, stageName, stepStageName } from "./stageWords";
+import { STAGE_WORDS, stageName } from "./stageWords";
 import { latestStepIndex } from "./stepOf";
 import { QueryStatus, type Agent, type Manuscript, type Query } from "../types";
 import { MONTHS_SHORT } from "./dates";
@@ -120,7 +120,7 @@ export function storySteps({ rows, query: q, manuscript, sentWithQuery }: StoryI
     if (r.kind === "nudge") return { ...base, status: null, kind: "nudge", title: "Nudge sent", qualifier: methodQualifier(q.sendMethod), note: null, chips: [] };
     if (r.kind === "reply") return { ...base, status: null, kind: "reply", reply: r.reply, title: "Reply", qualifier: null, note: r.reply?.words ?? null, chips: [] };
     const s = r.status;
-    if (r.reconstructed) return { ...base, status: s, kind: null, title: r.title, qualifier: s ? stepStageName(rows.map((x) => (x.kind ? null : x.status)), ix).toLowerCase() : null, note: null, chips: [] };
+    if (r.reconstructed) return { ...base, status: s, kind: null, title: r.title, qualifier: s ? stageName(s).toLowerCase() : null, note: null, chips: [] };
     let qualifier: string | null = null, note: string | null = null;
     let chips: StoryChip[] = [];
     if (s === QueryStatus.QUERIED) {
@@ -259,7 +259,7 @@ export function stripOf(ctx: StoryContext): Strip {
   const v = vars(ctx);
   const hasDate = ctx.row.expectedMs != null;
   if (k === "closed") {
-    const w = STRIP_WORDS.closed[String(ctx.row.status)] ?? { bold: `${stageName(ctx.row.status, { id: ctx.row.id }) || "Closed"} on {since}.`, sub: "" };
+    const w = STRIP_WORDS.closed[String(ctx.row.status)] ?? { bold: `${stageName(ctx.row.status) || "Closed"} on {since}.`, sub: "" };
     return { kind: k, bold: fill(w.bold, v), sub: fill(w.sub, v), button: null };
   }
   const w = STRIP_WORDS[k] as { bold: string; sub: string; subNoDate?: string };

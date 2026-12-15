@@ -207,7 +207,7 @@ export const QcList132: React.FC<{
           </span>
         </div>
         <div className="qcw-st" data-qcv="row-stand">
-          <div className="qcw-ws1"><StatusDot status={r.status} overrideSize={14} /><span>{stageName(r.status, { id: r.id })}</span>{r.withYou && <em className="qcw-ym" data-qcv="your-move-tag">YOUR MOVE</em>}</div>
+          <div className="qcw-ws1"><StatusDot status={r.status} overrideSize={14} /><span>{stageName(r.status)}</span>{r.withYou && <em className="qcw-ym" data-qcv="your-move-tag">YOUR MOVE</em>}</div>
           <div className="qcw-sub" data-qcv="row-standline">{standLine(r, nowMs)}</div>
         </div>
         <div className="qcw-snt" data-qcv="row-sent">

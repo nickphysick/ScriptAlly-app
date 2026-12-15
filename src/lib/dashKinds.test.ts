@@ -52,8 +52,8 @@ describe("the send card's step chips", () => {
   it("full requested after a partial was sent", () => {
     expect(chips(sendSteps([span(QueryStatus.QUERIED, 0), span(QueryStatus.PARTIAL_REQUESTED, 20), span(QueryStatus.PARTIAL_SENT, 30), span(QueryStatus.FULL_REQUESTED, 77, true)], "full"))).toBe("Queried 3 Jun › Partial requested 23 Jun › Partial sent 3 Jul › Full requested 19 Aug › [Full sent]");
   });
-  it("Asked again v1 — a full requested after the full went (on an earlier day) is a request for more", () => {
-    expect(chips(sendSteps([span(QueryStatus.QUERIED, 0), span(QueryStatus.FULL_SENT, 40), span(QueryStatus.FULL_REQUESTED, 77, true)], "full"))).toBe("Queried 3 Jun › More requested 19 Aug › [Full sent]");
+  it("Asked again v1.2 — a full requested after the full went (on an earlier day) is named by its stored stage", () => {
+    expect(chips(sendSteps([span(QueryStatus.QUERIED, 0), span(QueryStatus.FULL_SENT, 40), span(QueryStatus.FULL_REQUESTED, 77, true)], "full"))).toBe("Queried 3 Jun › Full requested 19 Aug › [Full sent]");
   });
   it("a request with no dated history", () => {
     expect(chips(sendSteps([], "full"))).toBe("Full requested › [Full sent]");

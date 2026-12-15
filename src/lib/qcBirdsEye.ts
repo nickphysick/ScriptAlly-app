@@ -242,7 +242,7 @@ export function eyeRows(rows: readonly QcRow[], nowMs: number, withClosed = fals
     .filter((r) => withClosed || (tileCourt(r.status) !== "closed" && tileCourt(r.status) !== null))
     .map((r): EyeRow => {
       const day = dayCount(r, nowMs);
-      const stage = stageName(r.status, { id: r.id });
+      const stage = stageName(r.status);
       const due = dueCell(r, nowMs);
       return {
         id: r.id, row: r, group: attentionGroup(r, nowMs), prog: eyeProgress(r, nowMs), day, due, stage,

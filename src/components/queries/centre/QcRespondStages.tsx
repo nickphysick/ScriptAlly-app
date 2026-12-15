@@ -212,7 +212,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     return (
       <button key={x.id} type="button" className={`${k === hi ? "is-hi" : ""}${s.qid === x.id ? " is-on" : ""}`} data-rar="who-row" data-id={x.id} data-group={x.group} data-status={x.status} onClick={() => pick(x)}>
         {disc(x.status, x.group === "closed")}
-        <span className="laq-tx"><b>{x.name}</b><span>{x.agency ? `${x.agency} · ` : ""}{stageName(x.status, { id: x.id })} {dm(x.sinceMs)}</span></span>
+        <span className="laq-tx"><b>{x.name}</b><span>{x.agency ? `${x.agency} · ` : ""}{stageName(x.status)} {dm(x.sinceMs)}</span></span>
         {x.group === "closed" ? null : <span className="laq-tag is-m" data-rar="wait">{plural(n, "day")}</span>}
         <span className="laq-ar" aria-hidden="true">{ICON.arrow}</span>
       </button>
@@ -268,7 +268,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     return (
       <>
         <h2 className="laq-qh">What did {first} say?</h2>
-        <p className="laq-qs" data-rar="reply-sub">{stageName(q.status, { id: q.id })} since {dm(q.sinceMs)}, {plural(n, "day")} ago.</p>
+        <p className="laq-qs" data-rar="reply-sub">{stageName(q.status)} since {dm(q.sinceMs)}, {plural(n, "day")} ago.</p>
         {openReq?.askedMs != null ? <p className="laq-qs" data-rar="still-open">{stillOpenTitle({ askedMs: openReq.askedMs }, first)}</p> : null}
         <div className="laq-big" data-rar="kinds">{likely.map(kindRow)}</div>
         {rest.length ? (showRest

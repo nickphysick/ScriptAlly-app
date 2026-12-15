@@ -18,7 +18,7 @@ import { whenOf, type BvdWhen } from "./qcBirdsDrawer";
 import { eyeRows, type EyeRow } from "./qcBirdsEye";
 import { waitingRows, whenWords } from "./qc149";
 import { dayMonth } from "./dates";
-import { stageName, stepStageName } from "./stageWords";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 const startOfDay = (ms: number): number => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -201,14 +201,14 @@ export function beLine(r: EyeRow, nowMs: number): BeLine {
     const s = dated[i];
     const end = dated[i + 1]?.startMs ?? curStart ?? s.endMs ?? today;
     if (!(end > s.startMs)) continue;
-    const name = stepStageName(row.history.spans.map((x) => x.status), row.history.spans.indexOf(s));
+    const name = stageName(s.status);
     past.push({ key: `${row.id}:p${i}`, fromMs: s.startMs, toMs: end, label: name, title: `${name} · ${shortDay(s.startMs)} → ${shortDay(end)}` });
   }
   const due = row.expectedMs;
   const overdue = due != null && due < today;
   const daysOver = overdue ? Math.max(1, Math.round((today - startOfDay(due!)) / DAY)) : 0;
   const inDays = due != null && !overdue ? Math.round((startOfDay(due) - today) / DAY) : 0;
-  const stage = stageName(row.status, { id: row.id });
+  const stage = stageName(row.status);
   let cur: BeLine["cur"] = null;
   if (curStart != null) {
     const to = overdue ? today : due ?? today;

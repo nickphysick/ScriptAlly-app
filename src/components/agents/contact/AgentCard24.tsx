@@ -340,7 +340,7 @@ export const AlsoAt: React.FC<{ p: AgentCard24Props }> = ({ p }) => {
         {c.others.map((o) => (
           <button key={o.agent.id} type="button" className="cl24c-ap" data-cl24="colleague" data-id={o.agent.id} onClick={() => p.onOpenAgent(o.agent.id)}>
             <StateDisc x={o} size={28} /><span>{agentPrimary(o.agent)}</span>
-            <em>{o.stand === "none" ? "not queried" : o.q ? stageName(o.q.status, { id: o.q.id }).toLowerCase() : ""}</em>
+            <em>{o.stand === "none" ? "not queried" : o.q ? stageName(o.q.status).toLowerCase() : ""}</em>
           </button>
         ))}
       </div>
@@ -356,7 +356,7 @@ export const YouAnd: React.FC<{ rows: ReturnType<typeof agentView>["history"]; f
       <button key={h.id} type="button" className="qc149c-hrow cl24c-hrow" data-cl24="hist-row" data-id={h.id} onClick={() => onOpenQuery(h.id)}>
         <span className="qc149c-hg"><StatusDot status={h.status} overrideSize={17} /></span>
         <span className="qc149c-ht">{h.title}{h.when ? <em> · {h.when}</em> : null}</span>
-        <span className={`qc149c-hs${h.current ? " cur" : ""}`}>{stageName(h.status, { id: h.id })}</span>
+        <span className={`qc149c-hs${h.current ? " cur" : ""}`}>{stageName(h.status)}</span>
       </button>
     )) : <div className="cl24c-none">No queries yet.</div>}
   </div>

@@ -192,5 +192,5 @@ export function dbDayState(bar: DbBar, r: BwRow, day: number, quietDays: number,
   if (!p.cur) return STAGE_NAME[p.st as QueryStatus] ?? p.st;
   if (p.k === "past") return "Past its reply date";
   if (p.k === "quiet") return "Gone quiet";
-  return p.due != null ? wait(p.due) : stageName(p.st, { id: r.id });
+  return p.due != null ? wait(p.due) : stageName(p.st);
 }

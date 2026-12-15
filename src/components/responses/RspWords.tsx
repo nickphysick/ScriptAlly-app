@@ -32,8 +32,8 @@ const advanceMs = () => {
 /** Stage colours v1 — a note's tone is its query's stage (a pass is `closed`); the colours are the stage table's */
 export const noteTone = (i: Item): Stage => (i.group === "passed" ? "closed" : stageOf(i.row.status));
 /** the answer's words on the pill: "Passed", or the request's own status word */
-/* Asked again v1 — the query's stage label (lib/stageWords): "More requested" while a request for more is open */
-export const answerWord = (i: Item): string => (i.group === "passed" ? "Passed" : stageName(i.row.status, { id: i.row.id }, STEP_WORD));
+/* the query's stored stage label (lib/stageWords) */
+export const answerWord = (i: Item): string => (i.group === "passed" ? "Passed" : stageName(i.row.status, STEP_WORD));
 const GO = (flip?: boolean) => (
   <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
     style={flip ? { transform: "scaleX(-1)" } : undefined}><path d="M3 8h10M9 4l4 4-4 4" /></svg>

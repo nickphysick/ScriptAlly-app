@@ -14,10 +14,10 @@ import { slipTrack, type SlipTrack } from "./qc153";
 
 export interface StripStatus164 { name: string; track: SlipTrack; step: number; label: string }
 
-export function stripStatus164(r: Pick<QcRow, "status" | "furthest" | "history"> & { id?: string }): StripStatus164 {
+export function stripStatus164(r: Pick<QcRow, "status" | "furthest" | "history">): StripStatus164 {
   const track = slipTrack(r);
-  /* Asked again v1 — "More requested" in place of the stage name while a request for more is open (rule 7) */
-  const name = stageName(r.status, r.id ? { id: r.id } : null);
+  /* Asked again v1.2 — the stored stage name, always */
+  const name = stageName(r.status);
   const step = track.cur + 1;
   return { name, track, step, label: track.ended ? name : `${name}, step ${step} of 4` };
 }

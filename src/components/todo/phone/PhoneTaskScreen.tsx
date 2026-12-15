@@ -224,7 +224,7 @@ export const PhoneTaskScreen: React.FC<PhoneTaskScreenProps> = ({ core, tasks, s
           {q ? (
             <div className="tdp-mini" role="button" tabIndex={0} data-tdp="mini" aria-label="See the whole card" onClick={() => setCardOpen(true)}
               onKeyDown={(e) => { if (e.key === "Enter") setCardOpen(true); }}>
-              <div className="tdp-minih"><span>{stageName(q.status, { id: q.id })}</span>{dayN ? <span>Day {dayN}</span> : null}</div>
+              <div className="tdp-minih"><span>{stageName(q.status)}</span>{dayN ? <span>Day {dayN}</span> : null}</div>
               <div className="tdp-minib">
                 <PhoneDisc status={q.status} size={36} />
                 <span className="tdp-mt"><b>{t.agentName || t.first}</b><span>{ms?.title ?? ""}</span></span>

@@ -79,7 +79,7 @@ function asked(status: QueryStatus | string): string {
 }
 
 function statusWords(r: QcRow): string {
-  return stageName(r.status, { id: r.id });
+  return stageName(r.status);
 }
 
 function lineAndStep(r: QcRow & Stamped, state: QueryState, nowMs: number, email: string | null): { short: string; step: V3Step | null } {

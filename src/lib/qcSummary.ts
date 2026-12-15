@@ -84,7 +84,7 @@ export const BASE_STAGES: readonly QueryStatus[] = [
   QueryStatus.QUERIED, QueryStatus.PARTIAL_REQUESTED, QueryStatus.PARTIAL_SENT,
   QueryStatus.FULL_REQUESTED, QueryStatus.FULL_SENT, QueryStatus.OFFER,
 ];
-/** Asked again v1 — the one stage-name table (lib/stageWords); a query's stage label is `stageName(status, q)` */
+/** Asked again v1 — the one stage-name table (lib/stageWords); a query's stage label is `stageName(status)` */
 export const STAGE_NAME: Record<QueryStatus, string> = STAGE_WORDS;
 /** Six columns; seven — R&R between Full sent and Offer — only while a live R&R exists. */
 export function stageOrder(rows: readonly QcRow[]): QueryStatus[] {
@@ -615,7 +615,7 @@ export function factLine(row: QcRow, nowMs: number): string {
 /** The card footer's two lines: where it stands, in words. */
 export function standLine(row: QcRow): string {
   const first = row.agentName.split(" ")[0] || row.agentName;
-  if (row.court === "closed") return stageName(row.status, { id: row.id });
+  if (row.court === "closed") return stageName(row.status);
   if (row.court === "offer") return `${first} has offered representation`;
   if (row.court === "you") {
     const what = row.status === QueryStatus.PARTIAL_REQUESTED ? "partial" : row.status === QueryStatus.FULL_REQUESTED ? "full" : "revisions";

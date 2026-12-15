@@ -21,7 +21,7 @@ import type { QueryCardModel } from "../components/dashboard/QueryCard";
 import type { TaskPaneEvent } from "../components/todo/TaskPane";
 import { STAGE_NAME, primaryActionLabel, standLine, type QcRow } from "./qcSummary";
 import { formatDate } from "./dates";
-import { stageName, stepStageName } from "./stageWords";
+import { stageName } from "./stageWords";
 
 /** The three terminal states, named so a tenth status lands on the live side and is visible. */
 const CLOSED = [QueryStatus.REJECTED, QueryStatus.WITHDRAWN, QueryStatus.NO_RESPONSE, QueryStatus.SIGNED];
@@ -57,7 +57,7 @@ function lastTwo(row: QcRow): TaskPaneEvent[] {
     kind: "status",
     key: `${row.id}-${s.status}-${s.startMs}`,
     status: s.status,
-    t: stepStageName(all, all.length - two.length + k),
+    t: stageName(all[all.length - two.length + k]),
     d: shortDate(s.startMs),
   }));
 }
@@ -72,7 +72,7 @@ export function fanCardModel(
     day: row.dayN != null ? `Day ${row.dayN}` : null,
     agent: { name: row.agentName, agency: row.agency, initials: row.initials },
     status: row.status,
-    statusWord: stageName(row.status, { id: row.id }),
+    statusWord: stageName(row.status),
     ms: manuscriptTitle ? { title: manuscriptTitle, tags: [] } : null,
     events: lastTwo(row),
     /* the fan draws no tab row, so neither panel is reachable — and an empty array is the honest

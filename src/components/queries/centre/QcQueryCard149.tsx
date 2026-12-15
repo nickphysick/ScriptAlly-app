@@ -327,7 +327,7 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
     <div className="mk-lc-agent qc149c-agent">
       <span className="mk-lc-disc qc149c-disc">{r.initials}</span>
       <div className="qc149c-who"><div className="mk-lc-nm qcv-open-nm" data-qc149c="name">{r.agentName}</div><div className="mk-lc-ag">{r.agency}</div></div>
-      <span className="mk-lc-pill qc149c-pill" data-qc149c="pill" style={{ background: tone.pill }}><StatusDot status={r.status} overrideSize={15} />{stageName(r.status, { id: r.id })}</span>
+      <span className="mk-lc-pill qc149c-pill" data-qc149c="pill" style={{ background: tone.pill }}><StatusDot status={r.status} overrideSize={15} />{stageName(r.status)}</span>
     </div>
   );
   /* v149.1 A1 — the landing card's book tile beside QUERYING, the title and its chips: age category · genre · word
@@ -604,7 +604,7 @@ export const QcQueryCard149: React.FC<QcQueryCard149Props> = (p) => {
     const closedFoot = r.court === "closed" ? (
       <div className="qc149c-nx qc149c-nx--closed" data-qc149c="next-block">
         <small>Your next step</small>
-        <b data-qc149c="next-sentence">{stageName(r.status, { id: r.id })}</b>
+        <b data-qc149c="next-sentence">{stageName(r.status)}</b>
         <p data-qc149c="next-sub">It’s on your Wall of no</p>
         <div className="qc149c-nxbtns"><button type="button" className="qc149c-nxb" data-qc149c="next-wall" onClick={p.onWall}>View the wall</button></div>
       </div>
@@ -712,7 +712,7 @@ const AgentPane: React.FC<{ p: QcQueryCard149Props; first: string | null }> = ({
           <div key={h.id} className="qc149c-hrow" data-qc149c="hist-row" data-id={h.id} data-current={h.current ? "" : undefined}>
             <span className="qc149c-hg"><StatusDot status={h.status} overrideSize={17} /></span>
             <span className="qc149c-ht">{h.title}{h.when ? <em> · {h.when}</em> : null}</span>
-            <span className={`qc149c-hs${h.current ? " cur" : ""}`}>{stageName(h.status, { id: h.id })}</span>
+            <span className={`qc149c-hs${h.current ? " cur" : ""}`}>{stageName(h.status)}</span>
           </div>
         ))}
       </div>

@@ -135,16 +135,16 @@ describe("4 · I sent it again", () => {
     }
   });
 
-  it("Record a response names an open request for more as \"More requested\" (rule A), on its row and on a step's delete line", async () => {
+  it("v1.2 — Record a response names a request's stage by its stored stage, on its row and on a step's delete line", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../components/Queries.tsx", import.meta.url), "utf8");
-    expect(src).toMatch(/step: `\$\{closed \? "closed" : stageName\(r\.status, \{ id: r\.id \}\)\.toLowerCase\(\)\}/);
-    expect(src).toMatch(/card stays at \$\{stageName\(q\.status, \{ id: q\.id \}\)\}\./);
+    expect(src).toMatch(/step: `\$\{closed \? "closed" : stageName\(r\.status\)\.toLowerCase\(\)\}/);
+    expect(src).toMatch(/card stays at \$\{stageName\(q\.status\)\}\./);
   });
 
-  it("the phone's sheet header names the stage as the desktop card's does (\"More requested\" for a request for more)", async () => {
+  it("v1.2 — the phone's sheet header names the stage as the desktop card's does (the stored stage)", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../components/phone/qsheet/QuerySheet.tsx", import.meta.url), "utf8");
-    expect(src).toMatch(/data-pqs="stage">\{stageName\(status \?\? vq\.status, \{ id \}\)\}/);
+    expect(src).toMatch(/data-pqs="stage">\{stageName\(status \?\? vq\.status\)\}/);
   });
 });

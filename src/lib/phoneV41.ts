@@ -88,7 +88,7 @@ export function firstTimeToday(key: string, nowMs: number): boolean {
 const startDay = (ms: number): number => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
 /** a current bar's long label: the desktop's own sentence, except a passed date, which the phone never calls overdue */
 export function longLabel(row: QcRow, nowMs: number): string {
-  if (row.expectedMs != null && row.expectedMs < startDay(nowMs)) return `${stageName(row.status, { id: row.id })} · date was ${dayMonth(row.expectedMs)}`;
+  if (row.expectedMs != null && row.expectedMs < startDay(nowMs)) return `${stageName(row.status)} · date was ${dayMonth(row.expectedMs)}`;
   return currentWords(row, nowMs);
 }
 /** the sentence about the next date, in an expanded row */

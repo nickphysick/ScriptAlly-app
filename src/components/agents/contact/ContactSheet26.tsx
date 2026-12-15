@@ -101,7 +101,7 @@ export interface ContactSheet26Props {
 export function queryWords(x: AgentFacts): { kind: "nq" | "shut" | "stage"; words: string; status?: QueryStatus } {
   const q = x.q;
   if (!q || x.stand === "none") return x.door === "closed" ? { kind: "shut", words: "Closed to queries" } : { kind: "nq", words: "Not queried" };
-  return { kind: "stage", words: stageName(q.status, { id: q.id }), status: q.status as QueryStatus };
+  return { kind: "stage", words: stageName(q.status), status: q.status as QueryStatus };
 }
 
 /** the pin's sticky top as laid out — `var(--pin-cover, 12px)` resolved (12 when it cannot be read) */

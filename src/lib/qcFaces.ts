@@ -43,7 +43,7 @@ export function facesFor(rows: readonly QcRow[], nowMs: number, cap: Record<Tile
   const agent = of("agent").sort((a, b) => b.lastMs - a.lastMs || byId(a, b));
   const closed = of("closed").sort((a, b) => (b.stageStartMs ?? 0) - (a.stageStartMs ?? 0) || b.lastMs - a.lastMs || byId(a, b));
   const take = (list: QcRow[], court: TileCourt): Face[] => list.slice(0, cap[court]).map((r) => ({
-    id: r.id, court, initials: r.initials, name: r.agentName, line: `${stageName(r.status, { id: r.id })} · ${FACE_COURT_WORDS[court]}`,
+    id: r.id, court, initials: r.initials, name: r.agentName, line: `${stageName(r.status)} · ${FACE_COURT_WORDS[court]}`,
   }));
   const faces = [...take(you, "you"), ...take(agent, "agent"), ...take(closed, "closed")];
   const n = (c: TileCourt) => faces.filter((f) => f.court === c).length;

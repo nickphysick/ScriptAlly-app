@@ -21,7 +21,7 @@ import { hrefFor } from "./quickAdd";
 import { formatAmount, materialRowsFromAgent } from "./agentMaterials";
 import { countryName, flagFor } from "./territory";
 import { formatDate } from "./dates";
-import { stageName, stepStageName } from "./stageWords";
+import { stageName } from "./stageWords";
 
 /* ── the query the card speaks about ─────────────────────────────────────────────────────── */
 
@@ -124,7 +124,7 @@ export interface NowLine {
 }
 export function nowLine(q: QcRow): NowLine {
   const status = q.status as QueryStatus;
-  const label = stageName(status, { id: q.id });
+  const label = stageName(status);
   const cur = q.history.dated ? q.history.spans[q.history.spans.length - 1] : null;
   return { status, label, when: cur ? dmy(cur.startMs) : "not dated" };
 }
@@ -151,14 +151,14 @@ export function trailOf(q: QcRow): TrailStep[] {
   const all = q.history.spans.map((x) => x.status);
   const steps: TrailStep[] = q.history.spans.map((s, k) => ({
     status: s.status,
-    label: stepStageName(all, k),
+    label: stageName(all[k]),
     when: !q.history.dated && s.current ? "not dated" : dmy(s.startMs),
     current: s.current,
   }));
   if (!steps.some((s) => s.current)) {
     if (!q.history.dated) {
       const status = q.status as QueryStatus;
-      steps.push({ status, label: stageName(status, { id: q.id }), when: "not dated", current: true });
+      steps.push({ status, label: stageName(status), when: "not dated", current: true });
     } else if (steps.length) steps[steps.length - 1].current = true;
   }
   return steps;
@@ -193,7 +193,7 @@ export function alsoQueried(
     if (!q || !title) continue;
     out.push({
       title,
-      status: stageName(q.status, { id: q.id }),
+      status: stageName(q.status),
       when: formatDate(new Date(q.lastMs), { month: "short", year: "numeric" }),
       at: q.lastMs,
     });

@@ -45,18 +45,18 @@ const CLOSED_WORD: Partial<Record<QueryStatus, string>> = {
   [QueryStatus.REJECTED]: "Passed", [QueryStatus.NO_RESPONSE]: "No reply", [QueryStatus.WITHDRAWN]: "Withdrawn",
 };
 
-export function trackOf(r: Pick<QcRow, "status" | "furthest" | "id">): Track {
+export function trackOf(r: Pick<QcRow, "status" | "furthest">): Track {
   if (isClosedRow(r)) {
     const lv = REACHED_LEVEL[r.furthest] ?? 0;
     const steps: TrackStep[] = [];
     for (let i = 0; i <= lv; i++) steps.push({ status: REACHED_GLYPH[i], state: i === lv ? "end" : "past" });
-    return { steps, title: `${CLOSED_WORD[r.status] ?? stageName(r.status, { id: r.id })} at ${STAGE_WORD[lv]} stage`, closed: true };
+    return { steps, title: `${CLOSED_WORD[r.status] ?? stageName(r.status)} at ${STAGE_WORD[lv]} stage`, closed: true };
   }
   const i = liveLevel(r.status);
   const glyphs = [QueryStatus.QUERIED, i === 1 ? r.status : QueryStatus.PARTIAL_SENT, i === 2 ? r.status : QueryStatus.FULL_SENT, i === 3 ? r.status : QueryStatus.OFFER];
   return {
     steps: glyphs.map((status, k) => ({ status, state: k === i ? "cur" : k < i ? "past" : "future" })),
-    title: stageName(r.status, { id: r.id }),
+    title: stageName(r.status),
     closed: false,
   };
 }

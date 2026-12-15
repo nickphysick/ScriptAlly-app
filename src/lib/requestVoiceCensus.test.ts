@@ -4,13 +4,13 @@
  *
  * It reads every non-test source file under src/, comments stripped, for on-screen words that name a request ("asked
  * for a partial", "asked for your full", "asked you to revise"), the send that answers one ("Send {A} your partial",
- * "Send your full") or a request stage ("Partial requested", "Full asked for", "More requested"). The stored enum values
+ * "Send your full") or a request stage ("Partial requested", "Full asked for"). The stored enum values
  * ("Partial Requested", capital R) are data, not words, and are not counted; nor is a request RATE ("3 of 10 asked for
  * more"), which counts queries and words no request.
  *
  * `ALLOW` is a RATCHET: the matches each file still holds, each group with its reason. A file may only lose them. Stage A
  * (Part 2) routed the brief's own surfaces through the voice; Stage B (Part 2b) routed the rest — every stage-name table
- * through lib/stageWords (`stageName`, which says "More requested"), every send and request sentence through
+ * through lib/stageWords (`stageName`, the stored stage), every send and request sentence through
  * lib/requestVoice.
  */
 import { describe, it, expect, vi } from "vitest";
@@ -95,8 +95,7 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.requestMatsChips(more, "Greg")).toEqual(["Next 50 pages"]);
     expect(v.requestMatsChips(none, "Greg")).toEqual(["Greg didn’t say what"]);
     expect(v.requestMatsChips(first, "Greg")).toEqual([]);
-    expect(v.stageName("Partial Requested", { open: { more: true, status: "Partial Requested" as never } })).toBe("More requested");
-    expect(v.stageName("Partial Requested", { open: { more: false, status: "Partial Requested" as never } })).toBe("Partial requested");
+    expect(v.stageName("Partial Requested")).toBe("Partial requested"); /* v1.2: no "More requested" — the stored stage */
     expect(v.sendTaskTitle(more, "partial", "Greg")).toBe("Send Greg more"); /* ruling 14 Dec: one title, never "more pages" */
     expect(v.sendTaskTitle(none, "partial", "Greg")).toBe("Send Greg more");
     expect(v.sendTaskTitle(first, "partial", "Greg")).toBe("Send Greg your partial");
@@ -122,13 +121,13 @@ describe("Asked again v1 — the census: one voice for requests, sends and stage
     expect(v.askedTailShort(null, "full")).toBe(" asked for the full");
     const sw = await import("./stageWords");
     expect([sw.STAGE_ASKED["Partial Requested" as never], sw.STAGE_ASKED_FOR["Full Requested" as never], sw.STAGE_REQ_DOT["Partial Requested" as never], sw.STAGE_REQ["Full Requested" as never]]).toEqual(["Partial asked", "Full asked for", "Partial req.", "Full req"]);
-    expect(sw.stageName("Partial Requested", { open: { more: true, status: "Partial Requested" } }, sw.STAGE_ASKED as never)).toBe("More requested");
+    expect(sw.stageName("Partial Requested", sw.STAGE_ASKED as never)).toBe("Partial asked");
   });
 });
 
 /*
  * The 16 Dec ruling — A STAGE LOOKED UP BY STATUS. One query's stage, or one step's in a history, is named through
- * lib/stageWords `stageName` / `stepStageName` (which say "More requested"); a stage named in general keeps the stored name.
+ * lib/stageWords `stageName` (the stored stage, v1.2); a stage named in general keeps the stored name.
  * This fails on any `STAGE_NAME[…]` / `STAGE_WORDS[…]` looked up by a value (a cast included) outside lib/stageWords,
  * beyond the exact count each file below holds. A constant key (`STAGE_WORDS[QueryStatus.FULL_REQUESTED]`) builds a
  * register table and is not a lookup. Not caught: a surface's own table keyed by status (`STEP_WORD[s]`).

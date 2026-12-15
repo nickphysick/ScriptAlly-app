@@ -320,7 +320,7 @@ export const QuerySheet: React.FC<QuerySheetProps> = ({ id, j: j0 = null, edit: 
         <div className="pqs-grab" data-pqs="grab" onPointerDown={grab} role="button" aria-label={h === "full" ? "Half height" : "Full height"}><i /></div>
         <div className="pqs-strip" data-pqs="strip" data-status={status} style={{ background: statusBand(status), color: bandInk(status) }}>
           <Track status={status} />
-          <span className="stl" data-pqs="stage">{stageName(status ?? vq.status, { id })}</span>
+          <span className="stl" data-pqs="stage">{stageName(status ?? vq.status)}</span>
           <button type="button" className="cb" data-pqs="more" aria-label="More" aria-expanded={menu != null} onClick={() => setMenu((m) => (m ? null : "menu"))}>{Ic.more}</button>
           <button type="button" className="cb" data-pqs="close" aria-label="Close" onClick={close}>{Ic.x}</button>
         </div>

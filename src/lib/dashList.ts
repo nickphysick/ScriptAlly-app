@@ -16,7 +16,7 @@
  * Ready to query shows only when 1–4 are all empty; coming up only when 1–5 are.
  */
 import { sendNextWords } from "./requestVoice";
-import { STAGE_REQ_DOT, stageName, stepStageName } from "./stageWords";
+import { STAGE_REQ_DOT, stageName } from "./stageWords";
 import { QueryStatus, type Activity, type Agent, type Manuscript, type Query, type User, type UserTask } from "../types";
 import type { BoardCard } from "./todoBoard";
 import type { TodoRow } from "./dashTodo";
@@ -232,10 +232,10 @@ export function boardItems(i: BoardInput): Partial<Record<ListGroupKey, ListItem
     if (card?.taskType === "revise_resubmit" && who) { pre = `${sendNextWords(null, "rr")} to `; post = ""; }
     if (group === "quiet" && who) { pre = "Consider closing "; post = ""; }
 
-    const stage = r.status ? stageName(r.status, r.queryId ? { id: r.queryId } : null) : "";
+    const stage = r.status ? stageName(r.status) : "";
     const stageAt = qc?.stageStartMs != null ? ` ${shortDate(qc.stageStartMs)}` : "";
     const stages: ListStage[] | null = group === "req" && qc && qc.history.spans.length > 0
-      ? qc.history.spans.slice(-4).map((s, k, four) => ({ status: s.status, name: stepStageName(qc.history.spans.map((x) => x.status), qc.history.spans.length - four.length + k, { ...STAGE_NAME, ...STAGE_SHORT }), date: upper(shortDate(s.startMs)) }))
+      ? qc.history.spans.slice(-4).map((s, k, four) => ({ status: s.status, name: stageName(s.status, { ...STAGE_NAME, ...STAGE_SHORT }), date: upper(shortDate(s.startMs)) }))
       : null;
 
     const weeks = agent?.responseTimeWeeks;
@@ -438,7 +438,7 @@ export function comingItems(qcRows: readonly QcRow[], nowMs: number): ListItem[]
       const pre = r.expectedKind === "sendBy" ? "Send-by date for "
         : r.expectedKind === "offer" ? "Offer decision date for "
           : r.status === QueryStatus.QUERIED ? "Reply window ends for " : "Response expected from ";
-      const stage = `${stageName(r.status, { id: r.id })}${r.stageStartMs != null ? ` ${shortDate(r.stageStartMs)}` : ""}`;
+      const stage = `${stageName(r.status)}${r.stageStartMs != null ? ` ${shortDate(r.stageStartMs)}` : ""}`;
       return {
         key: `coming:${r.id}`, group: "coming" as const, tone: r.state,
         pre, who: r.agentName, post: "",

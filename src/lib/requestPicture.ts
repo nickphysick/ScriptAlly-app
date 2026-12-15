@@ -14,7 +14,7 @@
  *   5 MATERIALS  what was asked for is a list of real materials, or "didn't say"; text that matches no material is a
  *                note, never the thing asked for
  *   6 TWICE      two same-kind requests on the same day with nothing between are one request, flagged as recorded twice
- *   7 STAGE      no new stored stage: "More requested" is a label in place of the stage name (lib/requestVoice)
+ *   7 STAGE      no new stored stage and no label of its own: the stored stage names it (v1.2 removed the More-requested label)
  *   8 COUNTING   any rate or tally of requests counts a query once per kind (`requestKindsOf`)
  *
  * Old histories are READ by these rules, never rewritten by the app on its own: the one-time heal (lib/requestHeal)

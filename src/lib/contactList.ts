@@ -277,7 +277,7 @@ export function agentFacts(a: Agent, rows: readonly QcRow[], msId: string | null
   const statusKey =
     standing.kind === "none" ? "Not queried yet"
     : standing.kind === "closed" ? "Closed"
-    : stageName((q as QcRow).status, { id: (q as QcRow).id });
+    : stageName((q as QcRow).status);
   return {
     agent: a,
     standing,

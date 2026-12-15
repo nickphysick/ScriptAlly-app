@@ -28,7 +28,7 @@ import { dayMonth, formatDate } from "./dates";
 
 import { TASK_KIND, kindForGroup, type DesktopKind, type TaskKind } from "./taskKinds";
 import type { StageSpan } from "./qcStages";
-import { stepStageName } from "./stageWords";
+import { stageName } from "./stageWords";
 export type { TaskKind } from "./taskKinds";
 
 export const DWELL_MS = 7000;
@@ -95,13 +95,13 @@ export function sendSteps(spans: readonly StageSpan[], material: "partial" | "fu
   const all = spans.map((x) => x.status);
   for (const [k, s] of spans.slice(0, at).entries()) {
     if (s.status === todoStatus || s.status === requested || s.startMs > req.startMs || s.status === last) continue;
-    done.push({ label: stepStageName(all, k), date: dayMonth(s.startMs), done: true });
+    done.push({ label: stageName(all[k]), date: dayMonth(s.startMs), done: true });
     last = s.status;
   }
   /* the request is a request for more only when a send of its kind is dated BEFORE it: a send dated the same day is the
      stale one this card never shows as done (measured on the account; see the comment above) */
   const before = spans.filter((x) => x.startMs < req.startMs).map((x) => x.status);
-  return [...done, { label: stepStageName([...before, requested], before.length), date: dayMonth(req.startMs), done: true }, todo];
+  return [...done, { label: stageName(requested), date: dayMonth(req.startMs), done: true }, todo];
 }
 
 export interface TaskBar {

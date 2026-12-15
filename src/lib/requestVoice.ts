@@ -6,7 +6,7 @@
  * | Where                      | First request                          | Asked for more                         | Changed while open                  |
  * | thread row                 | "{A} asked for a partial" / "… your full manuscript" | "{A} asked for more"     | the first's line + "Changed {date}" |
  * | materials under it         | the materials asked for                | the materials, or "{A} didn't say what" | the latest materials                |
- * | card header                | the stage name                         | "More requested"                       | the stage name                      |
+ * | card header                | the stage name                         | the stored stage name (v1.2: no More-requested label) | the stage name           |
  * | To-do row, desk bar, Next  | "Send {A} your partial" / "… your full" | "Send {A} more" (one title everywhere) | as first                            |
  * | the send that answers it   | as built                               | "You sent {A} more"                    | as built                            |
  * | desk hawk line             | as built                               | "{A} wants to read more."              | as built                            |
@@ -23,7 +23,7 @@ import type { PictureRequest, RequestKind } from "./requestPicture";
 const DM = (ms: number) => dayMonth(ms);
 const andList = (xs: readonly string[]) => (xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 
-export { STAGE_WORDS, MORE_REQUESTED, stageName } from "./stageWords";
+export { STAGE_WORDS, stageName } from "./stageWords";
 
 /** a material in a request for more: a sample of pages is "Next {n} pages" (the pages after the last sent) */
 export function requestMatLabel(m: StepMaterial, more: boolean): string {

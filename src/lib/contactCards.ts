@@ -37,7 +37,7 @@ export function cardStatus(x: AgentFacts): { status: PaperStatus; label: string 
     return x.door === "closed" ? { status: "closed", label: "Closed to submissions" } : { status: "none", label: "Not yet queried" };
   }
   const st = x.q?.status;
-  const label = st ? stageName(st, { id: x.q!.id }) : "Queried";
+  const label = st ? stageName(st) : "Queried";
   const status: PaperStatus = x.stand === "you" ? "you" : x.stand === "closed" ? "closed" : "querying";
   return { status, label };
 }

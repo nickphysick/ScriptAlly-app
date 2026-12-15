@@ -620,7 +620,7 @@ export const QcList138: React.FC<QcList138Props> = ({
           {r.dayN != null ? <span className="qc138-fqn" data-qcv="row-day">day {r.dayN}</span> : null}
         </div>
         <div className="qc138-st" data-qcv="row-stand">
-          <div className="qc138-ws1"><StatusDot status={r.status} overrideSize={12} /><span>{stageName(r.status, { id: r.id })}</span></div>
+          <div className="qc138-ws1"><StatusDot status={r.status} overrideSize={12} /><span>{stageName(r.status)}</span></div>
           <Track level={trackLevel(r)} yours={yours} closed={closed} />
           {detail ? (
             <div className={`qc138-sub${detail.hot ? " hot" : ""}`} data-qcv="row-standline" data-hot={detail.hot || undefined} data-undated={detail.undated ? "" : undefined}>

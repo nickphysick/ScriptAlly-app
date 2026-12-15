@@ -25,7 +25,7 @@ import { MONTHS_SHORT } from "./dates";
 import { STAGE_NAME } from "./qcSummary";
 import { countryName } from "./territory";
 import { agentInitials } from "./agentDisplay";
-import { stageName, stepStageName } from "./stageWords";
+import { stageName } from "./stageWords";
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`;
 const minDate = (a: number | null, b: number | null): number | null => (a === null ? b : b === null ? a : Math.min(a, b));
@@ -388,7 +388,7 @@ export function records(model: AnalyticsModel, agents: Agent[], nowMs: number): 
       .filter((s): s is [QueryStatus, number] => s[1] !== null)
       .map(([status, atMs]) => ({ status, label: "", atMs }))
       .sort((p, q) => p.atMs - q.atMs)
-      .map((s, k, all) => ({ ...s, label: stepStageName(all.map((x) => x.status), k) }));
+      .map((s, k, all) => ({ ...s, label: stageName(s.status) }));
     featured = {
       label: pick.label,
       atMs: pick.x.t,
@@ -397,7 +397,7 @@ export function records(model: AnalyticsModel, agents: Agent[], nowMs: number): 
       name: agencyOf(e),
       meta: [where.toUpperCase(), wks].filter(Boolean).join(" · "),
       status: e.row.status,
-      statusLabel: stageName(e.row.status, { id: e.row.id }),
+      statusLabel: stageName(e.row.status),
       stages,
       open: e.bucket !== "closed",
     };

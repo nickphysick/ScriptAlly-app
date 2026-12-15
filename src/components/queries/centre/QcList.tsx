@@ -206,7 +206,7 @@ export const QcList: React.FC<{
         <div className="qcv-c qcv-ws" data-qcv="row-sent"><SentCell row={r} packageName={packageName} /></div>
 
         <div className="qcv-c qcv-st" data-qcv="row-stand">
-          <b className="qcv-t1">{stageName(r.status, { id: r.id })}</b>
+          <b className="qcv-t1">{stageName(r.status)}</b>
           <i className="qcv-t2" title={factLine(r, nowMs)}>
             {r.withYou && <em className="qcv-ym">YOUR MOVE</em>}
             {standSince(r, nowMs)}

@@ -78,14 +78,13 @@ const Marked: React.FC<{ parts: HighlightPart[] }> = ({ parts }) => (
 );
 
 /** The status chip: the status's band (Plumage colours v1; no outline on a chip), its stage's edge, the real StatusDot, and the status in words. */
-const StatusChip: React.FC<{ status: string; queryId?: string | null }> = ({ status, queryId }) => {
+const StatusChip: React.FC<{ status: string }> = ({ status }) => {
   const st = stageOf(status);
   return (
     <span className="sv1-chip" data-stage={st} style={{ background: statusBand(status), color: bandInk(status), borderColor: statusEdge(status) }}>
       <StatusDot status={status as QueryStatus} overrideSize={14} tone="inherit" decorative />
-      {/* Asked again v1 — the stage's name (lib/stageWords), "More requested" for a query's open request for more; the
-          agent row names its query's stage without one (it has no single query) */}
-      {stageName(status, queryId ? { id: queryId } : null)}
+      {/* the stage's stored name (lib/stageWords) */}
+      {stageName(status)}
     </span>
   );
 };
@@ -261,7 +260,7 @@ export const SearchDesk: React.FC<SearchDeskProps> = ({
         <span className="sv1-rt">
           {it.soon ? <span className="sv1-soon">SOON</span>
             : it.kind === "agent" ? (it.status ? <StatusChip status={it.status} /> : <span>Not queried</span>)
-              : it.kind === "query" && it.status ? <StatusChip status={it.status} queryId={it.id.startsWith("query:") ? it.id.slice(6) : null} /> : null}
+              : it.kind === "query" && it.status ? <StatusChip status={it.status} /> : null}
         </span>
       </div>
     );

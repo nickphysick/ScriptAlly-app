@@ -42,7 +42,7 @@ import { formatDate } from "../../../lib/dates";
 import { METHOD_OPTIONS, IF_NO_RESPONSE_OPTIONS, REJECTION_TYPE_OPTIONS } from "../../EditQueryDrawer";
 import { ReplyWheel } from "../../phone/ReplyWheel";
 import "./editQueryPhone.css";
-import { stageName, stepStageName } from "../../../lib/stageWords";
+import { stageName } from "../../../lib/stageWords";
 
 type Section = "agent" | "sent" | "howwhen" | "reply" | "responses" | "notes";
 interface Rung { id: string; status: QueryStatus | null; timeMs: number }
@@ -109,13 +109,13 @@ export const EditQueryPhone: React.FC<{ query: Query; onClose: () => void; onDel
     ["sent", "What you sent", pkg ? `${pkg.packageName}` : materials.length ? materials.join(", ") : "Nothing recorded"],
     ["howwhen", "How and when", `${query.sendMethod || METHOD_OPTIONS[0]} · ${dm(sentMs)}`],
     ["reply", "Reply window", expMs ? `${Math.round((expMs - sentMs) / (7 * DAY))} weeks · reply expected by ${dm(expMs)}` : "Not set"],
-    ["responses", "Their responses", responses.length ? responses.map((r) => `${stepStageName(rungs.map((x) => x.status), rungs.indexOf(r))} ${dm(r.timeMs)}`).join(", ") : "None yet"],
+    ["responses", "Their responses", responses.length ? responses.map((r) => `${stageName(r.status)} ${dm(r.timeMs)}`).join(", ") : "None yet"],
     ["notes", "Notes", journalN ? `${journalN} ${journalN === 1 ? "note" : "notes"}` : "No notes"],
   ];
 
   const card = (field: Section, value: React.ReactNode) => (
     <div className="eqp-card" data-eqp="card">
-      <div className="eqp-cardband"><span>{stageName(query.status, { id: query.id })}</span><span>Day {Math.max(0, Math.floor((Date.now() - sentMs) / DAY))}</span></div>
+      <div className="eqp-cardband"><span>{stageName(query.status)}</span><span>Day {Math.max(0, Math.floor((Date.now() - sentMs) / DAY))}</span></div>
       <div className="eqp-cardid"><b>{agentName}</b><small>{[agency, `queried ${dm(sentMs)}`].filter(Boolean).join(" · ")}</small></div>
       <div className="eqp-cardfield" data-eqp="field" data-field={field}>{rows.find((r) => r[0] === field)![1]}: <span className="eqp-wash">{value}</span></div>
     </div>
@@ -325,13 +325,13 @@ const ResponsesStep: React.FC<StepProps> = (p) => {
     queryFields: { ...(showRej && rej !== (p.query.rejectionType || REJECTION_TYPE_OPTIONS[1]) ? { rejectionType: rej } : {}), ...(comments !== (p.query.agentComments || "") ? { agentComments: comments } : {}) },
   }, "Their responses");
   return (
-    <Step p={p} field="responses" value={live.length ? `${stepStageName(live.map((x) => x.status), live.length - 1)} ${dm(live[live.length - 1].timeMs)}` : "None yet"} q="What have they said?"
+    <Step p={p} field="responses" value={live.length ? `${stageName(live[live.length - 1].status)} ${dm(live[live.length - 1].timeMs)}` : "None yet"} q="What have they said?"
       canSave={dirty && errors.length === 0} onSave={onSave}>
       <div className="eqp-opts" data-eqp="rungs">
         {p.rungs.map((r, k) => (
           <div key={r.id} className={`eqp-rung${deletes.includes(r.id) ? " is-del" : ""}`} data-eqp="rung" data-id={r.id}>
-            <b>{stepStageName(p.rungs.map((x) => x.status), k)}</b>
-            <input type="date" className="eqp-in eqp-in--sm" value={toInput(edits[r.id] ?? r.timeMs)} aria-label={`Date of ${stepStageName(p.rungs.map((x) => x.status), k)}`}
+            <b>{stageName(p.rungs[k].status)}</b>
+            <input type="date" className="eqp-in eqp-in--sm" value={toInput(edits[r.id] ?? r.timeMs)} aria-label={`Date of ${stageName(p.rungs[k].status)}`}
               onChange={(e) => { const t = fromInput(e.target.value, 12); if (!isNaN(t)) setEdits({ ...edits, [r.id]: t }); }} />
             <button type="button" className="eqp-mini" onClick={() => setDeletes(deletes.includes(r.id) ? deletes.filter((x) => x !== r.id) : [...deletes, r.id])} data-eqp="rung-del">
               {deletes.includes(r.id) ? "Keep" : "It never happened"}</button>

@@ -28,7 +28,7 @@
  * ⚠️ COPY: never "overdue" or "late" — "past its date", "wks over" (v1.2).
  */
 import { askedTailShort } from "./requestVoice";
-import { STAGE_ASKED, stageName, stepStageName } from "./stageWords";
+import { STAGE_ASKED, stageName } from "./stageWords";
 import { QueryStatus } from "../types";
 import { statusBand, statusEdge, statusRing } from "./stageColours";
 import { STAGE_NAME, tileCourt } from "./qcSummary";
@@ -566,7 +566,7 @@ export function dayState(r: BwRow, day: number, quietDays: number, nowMs: number
   if (!ev.length) return null;
   if (day < ev[0].d) return "Not sent yet";
   const last = ev[ev.length - 1];
-  const stageAt = (): string => { let k = 0; ev.forEach((x, j) => { if (x.d <= day) k = j; }); return stepStageName(ev.map((x) => x.status), k); };
+  const stageAt = (): string => { let k = 0; ev.forEach((x, j) => { if (x.d <= day) k = j; }); return stageName(ev[k].status); };
   if (r.closed) return day >= last.d ? `Closed: ${r.outcome.toLowerCase()}` : stageAt();
   if (day > 0) {
     if (r.due != null && day <= r.due) return `${r.you ? "Send by" : "Waiting, expect reply by"} ${dm(r.due, nowMs)}`;

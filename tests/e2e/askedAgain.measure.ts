@@ -196,7 +196,7 @@ test("Asked again v1 — the five cases, seen", async ({ page }) => {
     check(`phone: ${id} opens its sheet and says ${want}`, opened && want.test(t), t.slice(0, 500));
     if (id === "aa1-greg") {
       const stl = txt(await page.locator('[data-pqs="stage"]').first().innerText({ timeout: 2_000 }).catch(() => ""));
-      check(`phone: aa1-greg's sheet header names the stage as the desktop card does ("More requested")`, stl === "More requested", stl);
+      check(`phone: aa1-greg's sheet header names the stage by its stored stage ("Partial requested", v1.2)`, stl === "Partial requested", stl);
     }
   }
   await openRoute(page, "/dashboard", SIZES[1]);

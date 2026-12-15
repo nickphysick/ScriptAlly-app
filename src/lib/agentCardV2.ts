@@ -45,7 +45,7 @@ export const acColours = (t: AcTone) => (t === "nq" ? { band: "#f3f6f9", tint: "
 export function acPill(x: Pick<AgentFacts, "stand" | "q">): { status: QueryStatus | null; word: string } {
   if (x.stand === "none" || !x.q) return { status: null, word: "Not queried" };
   const st = x.q.status as QueryStatus;
-  return { status: st, word: stageName(st, { id: x.q.id }) };
+  return { status: st, word: stageName(st) };
 }
 
 /** the query box's italic line: "Full requested 16 Nov", "Offer made 12 Nov · answer by 26 Nov", "Passed 12 Sep" */
@@ -58,7 +58,7 @@ export function queryBoxLine(q: NonNullable<AgentFacts["q"]>, nowMs: number): st
     return `Offer made${at}${by}`;
   }
   if (st === QueryStatus.QUERIED) return q.sentMs != null ? `Queried ${acDay(q.sentMs, nowMs)}` : "Queried";
-  return `${stageName(st, { id: q.id })}${at}`;
+  return `${stageName(st)}${at}`;
 }
 
 /* ── the footer: the pack's table ─────────────────────────────────────────────────────────────────────────────── */

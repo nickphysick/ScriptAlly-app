@@ -59,7 +59,7 @@ export function agentLine(q: Query, agents: Map<string, Agent>): AgentLine {
 }
 
 /** The status word the ref writes beside a query ("Passed", "Full requested"). */
-export const statusWord = (q: Pick<Query, "status" | "id">): string => stageName(q.status, { id: q.id });
+export const statusWord = (q: Pick<Query, "status" | "id">): string => stageName(q.status);
 
 /** The app's StatusDot at the ref's size — never a drawn dot. */
 export const Dot: React.FC<{ status: QueryStatus | string; size: number; ghost?: boolean }> = ({ status, size, ghost }) => (

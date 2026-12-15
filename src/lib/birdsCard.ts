@@ -52,7 +52,7 @@ const stageOn = (word: string, ms: number | null, nowMs: number) => (ms != null 
 export function birdsCard(r: QcRow, nowMs: number): BirdsCard {
   const k = stand172(r, nowMs), at = nextMs172(r, nowMs), left = at == null ? null : days(nowMs, at);
   const since = r.stageStartMs ?? (r.status === QueryStatus.QUERIED ? r.sentMs : null);
-  const was = stageOn(r.status ? stageName(r.status, { id: r.id }) : "Queried", since, nowMs);
+  const was = stageOn(r.status ? stageName(r.status) : "Queried", since, nowMs);
   const t = (s: string): BirdsRun => ({ t: s }), b = (s: string): BirdsRun => ({ t: s, b: true });
   switch (k) {
     case "req": {

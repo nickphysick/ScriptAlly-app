@@ -100,7 +100,7 @@ export const QcWhoReplied: React.FC<{
         data-qcrr="row" data-id={r.id} data-group={r.group} data-i={k} onMouseMove={() => { if (hi !== k) setHi(k); }} onClick={() => onPick(r.id)}>
         <span className="qc152-disc" aria-hidden="true">{r.initials}</span>
         <span className="qcrr-nm"><b>{r.name}</b><span data-qcrr="line">{r.agency ? `${r.agency} · ` : ""}{r.step}</span></span>
-        <span className="qc152-pill" data-qcrr="pill"><span className="qc152-cap" style={{ background: STATUS_FILL[statusKind(r.status)] }}><StatusDot status={r.status} overrideSize={15} decorative /></span><span>{stageName(r.status, { id: r.id })}</span></span>
+        <span className="qc152-pill" data-qcrr="pill"><span className="qc152-cap" style={{ background: STATUS_FILL[statusKind(r.status)] }}><StatusDot status={r.status} overrideSize={15} decorative /></span><span>{stageName(r.status)}</span></span>
       </button>
     );
   };
