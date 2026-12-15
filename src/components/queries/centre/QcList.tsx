@@ -32,6 +32,7 @@ import { QueryStatus } from "../../../types";
 import type { ListGroup } from "../../../lib/qcCalView";
 import "./qcvPage.css";
 import "./qcvList.css";
+import { stageName } from "../../../lib/stageWords";
 
 const MON = MONTHS_SHORT;
 const DAY = 86_400_000;
@@ -205,7 +206,7 @@ export const QcList: React.FC<{
         <div className="qcv-c qcv-ws" data-qcv="row-sent"><SentCell row={r} packageName={packageName} /></div>
 
         <div className="qcv-c qcv-st" data-qcv="row-stand">
-          <b className="qcv-t1">{STAGE_NAME[r.status]}</b>
+          <b className="qcv-t1">{stageName(r.status, { id: r.id })}</b>
           <i className="qcv-t2" title={factLine(r, nowMs)}>
             {r.withYou && <em className="qcv-ym">YOUR MOVE</em>}
             {standSince(r, nowMs)}

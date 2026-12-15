@@ -11,8 +11,9 @@ import type { AgentFacts } from "./contactList";
 import type { CallBox } from "./contactV24";
 import { STAGE_NAME } from "./qcSummary";
 import { formatDate } from "./dates";
+import { stageName } from "./stageWords";
 
-const stageOf = (x: Pick<AgentFacts, "q">): string => (x.q ? STAGE_NAME[x.q.status as QueryStatus] ?? String(x.q.status) : "");
+const stageOf = (x: Pick<AgentFacts, "q">): string => (x.q ? stageName(x.q.status, { id: x.q.id }) : "");
 
 /** the next-step box: one per card, its tone by who it's with; its words and verbs are the call box's where it has
  *  them (your move, not queried, hold off), and the list's facts otherwise */

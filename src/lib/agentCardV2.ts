@@ -23,6 +23,7 @@ import { formatDate, MONTHS_SHORT } from "./dates";
 import { nextStep, type NextStep } from "./contactCard262";
 import { materialRowsFromAgent } from "./agentMaterials";
 import { GAP_FOCUS, type GapKey } from "./contactHousekeeping";
+import { stageName } from "./stageWords";
 
 /** "16 Nov", with the year only when it is not this one */
 export const acDay = (ms: number, nowMs: number): string => {
@@ -44,7 +45,7 @@ export const acColours = (t: AcTone) => (t === "nq" ? { band: "#f3f6f9", tint: "
 export function acPill(x: Pick<AgentFacts, "stand" | "q">): { status: QueryStatus | null; word: string } {
   if (x.stand === "none" || !x.q) return { status: null, word: "Not queried" };
   const st = x.q.status as QueryStatus;
-  return { status: st, word: STAGE_NAME[st] ?? String(st) };
+  return { status: st, word: stageName(st, { id: x.q.id }) };
 }
 
 /** the query box's italic line: "Full requested 16 Nov", "Offer made 12 Nov · answer by 26 Nov", "Passed 12 Sep" */
@@ -57,7 +58,7 @@ export function queryBoxLine(q: NonNullable<AgentFacts["q"]>, nowMs: number): st
     return `Offer made${at}${by}`;
   }
   if (st === QueryStatus.QUERIED) return q.sentMs != null ? `Queried ${acDay(q.sentMs, nowMs)}` : "Queried";
-  return `${STAGE_NAME[st] ?? String(st)}${at}`;
+  return `${stageName(st, { id: q.id })}${at}`;
 }
 
 /* ── the footer: the pack's table ─────────────────────────────────────────────────────────────────────────────── */

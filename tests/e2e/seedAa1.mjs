@@ -6,7 +6,7 @@
  * ⚠️ Emulator only (fsTarget refuses anything else), and SELF-CLEANING: every document carries the `aa1-` prefix; `--clean`
  *    removes them. Each e2e:emu run imports a fresh snapshot and exports nothing.
  *
- *   more     10 pages sent, then the next 50 asked                       ("Send Mara more", pages 11–60)
+ *   more     10 pages sent, then the next 50 asked                       ("Send Mara more", pages 11 to 60)
  *   again    the partial sent again, 5 days ago (first sent 60 days ago) ("Sent again. First sent …")
  *   changed  a request changed while open, on its first day              ("Changed …")
  *   twice    the full asked, recorded twice the same day                 ("Tidy Theo's history")

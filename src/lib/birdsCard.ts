@@ -16,6 +16,7 @@ import { closedMs172, nextMs172, offerMs172, stand172 } from "./smart172";
 import { nextCell172, replyLead172, span172 } from "./nextCell172";
 import type { Stamped } from "./queryState";
 import type { DrawerMode } from "./queryActions/drawerStore";
+import { stageName } from "./stageWords";
 
 /** v1.4.1 — the bar's words: the Next cell's first line ("Nudge", "Expect reply by 29 Dec") */
 export const birdsWords = (r: QcRow, nowMs: number): string => nextCell172(r, nowMs).value;
@@ -51,7 +52,7 @@ const stageOn = (word: string, ms: number | null, nowMs: number) => (ms != null 
 export function birdsCard(r: QcRow, nowMs: number): BirdsCard {
   const k = stand172(r, nowMs), at = nextMs172(r, nowMs), left = at == null ? null : days(nowMs, at);
   const since = r.stageStartMs ?? (r.status === QueryStatus.QUERIED ? r.sentMs : null);
-  const was = stageOn(STAGE_NAME[r.status as QueryStatus] ?? "Queried", since, nowMs);
+  const was = stageOn(r.status ? stageName(r.status, { id: r.id }) : "Queried", since, nowMs);
   const t = (s: string): BirdsRun => ({ t: s }), b = (s: string): BirdsRun => ({ t: s, b: true });
   switch (k) {
     case "req": {

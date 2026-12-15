@@ -13,6 +13,7 @@ import { QueryStatus } from "../types";
 import { FEED_DAYS, type FeedEntry, type FeedSeg } from "./dashFeed";
 import { STAGE_NAME, type QcRow } from "./qcSummary";
 import { MONTHS_SHORT } from "./dates";
+import { stepStageName } from "./stageWords";
 
 export type FeedFilter = "all" | "in" | "out";
 
@@ -50,7 +51,7 @@ function earlierFact(e: FeedEntry, row: QcRow | undefined): string {
   const spans = row.history.spans;
   const at = firstStepIndex(spans, (s) => s.status === e.status); /* first: listed as a fault (Thread truth lock v1, Part 3), not proven by the lock */
   const prev = at > 0 ? spans[at - 1] : null;
-  if (prev) return `${STAGE_NAME[prev.status]} ${shortDate(prev.startMs)}`;
+  if (prev) return `${stepStageName(spans.map((x) => x.status), at - 1)} ${shortDate(prev.startMs)}`;
   if (e.status !== QueryStatus.QUERIED && row.sentMs != null) return `Queried ${shortDate(row.sentMs)}`;
   return "";
 }

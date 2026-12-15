@@ -15,7 +15,7 @@
  * folds into Your move exactly as `tileCourt` folds it. One function below owns the union.
  */
 import { sendTheWords } from "./requestVoice";
-import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD } from "./stageWords";
+import { FULL_REQUESTED_WORD, PARTIAL_REQUESTED_WORD, stageName } from "./stageWords";
 import type { Agent, Manuscript, Query, QueryStatus } from "../types";
 import type { QcRow } from "./qcSummary";
 import { isYourMoveRow } from "./queryCentreGroups";
@@ -277,7 +277,7 @@ export function agentFacts(a: Agent, rows: readonly QcRow[], msId: string | null
   const statusKey =
     standing.kind === "none" ? "Not queried yet"
     : standing.kind === "closed" ? "Closed"
-    : STAGE_NAME[(q as QcRow).status as keyof typeof STAGE_NAME] ?? String((q as QcRow).status);
+    : stageName((q as QcRow).status, { id: (q as QcRow).id });
   return {
     agent: a,
     standing,

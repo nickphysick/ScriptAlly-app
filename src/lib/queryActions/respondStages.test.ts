@@ -111,7 +111,8 @@ describe("M3–M7 · the plan is the existing writers", () => {
   });
   it("M7 the extras asked for are the step's materials", () => {
     const a = base({ ask: { sample: true, full: true, syn: true, other: true }, extras: ["Author bio"], otherTx: "A one-line pitch" });
-    expect(askedMaterials(a)).toEqual([{ kind: "sample", unit: "pages", n: 50 }, { kind: "synopsis" }, { kind: "other", text: "Author bio" }, { kind: "other", text: "A one-line pitch" }]);
+    expect(askedMaterials(a)).toEqual([{ kind: "sample", unit: "pages", n: 50 }, { kind: "synopsis" }, { kind: "other", name: "Author bio", text: "Author bio" }, { kind: "other", text: "A one-line pitch" }]);
+    /* 16 Dec: the picked chip carries `name` (a material); the typed line has none (a note) */
   });
 });
 

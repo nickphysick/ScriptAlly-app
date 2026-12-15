@@ -14,6 +14,7 @@
 import { QueryStatus } from "../types";
 import { sentHowWords } from "./queryActions/sentRecord";
 import { STAGE_NAME, shortDay, tileCourt, type QcRow } from "./qcSummary";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 
@@ -241,7 +242,7 @@ export function eyeRows(rows: readonly QcRow[], nowMs: number, withClosed = fals
     .filter((r) => withClosed || (tileCourt(r.status) !== "closed" && tileCourt(r.status) !== null))
     .map((r): EyeRow => {
       const day = dayCount(r, nowMs);
-      const stage = STAGE_NAME[r.status];
+      const stage = stageName(r.status, { id: r.id });
       const due = dueCell(r, nowMs);
       return {
         id: r.id, row: r, group: attentionGroup(r, nowMs), prog: eyeProgress(r, nowMs), day, due, stage,

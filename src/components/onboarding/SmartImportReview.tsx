@@ -66,6 +66,7 @@ import {
 } from "../../lib/reviewGate";
 import { STAGE_NAME } from "../../lib/qcSummary";
 import { focusReasonMeta } from "../../lib/smartImportReviewModel";
+import { stageName } from "../../lib/stageWords";
 
 // ── The words of the three steps ─────────────────────────────────────────────────────────────────
 const NUM_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
@@ -643,7 +644,7 @@ export const SmartImportReview: React.FC<SmartImportReviewProps> = ({ result, ma
     const base = {
       key: `q-${q.id}`, name, initials: initialsOf(name), answered: !open, lead,
       /* a date question shows the status it has; a status question shows the date it has */
-      sub: `${originOf(q)} · ${statusAsk ? (q.sentDate ? fmtDate(q.sentDate) : "Undated") : STAGE_NAME[q.status]}`,
+      sub: `${originOf(q)} · ${statusAsk ? (q.sentDate ? fmtDate(q.sentDate) : "Undated") : stageName(q.status, { id: q.id })}`,
       chip: open ? focusReasonMeta(code).pill : "Answered",
     };
     /* Two-door import v1: the three questions the rules and the readers raise, each its own card. */
@@ -664,7 +665,7 @@ export const SmartImportReview: React.FC<SmartImportReviewProps> = ({ result, ma
         onResolveReason={(c, p) => resolveQueryReason(q.id, c, p)}
         agentName={name} agentAgency={agents.find((x) => x.id === q.agentRef)?.agency} crossedOthers={openCrossed(q.id).map((x) => agentNameOf(x.agentRef))}
         onCrossed={(answer, all) => answerCrossed([q.id, ...(all ? openCrossed(q.id).map((x) => x.id) : [])], answer)} />) }];
-    return [{ ...base, body: <Answered reason={code} onChange={() => reopenQueryReasons(q.id)}>{STAGE_NAME[q.status]}, {q.sentDate ? `sent ${fmtDate(q.sentDate)}` : "kept undated"}.</Answered> }];
+    return [{ ...base, body: <Answered reason={code} onChange={() => reopenQueryReasons(q.id)}>{stageName(q.status, { id: q.id })}, {q.sentDate ? `sent ${fmtDate(q.sentDate)}` : "kept undated"}.</Answered> }];
   });
 
   // ── The frame of a step ───────────────────────────────────────────────────────────────────────

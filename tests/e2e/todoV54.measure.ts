@@ -379,8 +379,8 @@ test("L8 · the same-week and same-asks pre-ticks, one Log for all of them, Undo
   note("L8", { cur, list, expected, tally, written: after[cur.q!] });
 });
 
-/* ══ L9 · the table's sample cell: the picker; typed 37 pages saves as 37; from page 40 reads "pages 40–76" ═════ */
-test("L9 · a typed 37 pages from page 40 reads 'pages 40–76' and saves so", async ({ page }) => {
+/* ══ L9 · the table's sample cell: the picker; typed 37 pages saves as 37; from page 40 reads "pages 40 to 76" ═════ */
+test("L9 · a typed 37 pages from page 40 reads 'pages 40 to 76' and saves so", async ({ page }) => {
   test.setTimeout(150_000);
   await open(page, { width: 1440, height: 900 }, 14);
   await openBatch(page);
@@ -398,8 +398,8 @@ test("L9 · a typed 37 pages from page 40 reads 'pages 40–76' and saves so", a
   await panel.locator('[data-snt-from="page"] .snt-ul').click();
   const from = panel.locator('[data-snt="from"]');
   await from.fill("40"); await from.press("Enter");
-  await expect(panel.locator('[data-snt="reads"] b'), "L9 · reads as").toHaveText("pages 40–76");
-  await expect(row.locator('[data-tws54="sample-cell"]'), "L9 · the cell reads what went").toContainText("pages 40–76");
+  await expect(panel.locator('[data-snt="reads"] b'), "L9 · reads as").toHaveText("pages 40 to 76");
+  await expect(row.locator('[data-tws54="sample-cell"]'), "L9 · the cell reads what went").toContainText("pages 40 to 76");
   const before = seed("query", [qid]);
   const filled = await page.locator(`${PG} [data-tws54-row]`).evaluateAll((els) => els.map((e) => e.getAttribute("data-tws54-row")!));
   const beforeAll = seed("query", filled);

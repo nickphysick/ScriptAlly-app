@@ -8,7 +8,7 @@
  * "Reads as".
  *
  * ⚠️ THE MODEL IS `lib/queryActions/sample` AND THE WORDS ARE `sampleName`. Nothing here restates either: a picker and the
- *    record it writes cannot disagree about what "pages 40–76" is.
+ *    record it writes cannot disagree about what "pages 40 to 76" is.
  * ⚠️ A TYPED NUMBER IS COMMITTED ON BLUR OR ENTER, never mid-keystroke: the box shows "5,000" with its comma, and
  *    rewriting the field while the caret is in it would throw the caret about.
  * ⚠️ SWITCHING A UNIT SEEDS THAT UNIT'S OWN DEFAULT (3 chapters, 10 pages, 5,000 words), as the mock does — never a

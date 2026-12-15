@@ -28,6 +28,7 @@ import { mswlLinkOf, wishStamp } from "./agentCard";
 import { materialRowsFromAgent } from "./agentMaterials";
 import type { DrawerMode } from "./queryActions/drawerStore";
 import type { StandCardView, StandPart } from "./standCard";
+import { stageName } from "./stageWords";
 
 const DAY = 86_400_000;
 const day = (ms: number, nowMs: number): string =>
@@ -148,7 +149,7 @@ export function panelStand({ agent, facts, q, title, fitGenre, nowMs }: StandInp
         ...(q.expectedMs != null ? [t(` They’re expecting it by ${day(q.expectedMs, nowMs)}.`)] : [])] };
   }
   if (q.court === "closed") {
-    const heading = q.closedHow === "passed" ? `${first} passed` : q.closedHow === "noReply" ? "Closed, no reply" : q.closedHow === "withdrawn" ? "Withdrawn" : STAGE_NAME[q.status as QueryStatus] ?? String(q.status);
+    const heading = q.closedHow === "passed" ? `${first} passed` : q.closedHow === "noReply" ? "Closed, no reply" : q.closedHow === "withdrawn" ? "Withdrawn" : stageName(q.status, { id: q.id });
     return { ...base, state: "closed", tone: "closed", heading, figure: day(q.lastMs, nowMs), past: false,
       paragraph: [t("Your query"), ...withTitle(" for ", title), t(` is closed. You can query ${first} again with your next book.`)] };
   }
@@ -265,7 +266,7 @@ export function panelFoot(agent: Agent, facts: Pick<AgentFacts, "standing" | "do
     return { status: "Not queried yet", detail: "Ready when you are", hot: false, primary: { label: "Log a query", act: { kind: "journey", mode: "log" } }, editSecondary: true };
   }
   const line = rowDateLine(q, nowMs);
-  const status = STAGE_NAME[q.status as QueryStatus] ?? String(q.status);
+  const status = stageName(q.status, { id: q.id });
   const detail = line?.text ?? null;
   if (q.court === "closed") return { status, detail, hot: false, primary: edit, editSecondary: false };
   if (q.court === "offer") return { status, detail, hot: true, primary: { label: "Record your answer", act: { kind: "journey", mode: "offer" } }, editSecondary: true };
@@ -311,7 +312,7 @@ export function standingWords(stand: PanelStand, q: QcRow | null): string {
   if (kind === "shut") return "Closed to queries";
   if (kind === "notq" || !q) return "Not yet queried";
   if (q.court === "closed" && q.closedHow === "passed") return "Passed";
-  return STAGE_NAME[q.status as QueryStatus] ?? String(q.status);
+  return stageName(q.status, { id: q.id });
 }
 
 /** "On file since Mar" — with the year when it is not this year; null with no date */

@@ -17,6 +17,7 @@ import { genreLabel, type PersonalGenre } from "./genres";
 import { materialRowsFromAgent } from "./agentMaterials";
 import { materialWords } from "./agentPanel";
 import type { PaperCardData, PaperStatus } from "../components/shared/AgentPaperCard";
+import { stageName } from "./stageWords";
 
 /** a card is never narrower than this, and the grid never holds more than `CARD_MAX_COLS` across */
 export const CARD_MIN = 340;
@@ -36,7 +37,7 @@ export function cardStatus(x: AgentFacts): { status: PaperStatus; label: string 
     return x.door === "closed" ? { status: "closed", label: "Closed to submissions" } : { status: "none", label: "Not yet queried" };
   }
   const st = x.q?.status;
-  const label = st ? (STAGE_NAME[st as keyof typeof STAGE_NAME] ?? String(st)) : "Queried";
+  const label = st ? stageName(st, { id: x.q!.id }) : "Queried";
   const status: PaperStatus = x.stand === "you" ? "you" : x.stand === "closed" ? "closed" : "querying";
   return { status, label };
 }

@@ -244,7 +244,7 @@ export const choiceOfSample = (s: Sample, bookVersionId: string | null): SampleC
 
 export interface StagePackage { id: string; name: string; active: boolean; card: PackageCard; pieces: string[] }
 
-/** "First 10 pages", "First chapter", "Pages 40–64": the sample's own name (`sampleName`), capitalised */
+/** "First 10 pages", "First chapter", "Pages 40 to 64": the sample's own name (`sampleName`), capitalised */
 export const sizeName = (s: { unit: Sample["unit"]; amt: number; sect?: boolean; from?: number; fu?: FromUnit | null }): string =>
   !s.sect && s.unit === "chapters" && s.amt === 1 ? "First chapter"
     : capFirst(sampleName({ ...blankSample(), unit: s.unit, amt: s.amt, sect: !!s.sect, from: s.sect ? (s.from ?? 1) : 1, fu: s.sect ? (s.fu ?? null) : null }));

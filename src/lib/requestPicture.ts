@@ -22,6 +22,7 @@
  * said were "two different requests" (Housekeeping) is read by rule 2 instead of rule 6 (`distinct`, keyed on the later
  * step).
  */
+import { isPickedOther } from "./stepMaterials";
 import { QueryStatus } from "../types";
 import { byEventOrder, dropSupersededProvisional, getActivityTime, normalizeResultingStatus } from "./queryDerivation";
 import type { StepMaterial } from "./stepMaterials";
@@ -103,7 +104,7 @@ export function requestMaterials(evt: Record<string, unknown>): { mats: StepMate
     for (const m of evt.materials) {
       if (!m || typeof m !== "object") continue;
       const x = m as StepMaterial;
-      if (REAL_KINDS.has(String(x.kind))) {
+      if (REAL_KINDS.has(String(x.kind)) || isPickedOther(x)) {
         /* a sample of no size names no amount: it is still a sample (the sample control's own default is the desk's) */
         mats.push({ ...x });
       } else if (typeof x.text === "string" && x.text.trim()) texts.push(x.text.trim());
@@ -260,7 +261,7 @@ export function planRequestWrite(
   for (const m of step.materials ?? []) {
     if (!m || typeof m !== "object") continue;
     const x = m as StepMaterial;
-    if (REAL_KINDS.has(String(x.kind))) mats.push({ ...x });
+    if (REAL_KINDS.has(String(x.kind)) || isPickedOther(x)) mats.push({ ...x });
     else if (typeof x.text === "string" && x.text.trim()) texts.push(x.text.trim());
   }
   if (typeof step.askedFor === "string" && step.askedFor.trim()) texts.push(step.askedFor.trim());

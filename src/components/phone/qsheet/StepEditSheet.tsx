@@ -25,6 +25,7 @@ import { packagesUnlocked } from "../../../lib/entitlements";
 import { STAGE_NAME } from "../../../lib/qcSummary";
 import { ComponentType, QueryStatus, type Agent, type Manuscript, type Query } from "../../../types";
 import { showV3Snack } from "../v3/v3Store";
+import { stageName, stepStageName } from "../../../lib/stageWords";
 
 const T: Partial<Record<string, StepType>> = {
   [QueryStatus.QUERIED]: "queried", [QueryStatus.PARTIAL_REQUESTED]: "preq", [QueryStatus.PARTIAL_SENT]: "psent", [QueryStatus.FULL_REQUESTED]: "freq",
@@ -73,10 +74,11 @@ export const StepEditSheet: React.FC<StepEditSheetProps> = ({ q, ag, ms, steps, 
   const deps = dependents(logOf(steps), ed.activityId, { nowMs, first });
   const depName = (d: LogStep) => { const s0 = steps.find((x) => x.activityId === d.id); return s0 ? stepTitle152(s0, first) : STEP_LABEL[d.t]; };
   const gone = new Set([ed.activityId, ...deps.map((d) => d.id)]);
-  const rest = orderSteps152(steps.filter((x) => !x.kind && x.status && !gone.has(x.activityId ?? ""))).pop();
-  const backTo = rest?.status ? STAGE_NAME[rest.status] ?? null : null;
+  const restAll = orderSteps152(steps.filter((x) => !x.kind && x.status && !gone.has(x.activityId ?? "")));
+  const rest = restAll[restAll.length - 1];
+  const backTo = rest?.status ? stepStageName(restAll.map((x) => x.status), restAll.length - 1) : null;
   const deleteText0 = `Delete this step? ${deps.length ? `${deps.map((d) => depName(d)).join(", ")} ${deps.length === 1 ? "depends" : "depend"} on it, so ${deps.length === 1 ? "it goes" : "they go"} too. ` : ""}${backTo ? `${first}’s card goes back to ${backTo}.` : ""}`;
-  const deleteText = ed.kind === "reply" ? `Delete this step? ${first}’s card stays at ${STAGE_NAME[q.status as QueryStatus] ?? q.status}.` : deleteText0;
+  const deleteText = ed.kind === "reply" ? `Delete this step? ${first}’s card stays at ${stageName(q.status, { id: q.id })}.` : deleteText0;
   const ev = evStore.get(ed.activityId) as { replyNote?: unknown; materials?: unknown } | undefined;
   const words0 = typeof ev?.replyNote === "string" ? String(ev.replyNote) : (ed.quote ?? "");
   const stored = Array.isArray(ev?.materials) && ev!.materials.length && typeof (ev!.materials as unknown[])[0] === "object" ? (ev!.materials as StepMaterial[]).map((x) => ({ ...x })) : null;

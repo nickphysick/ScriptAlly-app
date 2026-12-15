@@ -28,6 +28,11 @@ export const UNIT: Record<SampleUnit, { step: number; min: number; def: number; 
   pages: { ...UNIT_CFG.Pages, label: "Pages" },
   words: { ...UNIT_CFG.Words, label: "Words" },
 };
+/** 16 Dec ruling — MATERIALS ARE MATERIALS: an "other" the writer PICKED (the response journey's chips: "Author bio",
+ *  "Series outline", "Comp titles", "Chapter outline") carries its words as `name` too, and is a material; an "other" with
+ *  only `text` is words the writer TYPED, which a request keeps as its note (rule 5) */
+export const isPickedOther = (m: { kind?: unknown; name?: unknown } | null | undefined): boolean =>
+  !!m && m.kind === "other" && typeof m.name === "string" && m.name.trim() !== "";
 export const KIND_LABEL: Record<MatKind, string> = { letter: "Query letter", synopsis: "Synopsis", sample: "Opening sample", full: "Full manuscript", other: "Something else" };
 /** a material's chip words; versions only for Pro, and never "Original" (§4.4) */
 export function matLabel(m: StepMaterial, o: { free: boolean; versionName?: (id: string) => string | null; originalId?: string | null } = { free: false }): string {

@@ -168,7 +168,10 @@ export function askedMaterials(a: RespAnswers): StepMaterial[] {
   if (a.kind === "pr" && a.ask.sample) m.push({ kind: "sample", unit: unitOf(a.samp), n: a.samp.amt });
   if (a.kind === "fr" && a.ask.full) m.push({ kind: "full" });
   if (a.ask.syn) m.push({ kind: "synopsis" });
-  for (const x of extrasAsked(a)) m.push({ kind: "other", text: x.slice(0, 80) });
+  /* a picked chip is a material (its words as `name`, and as `text` for every reader that words an "other"); the typed
+     words are text, which the write check keeps as the reply's note (rule 5) */
+  if (a.ask.other) for (const x of a.extras) m.push({ kind: "other", name: x.slice(0, 80), text: x.slice(0, 80) });
+  if (a.ask.other && a.otherTx.trim()) m.push({ kind: "other", text: a.otherTx.trim().slice(0, 80) });
   return m;
 }
 export function wentMaterials(a: RespAnswers): StepMaterial[] {

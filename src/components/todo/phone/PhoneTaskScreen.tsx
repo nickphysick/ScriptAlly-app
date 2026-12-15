@@ -40,6 +40,7 @@ import type { Answers } from "../ws/wsFlows";
 import { useWsBatch, type useWsCore } from "../ws/useWsCore";
 import type { BoardCard } from "../../../lib/todoBoard";
 import "./todoPhoneV1.css";
+import { stageName } from "../../../lib/stageWords";
 
 type Core = ReturnType<typeof useWsCore>;
 const DAY = 86400000;
@@ -223,7 +224,7 @@ export const PhoneTaskScreen: React.FC<PhoneTaskScreenProps> = ({ core, tasks, s
           {q ? (
             <div className="tdp-mini" role="button" tabIndex={0} data-tdp="mini" aria-label="See the whole card" onClick={() => setCardOpen(true)}
               onKeyDown={(e) => { if (e.key === "Enter") setCardOpen(true); }}>
-              <div className="tdp-minih"><span>{STAGE_NAME[q.status as QueryStatus] ?? q.status}</span>{dayN ? <span>Day {dayN}</span> : null}</div>
+              <div className="tdp-minih"><span>{stageName(q.status, { id: q.id })}</span>{dayN ? <span>Day {dayN}</span> : null}</div>
               <div className="tdp-minib">
                 <PhoneDisc status={q.status} size={36} />
                 <span className="tdp-mt"><b>{t.agentName || t.first}</b><span>{ms?.title ?? ""}</span></span>

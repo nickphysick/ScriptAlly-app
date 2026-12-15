@@ -26,10 +26,11 @@ export const STAGE_WORDS: Record<QueryStatus, string> = {
 export const MORE_REQUESTED = "More requested";
 
 /* Stage B — THE OTHER REGISTERS of the two request stages, moved here from the surfaces that used them, so every name
-   of a request stage is in this file, and a surface that names a query's stage through `stageName` gets "More requested"
-   in any register. A surface passes its own table with one of these spread into it. NOT EVERY SURFACE DOES: 86 sites
-   still index `STAGE_NAME[status]` directly (lists, histories, pickers), so they name the stored stage. Those were left
-   for a ruling (the wording table names the card header only); the Asked again v1 report lists them. */
+   of a request stage is in this file, and every surface that names ONE query's stage (or one step's, in a history)
+   goes through `stageName` / `stepStageName`, which return "More requested" in any register. A surface passes its own
+   table with one of these spread into it. A stage named IN GENERAL (a filter, a group heading, a chart or tally
+   category, a legend, the picker that sets a stage) keeps the stored name: `STAGE_WORDS` / `STAGE_NAME` looked up by
+   status. requestVoiceCensus.test.ts fails on any such lookup outside its allowlist (16 Dec ruling). */
 export const STAGE_ASKED = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked", [QueryStatus.FULL_REQUESTED]: "Full asked" } as const;
 export const STAGE_ASKED_FOR = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked for", [QueryStatus.FULL_REQUESTED]: "Full asked for" } as const;
 export const STAGE_REQ_DOT = { [QueryStatus.PARTIAL_REQUESTED]: "Partial req.", [QueryStatus.FULL_REQUESTED]: "Full req." } as const;
@@ -52,4 +53,26 @@ export function stageName(
   const open = !q ? null : "open" in q ? q.open : openRequestOf(q);
   if (open?.more && open.status === s) return MORE_REQUESTED;
   return words[s] ?? STAGE_WORDS[s as QueryStatus] ?? s;
+}
+
+/** the sends that answer each request stage, for a step in a history: a partial request after a partial went out, a full
+ *  request after the full went (a resubmission is the full going back out) — the stored rule (lib/requestPictures
+ *  `storedRequestOf`), read off the steps before it */
+const ANSWERED_BY: Partial<Record<string, ReadonlySet<string>>> = {
+  [QueryStatus.PARTIAL_REQUESTED]: new Set([QueryStatus.PARTIAL_SENT]),
+  [QueryStatus.FULL_REQUESTED]: new Set([QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED]),
+};
+/** whether the request at `i` in a history is a request for more (a send of its kind comes before it) */
+export function isMoreAt(statuses: readonly (string | null | undefined)[], i: number): boolean {
+  const sent = ANSWERED_BY[String(statuses[i] ?? "")];
+  return !!sent && statuses.slice(0, i).some((x) => sent.has(String(x ?? "")));
+}
+/**
+ * A step's stage, named, in a history (spans, a trail, a list of responses): "More requested" for a request for more,
+ * else the stage's name in `words`. `statuses` is the history in order; `i` the step. Never `stageName(status, { id })`
+ * on a past step: that reads the query's OPEN request, and would name every earlier request of the stage as the open one.
+ */
+export function stepStageName(statuses: readonly (string | null | undefined)[], i: number, words: Partial<Record<string, string>> = STAGE_WORDS): string {
+  const s = String(statuses[i] ?? "");
+  return stageName(s, isMoreAt(statuses, i) ? { open: { more: true, status: s } } : null, words);
 }
