@@ -52,10 +52,15 @@ export const OLD_PIN_KEYS = ["sa.pinList.agents", "sa.contactsFull"] as const;
    kept as written and no longer read by the page. */
 /* Contact list v26 — `group26` joins version 1: the page's own grouping (Letter, Status or none). Absent reads Letter, the
    v26 default (`group` and `byStatus` stay as written; the page no longer reads them). */
-export type Group26Key = "letter" | "status" | "none";
-export const GROUP26_KEYS: readonly Group26Key[] = ["letter", "status", "none"];
-export interface ListView { group: GroupKey; sort: SortKey; reversed: boolean; pinned: boolean; view: ContactView; byStatus: boolean; group26: Group26Key }
-export const DEFAULT_LIST_VIEW = (): ListView => ({ group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: "letter" });
+/* Contact list tidy v2 — the four groupings (None, Queried or not, Query status, Location); Letter and v26's Status are
+   retired and read as the default. And `chosen` joins version 1: true only once the writer has picked a grouping or a
+   sort (the bar's menus, a heading). Until then the page opens by its own rule over the agents (`openingView` in
+   contactV26) and the stored group26/sort are not read — so the default is never frozen into storage, and every record
+   written before tidy v2 (the page wrote one on every visit) reads as "nothing remembered". */
+export type Group26Key = "none" | "queried" | "status" | "location";
+export const GROUP26_KEYS: readonly Group26Key[] = ["none", "queried", "status", "location"];
+export interface ListView { group: GroupKey; sort: SortKey; reversed: boolean; pinned: boolean; view: ContactView; byStatus: boolean; group26: Group26Key; chosen: boolean }
+export const DEFAULT_LIST_VIEW = (): ListView => ({ group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: "queried", chosen: false });
 
 /** a stored view made safe — null when it is not this version's shape at all */
 export function sanitiseListView(raw: unknown): ListView | null {
@@ -73,11 +78,12 @@ export function sanitiseListView(raw: unknown): ListView | null {
     view: oneOf<ContactView>(r.view, CONTACT_VIEWS, d.view),
     byStatus: r.byStatus !== false,
     group26: oneOf<Group26Key>(r.group26, GROUP26_KEYS, d.group26),
+    chosen: r.chosen === true,
   };
 }
 
 export const serialiseListView = (m: ListView): string =>
-  JSON.stringify({ v: LIST_VIEW_VERSION, group: m.group, sort: m.sort, reversed: m.reversed, pinned: m.pinned, view: m.view, byStatus: m.byStatus, group26: m.group26 });
+  JSON.stringify({ v: LIST_VIEW_VERSION, group: m.group, sort: m.sort, reversed: m.reversed, pinned: m.pinned, view: m.view, byStatus: m.byStatus, group26: m.group26, chosen: m.chosen });
 
 /**
  * The device's view. Absent or unreadable reads as the defaults — except that a device with no `qh.cl.view` yet but a

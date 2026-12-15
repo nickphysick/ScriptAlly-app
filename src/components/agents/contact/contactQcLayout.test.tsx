@@ -204,7 +204,7 @@ describe("List filters v1 Phase 3 · the Agents panel", () => {
   });
 });
 
-const bar = (shown: number, group: "letter" | "status" | "none" = "none") => renderToStaticMarkup(
+const bar = (shown: number, group: "none" | "queried" | "status" | "location" = "none") => renderToStaticMarkup(
   <ContactBar shown={shown} loading={false} search="" onSearch={noop} sortKey="surname" reversed={false} onSort={noop} group={group} onGroup={noop} onExport={noop} />);
 
 describe("Phase 3 · the light bar above the list", () => {
@@ -315,5 +315,20 @@ describe("v1.1 Phase 3 · the cap", () => {
     expect(sheet).not.toContain("clq-cap");
     expect(read("./contactQcLayout.css")).not.toMatch(/\.clq-cap\b|\.clq-capin|\.clq-captop/);
     expect(read("./ContactBar.tsx")).not.toContain("data-clq-stuck");
+  });
+});
+
+/* Contact list tidy v2 (B1) — the Group button names the grouping in the menu's own words; the menu is the list's options */
+describe("tidy v2 · the Group button and menu", () => {
+  it("the button's value is the menu's word", () => {
+    expect(bar(17, "queried")).toMatch(/<em class="lf-lab">Group:<\/em><b>Queried or not<\/b>/);
+    expect(bar(17, "status")).toMatch(/<em class="lf-lab">Group:<\/em><b>Query status<\/b>/);
+    expect(bar(17, "location")).toMatch(/<em class="lf-lab">Group:<\/em><b>Location<\/b>/);
+  });
+  it("the menu takes the list's options (Location only with two or more countries) and draws no divider", () => {
+    const src = read("./ContactBar.tsx");
+    expect(src).toContain("options={p.groupOptions ?? GROUP26_OPTIONS}");
+    expect(src).not.toContain('divideBefore="none"');
+    expect(read("../AgentList.tsx")).toContain("groupOptions={groupOptions(countriesOf(factsAll))}");
   });
 });

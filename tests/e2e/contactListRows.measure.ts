@@ -763,7 +763,7 @@ test("M19 · 1280 grouped by Query status: a full tag in every row; one group a 
   const at = ks.map((k) => STAGE_KEYS.indexOf(k));
   m19.check("one group a stage, in the app's stage order", at.every((i, j) => i >= 0 && (j === 0 || i > at[j - 1])), ks.join(" "));
   m19.check("Not queried first, Closed last (when present)", ks[0] === "none" && (!ks.includes("closed") || ks[ks.length - 1] === "closed"), ks.join(" "));
-  m19.check("each stage group headed by its status's mark (the ring for Not queried)", R.secs.every((s) => s.svg && s.mark === "stage"), JSON.stringify(R.secs.map((s) => [s.k, s.mark, s.svg])));
+  m19.check("each stage group headed by its status's mark (the ring for Not queried)", R.secs.every((s) => s.svg && s.mark === (s.k === "g:none" ? "nq" : "stage")), JSON.stringify(R.secs.map((s) => [s.k, s.mark, s.svg])));
   m19.check("every row in a group", R.secs.reduce((n, s) => n + s.n, 0) === 19, "");
   m19.done(7);
 });

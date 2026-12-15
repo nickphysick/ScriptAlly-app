@@ -148,12 +148,11 @@
 /* ── the pinned rows' offsets (header v2's slim row is retired: QC layout v1.1 mounts the Query Centre's collapsed bar,
    ContactSlimBar, whose rules are qcv156.css §3 and contactQcLayout.css) ───────────────────────────────────────────── */
 @media (min-width: 768px) {
-  /* the toolbar and the margin labels sit under `--pin-cover` (12px, the lip, until the row writes its own bottom on
+  /* the toolbar sits under `--pin-cover` (12px, the lip, until the row writes its own bottom on
      `.clv-main`); the rail already does (qcv153.css) */
   /* QC layout v1 — directly under the bar's sticky strip: the strip's top is 12px above `--pin-cover`, its height is
      `--clq-strip` (ContactBar), and on the Contact list its last 22px (the Query Centre's fade) paint nothing
      (contactQcLayout.css), so the pin takes them: rows never show between the bar and the pin, and nothing pinned is
      ever under the strip's page colour */
   .cl27 .cl26-pin { top: calc(var(--pin-cover, 12px) - 12px + var(--clq-strip, 34px) - 22px); }
-  .cl27 .cl26-mgl { top: calc(var(--pin-cover, 12px) - 12px + var(--clq-strip, 34px) - 22px + var(--cl26-pin-h) + 8px); }
 }

@@ -5,16 +5,17 @@
  * Contact list v26 (design-refs/contact-list-v26/) — the address book, a simpler page. The pure half:
  *
  *   Part A   the header's sentence figures and the List health ring's geometry and colours
- *   Part C/D the SECTIONS the list draws — one function, read by the index row AND the margin, so the index always
- *            names exactly the sections the list is drawing, in the same order
+ *   Part C/D the GROUPS the list draws — one function, read by the index row AND the group headings, so the index
+ *            always names exactly the groups the list is drawing, in the same order; and how the list opens
+ *            (Contact list tidy v2: None, Queried or not, Query status, Location — Letter and the sort-led margin retired)
  *   Part E   the four quick picks (the shared `QUICK_PICKS` plus Missing details), one at a time
  *
  * Nothing here is stored. Every figure is the page's own facts (`AgentFacts`) or Housekeeping's own model.
  */
 import type { AgentFacts, ContactFilters, SortKey, StatusKey } from "./contactList";
-import { GROUP_OPTIONS, QUICK_PICKS, STATUS_GROUP_ORDER, STATUS_LABEL, addedMs, surnameInitial } from "./contactList";
-import { formatDate } from "./dates";
-import { SET_LABEL, SET_ORDER, type SetKey } from "./contactV24";
+import { QUICK_PICKS, STATUS_CHOICES, isQueried } from "./contactList";
+import { GROUP26_KEYS, type Group26Key } from "./contactListMemory";
+import { countryName, normaliseCountry } from "./territory";
 
 /* ══ Part A · the header ═════════════════════════════════════════════════════════════════════════════════════════ */
 
@@ -64,144 +65,95 @@ export function applyPick(f: ContactFilters, k: Pick26Key): ContactFilters {
   return target.set(g, true);
 }
 
-/* ══ Part C/D · the sections the list draws ══════════════════════════════════════════════════════════════════════ */
+/* ══ Part C/D · the groups the list draws ════════════════════════════════════════════════════════════════════════ */
 
-export type Group26 = "letter" | "status" | "none";
-/** Part E — the Group menu's three: the library's own options (`GROUP_OPTIONS`, which already holds Letter), each with v26's
- *  line. Action required, Country and Priority stay in the library and out of the menu. */
-export const GROUP26_OPTIONS: readonly { key: Group26; label: string; line: string }[] = (["letter", "status", "none"] as const).map((k) => ({
-  key: k,
-  label: GROUP_OPTIONS.find((g) => g.key === k)!.label,
-  line: k === "letter" ? "Surname initial, in the margin, A to Z" : k === "status" ? "Your move, querying, not queried, closed" : "One list, in the order you sort by",
-}));
-export const GROUP26: readonly Group26[] = ["letter", "status", "none"];
-/** the four sorts the page offers (the chip's menu and the two headings) */
-export const SORTS26: readonly SortKey[] = ["surname", "added", "reply", "status"];
+/** Contact list tidy v2 — the Group menu's four, in its order: None, Queried or not, Query status, Location (Location is
+ *  offered only when the agents are in two or more countries: `groupOptions`). Letter, and v26's Status (the four sets),
+ *  are retired. */
+export type Group26 = Group26Key;
+export const GROUP26: readonly Group26[] = GROUP26_KEYS;
+export const GROUP26_OPTIONS: readonly { key: Group26; label: string; line: string }[] = [
+  { key: "none", label: "None", line: "One list, in the order you sort by" },
+  { key: "queried", label: "Queried or not", line: "Not yet queried, then queried" },
+  { key: "status", label: "Query status", line: "One group a stage: not queried first, closed last" },
+  { key: "location", label: "Location", line: "One group a country, yours first" },
+];
+/** the menu's options for this list: Location only when its agents are in two or more countries */
+export const groupOptions = (countries: number): readonly { key: Group26; label: string; line: string }[] =>
+  GROUP26_OPTIONS.filter((o) => o.key !== "location" || countries >= 2);
+/** how many countries the agents are in (an agent with no readable country is in none) */
+export const countriesOf = (facts: readonly AgentFacts[]): number =>
+  new Set(facts.map((x) => normaliseCountry(x.agent.country)).filter((c): c is string => !!c)).size;
 
-export type SectionKind = "letter" | "reply" | "month" | "stage" | "fit" | "set" | "all";
+/** a group heading's mark: the dotted navy ring (not yet queried), the solid navy disc (queried), a status's own
+ *  StatusDot, or a country's flag */
+export type GroupMark = { kind: "nq" } | { kind: "queried" } | { kind: "stage"; stage: StatusKey } | { kind: "flag"; code: string } | { kind: "none" };
+export type SectionKind = "group" | "all";
 export interface Section {
   key: string;
   kind: SectionKind;
-  /** the index entry's words ("A", "6 wks", "Oct", "Partial requested", "Your move") */
+  /** the heading's (and the index entry's) words: "Not yet queried", "Partial requested", "United States" */
   label: string;
-  /** the margin's big value ("A", "6", "Oct", or null where the margin draws a glyph) */
-  big: string | null;
-  /** the margin's small second line ("weeks", "2026", the status name), or null */
-  small: string | null;
-  /** the section's year, for a month — the index draws a year marker before the first month of a year */
-  year?: number;
-  /** a stage section's status key, a set section's set */
-  stage?: StatusKey;
-  set?: SetKey;
-  /** the status sort's Nudge due section (v1.3): your move on a waiting query */
-  nudge?: true;
-  /** an empty letter (the A–Z index keeps all 26; the list draws none) */
-  empty?: boolean;
+  mark: GroupMark;
   ids: string[];
 }
 
-/** the short month, through the app's one formatter (lib/dates — never "Sept") */
-const monthOf = (t: number): string => formatDate(t, { month: "short" });
-const weeksOf = (x: AgentFacts): number | null =>
-  (typeof x.agent.responseTimeWeeks === "number" && x.agent.responseTimeWeeks > 0 ? x.agent.responseTimeWeeks : null);
+/** the "No location" group's words: an agent whose country is not on file */
+export const NO_LOCATION = "No location";
 
-/** the reply-time bucket: 1–12 one each, then 12+, then not known */
-export function replyBucket(w: number | null): { key: string; label: string; big: string; small: string } {
-  if (w == null) return { key: "r:?", label: "? not known", big: "?", small: "not known" };
-  if (w > 12) return { key: "r:12+", label: "12+ wks", big: "12+", small: "weeks" };
-  const n = Math.max(1, Math.round(w));
-  return { key: `r:${n}`, label: `${n} ${n === 1 ? "wk" : "wks"}`, big: String(n), small: n === 1 ? "week" : "weeks" };
-}
-
-/** which kind of section a list draws under a grouping and a sort */
-export function sectionKind(group: Group26, sort: SortKey): SectionKind {
-  if (group === "none") return "all";
-  if (group === "status") return "set";
-  if (sort === "reply") return "reply";
-  if (sort === "added") return "month";
-  if (sort === "status") return "stage";
-  /* Contact list rows v1 — sorted by Fit, the sections are the ratings (5 to 1, then not rated), not letters: a letter
-     margin would break the order the heading asked for */
-  if (sort === "rating") return "fit";
-  return "letter";
+/**
+ * THE ONE PARTITION of the already-sorted list (so each group keeps the chosen order inside it — a heading's sort sorts
+ * inside every group). The groups, in their fixed order:
+ *   queried    Not yet queried, then Queried (`isQueried`, the panel's own quick-pick test)
+ *   status     one per status, in the app's stage order (`STATUS_CHOICES`): Not queried first, Closed last
+ *   location   one per country, the writer's home country first, then A to Z by name; an agent with no country last
+ * Empty groups are hidden. When only one group would show (or the list is ungrouped), the result is ONE section of kind
+ * "all": no headings at all.
+ */
+export function sections(sorted: readonly AgentFacts[], group: Group26, home?: string): Section[] {
+  const all = (): Section[] => [{ key: "all", kind: "all", label: "", mark: { kind: "none" }, ids: sorted.map((x) => x.agent.id) }];
+  if (group === "none") return all();
+  let groups: Section[];
+  switch (group) {
+    case "queried":
+      groups = [
+        { key: "g:nq", kind: "group", label: "Not yet queried", mark: { kind: "nq" }, ids: sorted.filter((x) => !isQueried(x)).map((x) => x.agent.id) },
+        { key: "g:q", kind: "group", label: "Queried", mark: { kind: "queried" }, ids: sorted.filter(isQueried).map((x) => x.agent.id) },
+      ];
+      break;
+    case "status":
+      groups = STATUS_CHOICES.map((c) => ({ key: `g:${c.key}`, kind: "group" as const, label: c.label, mark: c.key === "none" ? { kind: "nq" as const } : { kind: "stage" as const, stage: c.key },
+        ids: sorted.filter((x) => x.status14 === c.key).map((x) => x.agent.id) }));
+      break;
+    case "location": {
+      const h = normaliseCountry(home);
+      const codes = [...new Set(sorted.map((x) => normaliseCountry(x.agent.country)).filter((c): c is string => !!c))];
+      const name = (c: string) => countryName(c) ?? c;
+      codes.sort((a, b) => Number(b === h) - Number(a === h) || name(a).localeCompare(name(b)));
+      groups = codes.map((c) => ({ key: `g:${c}`, kind: "group" as const, label: name(c), mark: { kind: "flag" as const, code: c },
+        ids: sorted.filter((x) => normaliseCountry(x.agent.country) === c).map((x) => x.agent.id) }));
+      const none = sorted.filter((x) => !normaliseCountry(x.agent.country)).map((x) => x.agent.id);
+      if (none.length) groups.push({ key: "g:-", kind: "group", label: NO_LOCATION, mark: { kind: "none" }, ids: none });
+      break;
+    }
+    default: {
+      const unhandled: never = group;
+      return unhandled;
+    }
+  }
+  const shown = groups.filter((g) => g.ids.length > 0);
+  return shown.length > 1 ? shown : all();
 }
 
 /**
- * THE ONE PARTITION of the already-sorted list: runs of consecutive rows sharing a section key, in the order the list
- * draws them (so a section's rows keep the chosen order, ties broken by surname — `sortFacts`). Under Letter sorted by
- * Surname the result holds all 26 letters, the empty ones marked, in the sort's direction; a surname starting with
- * anything else takes "#" (drawn, and indexed after Z). Grouped by Status it is the four sets in their fixed order.
+ * B2 — how the list opens when nothing is remembered (`ListView.chosen` false): with agents both queried and not, grouped
+ * Queried or not and sorted by Fit, highest first (Fit's own tie-breaks: `sortFacts`); with every agent queried, or none,
+ * ungrouped and A to Z by surname. Read over EVERY agent, never the filtered view. Fit needs a rating to sort by: with no
+ * agent rated the heading is disabled, so the list opens A to Z inside its groups instead.
  */
-/** the waiting stages a nudge is due on (`actionOf` → "nudge": your move, and none of the your-move stages) */
-const NUDGE_STAGES: readonly StatusKey[] = ["queried", "ps", "fs", "resub"];
-
-export function sections(sorted: readonly AgentFacts[], group: Group26, sort: SortKey, reversed = false): Section[] {
-  const kind = sectionKind(group, sort);
-  if (kind === "all") return [{ key: "all", kind, label: "", big: null, small: null, ids: sorted.map((x) => x.agent.id) }];
-  if (kind === "set") {
-    return SET_ORDER.map((k) => ({ key: `s:${k}`, kind, label: SET_LABEL[k], big: null, small: null, set: k, ids: sorted.filter((x) => x.stand === k).map((x) => x.agent.id) }))
-      .filter((s) => s.ids.length > 0);
-  }
-  const runs: Section[] = [];
-  const at = new Map<string, Section>();
-  for (const x of sorted) {
-    let s: Omit<Section, "ids">;
-    if (kind === "letter") {
-      const L0 = surnameInitial(x.agent);
-      const L = /^[A-Z]$/.test(L0) ? L0 : "#";
-      s = { key: `l:${L}`, kind, label: L, big: L, small: null };
-    } else if (kind === "reply") {
-      const b = replyBucket(weeksOf(x));
-      s = { key: b.key, kind, label: b.label, big: b.big, small: b.small };
-    } else if (kind === "month") {
-      const t = addedMs(x.agent);
-      if (t == null) s = { key: "m:?", kind, label: "? not known", big: "?", small: "no date" };
-      else {
-        const d = new Date(t);
-        const y = d.getFullYear();
-        s = { key: `m:${y}-${d.getMonth()}`, kind, label: monthOf(t), big: monthOf(t), small: String(y), year: y };
-      }
-    } else if (kind === "fit") {
-      const r = typeof x.agent.starRating === "number" && x.agent.starRating > 0 ? Math.round(x.agent.starRating) : null;
-      s = r == null
-        ? { key: "f:-", kind, label: "Not rated", big: "–", small: "not rated" }
-        : { key: `f:${r}`, kind, label: `${r} ${r === 1 ? "star" : "stars"}`, big: String(r), small: r === 1 ? "star" : "stars" };
-    } else {
-      const k = x.status14;
-      /* Contact list rows v1.3 (3.3) — a nudge due gets its OWN section: your move on a query that is otherwise waiting (the
-         sort's tier 0 — `stand === "you"` — on a waiting stage). It sits after the your-move stages and above Full sent,
-         the place the status sort already gives those rows. Its margin draws the stage it waits on. */
-      s = x.stand === "you" && NUDGE_STAGES.includes(k)
-        ? { key: "t:nudge", kind, label: "Nudge due", big: null, small: "Nudge due", stage: k, nudge: true }
-        : { key: `t:${k}`, kind, label: STATUS_LABEL[k], big: null, small: STATUS_LABEL[k], stage: k };
-    }
-    const hit = at.get(s.key);
-    if (hit) { hit.ids.push(x.agent.id); continue; }
-    const sec: Section = { ...s, ids: [x.agent.id] };
-    at.set(s.key, sec);
-    runs.push(sec);
-  }
-  /* v1.2.1 (4.3) — the status sort's STAGE SECTIONS follow its own order (3.1): the your-move stages first (furthest along
-     first: an offer, a revision, the full, the partial asked for), then the rest furthest along first (Full sent above a
-     waiting Queried), not queried, closed last. A section keeps the sort's order inside it, so a nudge-due Queried agent
-     leads its section. Reversed, the whole order turns. */
-  if (kind === "stage") {
-    const YOU: readonly StatusKey[] = ["offer", "rr", "fr", "pr"];
-    const key = (s: Section) => { const k = s.stage!; return s.nudge ? [0, STATUS_GROUP_ORDER.length] : [k === "closed" ? 2 : YOU.includes(k) ? 0 : 1, STATUS_GROUP_ORDER.indexOf(k)]; };
-    const turn = reversed ? -1 : 1;
-    return [...runs].sort((a, b) => { const [ta, ra] = key(a), [tb, rb] = key(b); return turn * (ta - tb || ra - rb); });
-  }
-  if (kind !== "letter") return runs;
-  /* the full A–Z, equal widths, in the sort's direction; an empty letter is kept for the index and drawn by nobody */
-  const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-  const letters = reversed ? [...AZ].reverse() : AZ;
-  const full: Section[] = letters.map((L) => at.get(`l:${L}`) ?? { key: `l:${L}`, kind, label: L, big: L, small: null, empty: true, ids: [] });
-  const other = at.get("l:#");
-  return other ? (reversed ? [other, ...full] : [...full, other]) : full;
+export function openingView(all: readonly Pick<AgentFacts, "standing" | "agent">[]): { group: Group26; sort: SortKey; reversed: boolean } {
+  const q = all.filter(isQueried).length;
+  if (q === 0 || q === all.length) return { group: "none", sort: "surname", reversed: false };
+  const rated = all.some((x) => typeof x.agent.starRating === "number" && x.agent.starRating > 0);
+  return { group: "queried", sort: rated ? "rating" : "surname", reversed: false };
 }
-
-/** the sections the list actually draws (an empty letter is in the index only) */
-export const drawnSections = (s: readonly Section[]): Section[] => s.filter((x) => !x.empty && x.ids.length > 0);
-
-/** a stage's order, furthest on first — the Query status sort's own (`STATUS_GROUP_ORDER`) */
-export const STAGE_ORDER: readonly StatusKey[] = STATUS_GROUP_ORDER;

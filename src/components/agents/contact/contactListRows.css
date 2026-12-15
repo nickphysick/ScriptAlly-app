@@ -149,9 +149,7 @@
 .cl26-card .cl26-frame.cl26-frame { overflow: visible; }
 .cl26-card .cl26-frame > :first-child { border-radius: 16px 16px 0 0; }
 .cl26-card .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 16px 0; }
-.cl26-card[data-kind="all"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child, .cl26-card[data-kind="set"] .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 16px 16px; }
-/* the margin labels stick under the pinned headings */
-.cl27 .cl26-card .cl26-mgl { top: calc(var(--clr-th-top, 12px) + var(--cl26-pin-h, 54px) + 8px); }
+.cl26-card .cl26-frame .cl26-sec:last-child .cl26-row:last-child { border-radius: 0 0 16px 16px; }
 /* the light bar above the list no longer sticks on this page: pinned, the headings are the list's top (the ref) */
 @media (min-width: 768px) {
   /* v1.2.1 — and it stacks with the page (the Query Centre's rule gives the strip z-index 30, which put it OVER the pinned
@@ -269,28 +267,6 @@
   .cl26-card .clr-pick { opacity: 0; }
 }
 
-/* ══ Contact list rows v1.2 · phase 5 — the Letter grouping's margin, narrowed (v1.2.1: by tier, below) ════════════ */
-/* At a 1280 window the card's content box is about 812px: below 980 every column but Genres sought is fixed, so the margin
-   (84px) left Genres 48px and no whole tag. Below 980 the margin is 18px (the letters 16px, the stage glyphs 14px, their
-   small words dropped), which leaves Genres 114px: room for the fixture's longest single tag, "Young adult" (101px, and
-   the cell's 6px either side); the ungrouped and Status-grouped margin (22px) is
-   unchanged. The headings' padding reads the same `--cl26-m`, so they stay on the rows' template. */
-/* v1.2.1 (4.4) — by tier: 18px below a card of 1100 (narrow and middle), 28px from 1100 to 1249, the full 84px from 1250 */
-@container clr (width < 1250px) {
-  .cl26-card:not([data-kind="all"]):not([data-kind="set"]) .cl26-frame { --cl26-m: 28px; }
-  .cl26-card .cl26-mgl { padding: 12px 0 0 5px; }
-  .cl26-card .cl26-mgl b { font-size: 18px !important; }
-  .cl26-card .cl26-mgl small { display: none; }
-  .cl26-card .cl26-mgl svg, .cl26-card .cl26-mgl .cl24-nq { width: 16px; height: 16px; }
-}
-@container clr (width < 1100px) {
-  .cl26-card:not([data-kind="all"]):not([data-kind="set"]) .cl26-frame { --cl26-m: 18px; }
-  .cl26-card .cl26-mgl { padding: 12px 0 0 3px; }
-  .cl26-card .cl26-mgl b { font-size: 16px !important; }
-  .cl26-card .cl26-mgl small { display: none; }
-  .cl26-card .cl26-mgl svg, .cl26-card .cl26-mgl .cl24-nq { width: 14px; height: 14px; }
-}
-
 /* ══ Contact list rows v1.3 · phase 1 — nothing scrolls above the slim bar ══════════════════════════════════════════════
    The slim bar (the pinned page header) sticks 12px below the sheet's top edge (its own `top: var(--pin-cover, 12px)`), and
    its ground (its ::before) covers only its own box: the light bar, rows and the card showed through that band, cut hard at
@@ -304,3 +280,20 @@
     left: calc(-1 * var(--qc156-bl, 0px)); right: calc(-1 * var(--qc156-br, 0px)); background: var(--ws-page);
   }
 }
+
+/* ══ Contact list tidy v2 (B3) — the group heading ═══════════════════════════════════════════════════════════════════════
+   The one heading a group draws (ContactSheet26 `.cl26-gh`), restyled to the ref's slate band: a 20px mark, the name in the
+   typewriter, the count in the serif. PINNED DIRECTLY UNDER THE COLUMN HEADINGS: its sticky top is theirs (`--clr-th-top`,
+   the panel's own) plus their measured height (`--cl26-pin-h`, published by ContactSheet26), so no row shows between
+   them; it sticks inside its own section, so the next group's heading pushes it away; and it stacks UNDER them (5 < 6),
+   so their stuck shadow falls across it. */
+.cl26-card .cl26-gh {
+  grid-column: 1 / -1; position: sticky; top: calc(var(--clr-th-top, 12px) + var(--cl26-pin-h, 40px)); z-index: 5;
+  display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-height: 46px; padding: 0 22px;
+  background: #e9edf3; border-top: 1px solid #d3deea; border-bottom: 1px solid #d3deea; color: #1f2c40;
+}
+.cl26-card .cl26-gh b { font: 400 18px/1 var(--sp-type) !important; color: #1f2c40; padding-top: 2px; }
+.cl26-card .cl26-gh small { font: 400 14.5px/1 var(--sp-serif) !important; color: #4a5a73; padding-top: 1px; }
+.cl26-gg { flex: none; display: inline-grid; place-items: center; width: var(--g, 20px); height: var(--g, 20px); }
+.cl26-gg svg { display: block; }
+.cl26-gg .cl26-gf { font: 400 calc(var(--g, 20px) - 3px)/1 system-ui, sans-serif !important; font-style: normal; }

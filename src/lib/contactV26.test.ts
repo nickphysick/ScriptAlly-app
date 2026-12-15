@@ -18,7 +18,7 @@ describe("v26 A — the List health ring", () => {
 });
 
 import { emptyContactFilters } from "./contactList";
-import { GROUP26_OPTIONS, PICKS26, applyPick, pickOn, replyBucket, sections, sectionKind } from "./contactV26";
+import { GROUP26_OPTIONS, PICKS26, applyPick, countriesOf, groupOptions, openingView, pickOn, sections } from "./contactV26";
 
 describe("v26 E — the quick picks, one at a time", () => {
   it("are Your move, Ready to query, Waiting to hear back, Missing details", () => {
@@ -36,29 +36,51 @@ describe("v26 E — the quick picks, one at a time", () => {
     expect(f).toEqual(emptyContactFilters());
   });
   it("the Group menu is Letter, Status, No grouping", () => {
-    expect(GROUP26_OPTIONS.map((g) => g.label)).toEqual(["Letter", "Status", "No grouping"]);
+    /* RE-POINTED by Contact list tidy v2 (B1): exactly these four; Letter and Status retired */
+    expect(GROUP26_OPTIONS.map((g) => g.label)).toEqual(["None", "Queried or not", "Query status", "Location"]);
   });
 });
 
-describe("v26 C/D — the sections", () => {
-  const fx = (id: string, name: string, extra: Record<string, unknown> = {}) => ({
-    agent: { id, name, agency: "", ...extra }, stand: "none", status14: "none", ...extra,
+/* RE-POINTED by Contact list tidy v2 (B1, B2): the four groupings over the sorted list, empty groups hidden, one group
+   alone drawn with no heading; and how the list opens with nothing remembered */
+describe("tidy v2 — the groups and the opening", () => {
+  const fx = (id: string, surname: string, status14: string, extra: { country?: string; starRating?: number } = {}) => ({
+    agent: { id, name: `Ann ${surname}`, agency: "", ...extra }, standing: { kind: status14 === "none" ? "none" : "querying" }, stand: status14 === "none" ? "none" : "agent", status14,
   }) as never;
-  it("which kind follows the grouping and the sort", () => {
-    expect(sectionKind("none", "surname")).toBe("all");
-    expect(sectionKind("status", "reply")).toBe("set");
-    expect(sectionKind("letter", "surname")).toBe("letter");
-    expect(sectionKind("letter", "reply")).toBe("reply");
-    expect(sectionKind("letter", "added")).toBe("month");
-    expect(sectionKind("letter", "status")).toBe("stage");
+  const L = (s: ReturnType<typeof sections>) => s.map((x) => `${x.label}:${x.ids.join("")}`);
+  it("Queried or not: Not yet queried, then Queried, each in the list's own order", () => {
+    const xs = [fx("a", "Abara", "fs"), fx("b", "Blake", "none"), fx("c", "Cole", "queried"), fx("d", "Dunn", "none")];
+    const s = sections(xs, "queried");
+    expect(L(s)).toEqual(["Not yet queried:bd", "Queried:ac"]);
+    expect(s.map((x) => [x.kind, x.mark.kind])).toEqual([["group", "nq"], ["group", "queried"]]);
   });
-  it("reply time goes week by week to 12, then 12+, then not known", () => {
-    expect([1, 6, 12, 13, null].map((w) => replyBucket(w).label)).toEqual(["1 wk", "6 wks", "12 wks", "12+ wks", "? not known"]);
+  it("one group alone, or None: a single section with no heading", () => {
+    expect(sections([fx("a", "Abara", "fs"), fx("c", "Cole", "queried")], "queried").map((x) => x.kind)).toEqual(["all"]);
+    expect(sections([fx("a", "Abara", "fs"), fx("b", "Blake", "none")], "none").map((x) => [x.kind, x.ids.join("")])).toEqual([["all", "ab"]]);
   });
-  it("Letter by Surname holds all 26 letters, the empty ones marked, in the sort's direction", () => {
-    const s = sections([fx("a", "Ann Abara"), fx("b", "Bo Blake"), fx("c", "Cy Blaine")], "letter", "surname");
-    expect(s.map((x) => x.label).join("")).toBe("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-    expect(s.filter((x) => !x.empty).map((x) => [x.label, x.ids.length])).toEqual([["A", 1], ["B", 2]]);
-    expect(sections([fx("a", "Ann Abara")], "letter", "surname", true)[0].label).toBe("Z");
+  it("Query status: one group a stage in the app's order, Not queried first, Closed last, empty ones hidden", () => {
+    const xs = [fx("a", "Abara", "closed"), fx("b", "Blake", "fs"), fx("c", "Cole", "none"), fx("d", "Dunn", "pr"), fx("e", "Eade", "fs")];
+    const s = sections(xs, "status");
+    expect(L(s)).toEqual(["Not queried:c", "Partial requested:d", "Full sent:be", "Closed:a"]);
+    /* Not queried has no StatusDot: its mark is the same dotted ring as Not yet queried */
+    expect(s.map((x) => x.mark)).toEqual([{ kind: "nq" }, { kind: "stage", stage: "pr" }, { kind: "stage", stage: "fs" }, { kind: "stage", stage: "closed" }]);
+  });
+  it("Location: home first, then A to Z by name; no country last", () => {
+    const xs = [fx("a", "Abara", "fs", { country: "US" }), fx("b", "Blake", "none", { country: "IE" }), fx("c", "Cole", "queried", { country: "GB" }), fx("d", "Dunn", "none")];
+    expect(L(sections(xs, "location", "GB"))).toEqual(["United Kingdom:c", "Ireland:b", "United States:a", "No location:d"]);
+    expect(L(sections(xs, "location", "US"))[0]).toBe("United States:a");
+    expect(sections(xs, "location", "GB")[0].mark).toEqual({ kind: "flag", code: "GB" });
+  });
+  it("Location is offered only with agents in two or more countries", () => {
+    expect(groupOptions(1).map((o) => o.key)).toEqual(["none", "queried", "status"]);
+    expect(groupOptions(2).map((o) => o.key)).toEqual(["none", "queried", "status", "location"]);
+    expect(countriesOf([fx("a", "A", "fs", { country: "GB" }), fx("b", "B", "fs", { country: "gb" }), fx("c", "C", "fs")])).toBe(1);
+  });
+  it("the opening: both kinds → Queried or not by Fit; all queried, or none, → ungrouped A to Z; nobody rated → A to Z in groups", () => {
+    expect(openingView([fx("a", "A", "fs", { starRating: 4 }), fx("b", "B", "none")])).toEqual({ group: "queried", sort: "rating", reversed: false });
+    expect(openingView([fx("a", "A", "fs", { starRating: 4 }), fx("b", "B", "queried")])).toEqual({ group: "none", sort: "surname", reversed: false });
+    expect(openingView([fx("a", "A", "none", { starRating: 4 })])).toEqual({ group: "none", sort: "surname", reversed: false });
+    expect(openingView([fx("a", "A", "fs"), fx("b", "B", "none")])).toEqual({ group: "queried", sort: "surname", reversed: false });
+    expect(openingView([])).toEqual({ group: "none", sort: "surname", reversed: false });
   });
 });

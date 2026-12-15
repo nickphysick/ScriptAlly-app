@@ -30,14 +30,15 @@ import { type AgentFacts, type ContactFilters, type SortKey } from "../../../lib
 import { appliedChoices } from "../../../lib/contactV27";
 import { AppliedRow } from "../../shell/AppliedRow";
 import { STAGE_NAME } from "../../../lib/qcSummary";
-import { NQ_RING, SetGlyph } from "./ContactSheet24";
+import { NQ_RING } from "./ContactSheet24";
 import { Track } from "../../shared/agentRowParts";
 import { FitRater, GenreLine } from "./ContactRowParts";
 import { rowActionOf } from "../../../lib/contactListRows";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { FIT_WORDS } from "../card/agentPills";
 import type { Group26Key } from "../../../lib/contactListMemory";
-import { drawnSections, sections, type Section } from "../../../lib/contactV26";
+import { sections, type GroupMark, type Section } from "../../../lib/contactV26";
+import { agentsWord } from "../../../lib/contactV24";
 import type { StatusKey } from "../../../lib/contactList";
 import "./contactV26.css";
 import "./contactPrinciples.css";
@@ -46,8 +47,6 @@ import "./contactListRows.css";
 import { countryName, flagFor, normaliseCountry } from "../../../lib/territory";
 import { stageName } from "../../../lib/stageWords";
 
-/* QC layout v1 — GROUP26_LABEL moved with the Group chip to ContactBar */
-export { GROUP26_LABEL } from "./ContactBar";
 
 export interface ContactSheet26Props {
   /** the agents the list shows, already filtered and sorted */
@@ -115,8 +114,9 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
      width no longer picks a count a line (v1.2's `per` is retired) */
   const byId = useMemo(() => new Map(p.all.map((x) => [x.agent.id, x])), [p.all]);
   /* C/D — THE ONE PARTITION: the index names these and the list draws these, in this order */
-  const secs = useMemo(() => sections(p.pool, p.group, p.sortKey, p.reversed), [p.pool, p.group, p.sortKey, p.reversed]);
-  const drawn = useMemo(() => drawnSections(secs), [secs]);
+  /* Contact list tidy v2 — the groups over the sorted pool, so a heading's sort sorts inside every group; empty groups
+     are hidden, and one group alone draws no heading (kind "all") */
+  const drawn = useMemo(() => sections(p.pool, p.group, p.homeCountry), [p.pool, p.group, p.homeCountry]);
   const secEls = useRef(new Map<string, HTMLElement>());
   const [current, setCurrent] = useState<string | null>(null);
   const jumping = useRef<{ key: string; until: number } | null>(null);
@@ -246,7 +246,7 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
           the page's ground painted above it (contactListRows.css). The index and applied rows sit above it at the frame's
           top and scroll away; the margin labels still stick under it. The cap (v1.1's `.clq-cap`) is retired. */}
       <div className="cl26-frame" data-cl26="frame">
-          {p.group !== "none" && drawn.length > 0 ? <Index26 secs={secs} current={current ?? drawn[0]?.key ?? null} onJump={jump} /> : null}
+          {drawn.length > 1 ? <Index26 secs={drawn} current={current ?? drawn[0]?.key ?? null} onJump={jump} /> : null}
           {/* List filters v1 — the applied row (shell/AppliedRow): a set, the filters, the search in quotes; Clear all */}
           {applied.length > 0 || p.setChip || findText ? (
             <AppliedRow hook="data-cl26" onClearAll={() => { p.onClearFilters(); p.onSearch(""); }} chips={[
@@ -320,19 +320,13 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
             {drawn.map((sec) => (
               <div key={sec.key} className="cl26-sec" data-cl26="section" data-k={sec.key} data-kind={sec.kind} data-n={sec.ids.length}
                 ref={(el) => { if (el) secEls.current.set(sec.key, el); else secEls.current.delete(sec.key); }}>
-                {sec.kind === "set" ? (
-                  <div className="cl26-gh" data-cl26="group-head" data-k={sec.set}>
-                    <SectionGlyph s={sec} size={17} /><b>{sec.label}</b><small>{sec.ids.length}</small>
+                {/* Contact list tidy v2 (B3) — THE group heading (one, restyled): its mark, its name, its count; pinned directly
+                    under the column headings and pushed away by the next (contactListRows.css) */}
+                {sec.kind === "group" ? (
+                  <div className="cl26-gh" data-cl26="group-head" data-k={sec.key}>
+                    <GroupGlyph m={sec.mark} size={20} /><b>{sec.label}</b><small>{agentsWord(sec.ids.length)}</small>
                   </div>
                 ) : null}
-                <span className="cl26-mg" data-cl26="margin" aria-hidden="true">
-                  {sec.kind === "all" || sec.kind === "set" ? null : (
-                    <span className="cl26-mgl" data-cl26="margin-label" data-big={sec.big ?? ""} data-small={sec.small ?? ""}>
-                      {sec.kind === "stage" ? <SectionGlyph s={sec} size={24} /> : <b>{sec.big}</b>}
-                      {sec.small ? <small>{sec.small}</small> : null}
-                    </span>
-                  )}
-                </span>
                 <div className="cl26-rows">
                   {sec.ids.map((id) => { const x = byId.get(id); return x ? <Row26 key={id} x={x} p={p} /> : null; })}
                 </div>
@@ -352,20 +346,24 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
   );
 };
 
-/** a stage section's glyph: the StatusDot of the stage (a closed run is the passed mark), the dotted ring for not queried */
+/** a status group's mark: the status's own StatusDot (closed is the passed mark); Not queried has none, so the ring */
 const STAGE_STATUS: Record<StatusKey, QueryStatus | null> = {
   none: null, queried: QueryStatus.QUERIED, pr: QueryStatus.PARTIAL_REQUESTED, ps: QueryStatus.PARTIAL_SENT, fr: QueryStatus.FULL_REQUESTED,
   fs: QueryStatus.FULL_SENT, rr: QueryStatus.REVISE_RESUBMIT, resub: QueryStatus.RESUBMITTED, offer: QueryStatus.OFFER, signed: QueryStatus.SIGNED,
   closed: QueryStatus.REJECTED,
 };
-/** Your move as a group: the mini navy disc with the rust "!" (the row disc's own, small) */
-export const MiniYou: React.FC<{ size?: number }> = ({ size = 17 }) => (
-  <span className="cl26-mini" data-cl26="mini-you" aria-hidden="true" style={{ "--d": `${size}px` } as React.CSSProperties}><i>!</i></span>
-);
-export const SectionGlyph: React.FC<{ s: Section; size?: number }> = ({ s, size = 16 }) => {
-  if (s.set) return s.set === "you" ? <MiniYou size={size} /> : <SetGlyph k={s.set} size={size} />;
-  if (s.stage) { const st = STAGE_STATUS[s.stage]; return st ? <StatusDot status={st} overrideSize={size} /> : NQ_RING; }
-  return null;
+/** Contact list tidy v2 — a group's mark, in a box of `size`: the dotted navy ring for Not yet queried, the solid navy
+ *  disc for Queried, the status's StatusDot, or the country's flag */
+export const GroupGlyph: React.FC<{ m: GroupMark; size?: number }> = ({ m, size = 20 }) => {
+  const box = (c: React.ReactNode) => <span className="cl26-gg" data-cl26="group-mark" data-k={m.kind} aria-hidden="true" style={{ "--g": `${size}px` } as React.CSSProperties}>{c}</span>;
+  switch (m.kind) {
+    case "nq": return box(<svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7" fill="none" stroke="#2a3a52" strokeWidth="1.6" strokeDasharray="1.6 2.4" /></svg>);
+    case "queried": return box(<svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7.6" fill="#2a3a52" /></svg>);
+    case "stage": { const st = STAGE_STATUS[m.stage]; return box(st ? <StatusDot status={st} overrideSize={size} /> : <svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7" fill="none" stroke="#2a3a52" strokeWidth="1.6" strokeDasharray="1.6 2.4" /></svg>); }
+    case "flag": return box(<i className="cl26-gf">{flagFor(m.code) ?? m.code}</i>);
+    case "none": return null;
+    default: { const unhandled: never = m; return unhandled; }
+  }
 };
 
 /** the agent's disc: navy once queried, white with a fine dotted navy ring when not, stone when closed. Contact list rows
@@ -505,14 +503,12 @@ function rowIntoView(row: HTMLElement) {
 }
 
 /* ── C · the index row ──────────────────────────────────────────────────────────────────────────────────────────── */
-/* It names exactly the sections the list draws, in the same order (the one `sections` partition). A–Z under Letter by
-   Surname, equal widths, an empty letter at .3 and disabled; a week, a month (a year marker where the year changes) or a
-   status otherwise, each with its count. When the entries overflow, the strip scrolls sideways with a fade and an arrow
+/* It names exactly the groups the list draws, in the same order (the one `sections` partition), each with its mark and
+   count; drawn only while two or more groups show (Contact list tidy v2: the letters, weeks and months are retired). When the entries overflow, the strip scrolls sideways with a fade and an arrow
    at each end; the current entry is kept in view. */
 const Index26: React.FC<{ secs: readonly Section[]; current: string | null; onJump: (key: string) => void }> = ({ secs, current, onJump }) => {
   const stripRef = useRef<HTMLDivElement>(null);
   const [over, setOver] = useState<{ l: boolean; r: boolean; on: boolean }>({ l: false, r: false, on: false });
-  const az = secs.length > 0 && secs[0].kind === "letter";
   const measure = useCallback(() => {
     const el = stripRef.current;
     if (!el) return;
@@ -537,29 +533,19 @@ const Index26: React.FC<{ secs: readonly Section[]; current: string | null; onJu
     el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [current]);
   const by = (dir: -1 | 1) => { const el = stripRef.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" }); };
-  let lastYear: number | null = null;
   return (
-    <div className="cl26-ix" data-cl26="index" data-az={az ? "" : undefined} data-over={over.on ? "" : undefined} role="navigation" aria-label="Jump to a section">
+    <div className="cl26-ix" data-cl26="index" data-over={over.on ? "" : undefined} role="navigation" aria-label="Jump to a section">
       {over.on ? <button type="button" className="cl26-ixa" data-cl26="ix-prev" aria-label="Scroll the index back" disabled={!over.l} onClick={() => by(-1)}>‹</button> : null}
       <div className="cl26-ixw" data-l={over.l ? "" : undefined} data-r={over.r ? "" : undefined}>
         <div className="cl26-ixs" ref={stripRef} onScroll={measure} data-cl26="ix-strip">
-          {secs.map((sec) => {
-            const empty = !!sec.empty || sec.ids.length === 0;
-            const year = sec.kind === "month" && sec.year != null && sec.year !== lastYear ? sec.year : null;
-            if (sec.kind === "month" && sec.year != null) lastYear = sec.year;
-            return (
-              <React.Fragment key={sec.key}>
-                {year != null ? <span className="cl26-ixy" data-cl26="ix-year">{year}</span> : null}
-                <button type="button" className="cl26-ixe" data-cl26="ix" data-k={sec.key} data-n={sec.ids.length}
-                  aria-current={current === sec.key ? "true" : undefined} disabled={empty} onClick={() => onJump(sec.key)}
-                  aria-label={az ? `${sec.label}${empty ? ", no agents" : `, ${sec.ids.length}`}` : `${sec.label}, ${sec.ids.length}`}>
-                  {sec.kind === "set" || sec.kind === "stage" ? <SectionGlyph s={sec} size={15} /> : null}
-                  <span className="cl26-ixl">{sec.label}</span>
-                  {az ? null : <em className="cl26-ixn">{sec.ids.length}</em>}
-                </button>
-              </React.Fragment>
-            );
-          })}
+          {secs.map((sec) => (
+            <button key={sec.key} type="button" className="cl26-ixe" data-cl26="ix" data-k={sec.key} data-n={sec.ids.length}
+              aria-current={current === sec.key ? "true" : undefined} onClick={() => onJump(sec.key)} aria-label={`${sec.label}, ${agentsWord(sec.ids.length)}`}>
+              <GroupGlyph m={sec.mark} size={15} />
+              <span className="cl26-ixl">{sec.label}</span>
+              <em className="cl26-ixn">{sec.ids.length}</em>
+            </button>
+          ))}
         </div>
       </div>
       {over.on ? <button type="button" className="cl26-ixa" data-cl26="ix-next" aria-label="Scroll the index on" disabled={!over.r} onClick={() => by(1)}>›</button> : null}

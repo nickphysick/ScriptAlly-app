@@ -38,21 +38,22 @@ describe("the view — per device (qh.cl.view)", () => {
   });
   /* RETARGETED (Contact list v20 §G): the record carries the view too; a first ever visit opens in List */
   /* v24 B1: a first visit is grouped by Status (`byStatus`); `group` is kept as written and no longer read */
-  it("a first ever visit reads unpinned, grouped by Status, Surname A to Z, in List", () => {
-    expect(readListView()).toEqual({ group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: "letter" });
+  /* tidy v2: and nothing chosen, so the page opens by its own rule (contactV26 `openingView`) */
+  it("a first ever visit reads unpinned, nothing chosen, in List", () => {
+    expect(readListView()).toEqual({ group: "none", sort: "surname", reversed: false, pinned: false, view: "list", byStatus: true, group26: "queried", chosen: false });
     expect(DEFAULT_LIST_VIEW()).toEqual(readListView());
   });
   it("it lives in localStorage, never sessionStorage", () => {
     writeListView({ group: "status", sort: "reply", reversed: true, pinned: true });
     expect(g.window!.sessionStorage.length).toBe(0);
-    expect(JSON.parse(g.window!.localStorage.getItem(LIST_VIEW_KEY)!)).toEqual({ v: 1, group: "status", sort: "reply", reversed: true, pinned: true, view: "list", byStatus: true, group26: "letter" });
-    expect(readListView()).toEqual({ group: "status", sort: "reply", reversed: true, pinned: true, view: "list", byStatus: true, group26: "letter" });
+    expect(JSON.parse(g.window!.localStorage.getItem(LIST_VIEW_KEY)!)).toEqual({ v: 1, group: "status", sort: "reply", reversed: true, pinned: true, view: "list", byStatus: true, group26: "queried", chosen: false });
+    expect(readListView()).toEqual({ group: "status", sort: "reply", reversed: true, pinned: true, view: "list", byStatus: true, group26: "queried", chosen: false });
   });
   it("v20 §G — the view is remembered; a record from before v20 (no view) reads List and keeps everything else", () => {
     writeListView({ view: "cards" });
     expect(readListView().view).toBe("cards");
     g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "status", sort: "reply", reversed: false, pinned: true }));
-    expect(readListView()).toEqual({ group: "status", sort: "reply", reversed: false, pinned: true, view: "list", byStatus: true, group26: "letter" });
+    expect(readListView()).toEqual({ group: "status", sort: "reply", reversed: false, pinned: true, view: "list", byStatus: true, group26: "queried", chosen: false });
     /* RE-POINTED by Contact list rows v1 — the four sorting headings (Surname, Fit as "rating", Response time, Query
        status) and the menu's Date added are remembered; any other key ("urgency") reads as A to Z */
     g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "status", sort: "rating", reversed: true, pinned: true }));
@@ -64,18 +65,25 @@ describe("the view — per device (qh.cl.view)", () => {
     g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, view: "grid" }));
     expect(readListView().view).toBe("list");
   });
-  /* Contact list v26 B — `group26` (Letter · Status · none) joins version 1; absent reads Letter */
-  it("v26 B — the page's grouping is remembered; a record without it reads Letter", () => {
-    writeListView({ group26: "status" });
-    expect(readListView().group26).toBe("status");
-    g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, group26: "country" }));
-    expect(readListView().group26).toBe("letter");
+  /* RE-POINTED by Contact list tidy v2: `group26` is None · Queried or not · Query status · Location, and `chosen` joins
+     version 1 — a grouping or sort the writer picked. Letter and v26's Status are retired and read as the default; a record
+     without `chosen` (every record before tidy v2: the page wrote one on every visit) reads as nothing remembered */
+  it("tidy v2 — the page's grouping and whether it was chosen are remembered; a retired grouping reads the default, unchosen", () => {
+    writeListView({ group26: "location", chosen: true });
+    expect([readListView().group26, readListView().chosen]).toEqual(["location", true]);
+    expect(JSON.parse(g.window!.localStorage.getItem(LIST_VIEW_KEY)!)).toMatchObject({ group26: "location", chosen: true });
+    for (const old of ["letter", "status", "country"]) {
+      g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, group26: old }));
+      expect([readListView().group26, readListView().chosen]).toEqual([old === "status" ? "status" : "queried", false]);
+    }
+    g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "none", sort: "rating", reversed: false, pinned: false, group26: "none", chosen: "yes" }));
+    expect(readListView().chosen).toBe(false);
   });
   it("v24 B1 — the grouping is remembered; a record from before v24 (no byStatus) reads grouped", () => {
     writeListView({ byStatus: false });
     expect(readListView().byStatus).toBe(false);
     g.window!.localStorage.setItem(LIST_VIEW_KEY, JSON.stringify({ v: 1, group: "none", sort: "surname", reversed: false, pinned: false, view: "cards" }));
-    expect(readListView()).toEqual({ group: "none", sort: "surname", reversed: false, pinned: false, view: "cards", byStatus: true, group26: "letter" });
+    expect(readListView()).toEqual({ group: "none", sort: "surname", reversed: false, pinned: false, view: "cards", byStatus: true, group26: "queried", chosen: false });
   });
   it("a write is a patch over what is stored", () => {
     writeListView({ group: "country" });

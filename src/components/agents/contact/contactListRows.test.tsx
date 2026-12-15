@@ -87,7 +87,7 @@ describe("Contact list rows v1 · Phase 1 — the columns and cells", () => {
 });
 
 import { sortFacts, HEADING_SORTS } from "../../../lib/contactList";
-import { sections, sectionKind } from "../../../lib/contactV26";
+import { sections } from "../../../lib/contactV26";
 import { FIND_AGENT } from "./ContactBar";
 
 describe("Contact list rows v1 · Phase 3 — sorting and search", () => {
@@ -110,20 +110,24 @@ describe("Contact list rows v1 · Phase 3 — sorting and search", () => {
     expect(sortFacts(xs, "status").map((x) => x.agent.id)).toEqual(["full", "part", "nudge", "fsent", "wait", "nq", "pass"]);
     expect(sortFacts(xs, "status", true).map((x) => x.agent.id)).toEqual(["pass", "nq", "wait", "fsent", "nudge", "part", "full"]);
   });
-  it("grouped by letter, a Fit sort draws rating sections and a status sort keeps your move's run apart", () => {
-    expect(sectionKind("letter", "rating")).toBe("fit");
-    const r = [fx("a", { starRating: 5 }), fx("b", { starRating: 5 }), fx("c", { starRating: 2 }), fx("d")];
-    expect(sections(r, "letter", "rating").map((s) => `${s.label}:${s.ids.join("")}`)).toEqual(["5 stars:ab", "2 stars:c", "Not rated:d"]);
-    /* RE-POINTED by v1.2 (5.2): one Queried section, never two, the nudge due first within it */
-    const q = sortFacts([st("w", "agent", "queried"), st("n", "you", "queried"), st("f", "agent", "fs")], "status");
-    /* RE-POINTED by v1.2.1 (4.3): the stage sections follow the sort's order — Full sent above a waiting Queried */
-    /* RE-POINTED by v1.3 (3.3): a nudge due gets its own section, after your move's stages and above Full sent */
-    expect(sections(q, "letter", "status").map((s) => `${s.key}:${s.ids.join("")}`)).toEqual(["t:nudge:n", "t:fs:f", "t:queried:w"]);
-    const all = sortFacts([st("w", "agent", "queried"), st("n", "you", "queried"), st("f", "agent", "fs"), st("p", "you", "pr"), st("o", "you", "offer"), st("x", "closed", "closed")], "status");
-    const S = sections(all, "letter", "status");
-    expect(S.map((s) => s.key)).toEqual(["t:offer", "t:pr", "t:nudge", "t:fs", "t:queried", "t:closed"]);
-    expect(S.find((s) => s.nudge)!.label).toBe("Nudge due");
-    expect(sections(all, "letter", "status", true).map((s) => s.key)).toEqual(["t:closed", "t:queried", "t:fs", "t:nudge", "t:pr", "t:offer"]);
+  /* RE-POINTED by Contact list tidy v2: the Letter grouping and the sort-led sections (ratings, stages, Nudge due) are
+     retired. A heading's sort now sorts INSIDE every group: each group keeps the sorted list's order */
+  it("a heading's sort sorts inside every group (Queried or not, by Fit)", () => {
+    const q = (id: string, r?: number) => fx(id, r ? { starRating: r } : {}, { rating: r, stand: "agent", standing: { kind: "querying" }, status14: "queried" } as unknown as Partial<AgentFacts>);
+    const n = (id: string, r?: number) => fx(id, r ? { starRating: r } : {}, { rating: r } as Partial<AgentFacts>);
+    const sorted = sortFacts([n("a", 2), q("b", 5), n("c", 5), q("d"), n("e"), q("f", 3)], "rating");
+    const S = sections(sorted, "queried");
+    expect(S.map((x) => `${x.label}:${x.ids.join("")}`)).toEqual(["Not yet queried:cae", "Queried:bfd"]);
+    /* the group heading: its mark, its words, its count — one heading, no margin label */
+    const h = renderToStaticMarkup(<ContactSheet26 pool={sorted} all={sorted} group="queried" sortKey="rating" reversed={false} onSort={noop} filters={emptyContactFilters()}
+      onFilters={noop} onClearAll={noop} search="" onSearch={noop} genreWord={(g) => g} genreHit={() => false} openId={null} onOpen={noop}
+      onExport={noop} gapsOf={() => null} onFill={noop} onClearFilters={noop} homeCountry="GB" onAddDetail={noop} />);
+    expect([...h.matchAll(/data-cl26="group-head" data-k="([^"]+)"><span class="cl26-gg" data-cl26="group-mark" data-k="(\w+)"[^>]*>[\s\S]*?<\/span><b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((m) => m.slice(1).join("|")))
+      .toEqual(["g:nq|nq|Not yet queried|3 agents", "g:q|queried|Queried|3 agents"]);
+    expect(h).not.toContain("cl26-mgl");
+    expect(h).toContain('data-cl26="index"');
+    expect(sheet(sorted)).not.toContain('data-cl26="group-head"');
+    expect(sheet(sorted)).not.toContain('data-cl26="index"');
   });
   it("the search reads Filter by name or agency, and this page hides the \"/\" hint", () => {
     expect(FIND_AGENT).toBe("Filter by name or agency");
@@ -226,8 +230,10 @@ describe("Contact list rows v1.2.1 · Phase 1 — nothing scrolls above the pinn
     expect(css).toContain(".cl26-card .cl26-frame.cl26-frame { overflow: visible; }");
     /* the light bar stacks with the page, under the cap */
     expect(css).toContain(".cl27 .qc153-main > .qc154-tbw.qc154-tbw { position: relative; top: auto; z-index: auto; }");
-    /* never a second sticky element racing the first */
-    expect((css.match(/position: sticky/g) ?? []).length).toBe(1);
+    /* never a second sticky element racing the first. RE-POINTED by Contact list tidy v2 (B3): the group heading is the one
+       other, and it does not race — its top IS the pin's top plus the pin's measured height */
+    expect((css.match(/position: sticky/g) ?? []).length).toBe(2);
+    expect(css).toMatch(/\.cl26-card \.cl26-gh \{[^}]*position: sticky; top: calc\(var\(--clr-th-top, 12px\) \+ var\(--cl26-pin-h, 40px\)\); z-index: 5;/);
   });
 });
 
@@ -263,6 +269,7 @@ describe("Contact list rows v1.3 · Phase 1 — nothing scrolls above the slim b
   it("the slim bar's ground reaches up to the sheet's top edge, across its full width", () => {
     const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
     expect(css).toMatch(/\.clv-group\.cl27 > \.qc156-slim\[data-shown\]::after \{\s*content: ""; position: absolute; z-index: -1; top: calc\(-1 \* var\(--pin-cover, 12px\)\); height: var\(--pin-cover, 12px\);/);
-    expect((css.match(/position: sticky/g) ?? []).length).toBe(1);
+    /* RE-POINTED by Contact list tidy v2 (B3): the pin and the group heading under it */
+    expect((css.match(/position: sticky/g) ?? []).length).toBe(2);
   });
 });

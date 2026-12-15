@@ -10,7 +10,7 @@
  *   count   "{n} agents" / "1 agent" — what the list shows
  *   Find    "Filter by name or agency", "/" to focus it (no hint drawn: contactListRows.css) (the page's `contactsFind` key, unchanged)
  *   Sort    the field's name (`SortChipButton` over `CL_SORT_FIELDS`, its menu `SortChipMenu`)
- *   Group   the grouping ("No grouping", …: `GroupMenu` over `GROUP26_OPTIONS`)
+ *   Group   the grouping (None, Queried or not, Query status, Location: `GroupMenu` over `groupOptions`)
  *
  * THE STRIP PINS AS THE QUERY CENTRE'S DOES: sticky 12px above `--pin-cover`, painting nothing at rest and the page's
  * colour (and its 22px fade) once stuck — `data-qc156-stuck`, the attribute the shared rule reads. ⚠️ STUCK IS RE-READ
@@ -37,9 +37,8 @@ import "../../queries/centre/qcv1541.css";
 import "../../queries/centre/qcv156.css";
 import "./contactQcLayout.css";
 
-export const GROUP26_LABEL: Record<Group26Key, string> = { letter: "Letter", status: "Status", none: "No grouping" };
-/** List filters v1 — the Group button's value: "None" when ungrouped (the menu's row keeps "No grouping") */
-export const GROUP_VALUE: Record<Group26Key, string> = { ...GROUP26_LABEL, none: "None" };
+/** Contact list tidy v2 — the Group button's value: the menu's own words (`GROUP26_OPTIONS`), "None" when ungrouped */
+export const GROUP_VALUE: Record<Group26Key, string> = Object.fromEntries(GROUP26_OPTIONS.map((o) => [o.key, o.label])) as Record<Group26Key, string>;
 const CARET = <svg className="lf-cv" viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 4h8L6 9z" /></svg>;
 /* Contact list rows v1 — it filters the list (by name or agency); the "/" key still focuses it, with no hint drawn */
 export const FIND_AGENT = "Filter by name or agency";
@@ -63,6 +62,8 @@ export const ContactBar: React.FC<{
   onSort: (v: { key: SortKey; reversed: boolean }) => void;
   group: Group26Key;
   onGroup: (g: Group26Key) => void;
+  /** Contact list tidy v2 — the menu's options for this list (`groupOptions`: Location only with two or more countries) */
+  groupOptions?: readonly { key: Group26Key; label: string; line: string }[];
   /** List filters v1 — Export, in the bar: the rows the list shows */
   onExport: () => void;
 }> = (p) => {
@@ -131,7 +132,7 @@ export const ContactBar: React.FC<{
             onChange={(v) => p.onSort(v as { key: SortKey; reversed: boolean })} />
         ) : null}
         {pop.open === "group" && pop.anchor ? (
-          <GroupMenu anchor={pop.anchor} options={GROUP26_OPTIONS} value={p.group} className="cl26-gpop" divideBefore="none" onPick={(g) => { p.onGroup(g); pop.close(); }} />
+          <GroupMenu anchor={pop.anchor} options={p.groupOptions ?? GROUP26_OPTIONS} value={p.group} className="cl26-gpop" onPick={(g) => { p.onGroup(g); pop.close(); }} />
         ) : null}
       </ListBar>
     </div>

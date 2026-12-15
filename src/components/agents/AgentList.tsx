@@ -51,7 +51,7 @@ import { ContactHeaderQc } from "./contact/ContactHeaderQc";
 import { ContactSlimBar } from "./contact/ContactSlimBar";
 import { ContactViews } from "./contact/ContactViews";
 import { useTallRail } from "../shell/useTallRail";
-import { headerFigures } from "../../lib/contactV26";
+import { countriesOf, groupOptions, headerFigures, openingView } from "../../lib/contactV26";
 import { SET_LABEL } from "../../lib/contactV24";
 /** v26 E — a set the page narrowed to from a link, in the applied row's words ("Querying" for Your move + With the agent) */
 const setsLabel = (sets: readonly SetKey[]): string => (sets.length === 2 && sets.includes("you") && sets.includes("agent") ? "Querying" : sets.map((k) => SET_LABEL[k]).join(" + "));
@@ -209,7 +209,10 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
   const [byStatus] = useState<boolean>(() => rememberedView.byStatus);
   /* v26 B — the page's grouping (Letter · Status · No grouping), per device; Letter by default */
   const [group26, setGroup26] = useState<Group26Key>(() => rememberedView.group26);
-  useEffect(() => { writeListView({ group: groupKey, sort: sortKey, reversed, view, byStatus, group26 }); }, [groupKey, sortKey, reversed, view, byStatus, group26]);
+  /* Contact list tidy v2 (B2) — whether the writer has picked a grouping or a sort on this device. Until they do, the list
+     opens by `openingView` over the agents (below, `sortNow`/`revNow`/`groupNow`), and the stored three are not read */
+  const [chosen, setChosen] = useState<boolean>(() => rememberedView.chosen);
+  useEffect(() => { writeListView({ group: groupKey, sort: sortKey, reversed, view, byStatus, group26, chosen }); }, [groupKey, sortKey, reversed, view, byStatus, group26, chosen]);
   /* v24 B2 — the agent whose card is open (Part C draws it); its row and card are marked */
   const [cardId, setCardId] = useState<string | null>(null);
   /* v25.1 C4 — the in-place log flow: its seed while open. The page hosts it while it is the page on screen (and not a
@@ -344,6 +347,19 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
     () => agents.map((a) => ({ ...agentFacts(a, qcRows, scoped?.id ?? null), gaps: agentGapAction(hk, a.id)?.n ?? 0, lhGaps: hk.gapsById.get(a.id)?.length ?? 0 })),
     [agents, qcRows, scoped, hk],
   );
+  /* Contact list tidy v2 (B2) — how the list is grouped and sorted NOW: the writer's own choice once they have made one,
+     else the opening rule over every agent (never the filtered view). Declared here, above everything that reads them. */
+  const opening = useMemo(() => openingView(factsAll), [factsAll]);
+  const sortNow: ContactSortKey = chosen ? sortKey : opening.sort;
+  const revNow = chosen ? reversed : opening.reversed;
+  const groupNow: Group26Key = chosen ? group26 : opening.group;
+  /* a pick freezes the other two as they stand, so choosing a sort keeps the grouping on screen (and the reverse) */
+  const chooseView = useCallback((v: { group?: Group26Key; sort?: ContactSortKey; reversed?: boolean }) => {
+    setGroup26(v.group ?? groupNow);
+    setSortKeyRaw(v.sort ?? sortNow);
+    setReversed(v.reversed ?? revNow);
+    setChosen(true);
+  }, [groupNow, sortNow, revNow]);
   /* ruling Q5: "takes the book" — any of the agent's genres matching the main genre or any subGenre */
   /* the pool: Find and the "At a glance" group — so every chip's count is faceted under them */
   const inPool = useCallback(
@@ -355,8 +371,8 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
   /* v25.1 E4 — the heading sorts' context: the day (Your query's urgency) and each agent's matches with the book */
   const sortCtx = useMemo<SortCtx>(() => ({ nowMs, fitOf: (x) => (x.agent.genres ?? []).filter((g) => bookHit(g)).length }), [nowMs, bookHit]);
   const visibleFacts = useMemo(
-    () => sortFacts(factsAll.filter((x) => inPool(x) && inSet(x, sets) && matchesContactFilters(x, filters)), sortKey, reversed, sortCtx),
-    [factsAll, inPool, sets, filters, sortKey, reversed, sortCtx],
+    () => sortFacts(factsAll.filter((x) => inPool(x) && inSet(x, sets) && matchesContactFilters(x, filters)), sortNow, revNow, sortCtx),
+    [factsAll, inPool, sets, filters, sortNow, revNow, sortCtx],
   );
   /* v17 §B — anything narrowing the list: a filter, the summary card's group, or Find */
   const anyActive = contactFilterCount(filters) > 0 || !!glance || !!sets || search.trim() !== "";
@@ -571,12 +587,12 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
       const survives = inPool(savedFacts) && matchesContactFilters(savedFacts, filters);
       const afterAll = [...agents.filter((a) => a.id !== saved.id), saved]
         .map((a) => (a.id === saved.id ? savedFacts : (factsAll.find((x) => x.agent.id === a.id) ?? agentFacts(a, qcRows, scoped?.id ?? null))));
-      const after = sortFacts(afterAll.filter((x) => inPool(x) && matchesContactFilters(x, filters)), sortKey, reversed, sortCtx);
+      const after = sortFacts(afterAll.filter((x) => inPool(x) && matchesContactFilters(x, filters)), sortNow, revNow, sortCtx);
       const index = after.findIndex((x) => x.agent.id === saved.id);
       const outcome: SaveOutcome = !survives
         ? { kind: "filtered-out" }
         : { kind: "travel", index: index < 0 ? 0 : index + 1, total: after.length,
-            sortLabel: (SORT_OPTIONS.find((o) => o.key === sortKey)?.label ?? "the current sort") };
+            sortLabel: (SORT_OPTIONS.find((o) => o.key === sortNow)?.label ?? "the current sort") };
       setNotice({
         text: saveNotice(saved.name || saved.agency, outcome),
         kind: outcome.kind,
@@ -585,7 +601,7 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
         canUndo: !!undoSave.current,
       });
     },
-    [agents, filters, sortKey, reversed, qcRows, scoped, factsAll, inPool],
+    [agents, filters, sortNow, revNow, qcRows, scoped, factsAll, inPool],
   );
 
   /**
@@ -763,7 +779,7 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
       case "add": return { el: vis(".aglist [data-cl24='add']") ?? vis("[data-cl24='band-add']"), text: "Start here. Name and agency are enough; the rest can wait." };
       case "search": return { el: vis(".aglist [data-cl26='find']"), text: "Type a name or an agency. The list narrows as you type." };
       /* v26 C — the index row under the band (full screen is retired) */
-      case "pin": return { el: vis(".aglist [data-cl26='index']") ?? vis(".aglist [data-clq='group']"), text: "Press a letter to jump to it. Change the sort and the row follows: weeks, months or statuses." };
+      case "pin": return { el: vis(".aglist [data-cl26='index']") ?? vis(".aglist [data-clq='group']"), text: "Press a group to jump to it. Change the grouping and the row follows." };
       case "open": return { el: row(), text: "Click any agent. Their card opens on the right." };
       /* the card is portalled with its panel (outside .aglist); full screen's wide card has its own Edit agent */
       case "edit": return { el: vis("[data-cl24='panel'] [data-cl24='link'][data-k='edit']") ?? vis("[data-cl24='wide-edit']") ?? row(), text: "Press Edit agent. Everything on the card can be changed there." };
@@ -1142,12 +1158,12 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
         <div className="qc153-main" data-cl27="list-column">
         {/* QC layout v1 — the Query Centre's light bar above the card (count, Find, Sort, Group), on its sticky strip */}
         <ContactBar shown={frameState ? 0 : listPool.length} loading={frameState !== null} search={search} onSearch={setSearch}
-          sortKey={sortKey} reversed={reversed} onSort={(v) => { setSortKeyRaw(v.key); setReversed(v.reversed); }}
-          group={group26} onGroup={setGroup26}
+          sortKey={sortNow} reversed={revNow} onSort={(v) => chooseView({ sort: v.key, reversed: v.reversed })}
+          group={groupNow} onGroup={(g) => chooseView({ group: g })} groupOptions={groupOptions(countriesOf(factsAll))}
           onExport={() => downloadAgentsCsv(visibleFacts, (raw) => genreLabel(raw, personalGenres))} />
-        <ContactSheet26 pool={frameState ? NO_FACTS : listPool} all={frameState ? NO_FACTS : listAll} group={group26}
+        <ContactSheet26 pool={frameState ? NO_FACTS : listPool} all={frameState ? NO_FACTS : listAll} group={groupNow}
           state={frameState ?? "list"} onRetry={retryAgents} dayOne={dayOneHere ? { onAdd: openAdd } : null}
-          sortKey={sortKey} reversed={reversed} onSort={(v) => { setSortKeyRaw(v.key); setReversed(v.reversed); }}
+          sortKey={sortNow} reversed={revNow} onSort={(v) => chooseView({ sort: v.key, reversed: v.reversed })}
           filters={filters} onFilters={setFilters} onClearAll={clearFilters} search={search} onSearch={setSearch}
           genreWord={(raw) => genreLabel(raw, personalGenres)} genreHit={bookHit}
           openId={cardId} onOpen={pickCard} onJump={() => tickGuide.current("pin")}

@@ -86,7 +86,7 @@ export const CONTACT_CHECKLIST: readonly ChecklistItem<ContactGuideKey>[] = [
      screen button, and it ticks when the list goes full screen. The key stays "pin", so a tick already earned is kept. */
   /* Contact list v26 C — full screen is retired, so the third item is the index row: "Jump through the list". The key
      stays "pin", so a tick already earned is kept; it ticks when an index entry is used. */
-  { key: "pin", title: "Jump through the list", line: "Use the row under the bar to jump to a letter, a week or a month." },
+  { key: "pin", title: "Jump through the list", line: "Use the row under the bar to jump to a group." },
   { key: "open", title: "Open an agent's card", line: "Everything you know about them, in one place." },
   { key: "edit", title: "Edit an agent", line: "Fix a detail, or add what they're looking for." },
   { key: "hk", title: "Do some housekeeping", line: "Fill in one gap and watch List health climb." },
