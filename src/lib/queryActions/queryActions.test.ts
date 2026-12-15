@@ -66,7 +66,7 @@ describe("§B the sample control — conversions and summaries (brief §H 6)", (
   it("names a sample the way the mock does", () => {
     expect(sampleName({ unit: "chapters", amt: 3, from: 1, sect: false, fu: null })).toBe("first 3 chapters");
     expect(sampleName({ unit: "chapters", amt: 3, from: 4, sect: true, fu: "chapter" })).toBe("chapters 4–6");
-    expect(sampleName({ unit: "pages", amt: 10, from: 40, sect: true, fu: "page" })).toBe("pages 40–49");
+    expect(sampleName({ unit: "pages", amt: 10, from: 40, sect: true, fu: "page" })).toBe("pages 40 to 49");
     expect(sampleName({ unit: "words", amt: 5000, from: 40, sect: true, fu: "page" })).toBe("5,000 words from page 40");
     /* v54: one of anything from the opening drops its numeral, as formatQueryMaterial always has ("First chapter") */
     expect(sampleName({ unit: "chapters", amt: 1, from: 1, sect: false, fu: null })).toBe("first chapter");

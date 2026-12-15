@@ -32,7 +32,7 @@ describe("v54 · a sent sample, stored", () => {
 
   const cases: [string, Sample, string][] = [
     ["chapters 4–6", S("chapters", 3, 4, "chapter"), "chapters 4–6"],
-    ["pages 40–89", S("pages", 50, 40, "page"), "pages 40–89"],
+    ["pages 40 to 89", S("pages", 50, 40, "page"), "pages 40 to 89"],
     ["5,000 words from word 20,000", S("words", 5000, 20000, "word"), "5,000 words from word 20,000"],
   ];
   for (const [name, s, words] of cases) {
@@ -52,7 +52,7 @@ describe("v54 · a sent sample, stored", () => {
     expect(formatQueryMaterial(sampleToMaterial(S("chapters", 1))!)).toBe("First chapter");
   });
 
-  it("37 pages from page 40 reads 'pages 40–76'", () => {
-    expect(sampleName(S("pages", 37, 40, "page"))).toBe("pages 40–76");
+  it("37 pages from page 40 reads 'pages 40 to 76'", () => {
+    expect(sampleName(S("pages", 37, 40, "page"))).toBe("pages 40 to 76");
   });
 });

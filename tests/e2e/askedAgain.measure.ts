@@ -74,7 +74,7 @@ test("Asked again v1 — the five cases, seen", async ({ page }) => {
     check(`${sz} To-do: Mara's row is "Send Mara more"`, /Send Mara more/.test(mara.text), mara.text);
     const md = await deskText(page);
     await shot(page, `desk-more-${sz}`);
-    check(`${sz} desk (Mara): the next pages start after the 10 sent (11–60), counted from ${lab(20)}`, /11\s*[–-]\s*60|11 to 60/.test(md) && md.includes(lab(20)), md.slice(0, 500));
+    check(`${sz} desk (Mara): the next pages start after the 10 sent ("11 to 60", no dash), counted from ${lab(20)}`, /11 to 60/.test(md) && !/11\s*[–-]\s*60/.test(md) && md.includes(lab(20)), md.slice(0, 500));
     check(`${sz} desk (Mara): never "asked for a partial"`, !/asked for a partial/i.test(md), md.slice(0, 300));
 
     const greg = await openRow(page, "Greg");

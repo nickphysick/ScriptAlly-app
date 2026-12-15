@@ -4,7 +4,7 @@
  *
  * The sample control's model (design-refs/query-actions-v11.html §3.5): units, steps, presets,
  * conversion between units, the "from" position of a specific section, and the words that name a
- * sample back to the writer ("first 3 chapters", "pages 40–49", "5,000 words from page 40").
+ * sample back to the writer ("first 3 chapters", "pages 40 to 49", "5,000 words from page 40").
  *
  * ⚠️ A MANUSCRIPT HAS A WORD COUNT AND NO CHAPTER COUNT. Chapters are ESTIMATED from the word count
  * at `WORDS_PER_CHAPTER` so a conversion has something to divide by. The estimate only ever sizes a
@@ -122,7 +122,7 @@ export function bumpFrom(s: Sample, d: 1 | -1, b: Book): Sample {
 }
 
 /**
- * `first 3 chapters` · `first chapter` · `chapter 4` · `chapters 4–6` · `pages 40–49` · `5,000 words from word 20,000` ·
+ * `first 3 chapters` · `first chapter` · `chapter 4` · `chapters 4–6` · `pages 40 to 49` (16 Dec ruling: a page range says "to", never a dash) · `5,000 words from word 20,000` ·
  * `5,000 words from page 40`.
  *
  * ⚠️ THE ONE WORDING FOR A SAMPLE (To-do list v54): the picker's "Reads as", the To-do's tiles and table, and every place
@@ -139,7 +139,7 @@ export function sampleName(s: Sample | null | undefined): string {
   const fu = s.fu || defFromUnit(s.unit);
   const f = s.from;
   if (s.unit === "chapters" && fu === "chapter") return a === 1 ? `chapter ${f}` : `chapters ${f}–${f + a - 1}`;
-  if (s.unit === "pages" && fu === "page") return a === 1 ? `page ${n0(f)}` : `pages ${n0(f)}–${n0(f + a - 1)}`;
+  if (s.unit === "pages" && fu === "page") return a === 1 ? `page ${n0(f)}` : `pages ${n0(f)} to ${n0(f + a - 1)}`;
   return `${n0(a)} ${word} from ${fu} ${n0(f)}`;
 }
 

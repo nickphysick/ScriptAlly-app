@@ -102,16 +102,16 @@ describe("the check and the celebration", () => {
 
 describe("v1.2 · a specific section saves as that section", () => {
   const base = { agentId: "mr", sent: NOW, via: SubmissionMethod.EMAIL, notes: [], packageId: null, letterId: "la", synopsisId: null };
-  it("pages 40–64 round-trips from the sample control, through the plan, into the save's record", () => {
+  it("pages 40 to 64 round-trips from the sample control, through the plan, into the save's record", () => {
     const fromControl = { unit: "pages" as const, amt: 25, from: 40, sect: true, fu: "page" as const };
     const choice = choiceOfSample(fromControl, "v2")!;
     expect(choice).toEqual({ unit: "pages", amt: 25, bookVersionId: "v2", sect: true, from: 40, fu: "page" });
     expect(sampleOfChoice(choice)).toEqual(fromControl);
-    expect(sizeName(choice)).toBe("Pages 40–64");
+    expect(sizeName(choice)).toBe("Pages 40 to 64");
     const plan = planOf({ ...base, sample: choice }, CTX, "id1", false)!;
     expect(plan.mat.s).toEqual(fromControl);
     const { payload, summary } = logPayload(plan);
-    expect(summary).toBe("Query letter Letter A · pages 40–64 · Version 2");
+    expect(summary).toBe("Query letter Letter A · pages 40 to 64 · Version 2");
     expect(payload.sentMaterials).toBe(summary);
   });
   it("an opening choice saves as the opening, whatever was set before", () => {

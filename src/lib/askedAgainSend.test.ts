@@ -8,6 +8,7 @@
  *   4  "I sent it again": the send moves, keeps its materials, carries "Sent again. First sent {date}." ahead of its note,
  *      and the reply date moves with it; no new step, no feed line
  */
+import { sampleName } from "./queryActions/sample";
 import { describe, it, expect, vi } from "vitest";
 vi.mock("./firebase", () => ({ db: {}, auth: {} }));
 import { threadAskOf } from "./threadAsk";
@@ -54,7 +55,7 @@ describe("1 · the desk reads only the request it answers", () => {
 });
 
 describe("2 · the next pages start after the pages already sent", () => {
-  it("first 10 pages sent, then 'the next 50 pages' asked: pages 11–60", () => {
+  it("first 10 pages sent, then 'the next 50 pages' asked: pages 11 to 60", () => {
     const log = [step("a0", S.QUERIED, at(2026, 5, 25)), step("a1", S.PARTIAL_REQUESTED, at(2026, 5, 28), { materials: [{ kind: "sample", unit: "pages", n: 10 }] }),
       step("a2", S.PARTIAL_SENT, at(2026, 6, 2), { materials: [{ kind: "sample", unit: "pages", n: 10 }] }),
       step("a3", S.PARTIAL_REQUESTED, at(2026, 7, 2), { materials: [{ kind: "sample", unit: "pages", n: 50 }] })];
@@ -62,6 +63,8 @@ describe("2 · the next pages start after the pages already sent", () => {
     expect(c.ask?.pagesSent).toBe(10);
     const s = SEND_SPEC.init(c);
     expect([s.wsamp.unit, s.wsamp.from, s.wsamp.amt, s.wsamp.sect]).toEqual(["pages", 11, 50, true]);
+    /* 16 Dec ruling: a page range says "to", never a dash */
+    expect(sampleName(s.wsamp as never)).toBe("pages 11 to 60");
   });
 });
 

@@ -190,7 +190,7 @@ export function formatQueryMaterial(item: string | QueryMaterial): string {
   if (type === "other") return String(quantity); // free text, verbatim
 
   /* To-do list v54 (D7): a sample is named by THE one wording function, `sampleName`, read through THE one parser —
-     so "pages 40–89" here (the card's paperclip, the pill, the timeline) is the picker's "Reads as" word for word. A
+     so "pages 40 to 89" here (the card's paperclip, the pill, the timeline) is the picker's "Reads as" word for word. A
      sample from the opening reads as it always has ("First 3 chapters", "First chapter"). */
   const sample = isSampleItem(item) ? sampleOfItem(item) : null;
   if (sample) return capFirst(sampleName(sample));
