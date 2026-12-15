@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { STAGE_WORDS } from "../lib/stageWords";
+import { STAGE_WORDS, stageName } from "../lib/stageWords";
 import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
 import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
@@ -6327,7 +6327,7 @@ export const Queries: React.FC<{
         const backTo = rest?.status ? STAGE_NAME[rest.status] ?? null : null;
         const deleteText = `Delete this step? ${deps.length ? `${deps.map((d) => depName(d)).join(", ")} ${deps.length === 1 ? "depends" : "depend"} on it, so ${deps.length === 1 ? "it goes" : "they go"} too. ` : ""}${backTo ? `${first}’s card goes back to ${backTo}.` : "This removes the whole query."}`;
         /* Controls: entry v1 — a reply that moved nothing: nothing depends on it, and the status stays where it is */
-        const deleteText1 = ed.kind === "reply" ? `Delete this step? ${first}’s card stays at ${STAGE_NAME[q.status as QueryStatus] ?? q.status}.` : deleteText;
+        const deleteText1 = ed.kind === "reply" ? `Delete this step? ${first}’s card stays at ${stageName(q.status, { id: q.id })}.` : deleteText;
         const words0 = typeof (evStore.get(ed.activityId) as { replyNote?: unknown } | undefined)?.replyNote === "string" ? String((evStore.get(ed.activityId) as { replyNote?: string }).replyNote) : (ed.quote ?? "");
         const isQueryStep = ed.status === QueryStatus.QUERIED && !ed.kind;
         const kind = fixKind(ed);
@@ -6605,7 +6605,7 @@ export const Queries: React.FC<{
         const since = r.stageStartMs ?? r.lastMs ?? r.sentMs ?? 0;
         return {
           id: r.id, initials: r.initials, name: r.agentName, agency: r.agencyKey, status: r.status,
-          step: `${closed ? "closed" : (STAGE_NAME[r.status] ?? "").toLowerCase()}${since ? ` ${dm(since)}` : ""}`,
+          step: `${closed ? "closed" : stageName(r.status, { id: r.id }).toLowerCase()}${since ? ` ${dm(since)}` : ""}`,
           group: closed ? "closed" as const : r.court === "agent" ? "wait" as const : "you" as const, sinceMs: since,
         };
       });

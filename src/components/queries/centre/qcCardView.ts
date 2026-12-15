@@ -39,7 +39,7 @@ import { mut168 } from "./QcEdit168";
 import type { Activity } from "../../../types";
 import { isRequestStatus, requestPicture } from "../../../lib/requestPicture";
 import { distinctNow } from "../../../lib/requestPictures";
-import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle } from "../../../lib/requestVoice";
+import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle, sentAgainFirstMs, sentAgainNote } from "../../../lib/requestVoice";
 
 export const capWord = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
@@ -185,7 +185,11 @@ export function buildCardView(i: CardViewIn) {
       }
       const a = answered(x);
       const t = a ? moreSentTitle(a, first) : null;
-      return t ? { voiceTitle: t } : {};
+      /* Part 4 rule 4 — a send corrected by "I sent it again" carries its first day at the head of its note; the note is
+         not drawn, so the card draws that head as the step's flag (as "Changed {date}" is drawn for a request) */
+      const againMs = !x.kind && x.activityId ? sentAgainFirstMs(evData(x.activityId)?.note) : null;
+      const again = againMs != null ? sentAgainNote(againMs, "") : null;
+      return { ...(t ? { voiceTitle: t } : {}), ...(again ? { flag: again } : {}) };
     };
     const tSteps: ThreadStepIn[] = story.map((x) => ({
       key: x.key, activityId: x.activityId, status: x.status, kind: x.kind, ms: x.ms, ...(x.again ? { again: true } : {}),
@@ -200,7 +204,7 @@ export function buildCardView(i: CardViewIn) {
       /* v152.2 §5 — what the step itself carries: the kind of no, an offer's and an R&R's dates */
       ...stepExtras152(x),
       ...voiced(x),
-    })).map((x) => (x.flag ? { ...x, sub: [x.flag, x.sub].filter(Boolean).join(" · "), flag: undefined } : x));
+    })).map((x) => (x.flag ? { ...x, sub: [x.flag, x.sub].filter(Boolean).join(" · "), flag: undefined, flagged: x.flag } : x));
     /* §2.5 told other agents: its own steps on the log (not statuses, so the story does not carry them) */
     for (const e of trackingEvents as { id?: string; type?: string; createdAt?: unknown; toldCount?: unknown; toldDeadline?: unknown }[]) {
       if (e.type !== TOLD_TYPE || !e.id) continue;

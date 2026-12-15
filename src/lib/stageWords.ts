@@ -26,8 +26,10 @@ export const STAGE_WORDS: Record<QueryStatus, string> = {
 export const MORE_REQUESTED = "More requested";
 
 /* Stage B — THE OTHER REGISTERS of the two request stages, moved here from the surfaces that used them, so every name
-   of a request stage is in this file and every surface names a query's stage through `stageName` (which returns
-   "More requested" in any register). A surface passes its own table with one of these spread into it. */
+   of a request stage is in this file, and a surface that names a query's stage through `stageName` gets "More requested"
+   in any register. A surface passes its own table with one of these spread into it. NOT EVERY SURFACE DOES: 86 sites
+   still index `STAGE_NAME[status]` directly (lists, histories, pickers), so they name the stored stage. Those were left
+   for a ruling (the wording table names the card header only); the Asked again v1 report lists them. */
 export const STAGE_ASKED = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked", [QueryStatus.FULL_REQUESTED]: "Full asked" } as const;
 export const STAGE_ASKED_FOR = { [QueryStatus.PARTIAL_REQUESTED]: "Partial asked for", [QueryStatus.FULL_REQUESTED]: "Full asked for" } as const;
 export const STAGE_REQ_DOT = { [QueryStatus.PARTIAL_REQUESTED]: "Partial req.", [QueryStatus.FULL_REQUESTED]: "Full req." } as const;
