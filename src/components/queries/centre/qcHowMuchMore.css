@@ -29,7 +29,9 @@
 .hmm .hmm-quick > span { margin-right: 2px; font: 400 14px/1 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
 
 /* the tinted panel */
-.hmm-res { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--laq-paper, #f6f3ee); }
+/* outside the journey (the To-do desk) the panel takes the same values; inside it, the journey's own (.hmm .hmm-res) */
+.hmm-res { --hmm-navy: #2a3a52; --hmm-tint: color-mix(in srgb, #2a3a52 45%, #fff); --hmm-sand: #efe5d8;
+  margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--laq-paper, #f6f3ee); }
 .hmm-res .hmm-big { margin: 0; font: 400 17px/1.35 var(--laq-tw, var(--sp-type)); color: var(--laq-ink, #1c130f); }
 .hmm-res.is-bad .hmm-big { color: var(--sp-rust, #8a3a28); }
 .hmm-res .hmm-sub { margin: 4px 0 0; font: italic 400 14px/1.4 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
@@ -43,8 +45,6 @@
 .hmm-res .hmm-key i.a { background: var(--hmm-tint, #9aa3b0); }
 .hmm-res .hmm-plus { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed rgba(28, 19, 15, .18); font: 400 14px/1.4 var(--laq-se, var(--sp-serif)); color: var(--laq-mut, #6f645b); }
 .hmm-res .hmm-plus b { font-weight: 700; color: var(--laq-ink, #1c130f); }
-/* outside the journey (the To-do desk) the panel takes the same values */
-.hmm-res { --hmm-navy: #2a3a52; --hmm-tint: color-mix(in srgb, #2a3a52 45%, #fff); --hmm-sand: #efe5d8; }
 .hmm .hmm-res { --hmm-navy: var(--laq-sel, #2a3a52); --hmm-tint: color-mix(in srgb, var(--laq-sel, #2a3a52) 45%, #fff); }
 
 /* "+ {Agent} asked for something else too" and the picks */
