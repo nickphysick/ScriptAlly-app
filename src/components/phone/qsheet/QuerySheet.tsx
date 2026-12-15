@@ -27,7 +27,7 @@ import { askChips, buildThread, materialGroups } from "../../../lib/qcThread152"
 import { footer1522, type Foot1522, type FootAct } from "../../../lib/qcFoot1522";
 import { packagesUnlocked } from "../../../lib/entitlements";
 import { bandInk, statusBand } from "../../../lib/stageColours";
-import { STAGE_NAME } from "../../../lib/qcSummary";
+import { stageName } from "../../../lib/stageWords";
 import { fieldDay } from "../../queries/centre/QcQueryCard149";
 import { commitPlan } from "../../../lib/qc152Write";
 import { planDetails1522 } from "../../../lib/qc1522Write";
@@ -243,6 +243,7 @@ export const QuerySheet: React.FC<QuerySheetProps> = ({ id, j: j0 = null, edit: 
           <span className="tx">
             <b>{t.title}</b>
             {t.chips.length ? <span className="mt">{Ic.clip}{t.chips.map((c) => c.label).join(" · ")}</span> : t.sub ? <span className="mt">{t.sub}</span> : null}
+            {t.chips.length && t.flag ? <span className="mt" data-pqs="flag">{t.flag}</span> : null}
             {t.quote ? <q>{t.quote}</q> : null}
           </span>
           <time className="ts">{t.date}</time>
@@ -319,7 +320,7 @@ export const QuerySheet: React.FC<QuerySheetProps> = ({ id, j: j0 = null, edit: 
         <div className="pqs-grab" data-pqs="grab" onPointerDown={grab} role="button" aria-label={h === "full" ? "Half height" : "Full height"}><i /></div>
         <div className="pqs-strip" data-pqs="strip" data-status={status} style={{ background: statusBand(status), color: bandInk(status) }}>
           <Track status={status} />
-          <span className="stl" data-pqs="stage">{STAGE_NAME[status as QueryStatus] ?? vq.status}</span>
+          <span className="stl" data-pqs="stage">{stageName(status ?? vq.status, { id })}</span>
           <button type="button" className="cb" data-pqs="more" aria-label="More" aria-expanded={menu != null} onClick={() => setMenu((m) => (m ? null : "menu"))}>{Ic.more}</button>
           <button type="button" className="cb" data-pqs="close" aria-label="Close" onClick={close}>{Ic.x}</button>
         </div>

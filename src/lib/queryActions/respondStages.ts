@@ -28,6 +28,8 @@ import { STAGE_COLOURS, lightBand, stageOf } from "../stageColours";
 import { liveCount } from "../dashBreakdown";
 import { isRequest, isResponse } from "../packageMetrics";
 
+import { askedMoreTile, changeAskTile } from "../requestVoice";
+import type { StoredRequest } from "../requestPictures";
 export const DAY = 86_400_000;
 
 /* ── the replies ───────────────────────────────────────────────────────────────────────────────────────────── */
@@ -62,6 +64,25 @@ export function likelyKinds(status: QueryStatus | string): RKind[] {
     case QueryStatus.PARTIAL_REQUESTED: case QueryStatus.FULL_REQUESTED: case QueryStatus.REVISE_RESUBMIT: return ["no"];
     default: return [...ALL_KINDS];
   }
+}
+/**
+ * Asked again v1 — the request tiles, worded by what the query holds (its stored fields, through lib/requestPictures
+ * `openRequestOf`). The save is `planRecord`, which already records a request after a send as a request for more and a
+ * second request while one is open as a change of it (lib/requestPicture `planRequestWrite`); these are its words.
+ *   a request open        → that request's tile is "Change what {A} asked for", and is offered first
+ *   a send, nothing open  → the partial tile is "Asked for more" (never "Asked for a partial" once something has gone)
+ */
+export const SENT_STAGES: ReadonlySet<string> = new Set([QueryStatus.PARTIAL_SENT, QueryStatus.FULL_SENT, QueryStatus.RESUBMITTED]);
+export function replyKindWords(k: RKind, status: QueryStatus | string, open: Pick<StoredRequest, "status"> | null, first: string): { t: string; s: string } {
+  if (open && (k === "pr" || k === "fr") && KIND[k].to === open.status) return changeAskTile(first);
+  if (!open && k === "pr" && SENT_STAGES.has(String(status))) return askedMoreTile(first);
+  return { t: KIND[k].t, s: KIND[k].s };
+}
+/** the likely tiles, with an open request's change tile first (it sits behind "Another kind of reply" otherwise) */
+export function likelyKindsFor(status: QueryStatus | string, open: Pick<StoredRequest, "status"> | null): RKind[] {
+  const l = likelyKinds(status);
+  const ch = open ? (["pr", "fr"] as const).find((k) => KIND[k].to === open.status) : undefined;
+  return ch && !l.includes(ch) ? [ch, ...l] : l;
 }
 export const otherKinds = (status: QueryStatus | string): RKind[] => { const l = likelyKinds(status); return ALL_KINDS.filter((k) => !l.includes(k)); };
 

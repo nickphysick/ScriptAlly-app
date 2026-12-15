@@ -108,6 +108,17 @@ describe("4 · I sent it again", () => {
     expect(String(d.note).match(/Sent again/g)).toHaveLength(1);
   });
 
+  it("the note is not drawn, so the card (and the To-do preview and the phone, which build from it) draws its head as the send's flag", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/queries/centre/qcCardView.ts", import.meta.url), "utf8");
+    expect(src).toMatch(/const againMs = !x\.kind && x\.activityId \? sentAgainFirstMs\(evData\(x\.activityId\)\?\.note\) : null;/);
+    expect(src).toMatch(/\.\.\.\(again \? \{ flag: again \} : \{\}\)/);
+    /* the phone's bubble shows the materials in place of the line under it, so it draws the flag on its own */
+    expect(src).toMatch(/flag: undefined, flagged: x\.flag \}/);
+    const phone = readFileSync(new URL("../components/phone/qsheet/QuerySheet.tsx", import.meta.url), "utf8");
+    expect(phone).toMatch(/\{t\.chips\.length && t\.flag \? <span className="mt" data-pqs="flag">\{t\.flag\}<\/span> : null\}/);
+  });
+
   it("the correction screen offers it on a send step only, with Today and Another day", async () => {
     const { readFileSync } = await import("node:fs");
     const src = readFileSync(new URL("../components/queries/centre/QcStepEdit1522.tsx", import.meta.url), "utf8");
@@ -119,5 +130,18 @@ describe("4 · I sent it again", () => {
       expect(s, f).toMatch(/side152\(ed\) === "them" \? v\.words : null, !!v\.again\);/);
       expect(s, f).toMatch(/sendStep=\{!ed\.kind && \(ed\.status === QueryStatus\.PARTIAL_SENT/);
     }
+  });
+
+  it("Record a response names an open request for more as \"More requested\" (rule A), on its row and on a step's delete line", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/Queries.tsx", import.meta.url), "utf8");
+    expect(src).toMatch(/step: `\$\{closed \? "closed" : stageName\(r\.status, \{ id: r\.id \}\)\.toLowerCase\(\)\}/);
+    expect(src).toMatch(/card stays at \$\{stageName\(q\.status, \{ id: q\.id \}\)\}\./);
+  });
+
+  it("the phone's sheet header names the stage as the desktop card's does (\"More requested\" for a request for more)", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../components/phone/qsheet/QuerySheet.tsx", import.meta.url), "utf8");
+    expect(src).toMatch(/data-pqs="stage">\{stageName\(status \?\? vq\.status, \{ id \}\)\}/);
   });
 });

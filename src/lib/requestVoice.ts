@@ -122,6 +122,10 @@ export const NOTE_PLACEHOLDER = notePlaceholder();
 /** Part 3 rule 4 — logging a request of a kind already open: the picker's label (it starts on the request's current
  *  materials, and saving changes the open request, rule 2); the notice is `stillOpenTitle` */
 export const changeAskLabel = (first: string): string => `Change what ${first} asked for`;
+/** the Record a response journey's request tiles (lib/queryActions/respondStages `replyKindWords`): after a send, the
+ *  partial tile is a request for more (rule A); with a request open, that request's tile changes it (rule C) */
+export const askedMoreTile = (first: string): { t: string; s: string } => ({ t: "Asked for more", s: `More pages, or something ${first} hasn’t seen yet` });
+export const changeAskTile = (first: string): { t: string; s: string } => ({ t: changeAskLabel(first), s: "The open request changes and keeps its first date" });
 
 /** Part 4 — the send desk: a first partial naming no size ("Choose pages"); a request for more naming nothing */
 export const CHOOSE_PAGES = "Choose pages";
