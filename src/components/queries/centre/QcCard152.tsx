@@ -787,8 +787,13 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           const repliedA = ft.replied ? { label: ft.replied.label, act: "resp", run: () => g168(() => p.onFoot?.("resp")), hook: { "data-qc1522": "foot-replied" } } : null;
           /* Thread lifecycle v2 (L10) — the reply date is drawn once: where the footer shows the wait bar, its icon is the
              query's plain status glyph, never the progress ring as well */
-          return <Foot late={ft.late} icon={share != null ? { k: "stage", status: r.status } : ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
-            outer={{ "data-qc1522": "footer", "data-act": ft.button?.act ?? "none" }} />;
+          /* Card replies v1 (BAKED 1) — while a request is open and nothing has gone, the door to the agent's reply is a line
+             of text above the footer; the footer itself is unchanged. It opens the same journey the card opens. */
+          const door = k169 && d.state === "materials" && !p.practice && p.onFoot ? (
+            <div className="crv1-door" data-crv1="door">Heard from {first} since? <button type="button" className="crv1-lnk" data-crv1="door-link" onClick={() => g168(() => p.onFoot?.("resp"))}>Log their reply</button></div>
+          ) : null;
+          return <>{door}<Foot late={ft.late} icon={share != null ? { k: "stage", status: r.status } : ft.icon} lead={ft.lead} sub={ft.sub} primary={primary} others={[linkA, repliedA]} bar={share}
+            outer={{ "data-qc1522": "footer", "data-act": ft.button?.act ?? "none" }} /></>;
         })() : (
           <Foot late={box.late} icon={box.icon} lead={box.lead} sub={box.sub}
             primary={{ label: box.button, tone: box.tone, act: box.act, arrow: true, run: () => g168(() => p.onReply(box.act)), hook: { "data-qc152": "reply-btn" } }}
@@ -798,7 +803,9 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
         </>}
         {bandMenu === "menu" ? (
           <CardMenu root={inRef.current} anchor={moreRef.current} onClose={() => setBandMenu(null)} label="This query" hook="band-menu">
-            {k169 && d.state === "quiet" ? <CardMenuItem label={`${first} replied`} data={{ "data-act": "replied" }} onPick={() => { setBandMenu(null); p.onFoot?.("resp"); }} /> : null}
+            {/* Card replies v1 (BAKED 2) — "{First} replied" in every state a reply can be recorded in (v169.1 had it on gone
+                quiet only); the rows below are untouched */}
+            {k169 && d.state !== "closed" ? <CardMenuItem label={`${first.charAt(0).toUpperCase()}${first.slice(1)} replied`} data={{ "data-act": "replied" }} onPick={() => { setBandMenu(null); p.onFoot?.("resp"); }} /> : null}
             {p.moveTo ? <CardMenuItem label="Move to another agent" data={{ "data-act": "move" }} onPick={() => setBandMenu("move")} /> : null}
             {p.onDeleteQuery ? <CardMenuItem label="Delete this query" rust data={{ "data-act": "delete" }} onPick={() => { setBandMenu(null); if (!mut168("12")) p.onDeleteQuery!(); }} /> : null}
           </CardMenu>

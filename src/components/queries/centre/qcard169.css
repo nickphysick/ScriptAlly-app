@@ -314,3 +314,13 @@
 @keyframes k169Trk { from { clip-path: inset(-24px 100% -24px 0); } to { clip-path: inset(-24px -12px -24px 0); } }
 @keyframes k169Cur { 0%, 55% { scale: 0.5; opacity: 0; } 80% { scale: 1.15; opacity: 1; } 100% { scale: 1; } }
 @keyframes k169Zz { 0%, 100% { opacity: 0.35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* Card replies v1 (design-refs/card-replies-v1, BAKED 1) — the door to the agent's reply while a request is open and
+   nothing has gone: a line of text above the footer, the footer's hairline moved above it. Colours are the footer's own
+   (qcv152card.css: the hairline #ece6de, the sub line's #7d7268) and the card's link navy (.k169-heard). */
+.qc152[data-qc164] .qc152-in > .crv1-door { order: 2; }
+.k169 .crv1-door { border-top: 1px solid #ece6de; background: #fff; padding: 9px 18px 0; font: 400 14px/1.35 var(--sp-serif); color: #7d7268; }
+.k169 .crv1-door + .qc152-rb { border-top: 0; }
+.k169 .crv1-lnk { all: unset; box-sizing: border-box; cursor: pointer; font: inherit; color: #2a3a52; text-decoration: underline; text-underline-offset: 3px; }
+.k169 .crv1-lnk:hover { color: #1c130f; }
+.k169 .crv1-lnk:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; border-radius: 2px; }
