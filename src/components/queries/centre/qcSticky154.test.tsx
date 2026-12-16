@@ -17,7 +17,7 @@ const bar = (extra: Partial<QcBar153Props>) => renderToStaticMarkup(
     onExport={() => {}} {...extra} />,
 );
 
-describe("the sticky toolbar", () => {
+describe("the sticky toolbar (the Contact list's; the Query Centre's own is gone, Birds-eye first v1)", () => {
   it("is a strip of the ground with a 22px fade, its padding undone by its margins, above the cards", () => {
     const i = css.indexOf(":is(.qc151.qc153, .cl27) .qc154-tbw {");
     const r = css.slice(i, css.indexOf("}", i));
@@ -27,7 +27,9 @@ describe("the sticky toolbar", () => {
     expect(r).toMatch(/z-index:\s*30/);
     /* an open paperclip raises its card, but stays under the toolbar */
     expect(css).toMatch(/\.qc154-card\.has-pop[^{]*\{\s*z-index:\s*25/);
-    expect(page).toContain('<div className="qc154-tbw" data-qc154="toolbar" ref={tbRef}>{controlLine}</div>');
+    /* Queries: Birds-eye first v1 — the Query Centre no longer draws the strip (the Contact list still does) */
+    expect(page).not.toContain("qc154-tbw");
+    expect(page).not.toContain("<QcBar153");
   });
 
   it("stuck, the count gives way to the current group's name and count", () => {

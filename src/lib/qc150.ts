@@ -102,8 +102,10 @@ export function statCards(rows: readonly QcRow[], nowMs: number): StatCard[] {
 
 export type QcView150 = "list" | "birds";
 export const QC_VIEW150_KEY = "qh.qc.view150";
+/** Queries: Birds-eye first v1 — the page opens on Birds-eye: a view chosen earlier in the session still wins, and
+ *  `?view=calendar` still opens Birds-eye (Queries.tsx, ahead of this). The phone never reads this. */
 export function readView150(): QcView150 {
-  try { return window.sessionStorage.getItem(QC_VIEW150_KEY) === "birds" ? "birds" : "list"; } catch { return "list"; }
+  try { return window.sessionStorage.getItem(QC_VIEW150_KEY) === "list" ? "list" : "birds"; } catch { return "birds"; }
 }
 export function writeView150(v: QcView150): void {
   try { window.sessionStorage.setItem(QC_VIEW150_KEY, v); } catch { /* storage refused: the page still works */ }

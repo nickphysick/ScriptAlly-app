@@ -6,7 +6,7 @@
 import { STAGE_WORDS, stageName } from "../lib/stageWords";
 import { firstStepOf, latestStepOf } from "../lib/stepOf";
 import { contactPrefsOf } from "../lib/contactPrefs";
-import { EMPTY172, chips172, group172, needs172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
+import { EMPTY172, chips172, group172, sortNext172, pass172, type Ctx172, type Smart172 } from "../lib/smart172";
 import { QcSmart172 } from "./queries/centre/QcSmart172";
 import { SendExtras } from "./queryActions/SendExtras";
 import { requeryLine } from "../lib/requery";
@@ -8379,8 +8379,6 @@ export const Queries: React.FC<{
                   quietWeeks={qcQuietWeeks} folds={qcFolds} onFold={onQcFold} group={group1522} onGroup={setQcGroup1522} packageOk={pkgOk1522}
                   sort={qcSort151} onSort={setQcSort151}
                   sections={showGridSkeleton ? [] : sections151}
-                  /* v172.5 — the toolbar's "41 need you · 88 in all": the list's Needs action queries, whatever the grouping */
-                  need={showGridSkeleton ? null : qcVisible.filter((r) => needs172(r, now151)).length}
                   phraseOf={phrase151}
                   nowMs={now151}
                   selectedId={pipOpen ? PIP_ID : selectedQueryId}

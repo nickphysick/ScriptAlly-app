@@ -9,7 +9,8 @@
  *     quiet (waiting on the agent only, from the writer's setting), the marks, the news, the one-liners, the filter, the
  *     search, the timeline steps, the replay's clock and the day words. lib/deskBirds holds only the desktop's sizes,
  *     scale and ruler.
- *   - ONE WHITE SHEET: a 56px navy band (hawk, "N queries sent", the four-stage track, the filter chip, the news pill,
+ *   - ONE WHITE SHEET: a 56px navy band (hawk, the page's view switch and Find (Birds-eye first v1: they replaced "N
+ *     queries sent"), the four-stage track, the filter chip, the news pill,
  *     All · Months · Weeks, back to today, the filter menu, ⋯), a 32px sticky ruler, then the groups. The sheet scrolls in
  *     both directions inside itself; headings stick under the ruler; the agent column sticks left.
  *   - THE TODAY LINE is one element down the world, and each heading carries its own piece at the same x, so a stuck
@@ -30,7 +31,8 @@ import { SW172, nextMs172 } from "../../../lib/smart172";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { QcNavLead, useNavFit } from "./QcNavBar";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
@@ -87,7 +89,8 @@ export interface DeskBirdsProps {
   nowMs: number;
   /** v1.4.1 — the whole campaign's first day (`dbFirstDay`), whatever the panel shows: it decides the opening view */
   firstDay: number;
-  /** v1.4.1 — the page header's own count: the band says the same "N queries sent" */
+  /** v1.4.1 — the page header's own count. Birds-eye first v1: the band no longer says it (the header does); kept on
+   *  the band as `data-n` for the probes */
   sent: number;
   /** the writer's "A query goes quiet after", in weeks (Settings) */
   quietWeeks: number;
@@ -119,6 +122,10 @@ interface Peek { id: string; x: number; y: number }
 
 export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, nudgesOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
   const quietDays = quietWeeks * 7;
+  /* Queries: Birds-eye first v1 — the band is the page's one navy bar: the switch and Find come from the page */
+  const lead = useContext(QcNavLead);
+  const bandRef = useRef<HTMLDivElement>(null);
+  useNavFit(bandRef);
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const far = useMemo(() => furthestStage(rows), [rows]);
 
@@ -202,24 +209,24 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const zRef = useRef(1);
 
   /* ── the sheet's height (v1.1). Birds-eye takes the list's place and moves nothing else, so the page is never scrolled
-     for it. The world is a fixed-height sheet that scrolls inside itself, sized to the room under the toolbar once the
-     toolbar is stuck: the port's height, less the stuck toolbar's foot (measured when it sticks; before then the
-     sticky top it will stick at plus its own height), less 10px between and 24px under — measured positions, never a
-     constant offset from the viewport. A wheel over the sheet scrolls the PAGE first until the toolbar sticks (as the
-     List does), then the world; at the world's top a wheel up hands back to the page. ── */
+     for it. The world is a fixed-height sheet that scrolls inside itself. Queries: Birds-eye first v1 — there is no light
+     toolbar above it any more: the sheet's own navy band is the page's bar, and it pins where that toolbar pinned, at
+     the sheet lip's cover (`--pin-cover`, measured by usePinCover). So the sheet is sized to the room under that line:
+     the port's height, less the pin line, less 10px (the slip's rim and line under the sheet, and the column's foot)
+     and 24px under — measured positions, never a constant offset from the viewport — so at the page's foot the band
+     sits on the line. The card also sticks on it (qcNavBar.css), for a filter rail taller than the list. A wheel over the sheet scrolls the PAGE first until the band reaches the pin line, then the world; at the
+     world's top a wheel up hands back to the page. ── */
   const footRef = useRef<number | null>(null);
   useLayoutEffect(() => {
     const el = root.current, sheetSc = sc.current;
     if (!el) return undefined;
     const port = el.closest<HTMLElement>(".wpg-scroll");
-    const tb = el.closest(".qc151")?.querySelector<HTMLElement>(".qc154-tbw") ?? null;
-    const bar = tb?.querySelector<HTMLElement>(".qc153-bar") ?? tb;
-    if (!port || !tb || !bar) { el.style.height = `${Math.max(420, window.innerHeight - 24)}px`; return undefined; }
+    if (!port) { el.style.height = `${Math.max(420, window.innerHeight - 24)}px`; return undefined; }
     const rel = (r: DOMRect) => r.top - port.getBoundingClientRect().top;
-    const stickyTop = () => parseFloat(getComputedStyle(tb).top) || 0;
-    const stuck = () => rel(tb.getBoundingClientRect()) - stickyTop() < 1;
+    /* the pin line (`footRef`): the lip's cover, read where the sheet inherits it; 12px (the lip) before it is measured */
+    const pinLine = () => parseFloat(getComputedStyle(el).getPropertyValue("--pin-cover")) || 12;
     const fit = () => {
-      if (stuck() || footRef.current == null) footRef.current = stuck() ? bar.getBoundingClientRect().bottom - port.getBoundingClientRect().top : stickyTop() + bar.offsetHeight;
+      footRef.current = pinLine();
       const h = Math.max(420, Math.round(port.clientHeight - footRef.current - 10 - 24));
       if (el.style.height !== `${h}px`) el.style.height = `${h}px`;
       Object.assign(el.dataset, { foot: String(Math.round(footRef.current)), portH: String(port.clientHeight) });
@@ -229,8 +236,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; fit(); }); };
     const wheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      /* down: the page until the sheet sits under the stuck toolbar; up at the world's top: the page */
-      const room = rel(el.getBoundingClientRect()) - (footRef.current ?? 0) - 10;
+      /* down: the page until the band sits on the pin line; up at the world's top: the page */
+      const room = rel(el.getBoundingClientRect()) - (footRef.current ?? 0);
       if (e.deltaY > 0 && room > 1) { e.preventDefault(); port.scrollTop += Math.min(e.deltaY, room); }
       else if (e.deltaY < 0 && sheetSc && sheetSc.scrollTop <= 0 && port.scrollTop > 0) { e.preventDefault(); port.scrollTop += e.deltaY; }
     };
@@ -241,12 +248,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     ro?.observe(port);
     return () => { cancelAnimationFrame(raf); port.removeEventListener("scroll", onScroll); sheetSc?.removeEventListener("wheel", wheel); window.removeEventListener("resize", fit); ro?.disconnect(); };
   }, []);
-  /** bring the whole sheet on screen: scroll the page until the toolbar sticks with the sheet under it (for the replay,
+  /** bring the whole sheet on screen: scroll the page until the band sits on the pin line (for the replay,
    *  and a peek with no room in the part on screen) — never on the toggle */
   const wholeOnScreen = () => {
     const el = root.current, port = el?.closest<HTMLElement>(".wpg-scroll");
     if (!el || !port || footRef.current == null) return;
-    const off = el.getBoundingClientRect().top - port.getBoundingClientRect().top - (footRef.current + 10);
+    const off = el.getBoundingClientRect().top - port.getBoundingClientRect().top - footRef.current;
     if (off > 1) port.scrollTop += off;
   };
   /** the part of the sheet on screen (the port and the window), in the sheet's own coordinates */
@@ -786,11 +793,12 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-arrival="pending" data-replay="idle"
       data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
       {/* ── the band: one 56px navy line ── */}
-      <div className="dbw-band" data-dbw="band">
+      <div ref={bandRef} className="dbw-band" data-dbw="band" data-qcnav="bar" data-view="birds" data-n={total}>
         <button type="button" className="dbw-hk" data-dbw="hawk" data-dbw-opener="" aria-label="What the hawk has noticed" onClick={() => { setMenu(null); setPeek(null); setBub((b) => (lines.length ? b + 1 : -1)); }}>
           <img src={BW_HAWK} alt="" />
         </button>
-        <span className="dbw-ttl" data-dbw="title" data-n={total}>{total} {total === 1 ? "query" : "queries"}<span className="dbw-ttl-s"> sent</span></span>
+        {/* Queries: Birds-eye first v1 — the switch and Find (QcNavBar, from the page); "N queries sent" left the band */}
+        {lead}
         <span className="dbw-trk"><Track4 far={far} size={18} /></span>
         <span className="dbw-sp" />
         {showNews ? (

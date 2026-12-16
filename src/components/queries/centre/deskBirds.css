@@ -12,7 +12,9 @@
  *     cursor line 7 · ruler 8. v1.4: the today line is above the bars and below the words and marks, and nothing of the
  *     chart is drawn over the column.
  */
-.dbw {
+/* Queries: Birds-eye first v1 — the tokens are stated for the List's navy bar too (QcNavBar `.qcn-band`, the same band
+   outside this sheet), so it is not a copy that can drift */
+.dbw, .qcn-band {
   --dbw-navy: #2a3a52; --dbw-ink: #1c130f; --dbw-body: #4a4f5a; --dbw-muted: #6b6f78; --dbw-onnavy: #c9d2df;
   --dbw-rule: #ece7df; --dbw-edge: #e2ddd3;
   /* v1.3: the dates bar's pink IS the Query Centre List view's list header (qcv169.css v19 `.qc169-th`, #e8bdb4 —
@@ -23,6 +25,8 @@
   --dbw-blush: #fbf4f1; --dbw-rust: #a2452a;
   --dbw-type: var(--sp-type); --dbw-serif: var(--sp-serif);
   --dbw-shr: 0 0 0 1px rgba(31, 38, 51, .06), 0 12px 32px rgba(31, 38, 51, .18);
+}
+.dbw {
   position: relative; display: flex; flex-direction: column; min-height: 420px; height: 640px;
   background: #fff; color: var(--dbw-ink); font: 400 15px/1.4 var(--dbw-serif); overflow: hidden; border-radius: inherit;
 }

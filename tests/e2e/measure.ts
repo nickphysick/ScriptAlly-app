@@ -186,6 +186,11 @@ export async function startFirstTodoTask(page: Page) {
 
 export async function openRoute(page: Page, route: string, viewport?: { width: number; height: number }) {
   if (viewport) await page.setViewportSize(viewport);
+  /* Queries: Birds-eye first v1 (16 Dec 2026) — the Query Centre now opens on Birds-eye. Every measurement written before
+     it read the List as the page's first view, so the harness keeps that premise: a session with no view chosen starts on
+     List. A spec that chooses a view (sessionStorage `qh.qc.view150`) keeps its choice; a spec measuring the new first
+     view opens a page without this helper, or sets "birds" itself. */
+  await page.addInitScript(() => { try { if (!sessionStorage.getItem("qh.qc.view150")) sessionStorage.setItem("qh.qc.view150", "list"); } catch { /* */ } });
   await page.goto(route);
   await ensureSignedIn(page);
   await page.goto(route);

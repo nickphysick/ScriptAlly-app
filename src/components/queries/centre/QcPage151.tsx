@@ -34,7 +34,7 @@ import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { RadioMenu151 } from "./QcToolbar140";
 import { head1522 } from "../../../lib/qc1522";
 import { QcHeader1531 } from "./QcHeader1531";
-import { QcBar153 } from "./QcBar153";
+import { QcListNav, QcNavFind, QcNavLead, QcNavSwitch } from "./QcNavBar";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
 import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
@@ -135,8 +135,6 @@ export interface QcPage151Props {
   sort: Sort151;
   onSort: (s: Sort151) => void;
   sections: Section<QcRow>[];
-  /** v172.5 — the Needs action group's count, for the list toolbar's "41 need you · 88 in all" */
-  need?: number | null;
   phraseOf: (r: QcRow) => string;
   nowMs: number;
   selectedId: string | null;
@@ -237,48 +235,8 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
     return () => { document.removeEventListener("scroll", on, true); if (raf) cancelAnimationFrame(raf); };
   }, []);
 
-  /* v154 §6 — the sticky toolbar: once it is stuck, its count gives way to the current group (the last heading that
-     has scrolled above its bottom edge, less its 22px fade); not stuck, the count comes back. The group's words stay
-     put for the 0.25s fade-out, then clear so the count's width is its own again. Read from the boxes on every
-     scroll, like the header shadow above. */
-  const tbRef = useRef<HTMLDivElement>(null);
-  const [tbOn, setTbOn] = useState(false);
-  const [tbGrp, setTbGrp] = useState<{ label: string; count: string } | null>(null);
-  useEffect(() => {
-    let raf = 0;
-    let clear = 0;
-    const read = () => {
-      raf = 0;
-      const tb = tbRef.current, root = rootRef.current;
-      if (!tb || !root || !tb.offsetParent) return;
-      const port = tb.closest<HTMLElement>(".wpg-scroll") ?? document.scrollingElement as HTMLElement | null;
-      const portTop = port && port !== document.scrollingElement ? port.getBoundingClientRect().top : 0;
-      const box = tb.getBoundingClientRect();
-      const top = parseFloat(getComputedStyle(tb).top) || 0;
-      const stuck = (port?.scrollTop ?? 0) > 0 && box.top - portTop <= top + 0.5;
-      const line = box.bottom - 22;
-      let cur: HTMLElement | null = null;
-      root.querySelectorAll<HTMLElement>("[data-qc154='head']").forEach((h) => { if (h.getBoundingClientRect().top < line) cur = h; });
-      const c = cur as HTMLElement | null;
-      /* v156 §5 — the strip paints the page only once stuck, so at rest nothing clips the header panel's shadow */
-      if (tb.hasAttribute("data-qc156-stuck") !== stuck) tb.toggleAttribute("data-qc156-stuck", stuck);
-      const on = stuck && !!c;
-      setTbOn(on);
-      if (on && c) {
-        const next = { label: c.dataset.label ?? "", count: c.dataset.count ?? "" };
-        window.clearTimeout(clear);
-        setTbGrp((g) => (g && g.label === next.label && g.count === next.count ? g : next));
-      } else {
-        window.clearTimeout(clear);
-        clear = window.setTimeout(() => setTbGrp(null), 260);
-      }
-    };
-    const on = () => { if (!raf) raf = requestAnimationFrame(read); };
-    document.addEventListener("scroll", on, true);
-    window.addEventListener("resize", on);
-    on();
-    return () => { document.removeEventListener("scroll", on, true); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); window.clearTimeout(clear); };
-  }, []);
+  /* Queries: Birds-eye first v1 — the light toolbar (v153's QcBar153, stuck on v154's strip, its count giving way to the
+     current group once stuck) is gone from this page: one navy bar tops each view instead (QcNavBar). */
   /* v154 §6 — the rail sticks 14px under the toolbar's top; taller than the scrollport, it scrolls with the page
      (shell/useTallRail, extracted from here unchanged; the Contact list's Views panel uses it too) */
   useTallRail(rootRef, p.rail);
@@ -394,24 +352,28 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
   /* Query list default v1 — nothing needs you: one line in Needs action's place, on the whole list only */
   const calm = whatsNext && !actSecs.length && p.total > 0 && p.showing === p.total ? { line: calmLine(p.sections.filter((s) => s.key !== "practice").flatMap((s) => s.rows), p.nowMs) } : null;
   const actFirst = actSecs[0]?.key, actN = actSecs.reduce((n, s) => n + s.rows.length, 0);
-  useEffect(() => {
-    const tb = tbRef.current, root = rootRef.current; if (!tb || !root) return undefined;
-    const set = () => root.style.setProperty("--qc169-strip", `${tb.offsetHeight}px`);
-    set(); const ro = new ResizeObserver(set); ro.observe(tb); return () => ro.disconnect();
-  }, []);
-  /* v172 — the list as rows in one card (the Contact list's card: a cap pinned under the strip, with the column heads) */
-  const wrap169 = (kids: React.ReactNode) => (
+  /* Queries: Birds-eye first v1 — the switch and Find, handed to whichever view is drawn: Birds-eye's own band reads them
+     from `QcNavLead`; the List's navy bar (QcListNav) takes them as its lead */
+  const navLead = (
+    <>
+      <QcNavSwitch view={p.view} onView={p.onView} loading={p.loading} />
+      <QcNavFind value={p.find} onChange={p.onFind} inputRef={p.findRef} disabled={p.loading} />
+    </>
+  );
+  /* the List's navy bar: Sort, Group and Export only in List view (while Birds-eye is loading, the list's frame shows
+     the bar with the switch and Find alone) */
+  const listNav = (
+    <QcListNav lead={navLead} controls={!birds} loading={p.loading} showing={p.showing} sort={p.sort} onSort={p.onSort}
+      group={p.group} onGroup={p.onGroup} packageOk={p.packageOk} onExport={p.onExport} />
+  );
+  /* v172 — the list as rows in one card (the Contact list's card: a cap pinned at the top, with the column heads).
+     Birds-eye first v1: the cap starts with the navy bar; a card with no rows (no match, day one, a failed load) keeps
+     the bar and leaves the column heads out */
+  const wrap169 = (kids: React.ReactNode, heads = true) => (
     <section className="qc169-card" data-qc169="card">
-      <ListCap169 sort={p.sort} onSort={p.onSort} />
+      <ListCap169 sort={p.sort} onSort={p.onSort} nav={listNav} heads={heads} />
       <div className="qc169-body">{kids}</div>
     </section>
-  );
-  /* v153 — the slim bar at the top of the list column: the switch, the count, search, Sort and Group */
-  const controlLine = (
-    <QcBar153 view={p.view} onView={p.onView} loading={p.loading} showing={p.showing} total={p.total} need={birds ? null : p.need}
-      find={p.find} onFind={p.onFind} findRef={p.findRef} sort={p.sort} onSort={p.onSort}
-      group={p.group} onGroup={p.onGroup} packageOk={p.packageOk}
-      stuckGroup={birds ? null : tbGrp} stuckOn={!birds && tbOn} onExport={p.onExport} />
   );
   /* v156 §3 — not while loading (its figures arrive with the data) */
   const slim156 = p.counts && !p.loading
@@ -428,26 +390,26 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
       <div className="qc153-cl" data-qc153="columns">
         <div className="qc153-railcol" data-en172={en172 ? "stagger" : undefined} data-qc153="rail-column" inert={first155 || !!error155 || undefined} data-qc155-inert={first155 || error155 ? "" : undefined} data-qc155-busy={loading155 ? "" : undefined}>{sk172 ? <RailSk172 /> : p.rail}</div>
         <div className="qc153-main" data-qc153="list-column">
-          {/* v154 §6 — the slim bar sticks on a strip of the page's own ground that ends in a 22px fade */}
-          <div className="qc154-tbw" data-qc154="toolbar" ref={tbRef}>{controlLine}</div>
           {/* List filters v1 — the applied row: under the bar, only while a filter or a search is set */}
           {p.applied.length > 0 && !first155 && !loading155 ? <AppliedRow hook="data-qc1511" className="lf-ap--q" chips={p.applied} onClearAll={p.onClearApplied} /> : null}
 
           {birds && !first155 && !loading155 && !error155 ? (
             <div className="qc151-be sa-slip dbw-host" data-qc151="birds-card"><div className="sa-slip-in">
-              {p.birdsEmpty ? (
+              {p.birdsEmpty ? (<>
+                {/* no band without the world: the List's bar stands in, so the switch and Find stay */}
+                {listNav}
                 <div className="qc151-emp" data-qc151="birds-empty">
                   <b>Nothing on the timeline</b>
                   {p.birdsEmpty === "closed"
                     ? <><i>Closed queries don’t appear on Birds-eye. Switch to List to see them.</i><button type="button" className="qc151-btn qc151-btn--g" data-qc151="back-to-list" onClick={() => p.onView("list")}>Back to List</button></>
                     : <><i>No live queries match these filters.</i><button type="button" className="qc151-btn qc151-btn--g" data-qc151="birds-reset" onClick={p.onClearApplied}>Clear all</button></>}
                 </div>
-              ) : p.birds}
+              </>) : <QcNavLead.Provider value={navLead}>{p.birds}</QcNavLead.Provider>}
             </div></div>
           ) : (
             <div className="qc153-list qc169" data-en172={en172 ? "stagger" : undefined} data-qc151="table" data-qcv="list" aria-busy={loading155 || undefined}>
               {error155 ? <LoadFailed words={error155.words} onRetry={error155.retry} busy={error155.busy} probe="queries" />
-                : loading155 ? (sk172 ? wrap169(<Skeleton172 />) : null) : first155 ? <FirstPanel155 onImport={p.onImport} /> : empty ? (
+                : loading155 ? (sk172 ? wrap169(<Skeleton172 />) : null) : first155 ? <FirstPanel155 onImport={p.onImport} /> : empty ? wrap169(
                 <div className="qc151-emp" data-qc151="no-matches">
                   <b>No queries match</b>
                   <i>{[...p.pills.map((g) => pillWords(g).value), ...(p.find.trim() ? [`“${p.find.trim()}”`] : []), ...(p.where ? [TAB_LABEL[p.where]] : [])].join(" · ") || "this view"}</i>
@@ -456,7 +418,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                       <button type="button" className="qc151-btn" data-qc172="hint-remove" onClick={p.hint172.onRemove}>Remove it</button></span>
                   ) : null}
                   <button type="button" className="qc151-btn qc151-btn--g" data-qc151="empty-reset" onClick={p.onClearApplied}>Clear all</button>
-                </div>
+                </div>, false
               ) : wrap169(<>{calm ? <p className="qld-calm" data-qld="calm"><i aria-hidden="true">✓</i><span><b>{CALM_HEAD}</b>{calm.line}</span></p> : null}{p.sections.map((s) => {
                 /* Query list default v1 — one Needs action heading over its five piles. Query list headings v1: a pile's heading is a
                    Birds-eye line (`qld-pile`, the panel's dot); No action needed and Closed are top-level (`qld-tl`), like Needs action */

@@ -81,7 +81,8 @@ describe("v155 §2 · day one", () => {
   it("the list draws the panel and nothing else: no group headings, no rows, no no-match line", () => {
     const list = page.slice(page.indexOf('data-qc151="table"'));
     expect(page).toContain('const first155 = p.state155?.kind === "first";');
-    expect(list).toMatch(/: first155 \? <FirstPanel155 onImport=\{p\.onImport\} \/> : empty \? \(/);
+    /* Birds-eye first v1: the no-match line sits in the card (wrap169) so the navy bar stays over it */
+    expect(list).toMatch(/: first155 \? <FirstPanel155 onImport=\{p\.onImport\} \/> : empty \? wrap169\(/);
   });
   it("the rail recedes and is inert, and Birds-eye gives way to the panel", () => {
     /* RE-POINTED (overnight fixes v1, Part 2): the rail is inert on day one and on a failed read alike */

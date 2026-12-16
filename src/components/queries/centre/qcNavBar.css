@@ -1,0 +1,61 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Queries: Birds-eye first v1 (design-refs/queries-birds-eye-first-v1/) — the navy bar's NEW parts only. The bar itself
+ * is Birds-eye's band as built (deskBirds.css `.dbw-band`, `.dbw-hk`, `.dbw-ib`, `.dbw-sp`), in both views: the List's
+ * copy (`.qcn-band`) carries the same classes, and deskBirds.css states its colour tokens for `.qcn-band` as well as
+ * `.dbw`, so the two can never part. What is new here: the switch on navy, Find on navy, the List's three 36px icon
+ * buttons, and the fold (the stage glyphs hide while the band would overflow with Find at its least).
+ * Desktop only, as every Query Centre rule since v131.
+ */
+@media (min-width: 768px) {
+  /* the List's band outside the Birds-eye sheet: what `.dbw` gives the band there (its type, its buttons' focus ring) */
+  .qcn-band { font: 400 15px/1.4 var(--dbw-serif); }
+  .qcn-band button { cursor: pointer; }
+  .qcn-band button:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
+  .qcn-band .qcn-hk { cursor: default; }
+
+  /* ── the view switch: a cream track at 12%, the chosen side solid cream with deep navy words ── */
+  .qcn-vs { flex: none; display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: rgba(244, 238, 229, 0.12); }
+  .qcn-vs button { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
+    border-radius: 9px; white-space: nowrap; color: rgba(244, 238, 229, 0.82); font: 600 15.5px/1 var(--sp-serif) !important; }
+  .qcn-vs button svg { flex: none; width: 16px; height: 14px; }
+  .qcn-vs button[aria-pressed="true"] { background: #f4eee5; color: #1f2c40; }
+  .qcn-vs button:not([aria-pressed="true"]):hover { background: rgba(244, 238, 229, 0.1); color: #f4eee5; }
+  .qcn-vs button:focus-visible { outline: 2px solid #f4eee5; outline-offset: 2px; }
+  .qcn-vs button:disabled { cursor: default; opacity: 0.6; }
+
+  /* ── Find: up to 340px, never under 160px, and the first thing to give way (its shrink outweighs the news pill's) ── */
+  .qcn-find { flex: 0 1000 340px; min-width: 160px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px 0 14px;
+    border-radius: 12px; background: rgba(244, 238, 229, 0.08); box-shadow: inset 0 0 0 1px rgba(244, 238, 229, 0.26); color: rgba(244, 238, 229, 0.72); cursor: text; }
+  .qcn-find:hover { box-shadow: inset 0 0 0 1px rgba(244, 238, 229, 0.42); }
+  .qcn-find:focus-within { box-shadow: inset 0 0 0 1.5px #f4eee5; }
+  .qcn-find > svg { flex: none; width: 16px; height: 16px; }
+  .qcn-find input { all: unset; flex: 1; min-width: 0; color: #f4eee5; font: 400 15px/1.2 var(--sp-serif) !important; }
+  .qcn-find input::placeholder { color: rgba(244, 238, 229, 0.72); opacity: 1; }
+  .qcn-find kbd { flex: none; display: grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 5px;
+    box-shadow: inset 0 0 0 1px rgba(244, 238, 229, 0.35); color: rgba(244, 238, 229, 0.8); font: 400 12px/1 var(--sp-serif) !important; }
+  .qcn-findx { all: unset; flex: none; cursor: pointer; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #f4eee5; }
+  .qcn-findx:hover { background: rgba(244, 238, 229, 0.16); }
+  .qcn-findx:focus-visible { outline: 2px solid #f4eee5; outline-offset: 1px; }
+  .qcn-findx svg { width: 11px; height: 11px; }
+
+  /* ── the List's Sort, Group and Export: back-to-today's button (`.dbw-ib`), 36px and cream ── */
+  .dbw-ib.qcn-ib { width: 36px; height: 36px; color: #f4eee5 !important; }
+  .dbw-ib.qcn-ib svg { width: 20px; height: 20px; }
+  .dbw-ib.qcn-ib[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); }
+  .dbw-ib.qcn-ib:disabled { cursor: default; opacity: 0.45; background: none; }
+
+  /* ── the card moves up into the light bar's place: level with the filter rail's top (a filter's applied row, when one
+     shows, keeps its own gap above the card) ── */
+  .qc151.qc153 .qc153-main > .qc151-be.sa-slip.dbw-host:first-child { margin-top: 0; }
+  /* Birds-eye's card pins with its band on the light bar's old line (the lip's cover): the slip's 7px rim and 1px line
+     (containers/framedSlip.css) sit above it. DeskBirds sizes the sheet to the room under that line */
+  .qc151.qc153 .qc153-main > .qc151-be.sa-slip.dbw-host { position: sticky; top: calc(var(--pin-cover, 12px) - 8px); }
+  .qc151.qc153 .qc153-main > .qc153-list:first-child > .qc169-card { margin-top: 0; }
+
+  /* ── the fold: one line at every width. Find gives way first (to 160px); still short, the stage glyphs hide ── */
+  .dbw-band .dbw-trk { flex: none; }
+  .dbw-band[data-fit="tight"] .dbw-trk { display: none; }
+}

@@ -1,16 +1,11 @@
 /* Query Centre v172 — the list as rows in one white card (the Contact list's card), and Birds-eye's additions.
-   §1 the toolbar's strip ends in a hard edge, the Contact list's way (no 22px fade);
-   §2 the card: a cap pinned under the strip carrying the column heads (the deeper blush heading row), then the groups;
+   §1 (gone, Birds-eye first v1: no light toolbar, so no strip);
+   §2 the card: a cap pinned at the top carrying the navy bar (Birds-eye first v1) and the column heads (the deeper blush heading row), then the groups;
    §3 the row (QcRow170): seal, agent, the four steps with dates, how it was sent, the materials pill, the next move;
    §4 Birds-eye: the overdue date chip, the All overview, the names on hover, the closed group. */
 
 @media (min-width: 768px) {
-  /* ── §1 · the strip: the page's ground, solid, to the bar's foot. Its last 22px paint nothing, so the list card's cap
-     rises into them (as the Contact list's does); on cards, the cards pass under a clean edge 22px below the bar. ── */
-  .qc151.qc153 .qc154-tbw.qc154-tbw.qc154-tbw.qc154-tbw[data-qc156-stuck] { background: none; }
-  .qc151.qc153 .qc154-tbw[data-qc156-stuck]::before {
-    content: ""; position: absolute; z-index: -1; top: 0; bottom: 22px; left: -14px; right: -14px; background: var(--ws-page, #f6f3ee);
-  }
+  /* ── §1 · the strip: gone (Queries: Birds-eye first v1 — the page draws no light toolbar, so no strip under it) ── */
 
   /* ── §2 · the card ── */
   .qc153-list.qc169 { --ink: #1c130f; }
@@ -18,8 +13,10 @@
     position: relative; margin-top: 18px; padding: 0 10px 10px; border-radius: 22px; background: #fff;
     box-shadow: 0 0 0 1px rgba(28, 19, 15, 0.08), 0 18px 34px -22px rgba(28, 19, 15, 0.45);
   }
-  /* the cap: sticky under the strip (strip top = pin-cover − 12; strip = 12 + bar + 22; the cap takes the last 22) */
-  .qc169-cap { position: sticky; z-index: 20; top: calc(var(--pin-cover, 12px) - 12px + var(--qc169-strip, 92px) - 22px); margin: 0 -24px; padding: 0 14px; }
+  /* the cap: sticky at the top of the scrollport. Queries: Birds-eye first v1 — the strip and its light bar are gone; the
+     cap starts with the navy bar, which pins where the light bar pinned (the lip's cover, `--pin-cover`): the cap's top
+     sits the card's 10px rim and the frame's 1px edge above that line */
+  .qc169-cap { position: sticky; z-index: 20; top: calc(var(--pin-cover, 12px) - 11px); margin: 0 -24px; padding: 0 14px; }
   .qc169-cap[data-stuck] { background: var(--ws-page, #f6f3ee); }
   .qc169-cap[data-stuck]::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -1px; height: 1px; background: var(--ws-page, #f6f3ee); }
   .qc169-capin { padding: 10px 10px 0; border-radius: 22px 22px 0 0; background: #fff; }

@@ -26,11 +26,11 @@ describe("v154.1 · the warm page", () => {
     expect(css.length).toBeGreaterThan(0);
     expect(page).toContain('import "./qcv1541.css";');
   });
-  it("paints the ground, the wash and the strip's fade in #f6f3ee", () => {
+  it("paints the ground and the wash in #f6f3ee (Birds-eye first v1: the page draws no toolbar strip, so no fade)", () => {
     const g = rule(".ws-window .qc-wpg.qc-wpg--v11.qc-wpg--v11 > .wpg-scroll.wpg-scroll");
     expect(g).toMatch(/background-color:\s*#f6f3ee/);
     expect(g).toContain("linear-gradient(rgba(246, 243, 238, 0.45), rgba(246, 243, 238, 0.45)), url(\"/images/qc/doodle-tile.svg\")");
-    expect(rule(".qc151.qc153 .qc154-tbw.qc154-tbw")).toContain("linear-gradient(to bottom, #f6f3ee 0, #f6f3ee calc(100% - 22px), rgba(246, 243, 238, 0) 100%)");
+    expect(css).not.toContain(".qc151.qc153 .qc154-tbw");
   });
   it("the goal line's halo is the warm paper too", () => {
     expect(rule(".qc151.qc153 .qc154-wkg.qc154-wkg")).toMatch(/stroke:\s*#f6f3ee/);

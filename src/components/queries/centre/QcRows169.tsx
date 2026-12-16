@@ -16,7 +16,9 @@ const COLS: { key: SortKey151 | null; label: string; cls: string }[] = [
   { key: "due", label: "Next", cls: "c-nx" },
 ];
 
-export const ListCap169: React.FC<{ sort: Sort151; onSort: (s: Sort151) => void }> = ({ sort, onSort }) => {
+/** Queries: Birds-eye first v1 — the cap starts with the page's navy bar (`nav`, QcNavBar's QcListNav), then the column
+ *  heads (`heads`: a card with no rows leaves them out) */
+export const ListCap169: React.FC<{ sort: Sort151; onSort: (s: Sort151) => void; nav?: React.ReactNode; heads?: boolean }> = ({ sort, onSort, nav = null, heads = true }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
   /* pinned only: the cap paints the page's ground round its white top (the Contact list's `data-clq-stuck`) */
@@ -32,13 +34,14 @@ export const ListCap169: React.FC<{ sort: Sort151; onSort: (s: Sort151) => void 
     <div className="qc169-cap" ref={ref} data-qc169="cap" data-stuck={stuck ? "" : undefined}>
       <div className="qc169-capin">
         <div className="qc169-top">
-          <div className="qc169-th" data-qc169="heads">
+          {nav}
+          {heads ? <div className="qc169-th" data-qc169="heads">
             {COLS.map((c) => (
               <span key={c.label} className={`qc169-thc ${c.cls}`} data-col={c.cls}>
                 {c.key ? <button type="button" className={sort.key === c.key ? "on" : ""} onClick={() => onSort(pressSort(sort, c.key!))}>{c.label}{sort.key === c.key ? <i>{arrow}</i> : null}</button> : c.label}
               </span>
             ))}
-          </div>
+          </div> : null}
         </div>
       </div>
     </div>

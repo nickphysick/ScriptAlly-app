@@ -39,13 +39,14 @@ describe("v172.5 · 4b the list toolbar's count", () => {
     expect(bar({ need: 41, showing: 14 })).toMatch(/14 of 88/);
     expect(bar({ need: 41, showing: 14 })).not.toMatch(/need you/);
   });
-  it("Desktop Birds-eye world v1 — Birds-eye has no count in the bar (its band says “N queries sent”)", () => {
-    expect(bar({ need: null, view: "birds" })).not.toMatch(/88 queries/);
-  });
-  it("the page passes the Needs action group's count to the bar, and none on Birds-eye", () => {
+  /* Queries: Birds-eye first v1 — the page no longer mounts this bar: no count is carried over to the navy bar (the
+     filter panel shows both numbers). The two cases that read the page's wiring are retired; QcBar153's own reading
+     above stays while the component exists (unmounted, see its header). */
+  it("the page passes no count to any bar any more", () => {
     const page = readFileSync(new URL("./QcPage151.tsx", import.meta.url), "utf8");
-    expect(page).toMatch(/<QcBar153[^>]*need=\{birds \? null : p\.need/);
+    expect(page).not.toMatch(/<QcBar153/);
+    expect(page).not.toMatch(/need[?]?:/);
     const queries = readFileSync(new URL("../../Queries.tsx", import.meta.url), "utf8");
-    expect(queries).toMatch(/need=\{[^}]*needs172\(/);
+    expect(queries).not.toMatch(/need=\{[^}]*needs172\(/);
   });
 });

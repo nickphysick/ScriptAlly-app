@@ -19,10 +19,6 @@
     background-color: #f6f3ee;
     background-image: linear-gradient(rgba(246, 243, 238, 0.45), rgba(246, 243, 238, 0.45)), url("/images/qc/doodle-tile.svg");
   }
-  /* the toolbar's strip, and its 22px fade, in the same paper */
-  .qc151.qc153 .qc154-tbw.qc154-tbw {
-    background: linear-gradient(to bottom, #f6f3ee 0, #f6f3ee calc(100% - 22px), rgba(246, 243, 238, 0) 100%);
-  }
   /* the goal line's words are haloed in the ground */
   .qc151.qc153 .qc154-wkg.qc154-wkg { stroke: #f6f3ee; }
 }

@@ -2,6 +2,9 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
+ * ⚠️ NOT MOUNTED (Queries: Birds-eye first v1, 16 Dec 2026): the Query Centre's one navy bar (QcNavBar) replaced it.
+ *    Kept only because the Contact list's lock (agents/contact/contactQcLayout.test.tsx, outside that brief's reach)
+ *    reads this file's source; delete it, and that line of the lock, together.
  * Query Centre v153 — THE SLIM BAR at the top of the list column: one white bar that sticks under the sheet's lip.
  * The List / Birds-eye switch (its only entry point), the count, a search taking the rest of the width, then Sort and
  * Group, each showing its current value. Desktop Birds-eye world v1: in Birds-eye the bar keeps only the switch and
