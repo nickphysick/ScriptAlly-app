@@ -122,12 +122,39 @@ describe("Contact list rows v1 · Phase 3 — sorting and search", () => {
     const h = renderToStaticMarkup(<ContactSheet26 pool={sorted} all={sorted} group="queried" sortKey="rating" reversed={false} onSort={noop} filters={emptyContactFilters()}
       onFilters={noop} onClearAll={noop} search="" onSearch={noop} genreWord={(g) => g} genreHit={() => false} openId={null} onOpen={noop}
       onExport={noop} gapsOf={() => null} onFill={noop} onClearFilters={noop} homeCountry="GB" onAddDetail={noop} />);
-    expect([...h.matchAll(/data-cl26="group-head" data-k="([^"]+)"><span class="cl26-gg" data-cl26="group-mark" data-k="(\w+)"[^>]*>[\s\S]*?<\/span><b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((m) => m.slice(1).join("|")))
+    /* RE-POINTED by tidy v2.1: the heading is a pressable band (role="button", aria-expanded, a chevron at its end) */
+    expect([...h.matchAll(/data-cl26="group-head" data-k="([^"]+)" role="button" tabindex="0" aria-expanded="true"><span class="cl26-gg" data-cl26="group-mark" data-k="(\w+)"[^>]*>[\s\S]*?<\/span><b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((m) => m.slice(1).join("|")))
       .toEqual(["g:nq|nq|Not yet queried|3 agents", "g:q|queried|Queried|3 agents"]);
     expect(h).not.toContain("cl26-mgl");
-    expect(h).toContain('data-cl26="index"');
+    /* RE-POINTED by tidy v2.1: no strip above the column headings, for any grouping (Index26 is deleted) */
+    expect(h).not.toContain('data-cl26="index"');
+    expect((h.match(/data-cl26="group-chev"/g) ?? []).length).toBe(2);
     expect(sheet(sorted)).not.toContain('data-cl26="group-head"');
-    expect(sheet(sorted)).not.toContain('data-cl26="index"');
+    expect(read("./ContactSheet26.tsx")).not.toMatch(/Index26|cl26-ix/);
+    expect(read("./contactV26.css") + read("./contactPrinciples.css")).not.toContain(".cl26-ix");
+  });
+  it("tidy v2.1 — folding is view state: per grouping, never saved, every group open while Find has text", () => {
+    const src = read("./ContactSheet26.tsx");
+    expect(src).toContain("const isFolded = (key: string) => !searching && !!folds[p.group]?.has(key);");
+    expect(src).toContain('const searching = p.search.trim() !== "";');
+    expect(src).not.toMatch(/localStorage|sessionStorage|writeListView|writeListVisit/);
+    expect(src).toMatch(/if \(e\.target === e\.currentTarget && \(e\.key === "Enter" \|\| e\.key === " "\)\) \{ e\.preventDefault\(\); toggleFold\(sec\.key\); \}/);
+    const css = read("./contactListRows.css").replace(/\/\*[\s\S]*?\*\//g, "");
+    expect(css).toContain(".cl26-card .cl26-gh:hover { background: #e1e7ef; }");
+    expect(css).toMatch(/\.cl26-gc \{[^}]*width: 28px; height: 28px; color: #4a5a73; transition: transform \.18s ease-out; \}/);
+    expect(css).toContain('.cl26-card .cl26-gh[aria-expanded="false"] .cl26-gc { transform: rotate(-90deg); }');
+    expect(css).toContain('.cl26-card .cl26-gh[aria-expanded="false"] { border-bottom-color: transparent; }');
+  });
+  it("tidy v2.1 — a Location heading draws the flag as an empty flag-icons span (never its class as text); No location a dotted ring", () => {
+    const xs = [fx("a", { country: "GB" }), fx("b", { country: "MG" }), fx("c")];
+    const h = renderToStaticMarkup(<ContactSheet26 pool={xs} all={xs} group="location" sortKey="surname" reversed={false} onSort={noop} filters={emptyContactFilters()}
+      onFilters={noop} onClearAll={noop} search="" onSearch={noop} genreWord={(g) => g} genreHit={() => false} openId={null} onOpen={noop}
+      onExport={noop} gapsOf={() => null} onFill={noop} onClearFilters={noop} homeCountry="GB" onAddDetail={noop} />);
+    expect(h).toContain('<span class="cl26-gflag fi fi-gb" data-cl26="group-flag"></span>');
+    expect(h).not.toMatch(/>[^<]*fi fi-/);
+    const heads = [...h.matchAll(/data-cl26="group-head" data-k="([^"]+)"/g)].map((m) => m[1]);
+    expect(heads[heads.length - 1]).toBe("g:-");
+    expect(h).toMatch(/data-k="g:-"[^>]*><span class="cl26-gg" data-cl26="group-mark" data-k="nloc"[^>]*><svg viewBox="0 0 16 16" width="16" height="16"><circle[^>]*stroke="#8a8076"/);
   });
   it("the search reads Filter by name or agency, and this page hides the \"/\" hint", () => {
     expect(FIND_AGENT).toBe("Filter by name or agency");

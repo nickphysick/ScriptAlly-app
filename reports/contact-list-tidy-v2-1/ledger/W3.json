@@ -1,0 +1,22 @@
+[
+ {
+  "where": "1288 · Find \"Ferris\": the agent from the folded group shows",
+  "ok": true,
+  "detail": "[[\"all\",null,1]]"
+ },
+ {
+  "where": "1288 · Find cleared: the group is folded again",
+  "ok": true,
+  "detail": "0 rows, false"
+ },
+ {
+  "where": "1680 · Find \"Ferris\": the agent from the folded group shows",
+  "ok": true,
+  "detail": "[[\"all\",null,1]]"
+ },
+ {
+  "where": "1680 · Find cleared: the group is folded again",
+  "ok": true,
+  "detail": "0 rows, false"
+ }
+]

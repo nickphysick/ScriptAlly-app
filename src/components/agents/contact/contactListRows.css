@@ -296,4 +296,18 @@
 .cl26-card .cl26-gh small { font: 400 14.5px/1 var(--sp-serif) !important; color: #4a5a73; padding-top: 1px; }
 .cl26-gg { flex: none; display: inline-grid; place-items: center; width: var(--g, 20px); height: var(--g, 20px); }
 .cl26-gg svg { display: block; }
-.cl26-gg .cl26-gf { font: 400 calc(var(--g, 20px) - 3px)/1 system-ui, sans-serif !important; font-style: normal; }
+/* tidy v2.1 — the flag drawn as the row draws it (flag-icons' background), sized to the mark's box */
+.cl26-gg .cl26-gflag { display: block; width: calc(var(--g, 20px) - 2px); height: calc((var(--g, 20px) - 2px) * .75); border-radius: 2px; background-size: cover; box-shadow: 0 0 0 1px rgba(28, 19, 15, .12); }
+
+/* ══ Contact list tidy v2.1 — the group heading folds ═══════════════════════════════════════════════════════════════════
+   The whole band is one pressable control (role="button"): hover #e1e7ef, a visible focus ring, a 28px chevron at its right
+   end in #4a5a73 that turns to point right when folded (the ref's 180ms turn). A folded band drops its bottom line, so
+   folded headings stack with a single 1px #d3deea line between them (the next band's top). */
+.cl26-card .cl26-gh { cursor: pointer; transition: background-color .15s; user-select: none; }
+.cl26-card .cl26-gh:hover { background: #e1e7ef; }
+.cl26-card .cl26-gh:focus-visible { outline: 2px solid #2a3a52; outline-offset: -2px; }
+.cl26-gc { margin-left: auto; flex: none; display: grid; place-items: center; width: 28px; height: 28px; color: #4a5a73; transition: transform .18s ease-out; }
+.cl26-gc svg { display: block; }
+.cl26-card .cl26-gh[aria-expanded="false"] { border-bottom-color: transparent; }
+.cl26-card .cl26-gh[aria-expanded="false"] .cl26-gc { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .cl26-gc, .cl26-card .cl26-gh { transition: none; } }

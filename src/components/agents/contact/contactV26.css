@@ -156,39 +156,7 @@
 .cl26-chev { font: 400 20px/1 var(--sp-serif) !important; color: rgba(28, 19, 15, .35); text-align: center; }
 
 
-/* ═════════ C · the index row ═════════ */
-.cl26-ix {
-  display: flex; align-items: center; gap: 6px; padding: 8px 6px; background: #22304a; border-top: 1px solid rgba(244, 238, 229, .1);
-}
-.cl26-ixw { position: relative; flex: 1; min-width: 0; }
-.cl26-ixw[data-l]::before, .cl26-ixw[data-r]::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 24px; z-index: 1; pointer-events: none;
-}
-.cl26-ixw[data-l]::before { left: 0; background: linear-gradient(90deg, #22304a, rgba(34, 48, 74, 0)); }
-.cl26-ixw[data-r]::after { right: 0; background: linear-gradient(270deg, #22304a, rgba(34, 48, 74, 0)); }
-.cl26-ixs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.cl26-ixs::-webkit-scrollbar { display: none; }
-.cl26-ixe {
-  flex: none; display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 0; border-radius: 7px;
-  background: none; color: #f4eee5; cursor: pointer; white-space: nowrap;
-  font: 400 15px/1 var(--sp-type) !important;
-}
-.cl26-ixe :is(span, em) { font: inherit !important; font-style: normal !important; color: inherit; }
-.cl26-ixe .cl26-ixn { font-size: 13px !important; opacity: .55; }
-.cl26-ixe:hover { background: rgba(244, 238, 229, .14); }
-/* the current entry stays white under the pointer too (the hover rule is 0-3-0) */
-.cl26-ix .cl26-ixe[aria-current="true"], .cl26-ix .cl26-ixe[aria-current="true"]:hover { background: #fff; color: #1c130f; }
-.cl26-ixe[aria-current="true"] .cl26-ixn { opacity: .55; }
-.cl26-ixe svg { flex: none; color: currentColor; }
-.cl26-ixa {
-  flex: none; width: 30px; height: 30px; border: 0; border-radius: 7px; background: rgba(244, 238, 229, .1); color: #f4eee5; cursor: pointer;
-  font: 400 18px/1 var(--sp-serif) !important; display: grid; place-items: center;
-}
-.cl26-ixa:disabled { opacity: .35; cursor: default; }
-/* the StatusDots draw in ink; on the navy index they take the entry's colour (cream, or ink on the white current one) */
-/* StatusDot sets its ink as an inline `color` on the svg and draws in currentColor, so only !important reaches it */
-.cl26-ixe svg { color: inherit !important; }
-.cl26-ixe .cl24-nq { color: currentColor; }
+/* ═════════ C · the index row — retired by Contact list tidy v2.1 (no strip above the column headings) ═════════ */
 
 /* ═════════ D · the groups ═════════ */
 /* Contact list tidy v2 — no margin column in any view (the Letter grouping's margin labels are retired): the rows sit 22 in.

@@ -1,0 +1,92 @@
+[
+ {
+  "where": "1288 · queried · precondition: grouped",
+  "ok": true,
+  "detail": "2 headings"
+ },
+ {
+  "where": "1288 · queried · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1288 · queried · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ },
+ {
+  "where": "1288 · status · precondition: grouped",
+  "ok": true,
+  "detail": "6 headings"
+ },
+ {
+  "where": "1288 · status · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1288 · status · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ },
+ {
+  "where": "1288 · location · precondition: grouped",
+  "ok": true,
+  "detail": "4 headings"
+ },
+ {
+  "where": "1288 · location · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1288 · location · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ },
+ {
+  "where": "1680 · queried · precondition: grouped",
+  "ok": true,
+  "detail": "2 headings"
+ },
+ {
+  "where": "1680 · queried · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1680 · queried · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ },
+ {
+  "where": "1680 · status · precondition: grouped",
+  "ok": true,
+  "detail": "6 headings"
+ },
+ {
+  "where": "1680 · status · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1680 · status · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ },
+ {
+  "where": "1680 · location · precondition: grouped",
+  "ok": true,
+  "detail": "4 headings"
+ },
+ {
+  "where": "1680 · location · nothing between the card's top edge and the column headings",
+  "ok": true,
+  "detail": "{\"gap\":0,\"frameGap\":0,\"index\":0,\"above\":[]}"
+ },
+ {
+  "where": "1680 · location · the headings take the card's 16px top corners",
+  "ok": true,
+  "detail": "16px 16px"
+ }
+]

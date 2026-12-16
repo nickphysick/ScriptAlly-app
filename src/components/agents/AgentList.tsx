@@ -779,7 +779,7 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
       case "add": return { el: vis(".aglist [data-cl24='add']") ?? vis("[data-cl24='band-add']"), text: "Start here. Name and agency are enough; the rest can wait." };
       case "search": return { el: vis(".aglist [data-cl26='find']"), text: "Type a name or an agency. The list narrows as you type." };
       /* v26 C — the index row under the band (full screen is retired) */
-      case "pin": return { el: vis(".aglist [data-cl26='index']") ?? vis(".aglist [data-clq='group']"), text: "Press a group to jump to it. Change the grouping and the row follows." };
+      case "pin": return { el: vis(".aglist [data-cl26='group-head']") ?? vis(".aglist [data-clq='group']"), text: "Press a group's heading to fold it away. Press it again to open it." };
       case "open": return { el: row(), text: "Click any agent. Their card opens on the right." };
       /* the card is portalled with its panel (outside .aglist); full screen's wide card has its own Edit agent */
       case "edit": return { el: vis("[data-cl24='panel'] [data-cl24='link'][data-k='edit']") ?? vis("[data-cl24='wide-edit']") ?? row(), text: "Press Edit agent. Everything on the card can be changed there." };
@@ -1166,7 +1166,7 @@ export const AgentList: React.FC<AgentListProps> = ({ searchQuery, onNavigate, a
           sortKey={sortNow} reversed={revNow} onSort={(v) => chooseView({ sort: v.key, reversed: v.reversed })}
           filters={filters} onFilters={setFilters} onClearAll={clearFilters} search={search} onSearch={setSearch}
           genreWord={(raw) => genreLabel(raw, personalGenres)} genreHit={bookHit}
-          openId={cardId} onOpen={pickCard} onJump={() => tickGuide.current("pin")}
+          openId={cardId} onOpen={pickCard} onFold={() => tickGuide.current("pin")}
           wouldShow={(f) => factsAll.reduce((n, x) => n + (inPool(x) && inSet(x, sets) && matchesContactFilters(x, f) ? 1 : 0), 0)}
           gapsOf={(id) => agentGapLine(hk, id)?.words ?? null}
           onFill={(id) => {

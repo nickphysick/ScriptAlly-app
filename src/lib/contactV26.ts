@@ -87,7 +87,7 @@ export const countriesOf = (facts: readonly AgentFacts[]): number =>
 
 /** a group heading's mark: the dotted navy ring (not yet queried), the solid navy disc (queried), a status's own
  *  StatusDot, or a country's flag */
-export type GroupMark = { kind: "nq" } | { kind: "queried" } | { kind: "stage"; stage: StatusKey } | { kind: "flag"; code: string } | { kind: "none" };
+export type GroupMark = { kind: "nq" } | { kind: "queried" } | { kind: "stage"; stage: StatusKey } | { kind: "flag"; code: string } | { kind: "nloc" } | { kind: "none" };
 export type SectionKind = "group" | "all";
 export interface Section {
   key: string;
@@ -133,7 +133,7 @@ export function sections(sorted: readonly AgentFacts[], group: Group26, home?: s
       groups = codes.map((c) => ({ key: `g:${c}`, kind: "group" as const, label: name(c), mark: { kind: "flag" as const, code: c },
         ids: sorted.filter((x) => normaliseCountry(x.agent.country) === c).map((x) => x.agent.id) }));
       const none = sorted.filter((x) => !normaliseCountry(x.agent.country)).map((x) => x.agent.id);
-      if (none.length) groups.push({ key: "g:-", kind: "group", label: NO_LOCATION, mark: { kind: "none" }, ids: none });
+      if (none.length) groups.push({ key: "g:-", kind: "group", label: NO_LOCATION, mark: { kind: "nloc" }, ids: none });
       break;
     }
     default: {

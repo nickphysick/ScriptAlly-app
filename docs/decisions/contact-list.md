@@ -2,12 +2,19 @@
 
 ## Current state
 
-- Newest recorded build: Contact list tidy v2 (15 Dec, branch-only, section below; it builds on tidy v1, which it partly replaces); before it Contact list rows v1.3 (27 Nov), v1.2.1, v1.2, v1. Before it: Contact list v18 → v18.3 (15–17 Oct; refs design-refs/contact-list-v18*/, reports reports/contact-list-v18*/). v18's branch tip is in main.
+- Newest recorded build: Contact list tidy v2.1 (16 Dec, branch-only, section below), over tidy v2 (15 Dec; it builds on tidy v1, which it partly replaces); before it Contact list rows v1.3 (27 Nov), v1.2.1, v1.2, v1. Before it: Contact list v18 → v18.3 (15–17 Oct; refs design-refs/contact-list-v18*/, reports reports/contact-list-v18*/). v18's branch tip is in main.
 - The agent card v1 (5 Oct) is the only agent editor; v16's agent panel and full screen stand where v17/v18 do not replace them.
 - The Agent list spec (July) and v11–v15 are older builds kept for their data laws (the three axes, materials storage, the two-systems exception).
 - Agent location/territory: ISO alpha-2 `country` + `homeCountry`; see the section of that name.
 - Moved verbatim from CLAUDE.md on 11 Nov 2026 (CLAUDE.md diet; map in docs/claude-md-diet/MAP.md). Sections are newest first by the date in their heading; undated sections come last. A section headed “Branch-only” was recorded as not merged; the note under it says what the 11 Nov check found.
 - Later work than the newest section here may exist on branches, with its report under reports/<name>/REPORT.md on that branch. Check `git log` before trusting any “current” claim below.
+
+## Branch-only (not on main): `contact-list-tidy-v2-1` — no strip, folding group headings, flags, No location's mark (16 Dec; ref = design-refs/contact-list-tidy-v2-1/contact-list-tidy-v2-1.html; report reports/contact-list-tidy-v2-1/REPORT.md)
+- **No strip above the column headings:** `Index26` (the navy group tabs) is deleted, with its jump and "current section" machinery and the `.cl26-ix*` rules; the headings are the card's top again (16px corners). The page guide's third step is now "Fold a group" (key "pin" kept; it ticks when a group heading is pressed).
+- **Group headings fold:** the `.cl26-gh` band is `role="button"`, `aria-expanded`, Enter/Space, a focus ring, hover #e1e7ef, a 28px #4a5a73 chevron turned -90° when folded (180ms). Folded, the band drops its bottom line, so stacked bands share one #d3deea line, and its rows are not rendered. **Fold state is view state only:** per grouping, in ContactSheet26's memory (the page stays mounted, so it lasts the visit; a reload clears it), never stored; while Find has text every group is open.
+- **Flags:** a group's flag is an empty span with the flag-icons class (`cl26-gflag fi fi-xx`), as the rows draw theirs; `flagFor` returns the CLASS PAIR, never a glyph — never print it.
+- **No location:** last (unchanged from v2); mark `nloc`, a 16px dotted ring #8a8076; never counted as a country for offering Location (unchanged).
+- **Locks:** `tests/e2e/contactListTidy21.measure.ts` W1–W4 (blanks Lang's country with `clrRead.mjs --country ""`, restores GB); unit `contactListRows.test.tsx`, `pageChecklist.test.ts`.
 
 ## Branch-only (not on main): `contact-list-tidy-v2` — the tinted heading, the reply column alone, the panel's drop-downs, the four groupings (15 Dec; ref = design-refs/contact-list-tidy-v2/contact-list-tidy-v2.html; report reports/contact-list-tidy-v2/REPORT.md)
 - **Replaces tidy v1's quiet rule and its policy mark.** The column headings: #faf8f4, min 40px, a 1px #e9e0d4 line beneath; labels Source Serif 4 600 13.5px #6b6058, the sorted one #1c130f, arrows 12px, the same at every tier. "Response time" (was "Response policy"; still the reply sort). The Agent label is indented 58px (50px below a card of 900, where the disc is 38px) so it starts over the names.

@@ -67,7 +67,8 @@ export interface ContactSheet26Props {
   onOpen: (id: string) => void;
   onExport: (rows: readonly AgentFacts[]) => void;
   /** the page guide's tick: an index entry was used */
-  onJump?: () => void;
+  /** Contact list tidy v2.1 — a group heading was pressed (the page guide's third step) */
+  onFold?: () => void;
   /** E — how many rows the list would show under these filters (v27: read by the rail, no longer by the band) */
   wouldShow?: (f: ContactFilters) => number;
   /** E — Housekeeping's gap words for an agent ("reply time", "wishlist"…), in its order, or null */
@@ -117,9 +118,6 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
   /* Contact list tidy v2 — the groups over the sorted pool, so a heading's sort sorts inside every group; empty groups
      are hidden, and one group alone draws no heading (kind "all") */
   const drawn = useMemo(() => sections(p.pool, p.group, p.homeCountry), [p.pool, p.group, p.homeCountry]);
-  const secEls = useRef(new Map<string, HTMLElement>());
-  const [current, setCurrent] = useState<string | null>(null);
-  const jumping = useRef<{ key: string; until: number } | null>(null);
 
   /* Contact list rows v1.2 — the heading row's sticky top IS the filter panel's (`.qc153-rail`'s own computed top), read
      from the panel, never restated; re-read when --pin-cover moves (the slim row) and on resize. And whether it is stuck,
@@ -162,49 +160,31 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
     return () => ro.disconnect();
   }, []);
 
-  /* ONE READER: the section nearest the pinned headings. Contact list header v2: the pin's sticky top is read off the pin
-     itself (`var(--pin-cover, 12px)` and the bar's strip), never a literal. QC layout v1 — no `stuck`: nothing paints
-     differently when the pin is stuck (the mask it switched on is deleted). */
+  /* ONE READER: whether the pinned headings are stuck. Contact list header v2: the pin's sticky top is read off the pin
+     itself (`var(--pin-cover, 12px)` and the bar's strip), never a literal. Contact list tidy v2.1 — the index strip and its
+     "current section" are retired. */
   const read = useCallback(() => {
     const pin = pinRef.current, card = cardRef.current;
     const sc = card?.closest<HTMLElement>(".wpg-scroll");
     if (!pin || !card || !sc) return;
     const top = sc.getBoundingClientRect().top;
     const at = pinTopOf(pin);
-    /* the section nearest the pinned headings: the last one whose top has reached the headings' foot */
-    const line = top + at + pin.offsetHeight + 2;
-    let cur: string | null = null;
-    for (const sec of drawnRef.current) {
-      const el = secEls.current.get(sec.key);
-      if (!el) continue;
-      if (cur === null || el.getBoundingClientRect().top <= line) cur = sec.key; else break;
-    }
     /* stuck: the heading row at its sticky top while the frame's top has gone above it */
     const fr = pin.parentElement?.getBoundingClientRect();
     const st = !!fr && pin.getBoundingClientRect().top <= top + at + 1 && fr.top < top + at - 1;
     setStuck((v) => (v === st ? v : st));
-    const j = jumping.current;
-    if (j && performance.now() < j.until) cur = j.key; else jumping.current = null;
-    setCurrent((v) => (v === cur ? v : cur));
   }, []);
-  const drawnRef = useRef(drawn);
-  drawnRef.current = drawn;
   useEffect(() => { read(); }, [drawn, read]);
-  /* a click: the section's first row lands directly under the pinned headings */
-  const jump = useCallback((key: string) => {
-    const el = secEls.current.get(key), pin = pinRef.current;
-    const sc = cardRef.current?.closest<HTMLElement>(".wpg-scroll");
-    if (!el || !pin || !sc) return;
-    /* where the pin will sit once there: under the slim pinned row, which shows as soon as the header is gone */
-    const slim = cardRef.current?.closest<HTMLElement>(".clv-group")?.querySelector<HTMLElement>(":scope > .qc156-slim"); /* the collapsed bar (QC layout v1.1) */
-    const ahead = slim && !slim.hasAttribute("data-shown") ? slim.offsetHeight : 0;
-    const delta = el.getBoundingClientRect().top - (sc.getBoundingClientRect().top + pinTopOf(pin) + ahead + pin.offsetHeight);
-    const reduce = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    jumping.current = { key, until: performance.now() + (reduce ? 50 : 900) };
-    setCurrent(key);
-    sc.scrollTo({ top: sc.scrollTop + delta, behavior: reduce ? "auto" : "smooth" });
-    p.onJump?.();
-  }, [p]);
+  /* Contact list tidy v2.1 — FOLDING: view state only, never saved. One set of folded group keys per grouping, kept for
+     as long as the page is mounted (the visit; a reload clears it). While Find has text every group shows open, so a match
+     is never hidden in a folded group; clearing it restores what was folded. */
+  const [folds, setFolds] = useState<Partial<Record<Group26Key, ReadonlySet<string>>>>({});
+  const searching = p.search.trim() !== "";
+  const isFolded = (key: string) => !searching && !!folds[p.group]?.has(key);
+  const toggleFold = (key: string) => {
+    setFolds((f) => { const cur = new Set(f[p.group] ?? []); if (cur.has(key)) cur.delete(key); else cur.add(key); return { ...f, [p.group]: cur }; });
+    p.onFold?.();
+  };
   useEffect(() => {
     const sc = cardRef.current?.closest<HTMLElement>(".wpg-scroll");
     if (!sc) return undefined;
@@ -246,7 +226,6 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
           the page's ground painted above it (contactListRows.css). The index and applied rows sit above it at the frame's
           top and scroll away; the margin labels still stick under it. The cap (v1.1's `.clq-cap`) is retired. */}
       <div className="cl26-frame" data-cl26="frame">
-          {drawn.length > 1 ? <Index26 secs={drawn} current={current ?? drawn[0]?.key ?? null} onJump={jump} /> : null}
           {/* List filters v1 — the applied row (shell/AppliedRow): a set, the filters, the search in quotes; Clear all */}
           {applied.length > 0 || p.setChip || findText ? (
             <AppliedRow hook="data-cl26" onClearAll={() => { p.onClearFilters(); p.onSearch(""); }} chips={[
@@ -319,17 +298,21 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
           <div className="cl26-body" role="rowgroup" data-cl26="rows" data-cl24="table" data-kind={drawn[0]?.kind ?? "all"}>
             {drawn.map((sec) => (
               <div key={sec.key} className="cl26-sec" data-cl26="section" data-k={sec.key} data-kind={sec.kind} data-n={sec.ids.length}
-                ref={(el) => { if (el) secEls.current.set(sec.key, el); else secEls.current.delete(sec.key); }}>
+                data-folded={sec.kind === "group" && isFolded(sec.key) ? "" : undefined}>
                 {/* Contact list tidy v2 (B3) — THE group heading (one, restyled): its mark, its name, its count; pinned directly
                     under the column headings and pushed away by the next (contactListRows.css) */}
                 {sec.kind === "group" ? (
-                  <div className="cl26-gh" data-cl26="group-head" data-k={sec.key}>
+                  /* tidy v2.1 — the whole band is one pressable control: it folds and unfolds its group */
+                  <div className="cl26-gh" data-cl26="group-head" data-k={sec.key} role="button" tabIndex={0} aria-expanded={!isFolded(sec.key)}
+                    onClick={() => toggleFold(sec.key)}
+                    onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleFold(sec.key); } }}>
                     <GroupGlyph m={sec.mark} size={20} /><b>{sec.label}</b><small>{agentsWord(sec.ids.length)}</small>
+                    <span className="cl26-gc" data-cl26="group-chev" aria-hidden="true">{GROUP_CHEV}</span>
                   </div>
                 ) : null}
-                <div className="cl26-rows">
+                {sec.kind === "group" && isFolded(sec.key) ? null : <div className="cl26-rows">
                   {sec.ids.map((id) => { const x = byId.get(id); return x ? <Row26 key={id} x={x} p={p} /> : null; })}
-                </div>
+                </div>}
               </div>
             ))}
           </div>
@@ -346,6 +329,8 @@ export const ContactSheet26: React.FC<ContactSheet26Props> = (p) => {
   );
 };
 
+/** tidy v2.1 — the group heading's 28px chevron: points down open, turned to point right when folded (contactListRows.css) */
+const GROUP_CHEV = <svg viewBox="0 0 28 28" width="28" height="28"><path d="M9 11.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 /** a status group's mark: the status's own StatusDot (closed is the passed mark); Not queried has none, so the ring */
 const STAGE_STATUS: Record<StatusKey, QueryStatus | null> = {
   none: null, queried: QueryStatus.QUERIED, pr: QueryStatus.PARTIAL_REQUESTED, ps: QueryStatus.PARTIAL_SENT, fr: QueryStatus.FULL_REQUESTED,
@@ -360,7 +345,10 @@ export const GroupGlyph: React.FC<{ m: GroupMark; size?: number }> = ({ m, size 
     case "nq": return box(<svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7" fill="none" stroke="#2a3a52" strokeWidth="1.6" strokeDasharray="1.6 2.4" /></svg>);
     case "queried": return box(<svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7.6" fill="#2a3a52" /></svg>);
     case "stage": { const st = STAGE_STATUS[m.stage]; return box(st ? <StatusDot status={st} overrideSize={size} /> : <svg viewBox="0 0 20 20" width={size} height={size}><circle cx="10" cy="10" r="7" fill="none" stroke="#2a3a52" strokeWidth="1.6" strokeDasharray="1.6 2.4" /></svg>); }
-    case "flag": return box(<i className="cl26-gf">{flagFor(m.code) ?? m.code}</i>);
+    /* tidy v2.1 — the flag the way a row draws it: the flag-icons class on an empty span (never its text) */
+    case "flag": { const cl = flagFor(m.code); return cl ? box(<span className={`cl26-gflag ${cl}`} data-cl26="group-flag" />) : null; }
+    /* "No location": a 16px dotted ring in #8a8076, no flag */
+    case "nloc": return box(<svg viewBox="0 0 16 16" width={16} height={16}><circle cx="8" cy="8" r="6.2" fill="none" stroke="#8a8076" strokeWidth="1.4" strokeDasharray="1.4 2.2" /></svg>);
     case "none": return null;
     default: { const unhandled: never = m; return unhandled; }
   }
@@ -502,53 +490,3 @@ function rowIntoView(row: HTMLElement) {
   if (under > 0) sc.scrollTop -= under;
 }
 
-/* ── C · the index row ──────────────────────────────────────────────────────────────────────────────────────────── */
-/* It names exactly the groups the list draws, in the same order (the one `sections` partition), each with its mark and
-   count; drawn only while two or more groups show (Contact list tidy v2: the letters, weeks and months are retired). When the entries overflow, the strip scrolls sideways with a fade and an arrow
-   at each end; the current entry is kept in view. */
-const Index26: React.FC<{ secs: readonly Section[]; current: string | null; onJump: (key: string) => void }> = ({ secs, current, onJump }) => {
-  const stripRef = useRef<HTMLDivElement>(null);
-  const [over, setOver] = useState<{ l: boolean; r: boolean; on: boolean }>({ l: false, r: false, on: false });
-  const measure = useCallback(() => {
-    const el = stripRef.current;
-    if (!el) return;
-    const on = el.scrollWidth > el.clientWidth + 1;
-    const next = { on, l: on && el.scrollLeft > 1, r: on && el.scrollLeft + el.clientWidth < el.scrollWidth - 1 };
-    setOver((v) => (v.on === next.on && v.l === next.l && v.r === next.r ? v : next));
-  }, []);
-  useLayoutEffect(() => {
-    measure();
-    const el = stripRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [measure, secs]);
-  /* the current entry, centred when it changes */
-  useEffect(() => {
-    const el = stripRef.current;
-    const b = current ? el?.querySelector<HTMLElement>(`[data-cl26="ix"][data-k="${CSS.escape(current)}"]`) : null;
-    if (!el || !b || el.scrollWidth <= el.clientWidth + 1) return;
-    const left = b.offsetLeft - (el.clientWidth - b.offsetWidth) / 2;
-    el.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [current]);
-  const by = (dir: -1 | 1) => { const el = stripRef.current; if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" }); };
-  return (
-    <div className="cl26-ix" data-cl26="index" data-over={over.on ? "" : undefined} role="navigation" aria-label="Jump to a section">
-      {over.on ? <button type="button" className="cl26-ixa" data-cl26="ix-prev" aria-label="Scroll the index back" disabled={!over.l} onClick={() => by(-1)}>‹</button> : null}
-      <div className="cl26-ixw" data-l={over.l ? "" : undefined} data-r={over.r ? "" : undefined}>
-        <div className="cl26-ixs" ref={stripRef} onScroll={measure} data-cl26="ix-strip">
-          {secs.map((sec) => (
-            <button key={sec.key} type="button" className="cl26-ixe" data-cl26="ix" data-k={sec.key} data-n={sec.ids.length}
-              aria-current={current === sec.key ? "true" : undefined} onClick={() => onJump(sec.key)} aria-label={`${sec.label}, ${agentsWord(sec.ids.length)}`}>
-              <GroupGlyph m={sec.mark} size={15} />
-              <span className="cl26-ixl">{sec.label}</span>
-              <em className="cl26-ixn">{sec.ids.length}</em>
-            </button>
-          ))}
-        </div>
-      </div>
-      {over.on ? <button type="button" className="cl26-ixa" data-cl26="ix-next" aria-label="Scroll the index on" disabled={!over.r} onClick={() => by(1)}>›</button> : null}
-    </div>
-  );
-};

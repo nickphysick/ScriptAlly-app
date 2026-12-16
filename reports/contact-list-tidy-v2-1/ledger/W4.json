@@ -1,0 +1,52 @@
+[
+ {
+  "where": "1288 · population: a No location group exists",
+  "ok": true,
+  "detail": "United Kingdom · Ireland · United States · No location"
+ },
+ {
+  "where": "1288 · \"No location\" is the last heading",
+  "ok": true,
+  "detail": "United Kingdom · Ireland · United States · No location"
+ },
+ {
+  "where": "1288 · its mark is the dotted ring (no flag)",
+  "ok": true,
+  "detail": "nloc"
+ },
+ {
+  "where": "1288 · no element's text contains \"fi fi-\"",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1288 · the country headings draw flags",
+  "ok": true,
+  "detail": "3 flags"
+ },
+ {
+  "where": "1680 · population: a No location group exists",
+  "ok": true,
+  "detail": "United Kingdom · Ireland · United States · No location"
+ },
+ {
+  "where": "1680 · \"No location\" is the last heading",
+  "ok": true,
+  "detail": "United Kingdom · Ireland · United States · No location"
+ },
+ {
+  "where": "1680 · its mark is the dotted ring (no flag)",
+  "ok": true,
+  "detail": "nloc"
+ },
+ {
+  "where": "1680 · no element's text contains \"fi fi-\"",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "where": "1680 · the country headings draw flags",
+  "ok": true,
+  "detail": "3 flags"
+ }
+]

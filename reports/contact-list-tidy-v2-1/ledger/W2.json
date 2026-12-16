@@ -1,0 +1,92 @@
+[
+ {
+  "where": "1288 · population: the home group has rows",
+  "ok": true,
+  "detail": "16"
+ },
+ {
+  "where": "1288 · every heading is a button, open",
+  "ok": true,
+  "detail": "[[\"g:GB\",\"button\",\"true\"],[\"g:IE\",\"button\",\"true\"],[\"g:US\",\"button\",\"true\"],[\"g:-\",\"button\",\"true\"]]"
+ },
+ {
+  "where": "1288 · pressed: its rows leave the page, aria-expanded=\"false\"",
+  "ok": true,
+  "detail": "0 rows, false"
+ },
+ {
+  "where": "1288 · pressed: the count text is unchanged",
+  "ok": true,
+  "detail": "16 agents vs 16 agents"
+ },
+ {
+  "where": "1288 · pressed: the other groups are untouched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1288 · the chevron turned (rotate -90°)",
+  "ok": true,
+  "detail": "matrix(0, -1, 1, 0, 0, 0)"
+ },
+ {
+  "where": "1288 · Enter: its rows are back, aria-expanded=\"true\", count unchanged",
+  "ok": true,
+  "detail": "16 rows, true, 16 agents"
+ },
+ {
+  "where": "1288 · the focused heading shows a ring",
+  "ok": true,
+  "detail": "{\"focus\":true,\"outline\":\"solid\"}"
+ },
+ {
+  "where": "1288 · Space folds it",
+  "ok": true,
+  "detail": "false"
+ },
+ {
+  "where": "1680 · population: the home group has rows",
+  "ok": true,
+  "detail": "16"
+ },
+ {
+  "where": "1680 · every heading is a button, open",
+  "ok": true,
+  "detail": "[[\"g:GB\",\"button\",\"true\"],[\"g:IE\",\"button\",\"true\"],[\"g:US\",\"button\",\"true\"],[\"g:-\",\"button\",\"true\"]]"
+ },
+ {
+  "where": "1680 · pressed: its rows leave the page, aria-expanded=\"false\"",
+  "ok": true,
+  "detail": "0 rows, false"
+ },
+ {
+  "where": "1680 · pressed: the count text is unchanged",
+  "ok": true,
+  "detail": "16 agents vs 16 agents"
+ },
+ {
+  "where": "1680 · pressed: the other groups are untouched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "where": "1680 · the chevron turned (rotate -90°)",
+  "ok": true,
+  "detail": "matrix(0, -1, 1, 0, 0, 0)"
+ },
+ {
+  "where": "1680 · Enter: its rows are back, aria-expanded=\"true\", count unchanged",
+  "ok": true,
+  "detail": "16 rows, true, 16 agents"
+ },
+ {
+  "where": "1680 · the focused heading shows a ring",
+  "ok": true,
+  "detail": "{\"focus\":true,\"outline\":\"solid\"}"
+ },
+ {
+  "where": "1680 · Space folds it",
+  "ok": true,
+  "detail": "false"
+ }
+]
