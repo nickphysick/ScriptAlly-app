@@ -1,0 +1,252 @@
+{
+  "rows": [
+    {
+      "where": "1288 next: the control under \"Nell asked for more\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Nell ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Nell asked for more It stays on Nell’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Nell will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 + Nell asked for something "
+    },
+    {
+      "where": "1288 next: \"Nell will have 60 of about 368 pages\", key \"pages 1 to 10\" / \"pages 11 to 60\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Nell ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Nell asked for more It stays on Nell’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Nell will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 + Nell asked for something else too Back Carry on"
+    },
+    {
+      "where": "1288 next: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1288 next card: \"Nell asked for more\", \"Pages 11 to 60\", \"60 of about 368 pages in all\", \"Partial requested\", no \"More requested\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ NA Nell Arden No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Nell your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later NA Nell asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Nell your partial 10 pages Synopsis As asked 16 Nov 30 days later NA Nell asked for more Pages 11 to 60 Send by 19 Dec · 60 of about 368 pages in all 16 Dec Send Nell more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1288 blocked: \"Bea already has up to page 10. Pick a later page.\" and Log it is off",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Bea ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Bea asked for more It stays on Bea’s query, so you know exactly what to send. HOW MUCH MORE The next Up to page Common page 30 page 50 page 100 Bea already has up to page 10. Pick a later page. + Bea asked for something else too Back Pick a later amount to carry on | asked-go: 0"
+    },
+    {
+      "where": "1288 blocked card: nothing logged (no \"asked for more\")",
+      "ok": true,
+      "detail": "Partial sent ⋯ ✕ BL Bea Lowe No agency With the agent since 16 Nov The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials5 Notes You sent Bea your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later BL Bea asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Bea your partial 10 pages Synopsis Matches what they asked for 16 Nov Waiting on Bea "
+    },
+    {
+      "where": "1288 end: \"That’s about the whole manuscript.\" + the full-manuscript advice, not converted",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Cy ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Cy asked for more It stays on Cy’s query, so you know exactly what to send. HOW MUCH MORE The next Up to page Common page 30 page 50 page 100 That’s about the whole manuscript. If Cy asked for all of it, choose the full manuscript option. Already sent: pages 1 to 10 This request: pages 11 to 400 + Cy asked for something else too Back Carry on"
+    },
+    {
+      "where": "1288 end: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1288 end card: a partial request for more (Partial requested), the range \"Pages 11 to 400\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ CM Cy Moss No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Cy your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later CM Cy asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Cy your partial 10 pages Synopsis As asked 16 Nov 30 days later CM Cy asked for more Pages 11 to 400 Send by 19 Dec · 400 of about 368 pages in all 16 Dec Send Cy more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1288 again: \"Dot already has your synopsis\", button \"I sent it again\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Dot ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Dot asked for more It stays on Dot’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Dot already has your synopsis Record it as sent again instead. No new request. DOT ALSO ASKED FOR Author bio Synopsis again Something else Back I sent it again"
+    },
+    {
+      "where": "1288 again: the card opens on the send's correction (\"I sent it again\", \"It didn’t arrive the first time\")",
+      "ok": true,
+      "detail": "BETA You're using QueryHawk before it's finished. Your data is real and kept safely — but expect the odd rough edge, and tell us when you find one. × Dashboard Queries Agents Materials Tasks 60 Feedback ST Manuscript H QueryHawk Dashboard QUERIES Queries Responses Analytics AGENTS Contact list Discover MATERIALS Overview Manuscript Materials Submission packages TASKS Overview To-do list 60 Corkboard Give feedback BETA ST The Smoke Test Querying · 9 with you H harness Pro trial · Upgrade Query Ce"
+    },
+    {
+      "where": "1288 plus: \"30 of about 368 pages\", \"Plus: a series outline\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Eli ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Eli asked for more It stays on Eli’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Eli will have 30 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 30 Plus: a series outline ELI ALSO ASKED FOR Author bio Synopsis again Something else Back Carry on"
+    },
+    {
+      "where": "1288 plus: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1288 plus card: \"Pages 11 to 30\", \"a series outline\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ EQ Eli Quint No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Eli your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later EQ Eli asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Eli your partial 10 pages Synopsis As asked 16 Nov 30 days later EQ Eli asked for more “a series outline” Pages 11 to 30 Send by 19 Dec · 30 of about 368 pages in all 16 Dec Send Eli more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1288 To-do next: \"Send Nell more\", \"Nell Arden · Pages 11 to 60, synopsis\"? (synopsis not asked: \"Nell Arden · Pages 11 to 60\")",
+      "ok": true,
+      "detail": "Send Nell more Nell Arden · Pages 11 to 60 Today"
+    },
+    {
+      "where": "1288 desk next: \"Once sent, Nell will have 60 of about 368 pages\"",
+      "ok": true,
+      "detail": "Send Nell more Nell Arden 16 of 120 Today ‹ › Nell wants to read more. Send it yourself, then log it below. Nell’s timeline Waiting on you for 0 days Today Queried17 Oct Nell asked16 Dec 1 Tick what went Nell asked for pages 11 to 60 on 16 Dec. Send it from your own email, then tick what went. I’ve sent it Once sent, Nell will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 Sample Pages 11 to 60 Change + Something else went too 2 When did you send it? When might Nell reply? By 27 Jan, about 6 weeks.Change Withdraw it Snooze Two steps to go Log it Partial req"
+    },
+    {
+      "where": "1288 To-do end: \"Cy Moss · Pages 11 to 400\"",
+      "ok": true,
+      "detail": "Send Cy more Cy Moss · Pages 11 to 400 Today"
+    },
+    {
+      "where": "1288 To-do plus: \"Eli Quint · Pages 11 to 30, a series outline\"",
+      "ok": false,
+      "detail": "Send Eli more Eli Quint · Pages 11 to 30 Today"
+    },
+    {
+      "where": "1288 desk plus: \"Once sent, Eli will have 30 of about 368 pages\"; the sample starts at page 11",
+      "ok": true,
+      "detail": "Send Eli more Eli Quint 17 of 120 Today ‹ › Eli wants to read more. Send it yourself, then log it below. Eli’s timeline Waiting on you for 0 days Today Queried17 Oct Eli asked16 Dec 1 Tick what went Eli asked for pages 11 to 30 on 16 Dec. Send it from your own email, then tick what went. I’ve sent it Once sent, Eli will have 30 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 30 Sample Pages 11 to 30 Change + Something else went too 2 When did you send it? When might Eli reply? By 27 Jan, about 6 weeks.Change Withdraw it Snooze Two steps to go Log it Partial requested E"
+    },
+    {
+      "where": "1288 To-do blocked: no send row",
+      "ok": true,
+      "detail": "(no row)"
+    },
+    {
+      "where": "1288 To-do again: no send row",
+      "ok": true,
+      "detail": "(no row)"
+    },
+    {
+      "where": "1680 next: the control under \"Fay asked for more\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Fay ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Fay asked for more It stays on Fay’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Fay will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 + Fay asked for something else "
+    },
+    {
+      "where": "1680 next: \"Fay will have 60 of about 368 pages\", key \"pages 1 to 10\" / \"pages 11 to 60\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Fay ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Fay asked for more It stays on Fay’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Fay will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 + Fay asked for something else too Back Carry on"
+    },
+    {
+      "where": "1680 next: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1680 next card: \"Fay asked for more\", \"Pages 11 to 60\", \"60 of about 368 pages in all\", \"Partial requested\", no \"More requested\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ FR Fay Rook No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Fay your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later FR Fay asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Fay your partial 10 pages Synopsis As asked 16 Nov 30 days later FR Fay asked for more Pages 11 to 60 Send by 19 Dec · 60 of about 368 pages in all 16 Dec Send Fay more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1680 blocked: \"Gus already has up to page 10. Pick a later page.\" and Log it is off",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Gus ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Gus asked for more It stays on Gus’s query, so you know exactly what to send. HOW MUCH MORE The next Up to page Common page 30 page 50 page 100 Gus already has up to page 10. Pick a later page. + Gus asked for something else too Back Pick a later amount to carry on | asked-go: 0"
+    },
+    {
+      "where": "1680 blocked card: nothing logged (no \"asked for more\")",
+      "ok": true,
+      "detail": "Partial sent ⋯ ✕ GH Gus Hale No agency With the agent since 16 Nov The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials5 Notes You sent Gus your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later GH Gus asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Gus your partial 10 pages Synopsis Matches what they asked for 16 Nov Waiting on Gus "
+    },
+    {
+      "where": "1680 end: \"That’s about the whole manuscript.\" + the full-manuscript advice, not converted",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Ida ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Ida asked for more It stays on Ida’s query, so you know exactly what to send. HOW MUCH MORE The next Up to page Common page 30 page 50 page 100 That’s about the whole manuscript. If Ida asked for all of it, choose the full manuscript option. Already sent: pages 1 to 10 This request: pages 11 to 400 + Ida asked for something else too Back Carry on"
+    },
+    {
+      "where": "1680 end: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1680 end card: a partial request for more (Partial requested), the range \"Pages 11 to 400\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ IP Ida Penn No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Ida your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later IP Ida asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Ida your partial 10 pages Synopsis As asked 16 Nov 30 days later IP Ida asked for more Pages 11 to 400 Send by 19 Dec · 400 of about 368 pages in all 16 Dec Send Ida more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1680 again: \"Jo already has your synopsis\", button \"I sent it again\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Jo ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Jo asked for more It stays on Jo’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Jo already has your synopsis Record it as sent again instead. No new request. JO ALSO ASKED FOR Author bio Synopsis again Something else Back I sent it again"
+    },
+    {
+      "where": "1680 again: the card opens on the send's correction (\"I sent it again\", \"It didn’t arrive the first time\")",
+      "ok": true,
+      "detail": "BETA You're using QueryHawk before it's finished. Your data is real and kept safely — but expect the odd rough edge, and tell us when you find one. × Dashboard Queries Agents Materials Tasks 63 Feedback ST Manuscript H QueryHawk Dashboard QUERIES Queries Responses Analytics AGENTS Contact list Discover MATERIALS Overview Manuscript Materials Submission packages TASKS Overview To-do list 63 Corkboard Give feedback BETA ST The Smoke Test Querying · 12 with you H harness Pro trial · Upgrade Query C"
+    },
+    {
+      "where": "1680 plus: \"30 of about 368 pages\", \"Plus: a series outline\"",
+      "ok": true,
+      "detail": "A partial request. Great work! Let’s record the details. × ✓ Agent Kit ✓ Reply Partial ✓ When Today 4 Asked for 5 Sent 6 Record Kit asked for more It stays on Kit’s query, so you know exactly what to send. HOW MUCH MORE The next Up to pages Common 20 pages 50 pages 100 pages Kit will have 30 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 30 Plus: a series outline KIT ALSO ASKED FOR Author bio Synopsis again Something else Back Carry on"
+    },
+    {
+      "where": "1680 plus: logged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "where": "1680 plus card: \"Pages 11 to 30\", \"a series outline\"",
+      "ok": true,
+      "detail": "Partial requested ⋯ ✕ KV Kit Vale No agency With you since 16 Dec The Smoke Test Adult · Literary fiction · 92,000 words Tracking Agent Materials6 Notes You sent Kit your query Covering letter Synopsis First 3 chapters 17 Oct 20 days later KV Kit asked for a partial 10 pages Synopsis 6 Nov 10 days later You sent Kit your partial 10 pages Synopsis As asked 16 Nov 30 days later KV Kit asked for more “a series outline” Pages 11 to 30 Send by 19 Dec · 30 of about 368 pages in all 16 Dec Send Kit more by 19 Dec Mark sent"
+    },
+    {
+      "where": "1680 To-do next: \"Send Fay more\", \"Fay Rook · Pages 11 to 60, synopsis\"? (synopsis not asked: \"Fay Rook · Pages 11 to 60\")",
+      "ok": true,
+      "detail": "Send Fay more Fay Rook · Pages 11 to 60 Today"
+    },
+    {
+      "where": "1680 desk next: \"Once sent, Fay will have 60 of about 368 pages\"",
+      "ok": true,
+      "detail": "Send Fay more Fay Rook 18 of 123 Today ‹ › Fay wants to read more. Send it yourself, then log it below. Fay’s timeline Waiting on you for 0 days Today Queried17 Oct Fay asked16 Dec 1 Tick what went Fay asked for pages 11 to 60 on 16 Dec. Send it from your own email, then tick what went. I’ve sent it Once sent, Fay will have 60 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 60 Sample Pages 11 to 60 Change + Something else went too 2 When did you send it? When might Fay reply? By 27 Jan, about 6 weeks.Change Withdraw it Snooze Two steps to go Log it Partial requested FR"
+    },
+    {
+      "where": "1680 To-do end: \"Ida Penn · Pages 11 to 400\"",
+      "ok": true,
+      "detail": "Send Ida more Ida Penn · Pages 11 to 400 Today"
+    },
+    {
+      "where": "1680 To-do plus: \"Kit Vale · Pages 11 to 30, a series outline\"",
+      "ok": false,
+      "detail": "Send Kit more Kit Vale · Pages 11 to 30 Today"
+    },
+    {
+      "where": "1680 desk plus: \"Once sent, Kit will have 30 of about 368 pages\"; the sample starts at page 11",
+      "ok": true,
+      "detail": "Send Kit more Kit Vale 20 of 123 Today ‹ › Kit wants to read more. Send it yourself, then log it below. Kit’s timeline Waiting on you for 0 days Today Queried17 Oct Kit asked16 Dec 1 Tick what went Kit asked for pages 11 to 30 on 16 Dec. Send it from your own email, then tick what went. I’ve sent it Once sent, Kit will have 30 of about 368 pages Already sent: pages 1 to 10 This request: pages 11 to 30 Sample Pages 11 to 30 Change + Something else went too 2 When did you send it? When might Kit reply? By 27 Jan, about 6 weeks.Change Withdraw it Snooze Two steps to go Log it Partial requested KV"
+    },
+    {
+      "where": "1680 To-do blocked: no send row",
+      "ok": true,
+      "detail": "(no row)"
+    },
+    {
+      "where": "1680 To-do again: no send row",
+      "ok": true,
+      "detail": "(no row)"
+    }
+  ],
+  "shots": [
+    "shots/1288-next-journey.png",
+    "shots/1288-next-card.png",
+    "shots/1288-blocked-journey.png",
+    "shots/1288-blocked-card.png",
+    "shots/1288-end-journey.png",
+    "shots/1288-end-card.png",
+    "shots/1288-again-journey.png",
+    "shots/1288-again-card.png",
+    "shots/1288-plus-journey.png",
+    "shots/1288-plus-card.png",
+    "shots/1288-next-todo-list.png",
+    "shots/1288-next-todo-desk.png",
+    "shots/1288-end-todo-list.png",
+    "shots/1288-end-todo-desk.png",
+    "shots/1288-plus-todo-list.png",
+    "shots/1288-plus-todo-desk.png",
+    "shots/1288-blocked-todo-list.png",
+    "shots/1288-again-todo-list.png",
+    "shots/1680-next-journey.png",
+    "shots/1680-next-card.png",
+    "shots/1680-blocked-journey.png",
+    "shots/1680-blocked-card.png",
+    "shots/1680-end-journey.png",
+    "shots/1680-end-card.png",
+    "shots/1680-again-journey.png",
+    "shots/1680-again-card.png",
+    "shots/1680-plus-journey.png",
+    "shots/1680-plus-card.png",
+    "shots/1680-next-todo-list.png",
+    "shots/1680-next-todo-desk.png",
+    "shots/1680-end-todo-list.png",
+    "shots/1680-end-todo-desk.png",
+    "shots/1680-plus-todo-list.png",
+    "shots/1680-plus-todo-desk.png",
+    "shots/1680-blocked-todo-list.png",
+    "shots/1680-again-todo-list.png"
+  ]
+}
