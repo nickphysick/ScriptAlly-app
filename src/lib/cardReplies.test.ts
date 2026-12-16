@@ -104,3 +104,49 @@ describe("Card replies v1 — the sample rule (BAKED 7)", () => {
     expect(src.match(/fresh\(nowMs, [^)]*\)/g)!.every((c) => /p\.phone\)$/.test(c))).toBe(true);
   });
 });
+
+describe("Card replies v1 — a pass asks how (BAKED 9, 10)", () => {
+  const no: RespAnswers = { ...base, kind: "no", words: "I admired the premise but the voice did not quite land for me." };
+  const stepOf = (a: RespAnswers) => {
+    const [p] = planOfResponse(ctx, a, []);
+    return { step: p.set.find((x) => x.path.startsWith("queries/q1/activity/"))!.data, query: p.query };
+  };
+  it("not logged until it says how", () => {
+    expect(() => planOfResponse(ctx, { ...no, how: null }, [])).toThrow(/says how/);
+  });
+  it("a reply with feedback: the kind, what it pointed to, the words and the next book are all stored", () => {
+    const { step, query } = stepOf({ ...no, how: "detailed", points: ["The voice", "Pacing"], nextBook: true });
+    expect(step.feedbackType).toBe("detailed");
+    expect(step.passPoints).toEqual(["The voice", "Pacing"]);
+    expect(step.openToMore).toBe(true);
+    expect(step.replyNote).toBe(no.words);
+    expect(query.rejectionFeedbackType).toBe("detailed");
+    expect(query.rejectionFeedbackText).toBe(no.words);
+  });
+  it("a personal reply: the stored triad's `standard`, no points", () => {
+    const { step, query } = stepOf({ ...no, how: "standard", points: ["The voice"], nextBook: true });
+    expect(step.feedbackType).toBe("standard");
+    expect(step.passPoints).toEqual([]);
+    expect(step.openToMore).toBe(true);
+    expect(query.rejectionFeedbackType).toBe("standard");
+  });
+  it("a form reply never carries the next book", () => {
+    const { step } = stepOf({ ...no, how: "form", nextBook: true });
+    expect(step.feedbackType).toBe("form");
+    expect(step.passPoints).toEqual([]);
+    expect(step).not.toHaveProperty("openToMore");
+  });
+  it("the phone's pass (no `how`) saves as it always did", () => {
+    const { step } = stepOf({ ...no });
+    expect(step.feedbackType).toBe("detailed");
+    expect(step).not.toHaveProperty("passPoints");
+  });
+  it("the desktop's pass step is the only way to Record, and the phone keeps its words step", async () => {
+    const { stagesOf } = await import("./queryActions/respondStages");
+    expect(stagesOf("no")).toEqual(["who", "reply", "when", "how", "check"]);
+    expect(stagesOf("no", true)).toEqual(["who", "reply", "when", "words", "check"]);
+    const src = readFileSync(new URL("../components/queries/centre/QcRespondStages.tsx", import.meta.url), "utf8");
+    expect(src).toMatch(/passReady\(s\.how\) \? carry\("how-go"/);
+  });
+});
+

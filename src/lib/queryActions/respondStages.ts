@@ -39,13 +39,15 @@ export const DAY = 86_400_000;
 /** Card replies v1 — `ch` (chased you for it) and `nt` (a note or a question) are the agent-reply entry (lib/agentReply,
  *  kinds `chaser` and `note`): they sit on the card as a note and never move the stage or the task (`to` is null). */
 export type RKind = "pr" | "fr" | "rr" | "of" | "no" | "ch" | "nt";
-export type RStage = "who" | "reply" | "when" | "asked" | "sent" | "words" | "next" | "by" | "others" | "details" | "check";
+export type RStage = "who" | "reply" | "when" | "asked" | "sent" | "words" | "how" | "next" | "by" | "others" | "details" | "check";
 export const KIND: Record<RKind, { t: string; s: string; short: string; stages: readonly RStage[]; to: QueryStatus | null }> = {
   pr: { t: "Asked for a partial", s: "Some pages or chapters", short: "Partial", stages: ["who", "reply", "when", "asked", "sent", "check"], to: QueryStatus.PARTIAL_REQUESTED },
   fr: { t: "Asked for the full manuscript", s: "The whole book", short: "Full", stages: ["who", "reply", "when", "asked", "sent", "check"], to: QueryStatus.FULL_REQUESTED },
   rr: { t: "Asked me to revise and resubmit", s: "Changes first, then another look", short: "R&R", stages: ["who", "reply", "when", "words", "next", "check"], to: QueryStatus.REVISE_RESUBMIT },
   of: { t: "Made an offer", s: "An offer of representation", short: "Offer", stages: ["who", "reply", "when", "by", "others", "check"], to: QueryStatus.OFFER },
-  no: { t: "Passed", s: "It closes the query.", short: "Passed", stages: ["who", "reply", "when", "words", "check"], to: QueryStatus.REJECTED },
+  /* Card replies v1 (BAKED 9) — a pass asks how before it can be logged: the "how" step holds the kind, what they pointed
+     to, their words and the next-book tick */
+  no: { t: "Passed", s: "It closes the query.", short: "Passed", stages: ["who", "reply", "when", "how", "check"], to: QueryStatus.REJECTED },
   ch: { t: "Chased you for it", s: "Sits on the card as a note", short: "Chase", stages: ["who", "reply", "when", "words", "check"], to: null },
   nt: { t: "Sent a note or a question", s: "Sits on the card as a note", short: "Note", stages: ["who", "reply", "when", "words", "check"], to: null },
 };
@@ -56,9 +58,11 @@ export const ALL_KINDS: readonly RKind[] = ["pr", "fr", "rr", "of", "no"];
 /** the track before the reply is known */
 export const GENERIC: readonly RStage[] = ["who", "reply", "when", "details", "check"];
 export const STAGE_LABEL: Record<RStage, string> = {
-  who: "Agent", reply: "Reply", when: "When", asked: "Asked for", sent: "Sent", words: "Their words", next: "Next", by: "Decide by", others: "Others", details: "Details", check: "Record",
+  who: "Agent", reply: "Reply", when: "When", asked: "Asked for", sent: "Sent", words: "Their words", how: "How", next: "Next", by: "Decide by", others: "Others", details: "Details", check: "Record",
 };
-export const stagesOf = (k: RKind | null, _phone = false): readonly RStage[] => (k ? KIND[k].stages : GENERIC);
+/** Card replies v1 — the phone keeps its pass as it was (nothing below 768px changes): their words, then the review */
+const PHONE_NO: readonly RStage[] = ["who", "reply", "when", "words", "check"];
+export const stagesOf = (k: RKind | null, phone = false): readonly RStage[] => (k === "no" && phone ? PHONE_NO : k ? KIND[k].stages : GENERIC);
 
 /**
  * THE LIKELY REPLIES FIRST, by where the query stands: Queried → partial, full, passed; Partial sent → full, passed,
@@ -117,8 +121,32 @@ export function openKindWords(k: RKind, open: Pick<StoredRequest, "status">, fir
   const what = open.status === QueryStatus.FULL_REQUESTED ? "full manuscript" : open.status === QueryStatus.REVISE_RESUBMIT ? "revision" : "partial";
   if ((k === "pr" || k === "fr") && KIND[k].to === open.status) return { t: "Changed what they want", s: `You say what ${first} is asking for now` };
   if (k === "fr") return { t: "Asked for the full manuscript instead", s: `Replaces the ${what} on your list` };
+  if (k === "no") return { t: "Passed", s: "Closes the query, once you’ve said how" };
   return { t: KIND[k].t, s: KIND[k].s };
 }
+
+/* ── a pass, and how (Card replies v1, BAKED 9 to 11) ─────────────────────────────────────────────────────── */
+
+/**
+ * THE APP'S OWN PASS KINDS (Step 0 e): the stored triad `rejectionFeedbackType` form / standard / detailed, entered as the
+ * record's `feedbackType` Form / No / Yes (lib/recordResponse `planResponse`), and the step's own `feedbackType` after it.
+ * Nick, 16 Dec: those three, worded as the ref words them.
+ */
+export type PassHow = "form" | "standard" | "detailed";
+export const PASS_HOW: readonly PassHow[] = ["form", "standard", "detailed"];
+export const passHowWords = (k: PassHow, first: string): { t: string; s: string; label: string } =>
+  k === "form" ? { t: "A form reply", s: "A standard no, nothing about your book", label: "Form reply" }
+  : k === "standard" ? { t: "A personal reply", s: "Written to you, without notes on the book", label: "Personal reply" }
+  : { t: "A reply with feedback", s: `${first} said what didn’t work`, label: "Reply with feedback" };
+/** the record's entry for each (lib/recordResponse maps Yes → detailed, No → standard, anything else → form) */
+export const PASS_FEEDBACK: Record<PassHow, "Form" | "No" | "Yes"> = { form: "Form", standard: "No", detailed: "Yes" };
+/** what a reply with feedback can point to (the ref's list) */
+export const PASS_POINTS = ["Not right for their list", "The opening", "The voice", "Pacing", "The premise", "Too close to a client’s book", "The market"] as const;
+/** the step's new key: what they pointed to, always a list on a pass that said how (empty unless it had feedback) */
+export const PASS_POINTS_FIELD = "passPoints" as const;
+
+/** a pass is ready to log once it says how (BAKED 9) */
+export const passReady = (how: PassHow | null | undefined): boolean => !!how && PASS_HOW.includes(how);
 
 /* ── the answers ───────────────────────────────────────────────────────────────────────────────────────────── */
 
@@ -152,6 +180,11 @@ export interface RespAnswers {
   rrBy: number | null;
   ofBy: number | null;
   others: "task" | "no" | null;
+  /* Card replies v1 — a pass: its kind, what they pointed to (with feedback only), and "would like to see your next book"
+     (never on a form reply). Absent on every other reply. */
+  how?: PassHow | null;
+  points?: readonly string[];
+  nextBook?: boolean;
 }
 
 /** the status the query lands on */
@@ -264,15 +297,23 @@ export function planOfResponse(c: PlanCtx & { feed: RawActivityDoc[] }, a: RespA
   /* BAKED 7 — a sample is never saved without an amount, on any route of this journey (the screens stop it first) */
   const unsized = [...askedMaterials(a), ...(a.sentQ === "yes" ? wentMaterials(a) : [])].some((m) => m.kind === "sample" && !(typeof m.n === "number" && m.n >= 1));
   if (unsized) throw new Error("A sample is saved with an amount (Card replies v1, BAKED 7)");
+  /* BAKED 9 — a pass says how before it saves. `how` absent is the phone's pass, unchanged (its words decide form or not) */
+  const legacyPass = a.kind === "no" && a.how === undefined;
+  if (a.kind === "no" && !legacyPass && !passReady(a.how)) throw new Error("A pass is logged once it says how (Card replies v1, BAKED 9)");
   const kind = a.kind === "pr" ? "partial_req" : a.kind === "fr" ? "full_req" : a.kind === "rr" ? "rr_req" : a.kind === "of" ? "offer" : "pass";
+  const how = a.how ?? "form";
   const resp = a.kind === "pr" || a.kind === "fr" ? (a.sentQ === "no" && a.sendBy != null ? { expectedBy: iso(a.sendBy) } : {})
     : a.kind === "rr" ? (a.rrNext === "yes" && a.rrBy != null ? { expectedBy: iso(a.rrBy) } : {})
     : a.kind === "of" ? { offerDeadline: iso(a.ofBy) }
-    : { feedbackType: a.words.trim() ? "Yes" : "Form" };
+    : legacyPass ? { feedbackType: a.words.trim() ? "Yes" : "Form" }
+    /* the kind the writer chose (BAKED 9); feedback's words are the query's feedback text, as the app's own picker kept them */
+    : { feedbackType: PASS_FEEDBACK[how], ...(how === "detailed" && a.words.trim() ? { feedbackText: a.words.trim() } : {}) };
+  /* a pass's own step fields: what they pointed to (always a list once it said how) and the next book (never on a form) */
+  const passStep = a.kind === "no" && !legacyPass ? { [PASS_POINTS_FIELD]: how === "detailed" ? [...(a.points ?? [])].slice(0, PASS_POINTS.length) : [], ...(how !== "form" && a.nextBook ? { openToMore: true } : {}) } : {};
   /* an offer whose telling goes on the to-do list carries the flag from the start (`tellLater`, the step's own field): the
      step is created in this batch, and a create cannot be followed by an update of it in the same batch */
   const tell = a.kind === "of" && a.others === "task" && others.length > 0;
-  const reply = planRecord({ ...c, existing }, kind, a.when, askedMaterials(a), { replyNote: a.words, resp: resp as never, ...(tell ? { step: { tellLater: true } } : {}) });
+  const reply = planRecord({ ...c, existing }, kind, a.when, askedMaterials(a), { replyNote: a.words, resp: resp as never, step: { ...passStep, ...(tell ? { tellLater: true } : {}) } });
   /* a partial's own request fields (the drawer's `saveResponse` writes these): the synopsis asked for, and a section */
   if (a.kind === "pr" && a.more) {
     /* v1.2 — a request for more: the synopsis asked for, and where the range starts (only past the opening) */

@@ -110,3 +110,7 @@
 .laq.rar .qad-step b .qad-typed { background: #fff; }
 .laq.rar .qad-step b .qad-typed:focus { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--navy) 50%, #fff), 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
 .laq.rar .qad-step b .qad-typed::placeholder { font-style: italic; color: #9a948b; font-size: 0.8em; }
+
+/* Card replies v1 — the pass step (BAKED 9, 10): its small labels, the chips of what they pointed to, a shorter words box */
+.laq.rar .rar-lab { margin: 18px 0 8px; font: 600 15px/1.3 var(--sp-serif); color: var(--ink); }
+.laq.rar .rar-ta.is-sh { min-height: 96px; }

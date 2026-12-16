@@ -36,7 +36,7 @@ import { materialIconKind } from "../../../lib/materialIcon";
 import {
   ALL_KINDS, EXTRAS, KIND, STAGE_LABEL, likelyKindsFor, replyKindWords, addDaysMs, askedList, daysSince, dm, extrasAsked, headline, plural, sampleWords, sod,
   recordedCopy, SENT_STAGES, stagesOf, taskLine, toneOf, toneStatus, w3dm, wdm, wentList, whenWord, type RKind, type RStage, type RespAnswers, type RespCounts,
-  openRequestKinds, openKindWords, isNoteKind,
+  openRequestKinds, openKindWords, isNoteKind, PASS_HOW, PASS_POINTS, passHowWords, passReady, type PassHow,
 } from "../../../lib/queryActions/respondStages";
 import { ICON, useReducedMotion } from "./QcLogStages";
 import { QcHowMuchMore, hmmFresh, hmmInput, type HmmAnswers } from "./QcHowMuchMore";
@@ -121,6 +121,8 @@ interface RState {
   notes: JourneyNote[]; noteOpen: boolean; draft: string; noteEdit: { id: string; text: string } | null;
   /** Asked again v1.2 — "How much more" (QcHowMuchMore), on a request for more on the desktop */
   hmm: HmmAnswers;
+  /** Card replies v1 — a pass: how (BAKED 9), what they pointed to (with feedback), the next book (never on a form) */
+  how: PassHow | null; points: string[]; nextBook: boolean;
 }
 /* Card replies v1 (BAKED 7) — on the desktop a sample starts with no amount: the writer gives one (the picker's empty box)
    before the journey can be logged. The phone keeps its 50 pages (nothing below 768px changes). */
@@ -132,6 +134,7 @@ const fresh = (nowMs: number, qid: string | null, phone = false): RState => ({
   sentQ: null, sentAt: "today", byDays: 3, byNone: false, wk: 8, wkNone: false, nudge: true, sentOk: false,
   words: "", wordsOk: false, rrNext: null, rrWk: 4, rrNone: false, rrOk: false, ofDays: 14, ofNone: false, ofOk: false, others: null,
   notes: [], noteOpen: false, draft: "", noteEdit: null, hmm: hmmFresh(),
+  how: null, points: [], nextBook: false,
 });
 
 /** Asked again v1.2 — what "How much more" asked for, as the journey's own picks: the "what went" step and the review
@@ -157,6 +160,7 @@ function isDone(s: RState, k: RStage): boolean {
     case "asked": return s.askOk;
     case "sent": return s.sentOk && (s.sentQ === "no" || s.wentOk);
     case "words": return s.wordsOk;
+    case "how": return passReady(s.how);
     case "next": return s.rrOk;
     case "by": return s.ofOk;
     case "others": return !!s.others;
@@ -221,6 +225,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     sendBy: s.byNone ? null : addDaysMs(today, s.byDays), expectBy, nudgeOn: s.nudge && expectBy != null ? expectBy : null,
     words: s.words.trim(), rrNext: s.rrNext, rrBy: s.rrNone ? null : addDaysMs(today, s.rrWk * 7),
     ofBy: s.ofNone ? null : addDaysMs(s.when, s.ofDays), others: s.others,
+    ...(s.kind === "no" && !p.phone ? { how: s.how, points: s.how === "detailed" ? s.points : [], nextBook: s.how !== "form" && s.nextBook } : {}),
   } : null);
 
   /* ── the colour: the query's status once picked, then where the reply moves it (lib/stageColours) ── */
@@ -542,6 +547,46 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
         onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && s.words.trim()) { e.preventDefault(); answer({ wordsOk: true }); } }} />
     </>
   );
+  /* ── How did {First} pass? (Card replies v1, BAKED 9 and 10) ── */
+  const howRef = useRef<HTMLTextAreaElement>(null);
+  const howBody = () => (
+    <>
+      <h2 className="laq-qh">How did {first} pass?</h2>
+      <p className="laq-qs" data-rar="how-lab">What kind of reply was it?</p>
+      <div className="laq-nopts" role="radiogroup" aria-label="What kind of reply was it?" data-rar="how">
+        {PASS_HOW.map((k) => {
+          const on = s.how === k, w = passHowWords(k, first);
+          return (
+            <div key={k} className={`laq-nopt${on ? " is-on" : ""}`} data-rar="opt-row" data-g="how" data-k={k} data-on={on ? "1" : "0"}>
+              <button type="button" role="radio" aria-checked={on} onClick={() => set({ how: k })}>
+                <span className="laq-rd" aria-hidden="true" /><span className="laq-tx"><b>{w.t}</b><span>{w.s}</span></span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {s.how === "detailed" ? <>
+        <p className="rar-lab" data-rar="points-lab">What did {first} point to?</p>
+        <div className="rar-xc" role="group" aria-label={`What did ${first} point to?`} data-rar="points">
+          {PASS_POINTS.map((x) => {
+            const on = s.points.includes(x);
+            return <button key={x} type="button" className={`laq-chip${on ? " is-on" : ""}`} aria-pressed={on} data-rar="point" data-k={x}
+              onClick={() => set({ points: on ? s.points.filter((y) => y !== x) : PASS_POINTS.filter((y) => y === x || s.points.includes(y)) })}>{x}</button>;
+          })}
+        </div>
+      </> : null}
+      {s.how ? <>
+        <p className="rar-lab" data-rar="how-words-lab">{first}’s words</p>
+        <textarea ref={howRef} className="rar-ta is-sh" data-rar="words" value={s.words} placeholder={`Paste ${first}’s reply. Optional.`} aria-label={`${first}’s words`}
+          onChange={(e) => set({ words: e.target.value })} />
+        {s.how !== "form" ? (
+          <button type="button" className={`rar-chk${s.nextBook ? " is-on" : ""}`} role="checkbox" aria-checked={s.nextBook} data-rar="next-book" onClick={() => set({ nextBook: !s.nextBook })}>
+            <span className="laq-ck" aria-hidden="true">{s.nextBook ? "✓" : ""}</span><span>{first} would like to see your next book</span>
+          </button>
+        ) : null}
+      </> : null}
+    </>
+  );
   const nextBody = () => (
     <>
       <h2 className="laq-qh">Will you revise it?</h2>
@@ -763,6 +808,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     }
     if (k === "sent") return s.sentQ === "yes" ? whenWord(sentMs, nowMs) : "Not yet";
     if (k === "words") return s.words.trim() ? "Added" : "Skipped";
+    if (k === "how") return s.how ? passHowWords(s.how, first).label : "";
     if (k === "next") return s.rrNext === "yes" ? "Revise" : s.rrNext === "close" ? "Close" : "Not sure";
     if (k === "by") return s.ofNone || s.when == null ? "No date" : dm(addDaysMs(s.when, s.ofDays));
     if (k === "others") return s.others === "task" ? "Task" : "Not now";
@@ -878,6 +924,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     if (s.step === "words") return <>{backBtn}<span className="laq-sp" /><button type="button" className="laq-lnk" data-rar="words-skip" onClick={() => answer({ words: "", wordsOk: true })}>Skip</button>
       <button type="button" className="laq-btn" data-rar="words-go" disabled={!s.words.trim()} onClick={() => answer({ wordsOk: true })}>Carry on {ICON.arrow}</button></>;
     if (s.step === "by") return <>{backBtn}<span className="laq-sp" />{carry("by-go", () => answer({ ofOk: true }))}</>;
+    /* BAKED 9 — no way on until the writer has said what kind of reply it was */
+    if (s.step === "how") return <>{backBtn}<span className="laq-sp" />{passReady(s.how) ? carry("how-go", () => answer({})) : hint("Say what kind of reply it was")}</>;
     if (s.step === "check") return <>
       <button type="button" className="laq-lnk" data-rar="cancel" onClick={() => leave()} disabled={busy || stamp}>Cancel</button>
       <span className="laq-sp" />
@@ -896,7 +944,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   );
 
   const body = s.step === "who" ? whoBody() : s.step === "reply" ? replyBody() : s.step === "when" ? whenBody() : s.step === "asked" ? askedBody()
-    : s.step === "sent" ? (s.sub === "went" ? wentBody() : sentBody()) : s.step === "words" ? wordsBody() : s.step === "next" ? nextBody()
+    : s.step === "sent" ? (s.sub === "went" ? wentBody() : sentBody()) : s.step === "words" ? wordsBody() : s.step === "how" ? howBody() : s.step === "next" ? nextBody()
     : s.step === "by" ? byBody() : s.step === "others" ? othersBody() : checkBody();
   return (
     <div ref={rootRef} className="laq rar" data-rar="root" data-step={s.step} data-kind={s.kind ?? ""} data-sub={s.step === "sent" ? s.sub : undefined} style={toneStyle}>
