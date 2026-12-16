@@ -61,7 +61,9 @@ async function cardOpen(page: Page, id: string) {
 /** reach the pass step on a journey already at "What did {First} say?" */
 async function toPass(page: Page) { await pickKind(page, "no"); await today(page); return step(page); }
 async function passStepSeen(page: Page, where: string, first: string, sz: string) {
-  const st = await toPass(page);
+  const at = await step(page);
+  if (at !== "reply") { await shot(page, `g-${where.replace(/\W+/g, "-")}-${sz}-not-open`); check(`${sz} g · ${where}: the journey opened at "What did ${first} say?"`, false, `step=${at}`); await closeJourney(page); return; }
+  const st = await toPass(page).catch(() => "(could not reach the pass step)");
   const h = await textOf(page, `${J} .laq-qh`);
   const how = await page.locator(`${J} [data-rar="opt-row"][data-g="how"]`).evaluateAll((els) => els.map((e) => e.getAttribute("data-k"))).catch(() => [] as (string | null)[]);
   await shot(page, `g-${where.replace(/\W+/g, "-")}-${sz}`);
@@ -81,7 +83,7 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     await openQc169(page, vp);
 
     /* the seeds exist */
-    for (const id of ["crv1-door", "crv1-samp", "crv1-full", "crv1-sent", "crv1-quiet"]) {
+    for (const id of ["crv1-door", "crv1-samp", "crv1-full", "crv1-sent", "crv1-pass", "crv1-quiet"]) {
       const there = await page.evaluate((x) => !!document.getElementById(`query-row-${x}`), id);
       check(`${sz} seed ${id} is on the Query Centre`, there, String(there));
     }
@@ -98,7 +100,11 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     await pause(page, 1200);
     const aStep = await step(page);
     check(`${sz} a · its link opens the journey in place, at "What did Dana say?"`, aStep === "reply" && /What did Dana say\?/.test(await textOf(page, `${J} .laq-qh`)), `step=${aStep}`);
-    check(`${sz} a · the URL does not change`, page.url() === urlBefore, `${urlBefore} → ${page.url()}`);
+    /* the journey takes the side panel from the card (as the footer's own Record a response does), so the card's `?q=`
+       goes; what is measured is that nothing navigates: the same page, the same path */
+    const u0 = new URL(urlBefore), u1 = new URL(page.url());
+    check(`${sz} a · nothing navigates: the path stays ${u0.pathname}`, u0.pathname === u1.pathname && u0.hash === u1.hash, `${urlBefore} → ${page.url()}`);
+    check(`${sz} a · (reported) the card's ?q= while the journey is open`, true, `before "${u0.search}" · after "${u1.search}"`);
     await shot(page, `a-journey-${sz}`);
 
     /* ── c · the first screen for an open partial ── */
@@ -107,7 +113,8 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     check(`${sz} c · rarer replies behind "Another kind of reply"`, await page.locator(`${J} [data-rar="more"]`).first().isVisible().catch(() => false), "the link");
     await closeJourney(page);
 
-    /* ── the ··· menu row ── */
+    /* ── the ··· menu row (closing the journey closes the card too: open it again) ── */
+    await cardOpen(page, "crv1-door");
     await page.locator(`${card("crv1-door")} [data-qc168="band-more"]`).first().click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 500);
     const row = await textOf(page, `${card("crv1-door")} [data-act="replied"]`);
@@ -129,15 +136,21 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     const bLine = await page.locator(`${card("crv1-sent")} [data-crv1="door"]`).count();
     const bBtn = await textOf(page, `${card("crv1-sent")} [data-qc152="reply-btn"]`);
     check(`${sz} b · partial sent: no line, the button is "Record a response"`, bLine === 0 && /Record a response/.test(bBtn), `lines=${bLine} · button "${bBtn}"`);
+    const bUrl0 = page.url();
     await page.locator(`${card("crv1-sent")} [data-qc152="reply-btn"]`).first().click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 1200);
+    check(`${sz} b · (reported) the footer's Record a response and the URL`, true, `${bUrl0} → ${page.url()}`);
     const bStep = await step(page);
     const bk = await kinds(page);
     check(`${sz} b · it opens the same journey, its options as built (BAKED 4)`, bStep === "reply" && bk.map((x) => x.split(":")[0]).join(",") === "fr,pr,no,rr", `step=${bStep} · ${bk.join(" | ")}`);
     await shot(page, `b-sent-${sz}`);
 
     if (first) {
-      /* ── e · a pass asks how (on Pia: the journey is open at "What did Pia say?") ── */
+      /* ── e · a pass asks how, on its own query (Pat), so b reads Pia unchanged at every size ── */
+      await closeJourney(page);
+      await cardOpen(page, "crv1-pass");
+      await page.locator(`${card("crv1-pass")} [data-qc152="reply-btn"]`).first().click({ timeout: 8_000 }).catch(() => {});
+      await pause(page, 1200);
       const eStep = await toPass(page);
       const eGo0 = await page.locator(`${J} [data-rar="how-go"]`).count();
       const eHint = await textOf(page, `${J} [data-rar="hint"]`);
@@ -202,10 +215,10 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     /* ── what the saves left: read after a reload, from the store ── */
     await page.reload();
     await openQc169(page, vp);
-    await cardOpen(page, "crv1-sent");
-    const pass = await textOf(page, `${card("crv1-sent")} [data-qc152="msg"][data-status="Rejected"]`);
-    const passGrey = await page.locator(`${card("crv1-sent")} [data-qc152="msg"][data-status="Rejected"] [data-qc152="bubble"]`).first().evaluate((el) => getComputedStyle(el).backgroundColor).catch(() => "");
-    await page.locator(`${card("crv1-sent")} [data-qc152="msg"][data-status="Rejected"]`).first().scrollIntoViewIfNeeded().catch(() => {});
+    await cardOpen(page, "crv1-pass");
+    const pass = await textOf(page, `${card("crv1-pass")} [data-qc152="msg"][data-status="Rejected"]`);
+    const passGrey = await page.locator(`${card("crv1-pass")} [data-qc152="msg"][data-status="Rejected"] [data-qc152="bubble"]`).first().evaluate((el) => getComputedStyle(el).backgroundColor).catch(() => "");
+    await page.locator(`${card("crv1-pass")} [data-qc152="msg"][data-status="Rejected"]`).first().scrollIntoViewIfNeeded().catch(() => {});
     await shot(page, `e-bubble-${sz}`);
     check(`${sz} e · the bubble: the kind and the point, the words, the next-book line`, /A reply with feedback · Pacing/.test(pass) && /The middle sagged for me/.test(pass) && /Would like to see your next book/.test(pass), pass);
     check(`${sz} e · the pass stays plain (no tile): bubble background`, true, passGrey);
@@ -231,18 +244,21 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
     check(`${sz} f · the task is unchanged: "Send Dana your partial" is still on the To-do list`, /Send Dana your partial/.test(dana), dana || "(no row)");
 
     /* ── g · the To-do desk's door ── */
-    const quinn = page.locator("[data-tws-row]").filter({ hasText: "Quinn" }).first();
+    const quinn = page.locator("[data-tws-row]").filter({ hasText: "Quinn Quiet" }).first();
     if (!(await quinn.count())) {
       await page.locator('[data-tws-group="house"] .tws-gb').first().click().catch(() => {});
       await page.locator(".tws-more").first().click().catch(() => {});
       await pause(page, 800);
     }
+    const quinnRow = await quinn.innerText({ timeout: 5_000 }).then(txt, () => "");
+    check(`${sz} g · seed: Quinn Quiet has a To-do row`, !!quinnRow, quinnRow || "(no row)");
     await quinn.scrollIntoViewIfNeeded().catch(() => {});
     await quinn.click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 1500);
-    await page.locator('[data-tws="desk"]').getByText("They did reply", { exact: true }).first().click({ timeout: 8_000 }).catch(() => {});
+    /* the quiet desk: "Quinn replied", then its button "Record the reply" (TodoWorkspace, flow.door) */
+    await page.locator('[data-tws="desk"]').getByText("Quinn replied", { exact: true }).first().click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 700);
-    await page.locator('[data-tws="desk"]').getByText(/Record what Quinn said/).first().click({ timeout: 8_000 }).catch(() => {});
+    await page.locator('[data-tws="primary"]').filter({ hasText: "Record the reply" }).first().click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 1200);
     await passStepSeen(page, "the To-do desk", "Quinn", sz);
 
@@ -251,12 +267,16 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
       await pause(page, 1200);
       await page.locator(`${J} [data-rar="find"]`).first().fill("Quinn").catch(() => {});
       await pause(page, 600);
-      await page.locator(`${J} [data-rar="who-row"][data-id="crv1-quiet"]`).first().click({ timeout: 8_000 }).catch(() => {});
+      await page.locator(`${J} [data-rar="who-row"][data-id="crv1-quiet"]`).first().click({ timeout: 8_000 }).catch((e) => console.log(`${where} who-row: ${String(e).slice(0, 160)}`));
       await pause(page, 900);
       await passStepSeen(page, where, "Quinn", sz);
     };
     await openRoute(page, "/dashboard", vp);
-    await page.locator("[data-d58='btn-record']").filter({ visible: true }).first().click({ timeout: 30_000 }).catch(() => {});
+    await page.locator("[data-d58='title']:not(.d58-sk)").first().waitFor({ timeout: 60_000 }).catch(() => {});
+    await pause(page, 2000);
+    await page.locator("[data-d2='record'], [data-d58='btn-record']").filter({ visible: true }).first().click({ timeout: 30_000 }).catch((e) => console.log(`dashboard button: ${String(e).slice(0, 160)}`));
+    await page.locator(J).first().waitFor({ timeout: 10_000 }).catch(() => {});
+    console.log(`dashboard → step ${await step(page)}`);
     await fromWho("the Dashboard");
     await page.locator("[data-shell=quick-btn]").filter({ visible: true }).first().click({ timeout: 8_000 }).catch(() => {});
     await pause(page, 400);

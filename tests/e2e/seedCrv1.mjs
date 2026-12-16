@@ -9,7 +9,8 @@
  *   door    Dana Door   an open partial, nothing sent, no send-by date   (the door line; the first screen; a chase)
  *   samp    Sam Sample  an open partial, nothing sent                    (Changed what they want: a sample needs an amount)
  *   full    Fen Full    an open full, nothing sent                       (the first screen has no "full instead")
- *   sent    Pia Pass    the partial sent, waiting on the agent           (no door line; Record a response; a pass)
+ *   sent    Pia Pass    the partial sent, waiting on the agent           (no door line; Record a response)
+ *   pass    Pat Pass    the same shape, kept for the pass                (Passed asks how; the bubble)
  *   quiet   Quinn Quiet queried 120 days ago, reply time 6 weeks         (the To-do desk's "They did reply" door)
  *
  *   node tests/e2e/seedCrv1.mjs              # write them
@@ -69,6 +70,8 @@ const CASES = {
   full: ["Fen Full", [["q", "Queried", D.full.q, 0, {}], ["ask", "Full Requested", D.full.ask, 0, { materials: [{ kind: "full" }] }]],
     { status: "Full Requested", fullRequestedDate: iso(D.full.ask), lastStatusChange: iso(D.full.ask), hasAgentResponded: true, revisionRound: 1, responseReceivedAt: iso(D.full.ask) }],
   sent: ["Pia Pass", [["q", "Queried", D.sent.q, 0, {}], ["ask", "Partial Requested", D.sent.ask, 0, { materials: [pg(50)] }], ["sent", "Partial Sent", D.sent.sent, 0, { materials: [pg(50)] }]],
+    { status: "Partial Sent", partialRequestedDate: iso(D.sent.ask), partialSentDate: iso(D.sent.sent), lastStatusChange: iso(D.sent.sent), hasAgentResponded: true, revisionRound: 1, responseReceivedAt: iso(D.sent.ask) }],
+  pass: ["Pat Pass", [["q", "Queried", D.sent.q, 0, {}], ["ask", "Partial Requested", D.sent.ask, 0, { materials: [pg(50)] }], ["sent", "Partial Sent", D.sent.sent, 0, { materials: [pg(50)] }]],
     { status: "Partial Sent", partialRequestedDate: iso(D.sent.ask), partialSentDate: iso(D.sent.sent), lastStatusChange: iso(D.sent.sent), hasAgentResponded: true, revisionRound: 1, responseReceivedAt: iso(D.sent.ask) }],
   quiet: ["Quinn Quiet", [["q", "Queried", D.quiet.q, 0, {}]], { status: "Queried", lastStatusChange: iso(D.quiet.q) }],
 };
