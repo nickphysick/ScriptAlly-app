@@ -38,6 +38,10 @@ import "./qcNavBar.css";
 export type QcNavView = "list" | "birds";
 /** Find's narrowest before the stage glyphs give way (the light bar's FIND_MIN, shell/ListBar) */
 export const NAV_FIND_MIN = 160;
+/** Birds-eye first v1 (B3) — the 11px dot before each top-level group heading's title, in both views (the ref's `.cm`).
+ *  Only these three groups (What's next's top level) get one; keyed as lib/birdsPiles' tops and the List's sections are. */
+export const GH_DOT = { act: "#dfa697", window: "#cfd5e0", closed: "#aaa59d" } as const;
+export const ghDot = (k: string): string | undefined => (GH_DOT as Record<string, string>)[k];
 export const NO_GROUPING = { key: "none", label: "No grouping", line: "One list, in the order you sort by" } as const;
 
 /* the switch's icons: the ref's (Birds-eye's staggered lines, the List's even ones) */

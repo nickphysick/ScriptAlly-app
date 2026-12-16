@@ -8,14 +8,14 @@
   .qc169 .qc153-grp.qc153-grp:has(> .qld-sec) { border-top: 0; }
   .qc169 .qld-top + .qc153-grp { border-top: 0; }
 
-  /* ── top-level: Needs action (its own element), No action needed, Closed ── */
-  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 20px 18px 10px; }
-  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) b { font: 400 22px/1.2 var(--sp-type) !important; color: #1c130f; }
-  .qc151.qc153 .qc169 :is(.qld-top, .qld-sec.qld-tl) small { display: inline; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; font: 400 16px/1.2 var(--sp-serif) !important; color: #5b4f47; }
+  /* ── top-level: Needs action (its own element), No action needed, Closed — Birds-eye first v1 (B2): these are
+     Birds-eye's group headings as built (deskBirds.css `.dbw-gh`, whose rules name `.qcgh` too). Only the List's glue is
+     here: the section's old padding and count pill undone, the row filling the card so the why and Hide sit at the end,
+     and the hairline's box. The typewriter 22px titles and the rule across the card are retired. ── */
+  .qc151.qc153 .qc169 .qcgh.qcgh { position: relative; margin: 0; padding: 0; gap: 0; border: 0; }
+  .qc151.qc153 .qc169 .qcgh > .dbw-ghl { flex: 1; min-width: 0; }
+  .qc151.qc153 .qc169 .qcgh small { display: inline; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
   .qc151.qc153 .qc169 .qld-sec.qld-tl em { margin-left: auto; text-align: right; font: italic 400 14px/1.2 var(--sp-serif) !important; color: #5b4f47; }
-  /* one that is not the first thing in the list sits 14px lower under a rule across the card */
-  .qc151.qc153 .qc169 :is(.qld-top:not(:first-child), .qc153-grp > .qld-sec.qld-tl) { margin-top: 14px; border-top: 1px solid #e2ddd3; }
-  .qc151.qc153 .qc169 :is(.qc169-body > .qc153-grp:first-child, .qld-calm + .qc153-grp) > .qld-sec.qld-tl { margin-top: 0; border-top: 0; }
 
   /* ── a pile under Needs action: a 34px line on a pale ground, hairlines top and bottom (inset), the panel's dot ── */
   .qc151.qc153 .qc169 .qld-sec.qld-pile { box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 34px; margin: 0; padding: 0 18px;

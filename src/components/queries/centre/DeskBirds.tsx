@@ -32,7 +32,7 @@ import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { QcNavLead, useNavFit } from "./QcNavBar";
+import { ghDot, QcNavLead, useNavFit } from "./QcNavBar";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
@@ -838,10 +838,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
           {tops.map((t) => {
             const solo = t.k !== "act", shut = solo ? shutPile(t.k) : shutTop(t.k);
             const head = (k: string, label: string, n: number, folds: boolean) => (
-              <div className={`dbw-gh${folds ? " shut" : ""}`} data-dbw="group" data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
+              <div className={`dbw-gh${folds ? " shut" : ""}`} data-dbw="group" data-qcgh="head" data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
                 <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
                 <div className="dbw-ghl">
-                  <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => fold(k)}>{SV(IC.chev, 2.4)}{label} <em data-dbw="group-count">{n}</em></button>
+                  <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => fold(k)}>{SV(IC.chev, 2.4)}{ghDot(k) ? <i className="qcgh-dot" data-qcgh="dot" aria-hidden="true" style={{ background: ghDot(k) }} /> : null}{label} <em data-dbw="group-count">{n}</em></button>
                 </div>
               </div>
             );

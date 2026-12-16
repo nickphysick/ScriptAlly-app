@@ -13,12 +13,12 @@
  *     chart is drawn over the column.
  */
 /* Queries: Birds-eye first v1 — the tokens are stated for the List's navy bar too (QcNavBar `.qcn-band`, the same band
-   outside this sheet), so it is not a copy that can drift */
-.dbw, .qcn-band {
+   outside this sheet) and for the List's top-level group headings (`.qcgh`, B2), so neither is a copy that can drift */
+.dbw, .qcn-band, .qcgh {
   --dbw-navy: #2a3a52; --dbw-ink: #1c130f; --dbw-body: #4a4f5a; --dbw-muted: #6b6f78; --dbw-onnavy: #c9d2df;
   --dbw-rule: #ece7df; --dbw-edge: #e2ddd3;
-  /* v1.3: the dates bar's pink IS the Query Centre List view's list header (qcv169.css v19 `.qc169-th`, #e8bdb4 —
-     a stated colour there, not a token; deskBirds.test.ts fails if the two part), so List ↔ Birds-eye reads as one page */
+  /* v1.3: the dates bar's pink was the List view's column header (qcv169.css v19, #e8bdb4). Birds-eye first v1 (B1) gave
+     the List a pale #faf8f4 strip; the Birds-eye body stays exactly as built, so the pink is now stated here alone */
   --dbw-ruler: #e8bdb4;
   /* v1.4: the hovered row (the landing hero's `.mk-bef-rw.mk-on`): its blush is stated there, not a token, so the brief's
      is used; its rust edge is the landing's --mk-rust, restated (deskBirds.test.ts fails if the two part) */
@@ -99,16 +99,24 @@
 .dbw-zl.gone { opacity: 0; }
 .dbw-none { margin: 0; padding: 40px 24px; color: var(--dbw-muted); font-style: italic; }
 
-/* group headings: Strava-style — a bold navy title, a muted count, a quiet hairline; each carries its piece of the line */
-.dbw-gh { position: sticky; top: 32px; z-index: 7; display: flex; align-items: flex-end; height: 44px; background: linear-gradient(#fff 82%, rgba(255, 255, 255, 0)); }
+/* group headings: Strava-style — a bold navy title, a muted count, a quiet hairline; each carries its piece of the line.
+   Queries: Birds-eye first v1 (B2/B3): the List's top-level headings (Needs action, No action needed, Closed — `.qcgh`,
+   QcPage151) wear THESE rules — each look rule names both, so the two cannot part; the List's selectors are long only to
+   outrank the older section rules (qcv153/qcv1531/qcv169) under them. Birds-eye's own placement (sticky, the column's
+   solid patch) stays `.dbw-gh` alone. Each heading carries an 11px dot after its chevron (`GH_DOT`, QcNavBar.tsx). */
+.dbw-gh { position: sticky; top: 32px; z-index: 7; background: linear-gradient(#fff 82%, rgba(255, 255, 255, 0)); }
+.dbw-gh, .qc151.qc153 .qc169 .qcgh.qcgh { display: flex; align-items: flex-end; height: 44px; }
 /* v1.4: over the column a heading is solid, so nothing of the chart shows through its soft foot there */
 .dbw-gh::before { content: ""; position: sticky; left: 0; flex: none; width: var(--dbw-nc); height: 44px; margin-right: calc(-1 * var(--dbw-nc)); background: #fff; }
-.dbw-gh > .dbw-ghl { position: sticky; left: 0; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; }
-.dbw-gh button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; font: 700 15px var(--dbw-serif) !important; color: var(--dbw-navy) !important; }
-.dbw-gh em { font-style: normal; font-weight: 400; color: var(--dbw-muted); }
+.dbw-gh > .dbw-ghl { position: sticky; left: 0; }
+.dbw-gh > .dbw-ghl, .qc151.qc153 .qc169 .qcgh > .dbw-ghl { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; }
+.dbw-gh button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; }
+.dbw-gh button, .qc151.qc153 .qc169 .qcgh :is(.qcgh-t, .qcgh-n) { font: 700 15px var(--dbw-serif) !important; color: var(--dbw-navy) !important; }
+.dbw-gh em, .qc151.qc153 .qc169 .qcgh .qcgh-n.qcgh-n { font-style: normal; font-weight: 400 !important; color: var(--dbw-muted) !important; }
+.qcgh-dot { display: block; flex: none; width: 11px; height: 11px; border-radius: 50%; }
 .dbw-gh svg { width: 12px; height: 12px; transition: transform .2s; }
 .dbw-gh.shut svg { transform: rotate(-90deg); }
-.dbw-gh::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--dbw-edge); }
+.dbw-gh::after, .qc151.qc153 .qc169 .qcgh.qcgh::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 4px; height: 1px; background: var(--dbw-edge); }
 .dbw-gh.shut { margin-bottom: 8px; }
 /* v1.4.2 (ref v12 `.sl`): under Needs action each pile is a slim 24px line, not a heading — a pale ground, a hairline under
    it, the panel's 8px dot, the pile's name in small capitals and "· N". Its words stick on the left, as a heading's do; it

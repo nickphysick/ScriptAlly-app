@@ -366,9 +366,12 @@ describe("Desktop Birds-eye world v1.3 — the pink dates bar", () => {
   const lum = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
   const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const pink = css.match(/--dbw-ruler: (#[0-9a-f]{6});/)![1];
-  it("the dates bar's pink is the List view's list header's, and the bar has no hairline", () => {
+  /* Queries: Birds-eye first v1 (B1) — EDITED: this asserted the pink equals the List's column header. B1 gave the List a
+     pale #faf8f4 strip and left the Birds-eye body exactly as built, so the pink is now pinned on its own. */
+  it("the dates bar keeps its pink (the List's header no longer shares it), and the bar has no hairline", () => {
     const head = list.match(/\.qc151 \.qc169\.qc169 \.qc169-th \{[^}]*background: (#[0-9a-f]{6})/)![1];
-    expect(pink).toBe(head);
+    expect(pink).toBe("#e8bdb4");
+    expect(head).toBe("#faf8f4");
     expect(css).toMatch(/\.dbw-ruler \{[^}]*background: var\(--dbw-ruler\); border-bottom: 0;/);
   });
   it("on the pink: labels in ink (≥ 4.5:1 — the muted ink fails), ticks 22% and month lines 10% ink", () => {

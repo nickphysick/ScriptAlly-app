@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 /* the hawk's picture is the phone world's constant; its module reaches Firebase, which a node test cannot start */
 vi.mock("../../phone/birds/BirdsWorld", () => ({ BW_HAWK: "/images/qc/be-hawk-head.png" }));
-import { QcListNav, QcNavFind, QcNavSwitch, type QcListNavProps } from "./QcNavBar";
+import { GH_DOT, QcListNav, QcNavFind, QcNavSwitch, type QcListNavProps } from "./QcNavBar";
 import { readView150 } from "../../../lib/qc150";
 import { FIND_PLACEHOLDER } from "../../../lib/qc153";
 
@@ -89,11 +89,41 @@ describe("the page", () => {
     expect(band.indexOf("{lead}")).toBeLessThan(band.indexOf('className="dbw-trk"'));
   });
   it("the List's band reads Birds-eye's colour tokens (stated for `.qcn-band` too), so the two cannot part", () => {
-    expect(read("./deskBirds.css")).toMatch(/\.dbw, \.qcn-band(, \.qcgh)? \{\s*--dbw-navy: #2a3a52;/);
+    expect(read("./deskBirds.css")).toMatch(/\.dbw, \.qcn-band, \.qcgh \{\s*--dbw-navy: #2a3a52;/);
   });
   it("the navy bar pins on the lip's cover: the List's cap and Birds-eye's card", () => {
     expect(read("./qcv169.css")).toContain(".qc169-cap { position: sticky; z-index: 20; top: calc(var(--pin-cover, 12px) - 11px);");
     expect(read("./qcNavBar.css")).toContain(".qc151.qc153 .qc153-main > .qc151-be.sa-slip.dbw-host { position: sticky; top: calc(var(--pin-cover, 12px) - 8px); }");
     expect(read("./DeskBirds.tsx")).toContain('getComputedStyle(el).getPropertyValue("--pin-cover")');
+  });
+});
+
+describe("B — the List's headings", () => {
+  const css = read("./deskBirds.css");
+  const rule = (sel: string) => { const i = css.indexOf(`${sel} {`); expect(i, sel).toBeGreaterThan(-1); return css.slice(i, css.indexOf("}", i)); };
+  it("B1: the column headings are a pale 40px strip with one #e9e0d4 line, Source Serif 4 600 13.5px in #6b6058", () => {
+    const l = read("./qcv169.css");
+    expect(l).toContain(".qc151 .qc169.qc169 .qc169-th { box-sizing: border-box; height: 40px; min-height: 0; background: #faf8f4; border-bottom: 1px solid #e9e0d4; }");
+    expect(l).toMatch(/\.qc169-thc button \{\s*font: 600 13\.5px\/1\.2 var\(--sp-serif\) !important; color: #6b6058;/);
+    expect(l).not.toContain("#e8bdb4;");
+  });
+  it("B2: every look rule of Birds-eye's group heading names the List's heading too — one set of rules, not a copy", () => {
+    expect(rule(".dbw-gh, .qc151.qc153 .qc169 .qcgh.qcgh")).toContain("height: 44px");
+    expect(rule(".dbw-gh > .dbw-ghl, .qc151.qc153 .qc169 .qcgh > .dbw-ghl")).toContain("height: 34px; padding: 0 16px");
+    expect(rule(".dbw-gh button, .qc151.qc153 .qc169 .qcgh :is(.qcgh-t, .qcgh-n)")).toContain("font: 700 15px var(--dbw-serif) !important; color: var(--dbw-navy) !important");
+    expect(rule(".dbw-gh em, .qc151.qc153 .qc169 .qcgh .qcgh-n.qcgh-n")).toContain("color: var(--dbw-muted)");
+    expect(rule(".dbw-gh::after, .qc151.qc153 .qc169 .qcgh.qcgh::after")).toContain("background: var(--dbw-edge)");
+    /* the typewriter 22px top-level titles are retired */
+    expect(read("./queryListDefault.css")).not.toMatch(/qld-top[^{]*\{[^}]*22px/);
+  });
+  it("B3: an 11px dot for Needs action, No action needed and Closed only, after the chevron in Birds-eye", () => {
+    expect(GH_DOT).toEqual({ act: "#dfa697", window: "#cfd5e0", closed: "#aaa59d" });
+    expect(rule(".qcgh-dot")).toContain("width: 11px; height: 11px; border-radius: 50%");
+    const db = read("./DeskBirds.tsx");
+    expect(db).toMatch(/\{SV\(IC\.chev, 2\.4\)\}\{ghDot\(k\) \? <i className="qcgh-dot" data-qcgh="dot"/);
+    const pg = read("./QcPage151.tsx");
+    expect(pg).toContain('<div className="qld-top qcgh" data-qld="top" data-qcgh="head" data-g="act">');
+    expect(pg).toContain('`qc153-sec${whatsNext ? ` qld-sec ${isAct ? "qld-pile" : "qld-tl qcgh"}` : ""}`');
+    expect(pg).toContain("const tl = whatsNext && !isAct;");
   });
 });

@@ -34,7 +34,7 @@ import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { RadioMenu151 } from "./QcToolbar140";
 import { head1522 } from "../../../lib/qc1522";
 import { QcHeader1531 } from "./QcHeader1531";
-import { QcListNav, QcNavFind, QcNavLead, QcNavSwitch } from "./QcNavBar";
+import { ghDot, QcListNav, QcNavFind, QcNavLead, QcNavSwitch } from "./QcNavBar";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
 import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
@@ -421,23 +421,34 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                 </div>, false
               ) : wrap169(<>{calm ? <p className="qld-calm" data-qld="calm"><i aria-hidden="true">✓</i><span><b>{CALM_HEAD}</b>{calm.line}</span></p> : null}{p.sections.map((s) => {
                 /* Query list default v1 — one Needs action heading over its five piles. Query list headings v1: a pile's heading is a
-                   Birds-eye line (`qld-pile`, the panel's dot); No action needed and Closed are top-level (`qld-tl`), like Needs action */
-                const top = whatsNext && s.key === actFirst ? <div className="qld-top" data-qld="top"><b>Needs action</b><small>{actN}</small></div> : null;
+                   Birds-eye line (`qld-pile`, the panel's dot); No action needed and Closed are top-level (`qld-tl`), like Needs action. Birds-eye first v1 (B2/B3): those three
+                   are Birds-eye's group heading (`qcgh`: deskBirds.css's `.dbw-gh` rules), with its 11px dot; no chevron, as
+                   they fold here through Show/Hide, as before */
+                const ghl = (k: string, title: React.ReactNode, n: React.ReactNode, rest?: React.ReactNode) => (
+                  <div className="dbw-ghl"><i className="qcgh-dot" data-qcgh="dot" aria-hidden="true" style={{ background: ghDot(k) }} />{title} {n}{rest}</div>
+                );
+                const top = whatsNext && s.key === actFirst ? <div className="qld-top qcgh" data-qld="top" data-qcgh="head" data-g="act">{ghl("act", <b className="qcgh-t">Needs action</b>, <small className="qcgh-n">{actN}</small>)}</div> : null;
                 const fk: FoldKey | null = s.key === "closed" && (whatsNext || p.group === "status") ? "closed" : whatsNext && s.key === "close" && s.rows.length > FOLD_PAST ? "close" : null;
                 /* a pile picked in the panel is the only group: it shows its rows */
                 const folds = fk != null && !(only && p.showing !== p.total);
                 const open = !folds || p.folds[fk!] === true;
                 const why = whatsNext ? listWhy172(s.key, p.quietWeeks) : undefined;
                 const isAct = whatsNext && (ACT172 as readonly string[]).includes(s.key);
+                const tl = whatsNext && !isAct;
                 return (
                   <React.Fragment key={s.key}>{top}
                   <section className={`qc153-grp${isAct ? " is-act" : ""}`} data-qc1511="group" data-k={s.key} id={folds ? `qc-fold-${fk}` : undefined} aria-label={s.label || "Queries"}>
                     {s.label ? (
-                      <div className={`qc153-sec${whatsNext ? ` qld-sec ${isAct ? "qld-pile" : "qld-tl"}` : ""}`} data-qc153="heading" data-qc154="head" data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
+                      <div className={`qc153-sec${whatsNext ? ` qld-sec ${isAct ? "qld-pile" : "qld-tl qcgh"}` : ""}`} data-qc153="heading" data-qc154="head" data-qcgh={tl ? "head" : undefined} data-g={tl ? s.key : undefined} data-label={s.label} data-count={s.rows.length} data-offer={sectionSwatch(p.group, s.key) === STAGE_COLOURS.offer.band ? "" : undefined}
                         style={{ "--sw": sectionSwatch(p.group, s.key) } as React.CSSProperties}>
+                        {tl ? ghl(s.key, <b data-qc151="section" className="qcgh-t">{s.label}</b>, <small data-qc1533="count" className="qcgh-n">{s.rows.length}</small>, <>
+                          {why ? <em>{why}</em> : <em aria-hidden="true" />}
+                          {folds && open ? <button type="button" className="qld-hide" data-qld="hide" aria-expanded={true} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, false, e.currentTarget)}>Hide</button> : null}
+                        </>) : <>
                         {isAct ? <i className="qld-dot" aria-hidden="true" style={{ background: SW172[s.key] }} /> : null}<b data-qc151="section">{s.label}</b><small data-qc1533="count">{s.rows.length}</small>{whatsNext ? null : <i className="qc1533-rule" aria-hidden="true" />}
                         {why ? <em>{why}</em> : whatsNext ? <em aria-hidden="true" /> : null}
                         {folds && open ? <button type="button" className="qld-hide" data-qld="hide" aria-expanded={true} aria-controls={`qc-fold-${fk}`} onClick={(e) => setFold(fk!, false, e.currentTarget)}>Hide</button> : null}
+                        </>}
                       </div>
                     ) : null}
                     {open ? <div className="qc154-grid" data-qc154="grid">{s.rows.map(card)}</div> : (

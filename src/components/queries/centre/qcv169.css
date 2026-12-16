@@ -220,23 +220,20 @@
 .qc150-be .qc172-closed .qc150-br { opacity: .8; }
 .qc150-be .qc172-closed .qc150-br:hover { opacity: 1; }
 
-/* v17.11 — column headings as the Agents list's (Contact list rows v1.2): typewriter 18px (16px on narrower lists),
-   ink, every heading the same face; a 54px heading row */
-
+/* Queries: Birds-eye first v1 (B1) — the column headings: a pale strip 40px tall with one #e9e0d4 line beneath, every
+   heading Source Serif 4 600 13.5px in #6b6058 (the ref's `.th`). Replaces v17.11's typewriter 18/16px and v19's blush
+   #e8bdb4 row; same labels, same sorting. */
 .qc151 .qc169.qc169 .qc169-th > *, .qc151 .qc169.qc169 .qc169-th .qc169-thc, .qc151 .qc169.qc169 .qc169-thc button {
-  font: 400 18px/1.2 var(--sp-type) !important; color: #1c130f; letter-spacing: 0; text-transform: none;
+  font: 600 13.5px/1.2 var(--sp-serif) !important; color: #6b6058; letter-spacing: 0; text-transform: none;
 }
-.qc151 .qc169.qc169 .qc169-thc button:not(.on) { color: #1c130f; }
 @media (max-width: 1399.98px) {
-  .qc151 .qc169.qc169 .qc169-th > *, .qc151 .qc169.qc169 .qc169-th .qc169-thc, .qc151 .qc169.qc169 .qc169-thc button { font-size: 16px !important; }
   .qc151 .qc169.qc169 .qc169-th > .c-sm { font-size: 0 !important; }
 }
 
 .qc151 .qc169.qc169 .qc169-th > .c-sm { justify-self: start; text-align: left; }
 
-/* v19 — the heading row: deeper blush (Nick's pick, knowing it is the Partial-sent stage colour), its own edge, ink */
-.qc151 .qc169.qc169 .qc169-th { height: auto; min-height: 54px; background: #e8bdb4; border-bottom-color: #d9a99c; }
-.qc151 .qc169.qc169 .qc169-th, .qc151 .qc169.qc169 .qc169-th * { color: #1c130f !important; }
+.qc151 .qc169.qc169 .qc169-th { box-sizing: border-box; height: 40px; min-height: 0; background: #faf8f4; border-bottom: 1px solid #e9e0d4; }
+.qc151 .qc169.qc169 .qc169-th, .qc151 .qc169.qc169 .qc169-th * { color: #6b6058 !important; }
 
 /* ── v172 · nothing matches: name the one filter whose removal brings back the most ── */
 .qc172-hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 4px; font: 400 16px/1.4 var(--sp-serif); color: #5b4f47; }
