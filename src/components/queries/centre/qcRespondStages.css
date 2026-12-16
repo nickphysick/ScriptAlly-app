@@ -105,3 +105,8 @@
 /* a click anywhere on the dimmed journey closes the card (the catcher sits over the dim; it takes no focus) */
 .spanel[data-rar="panel"] .rar-under-hit { position: absolute; inset: 0; z-index: 61; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .spanel[data-rar="panel"], .spanel[data-rar="panel"]::after { transition: none; } }
+
+/* Card replies v1 (BAKED 7, 13) — the sample picker's amount box in this journey: white, a hairline, a soft ring on focus */
+.laq.rar .qad-step b .qad-typed { background: #fff; }
+.laq.rar .qad-step b .qad-typed:focus { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--navy) 50%, #fff), 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
+.laq.rar .qad-step b .qad-typed::placeholder { font-style: italic; color: #9a948b; font-size: 0.8em; }

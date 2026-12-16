@@ -122,10 +122,12 @@ interface RState {
   /** Asked again v1.2 — "How much more" (QcHowMuchMore), on a request for more on the desktop */
   hmm: HmmAnswers;
 }
-const fresh = (nowMs: number, qid: string | null): RState => ({
+/* Card replies v1 (BAKED 7) — on the desktop a sample starts with no amount: the writer gives one (the picker's empty box)
+   before the journey can be logged. The phone keeps its 50 pages (nothing below 768px changes). */
+const fresh = (nowMs: number, qid: string | null, phone = false): RState => ({
   step: qid ? "reply" : "who", dir: "", find: "", hi: 0, qid, kind: null, more: false,
   when: null, earlier: false, calAt: new Date(nowMs).getFullYear() * 12 + new Date(nowMs).getMonth(),
-  ask: { sample: true, full: true, syn: false, other: false }, extras: [], otherTx: "", samp: { unit: "pages", amt: 50, from: 1, sect: false, fu: null }, askOk: false,
+  ask: { sample: true, full: true, syn: false, other: false }, extras: [], otherTx: "", samp: { unit: "pages", amt: phone ? 50 : 0, from: 1, sect: false, fu: null }, askOk: false,
   sub: "ask", went: null, wsamp: null, synId: null, verId: null, wentOk: false, wOpen: { main: true, syn: true },
   sentQ: null, sentAt: "today", byDays: 3, byNone: false, wk: 8, wkNone: false, nudge: true, sentOk: false,
   words: "", wordsOk: false, rrNext: null, rrWk: 4, rrNone: false, rrOk: false, ofDays: 14, ofNone: false, ofOk: false, others: null,
@@ -171,7 +173,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const yday = addDaysMs(nowMs, -1);
   const fixed = !!p.seedQueryId;
   const [s, setS] = useState<RState>(() => {
-    const st = fresh(nowMs, p.seedQueryId);
+    const st = fresh(nowMs, p.seedQueryId, p.phone);
     if (p.seedKind) return { ...st, kind: p.seedKind, step: "when" };
     return st;
   });
@@ -231,7 +233,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const wait = grp("wait"), you = grp("you"), closed = s.find.trim() ? grp("closed") : [];
   const pickable = [...wait, ...you, ...closed];
   const hi = Math.min(s.hi, Math.max(0, pickable.length - 1));
-  const pick = (x: RespQuery) => answer((o) => (o.qid === x.id ? { find: "" } : { ...fresh(nowMs, x.id), find: "" }));
+  const pick = (x: RespQuery) => answer((o) => (o.qid === x.id ? { find: "" } : { ...fresh(nowMs, x.id, p.phone), find: "" }));
   useEffect(() => { if (s.step === "who" && phase === "flow") findRef.current?.focus({ preventScroll: true }); }, [s.step, phase]);
   useLayoutEffect(() => { if (s.step === "who") sbRef.current?.querySelector<HTMLElement>(".laq-big > button.is-hi")?.scrollIntoView({ block: "nearest" }); }, [hi, s.step]);
   const disc = (status: QueryStatus | string, closedRow = false) => (
@@ -286,7 +288,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const kw = (k: RKind) => (openReq && !p.phone && openRequestKinds(openReq)?.includes(k) ? openKindWords(k, openReq, first) : replyKindWords(k, q?.status ?? "", openReq, first));
   const kindRow = (k: RKind) => (
     <button key={k} type="button" className={s.kind === k ? "is-on" : ""} aria-pressed={s.kind === k ? true : undefined} data-rar="kind" data-k={k}
-      onClick={() => answer((o) => (o.kind === k ? {} : { ...fresh(nowMs, o.qid), when: o.when, calAt: o.calAt, kind: k, notes: o.notes, wk: o.wk }))}>
+      onClick={() => answer((o) => (o.kind === k ? {} : { ...fresh(nowMs, o.qid, p.phone), when: o.when, calAt: o.calAt, kind: k, notes: o.notes, wk: o.wk }))}>
       {/* a chase or a note keeps the stage, so its disc is the query's own */}
       {disc(KIND[k].to ?? q?.status ?? "")}
       <span className="laq-tx"><b>{kw(k).t}</b><span>{kw(k).s}</span></span>
@@ -372,7 +374,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     </div>
   );
   const sampleCtl = (smp: Sample, onChange: (x: Sample) => void) => ctx ? (
-    <div className="laq-qsamp" data-rar="sample-control"><SampleControl name="rar" sample={smp} book={ctx.book} onChange={onChange} /></div>
+    <div className="laq-qsamp" data-rar="sample-control"><SampleControl name="rar" sample={smp} book={ctx.book} onChange={onChange} noAmountYet={!p.phone} /></div>
   ) : null;
   const opts = (k: string, list: readonly { id: string; name: string }[], cur: string | null, pickIt: (id: string) => void) => (
     <div className="laq-opts" role="radiogroup" aria-label={k === "ver" ? "Which version" : "Which synopsis"}>
@@ -397,9 +399,13 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       {/* Asked again v1 · Part 3 rule 3 — the typed words are a note, never the thing asked for */}
       <input className="rar-in" data-rar="other-tx" value={s.otherTx} placeholder={notePlaceholder(first)} aria-label={notePlaceholder(first)} autoComplete="off"
         onChange={(e) => set({ otherTx: e.target.value })}
-        onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
+        onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length && !askBlock()) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
     </>
   );
+  /* Card replies v1 (BAKED 7) — what stops "what did they ask for" being logged: a sample with no amount, or "Something
+     else" ticked with nothing picked or typed */
+  const askBlock = (): string | null => (s.kind === "pr" && s.ask.sample && !s.ask.none && !(s.samp.amt > 0) ? "Say how much of the sample"
+    : s.ask.other && !s.ask.none && !s.extras.length && !s.otherTx.trim() ? "Say what else they asked for" : null);
   const askedNow = () => (s.kind ? askedList({ kind: s.kind, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp, more: isMore ? { mats: hmmR.mats, list: moreList(hmmR) } : null }) : []);
   const askedBody = () => {
     const a = s.ask;
@@ -422,7 +428,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
         <p className="laq-qs">It stays on {first}’s query, so you know exactly what to send.</p>
         <div className="laq-gen" data-rar="asked">
           {s.kind === "pr"
-            ? tile("sample", a.sample, "A sample", a.sample ? sampleWords(s.samp) : "Pages, chapters or words", sampleCtl(s.samp, (x) => set({ samp: x })), tog("sample"))
+            ? tile("sample", a.sample, "A sample", a.sample && s.samp.amt > 0 ? sampleWords(s.samp) : a.sample ? "How much? Pages, chapters or words" : "Pages, chapters or words", sampleCtl(s.samp, (x) => set({ samp: x })), tog("sample"))
             : tile("full", a.full, "The full manuscript", null, null, tog("full"))}
           {tile("syn", a.syn, "Synopsis", null, null, tog("syn"))}
           {tile("other", a.other, "Something else", null, extraBlock, tog("other"))}
@@ -490,7 +496,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   );
   /* "it's gone": start from exactly what was asked for */
   const initWent = (o: RState): Partial<RState> => ({
-    went: { main: true, syn: o.ask.syn, x: o.kind ? extrasAsked({ ask: o.ask, extras: o.extras, otherTx: o.otherTx }) : [] },
+    /* a partial's sample is ticked as gone only if one was asked for (BAKED 7: never a sample without an amount) */
+    went: { main: o.kind === "pr" ? o.ask.sample && !o.ask.none : true, syn: o.ask.syn, x: o.kind ? extrasAsked({ ask: o.ask, extras: o.extras, otherTx: o.otherTx }) : [] },
     wsamp: { ...o.samp }, synId: o.synId ?? ctx?.synopses[0]?.id ?? null, verId: o.verId ?? ctx?.versions.find((v) => v.current)?.id ?? ctx?.versions[0]?.id ?? null,
   });
   const wentBody = () => {
@@ -501,7 +508,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       <div className="laq-gh laq-verh"><b>Which version is it from?</b></div>
       {opts("ver", ctx.versions, s.verId, (id) => set({ verId: id }))}
     </> : null;
-    const mainSub = w.main ? (full ? verName : `${s.wsamp ? sampleWords(s.wsamp) : ""}${verName ? ` · ${verName}` : ""}`) : (full ? null : "Pages, chapters or words");
+    const mainSub = w.main ? (full ? verName : `${s.wsamp && s.wsamp.amt > 0 ? sampleWords(s.wsamp) : "How much? Pages, chapters or words"}${verName ? ` · ${verName}` : ""}`) : (full ? null : "Pages, chapters or words");
     const items = askedNow();
     return (
       <>
@@ -679,7 +686,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       stampThen(() => {
         setDoneIds((d) => [...d, qid]);
         setSitting((k) => k + 1);
-        setS({ ...fresh(nowMs, null), dir: "in" });
+        setS({ ...fresh(nowMs, null, p.phone), dir: "in" });
         setToast({ text: `Recorded ${f}’s reply.`, undo: async () => {
           setToast(null);
           await done.undo();
@@ -832,7 +839,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
               const b = saved.before;
               setSaved(null); setPhase("flow"); setS({ ...b, step: "check", dir: "back" });
             }}>Undo</button>
-            <button type="button" className="laq-lnk" data-rar="another" onClick={() => { setDoneIds((d) => [...d, saved.before.qid ?? ""]); setSitting((k) => k + 1); setSaved(null); setPhase("flow"); setS({ ...fresh(nowMs, null), dir: "in" }); }}>Record another</button>
+            <button type="button" className="laq-lnk" data-rar="another" onClick={() => { setDoneIds((d) => [...d, saved.before.qid ?? ""]); setSitting((k) => k + 1); setSaved(null); setPhase("flow"); setS({ ...fresh(nowMs, null, p.phone), dir: "in" }); }}>Record another</button>
             <button type="button" className="laq-btn" data-rar="done-btn" onClick={p.onClose}>Done</button>
           </div>
         </div>
@@ -848,6 +855,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     : <button type="button" className="laq-lnk" data-rar="back" onClick={() => go(sg[Math.max(0, idx - 1)])}>Back</button>;
   const carry = (act: string, run: () => void, label = "Carry on") => <button type="button" className="laq-btn" data-rar={act} onClick={run}>{label} {ICON.arrow}</button>;
   const hint = (t: string) => <span className="laq-hint" data-rar="hint">{t}</span>;
+  const wentBlock = kindNow === "pr" && !!s.went?.main && !((s.wsamp ?? s.samp).amt > 0);
   const wentAny = s.went ? wentList({ kind: kindNow!, went: s.went, wsamp: s.wsamp, synName }).length > 0 : false;
   const foot = (() => {
     if (s.step === "who") return <>{backBtn}<span className="laq-sp" />{hint("↑ ↓ and ↵")}</>;
@@ -860,8 +868,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       return <>{backBtn}<span className="laq-sp" />{hmmR.blocked ? hint("Pick a later amount to carry on")
         : carry("asked-go", () => answer((o) => ({ ...askOfMore(hmmR, o), askOk: true, went: null, wentOk: false })))}</>;
     }
-    if (s.step === "asked") return <>{backBtn}<span className="laq-sp" />{askedNow().length ? carry("asked-go", () => answer({ askOk: true, went: null, wentOk: false })) : hint("Pick at least one to carry on")}</>;
-    if (s.step === "sent" && s.sub === "went") return <><button type="button" className="laq-lnk" data-rar="went-back" onClick={() => setS((o) => ({ ...o, sub: "ask", dir: "back" }))}>Back</button><span className="laq-sp" />{wentAny ? carry("went-go", () => answer({ wentOk: true, sentOk: true })) : hint("Pick at least one to carry on")}</>;
+    if (s.step === "asked") return <>{backBtn}<span className="laq-sp" />{!askedNow().length ? hint("Pick at least one to carry on") : askBlock() ? hint(askBlock()!) : carry("asked-go", () => answer({ askOk: true, went: null, wentOk: false }))}</>;
+    if (s.step === "sent" && s.sub === "went") return <><button type="button" className="laq-lnk" data-rar="went-back" onClick={() => setS((o) => ({ ...o, sub: "ask", dir: "back" }))}>Back</button><span className="laq-sp" />{!wentAny ? hint("Pick at least one to carry on") : wentBlock ? hint("Say how much of the sample went") : carry("went-go", () => answer({ wentOk: true, sentOk: true }))}</>;
     if (s.step === "sent") return <>{backBtn}<span className="laq-sp" />{s.sentQ ? carry("sent-go", () => {
       if (s.sentQ === "yes") { setS((o) => ({ ...o, ...(o.went ? {} : initWent(o)), sub: "went", dir: "in" })); return; }
       answer({ sentOk: true });

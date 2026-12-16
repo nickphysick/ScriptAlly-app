@@ -261,6 +261,9 @@ export function planOfResponse(c: PlanCtx & { feed: RawActivityDoc[] }, a: RespA
      builds them (lib/agentReply `buildAgentReplyWrites`, db `recordAgentReply`), in this batch: no status, no recompute */
   const nk = NOTE_KIND[a.kind];
   if (nk) { push(planAgentReply(c, nk, a.when, a.words, existing)); return plans; }
+  /* BAKED 7 — a sample is never saved without an amount, on any route of this journey (the screens stop it first) */
+  const unsized = [...askedMaterials(a), ...(a.sentQ === "yes" ? wentMaterials(a) : [])].some((m) => m.kind === "sample" && !(typeof m.n === "number" && m.n >= 1));
+  if (unsized) throw new Error("A sample is saved with an amount (Card replies v1, BAKED 7)");
   const kind = a.kind === "pr" ? "partial_req" : a.kind === "fr" ? "full_req" : a.kind === "rr" ? "rr_req" : a.kind === "of" ? "offer" : "pass";
   const resp = a.kind === "pr" || a.kind === "fr" ? (a.sentQ === "no" && a.sendBy != null ? { expectedBy: iso(a.sendBy) } : {})
     : a.kind === "rr" ? (a.rrNext === "yes" && a.rrBy != null ? { expectedBy: iso(a.rrBy) } : {})

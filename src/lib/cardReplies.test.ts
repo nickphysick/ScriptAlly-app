@@ -78,3 +78,29 @@ describe("Card replies v1 — a chase or a note is the agent-reply entry (BAKED 
     expect(src).toMatch(/const openList = p\.phone \? null : openRequestKinds\(openReq\);/);
   });
 });
+
+describe("Card replies v1 — the sample rule (BAKED 7)", () => {
+  const pr: RespAnswers = { ...base, kind: "pr", words: "", ask: { sample: true, full: false, syn: true, other: false }, sentQ: "no", sendBy: null };
+  it("a sample with no amount is never saved", () => {
+    expect(() => planOfResponse(ctx, { ...pr, samp: { ...pr.samp, amt: 0 } }, [])).toThrow(/amount/);
+  });
+  it("with an amount, the saved step's material reads it", () => {
+    const plans = planOfResponse(ctx, { ...pr, samp: { unit: "chapters", amt: 3, from: 1, sect: false, fu: null } }, []);
+    const step = plans[0].set.find((x) => x.path.startsWith("queries/q1/activity/"))!;
+    expect(step.data.materials).toEqual(expect.arrayContaining([expect.objectContaining({ kind: "sample", unit: "chapters", n: 3 })]));
+  });
+  it("what went is held to the same rule", () => {
+    const went = { ...pr, samp: { ...pr.samp, amt: 3 }, sentQ: "yes" as const, went: { main: true, syn: false, x: [] }, wsamp: { ...pr.samp, amt: 0 } };
+    expect(() => planOfResponse(ctx, went, [])).toThrow(/amount/);
+  });
+  it("the desktop starts a sample with no amount, gates every step that takes one, and the phone keeps its own", () => {
+    const src = readFileSync(new URL("../components/queries/centre/QcRespondStages.tsx", import.meta.url), "utf8");
+    expect(src).toMatch(/samp: \{ unit: "pages", amt: phone \? 50 : 0,/);
+    expect(src).toMatch(/noAmountYet=\{!p\.phone\}/);
+    expect(src).toMatch(/askBlock\(\) \? hint\(askBlock\(\)!\)/);
+    expect(src).toMatch(/wentBlock \? hint\("Say how much of the sample went"\)/);
+    expect(src).toMatch(/"Say what else they asked for"/);
+    /* every fresh state is made for the journey it is in */
+    expect(src.match(/fresh\(nowMs, [^)]*\)/g)!.every((c) => /p\.phone\)$/.test(c))).toBe(true);
+  });
+});

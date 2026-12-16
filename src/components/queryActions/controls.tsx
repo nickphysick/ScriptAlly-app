@@ -234,13 +234,15 @@ function Calendar({ value, dir, onPick }: { value: Date | null; dir: DateDir; on
 
 /** v54 (D7): a typed whole number in a stepper's middle; the shown value keeps its comma, and a typed one is committed
  *  on blur or Enter (rewriting the box mid-keystroke would throw the caret about) */
-export function TypedWhole({ value, show, cls, label, onSet, allowEmpty, onStep, data }: {
+export function TypedWhole({ value, show, cls, label, onSet, allowEmpty, onStep, data, placeholder }: {
   value: number; show: string; cls?: string; label: string; onSet: (n: number) => void;
   /** Asked again v1.2 (QcHowMuchMore): an emptied box commits 0 ("no amount") instead of springing back */
   allowEmpty?: boolean;
   /** Asked again v1.2: ↑ / ↓ step the amount by the unit's own step (the picker's `bump`) */
   onStep?: (d: 1 | -1) => void;
   data?: string;
+  /** Card replies v1 — the empty box's prompt (a sample with no amount yet) */
+  placeholder?: string;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => { setDraft(null); }, [value]);
@@ -251,7 +253,7 @@ export function TypedWhole({ value, show, cls, label, onSet, allowEmpty, onStep,
     if (n != null && n !== value) onSet(n);
   };
   return (
-    <input className={`qad-typed${cls ? ` ${cls}` : ""}`} type="text" inputMode="numeric" aria-label={label} value={draft ?? show} data-hmm={data}
+    <input className={`qad-typed${cls ? ` ${cls}` : ""}`} type="text" inputMode="numeric" aria-label={label} value={draft ?? show} data-hmm={data} placeholder={placeholder}
       onChange={(e) => setDraft(e.target.value)} onBlur={commit}
       onKeyDown={(e) => {
         if (e.key === "Enter") { e.preventDefault(); commit(); }
@@ -262,8 +264,10 @@ export function TypedWhole({ value, show, cls, label, onSet, allowEmpty, onStep,
 }
 
 /** `openingOnly` (Query card v167, the agent's profile): units and amount only — the profile stores no section, so
- *  "From the opening / A specific section" is not offered. Every other use leaves it unset and draws as before. */
-export function SampleControl({ sample, onChange, book, allowNone, name, openingOnly }: { sample: Sample; onChange: (s: Sample) => void; book: Book; allowNone?: boolean; name?: string; openingOnly?: boolean }) {
+ *  "From the opening / A specific section" is not offered. Every other use leaves it unset and draws as before.
+ *  `noAmountYet` (Card replies v1, BAKED 7): an amount of 0 is "not given yet" — the box is empty and asks how many, and
+ *  no preset is on. Only Record a response sets it; elsewhere an amount is never below the unit's minimum. */
+export function SampleControl({ sample, onChange, book, allowNone, name, openingOnly, noAmountYet }: { sample: Sample; onChange: (s: Sample) => void; book: Book; allowNone?: boolean; name?: string; openingOnly?: boolean; noAmountYet?: boolean }) {
   const units: SampleUnit[] = ["pages", "words", "chapters", ...(allowNone ? (["none"] as SampleUnit[]) : [])];
   const s = sample;
   const tick = useTick(s.unit === "none" ? null : s.amt);
@@ -282,7 +286,7 @@ export function SampleControl({ sample, onChange, book, allowNone, name, opening
             <span className="qad-step">
               <button type="button" aria-label="Less" onClick={() => onChange(bump(s, -1, book))}>−</button>
               {/* v54 (D7): the amount is a box you can type any whole number into, committed on blur or Enter */}
-              <b data-qad-amount><TypedWhole value={s.amt} show={n0(s.amt)} cls={tick} label="How much of the sample" onSet={(n) => onChange({ ...s, amt: n })} /></b>
+              <b data-qad-amount><TypedWhole value={s.amt} show={noAmountYet && !(s.amt > 0) ? "" : n0(s.amt)} placeholder={noAmountYet ? "How many" : undefined} cls={tick} label="How much of the sample" onSet={(n) => onChange({ ...s, amt: n })} /></b>
               <button type="button" aria-label="More" onClick={() => onChange(bump(s, 1, book))}>+</button>
             </span>
             <span className="qad-unitl">{s.amt === 1 ? U.one : U.many}</span>
