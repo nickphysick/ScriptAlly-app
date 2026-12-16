@@ -49,7 +49,8 @@ async function closeJourney(page: Page) {
 async function pickKind(page: Page, k: string) { await page.locator(`${J} [data-rar="kind"][data-k="${k}"]`).first().click({ timeout: 10_000 }); await pause(page); }
 async function today(page: Page) { await page.locator(`${J} [data-rar="when-opt"][data-k="today"]`).first().click({ timeout: 10_000 }); await pause(page); }
 async function record(page: Page) {
-  await page.locator(`${J} [data-rar="record"]`).first().click({ timeout: 10_000 });
+  const ok = await page.locator(`${J} [data-rar="record"]`).first().click({ timeout: 10_000 }).then(() => true, () => false);
+  if (!ok) { console.log("record: the journey never reached its Record button"); return; }
   await page.locator('[data-rar="toast"], [data-step="done"]').first().waitFor({ timeout: 20_000 }).catch(() => {});
   await pause(page, 2500);
 }
@@ -174,8 +175,19 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
       await cardOpen(page, "crv1-samp");
       await page.locator(`${card("crv1-samp")} [data-crv1="door-link"]`).first().click({ timeout: 8_000 }).catch(() => {});
       await pause(page, 1200);
-      await pickKind(page, "pr");
-      await today(page);
+      if (!(await page.locator(J).first().isVisible().catch(() => false))) {
+        /* no door (the red-before build): the same journey from Quick actions, at "Who replied?" */
+        await page.locator("[data-shell=quick-btn]").filter({ visible: true }).first().click({ timeout: 8_000 }).catch(() => {});
+        await pause(page, 400);
+        await page.locator("[data-quick='record']").first().click({ timeout: 8_000 }).catch(() => {});
+        await pause(page, 1200);
+        await page.locator(`${J} [data-rar="find"]`).first().fill("Sam Sample").catch(() => {});
+        await pause(page, 600);
+        await page.locator(`${J} [data-rar="who-row"][data-id="crv1-samp"]`).first().click({ timeout: 8_000 }).catch(() => {});
+        await pause(page, 900);
+      }
+      await pickKind(page, "pr").catch((e) => console.log(`d kind: ${String(e).slice(0, 120)}`));
+      await today(page).catch(() => {});
       const tile = page.locator(`${J} [data-rar="tile"][data-k="sample"]`).first();
       if ((await tile.getAttribute("data-on").catch(() => null)) !== "1") await tile.locator("button").first().click().catch(() => {});
       await pause(page, 500);
@@ -203,8 +215,8 @@ test("Card replies v1 — checks a–g, seen", async ({ page }) => {
       await cardOpen(page, "crv1-door");
       await page.locator(`${card("crv1-door")} [data-crv1="door-link"]`).first().click({ timeout: 8_000 }).catch(() => {});
       await pause(page, 1200);
-      await pickKind(page, "ch");
-      await today(page);
+      await pickKind(page, "ch").catch((e) => console.log(`f kind: ${String(e).slice(0, 120)}`));
+      await today(page).catch(() => {});
       await page.locator(`${J} [data-rar="words"]`).first().fill("Any news on the pages?").catch(() => {});
       await page.locator(`${J} [data-rar="words-go"]`).first().click({ timeout: 8_000 }).catch(() => {});
       await pause(page);
