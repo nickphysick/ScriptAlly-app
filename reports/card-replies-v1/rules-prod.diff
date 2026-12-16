@@ -1,0 +1,27 @@
+diff --git a/firestore.rules b/firestore.rules
+index cb7f4f3bb..b17f9fe42 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -795,7 +795,11 @@ service cloud.firestore {
+           'subjectId',
+           // Controls: entry v1 (24 Nov): the agent's reply that moves nothing (type 'Agent reply') — its kind and the new
+           // date it gave. Both OPTIONAL; the words ride on 'replyNote' above.
+-          'replyKind', 'replyDate'
++          'replyKind', 'replyDate',
++          // Card replies v1 (16 Dec): what a pass with feedback pointed to, as a list. OPTIONAL — every older pass has none;
++          // a pass logged once the writer said how carries it (empty unless the reply had feedback). Its kind rides on
++          // 'feedbackType' and the next book on 'openToMore' above.
++          'passPoints'
+         ])
+         && (!data.keys().hasAny(['reconstructed']) || data.reconstructed == true)
+         && data.type is string && data.type.size() <= 128
+@@ -847,7 +851,8 @@ service cloud.firestore {
+         && (!data.keys().hasAny(['batchCount']) || (data.batchCount is int && data.batchCount >= 0))
+         && (!data.keys().hasAny(['changed']) || (data.changed is list && data.changed.size() <= 12))
+         && (!data.keys().hasAny(['replyKind']) || (data.replyKind is string && data.replyKind in ['chaser', 'holding', 'note']))
+-        && (!data.keys().hasAny(['replyDate']) || (data.replyDate is string && data.replyDate.size() <= 32));
++        && (!data.keys().hasAny(['replyDate']) || (data.replyDate is string && data.replyDate.size() <= 32))
++        && (!data.keys().hasAny(['passPoints']) || (data.passPoints is list && data.passPoints.size() <= 12));
+     }
+ 
+     // (isValidTopLevelActivity is gone with the RETIRED users/{uid}/activity store — Tier 3 ·
