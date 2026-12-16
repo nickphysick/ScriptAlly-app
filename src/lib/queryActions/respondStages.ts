@@ -145,6 +145,18 @@ export const PASS_POINTS = ["Not right for their list", "The opening", "The voic
 /** the step's new key: what they pointed to, always a list on a pass that said how (empty unless it had feedback) */
 export const PASS_POINTS_FIELD = "passPoints" as const;
 
+/** Card replies v1 (BAKED 10, 11) — how the card draws a pass recorded with its kind: the kind and the points as one line
+ *  above the words, and "Would like to see your next book" under them. Null for a pass stored before (no `passPoints`
+ *  list), which keeps its old line; nothing is back-filled. */
+export function passBubble(e: Record<string, unknown>): { lead: string; sub: string | null } | null {
+  if (!Array.isArray(e.passPoints)) return null;
+  const how: PassHow = e.feedbackType === "Yes" || e.feedbackType === "detailed" ? "detailed"
+    : e.feedbackType === "No" || e.feedbackType === "standard" ? "standard" : "form";
+  const pts = (e.passPoints as unknown[]).filter((x): x is string => typeof x === "string" && !!x.trim());
+  const kind = PASS_BUBBLE_KIND[how];
+  return { lead: pts.length ? `${kind} · ${pts.join(", ")}` : kind, sub: how !== "form" && e.openToMore === true ? "Would like to see your next book" : null };
+}
+const PASS_BUBBLE_KIND: Record<PassHow, string> = { form: "A form reply", standard: "A personal reply", detailed: "A reply with feedback" };
 /** a pass is ready to log once it says how (BAKED 9) */
 export const passReady = (how: PassHow | null | undefined): boolean => !!how && PASS_HOW.includes(how);
 

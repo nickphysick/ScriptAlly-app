@@ -74,6 +74,9 @@ export interface FootCtx {
   closedMs: number | null;
   /** Query list default v1 — the writer's reminder that has come, said as a timing line while it waits on the agent */
   remindMs?: number | null;
+  /** Card replies v1 (BAKED 8) — the latest chase on the open request (an agent-reply entry of kind "chaser" logged on or
+   *  after the request was asked), or null; with no send-by date the small line says it in place of "No date set" */
+  chasedMs?: number | null;
   closedHow: "passed" | "noresp" | "withdrawn" | "declined" | null;
 }
 
@@ -111,7 +114,7 @@ export function footer1522(c: FootCtx): Foot1522 {
       /* Asked again v1 — the card's "Next" is the voice's: "Send {A} your partial / full", "Send {A} more pages" */
       const lead = sendTaskTitle(c.request ?? null, full ? "full" : "partial", f);
       const label = c.request?.more ? "Mark sent" : full ? "Mark full sent" : "Mark partial sent";
-      let sub = "No date set", late = false;
+      let sub = c.chasedMs != null ? `${f.charAt(0).toUpperCase()}${f.slice(1)} chased on ${day(c.chasedMs, c.nowMs)}` : "No date set", late = false;
       if (c.dueMs != null) {
         const n = calDays(c.dueMs, c.nowMs);
         sub = n < 0 ? `${pl(-n, "day")} past expected · was due ${day(c.dueMs, c.nowMs)}` : n === 0 ? `Due today · ${day(c.dueMs, c.nowMs)}` : `by ${day(c.dueMs, c.nowMs)}`;

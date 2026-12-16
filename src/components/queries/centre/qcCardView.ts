@@ -14,7 +14,7 @@ import type { Agent, Manuscript, Query, SubmissionPackage } from "../../../types
 import { QueryStatus } from "../../../types";
 import type { QcRow } from "../../../lib/qcSummary";
 import { buildQcRows, courtOf } from "../../../lib/qcSummary";
-import { chaseOf } from "../../../lib/agentReply";
+import { chaseOf, latestReply, readNestedReply } from "../../../lib/agentReply";
 import { sentView } from "../../queryActions/SentHow";
 import {
   agentView as qcAgentView, bookChips as qcBookChips, methodQualifier, nextStepOf, storySteps, stripOf, submissionWords, undatedIds,
@@ -40,7 +40,8 @@ import type { Activity } from "../../../types";
 import { isRequestStatus, requestPicture } from "../../../lib/requestPicture";
 import { distinctNow } from "../../../lib/requestPictures";
 import { againOf, requestInAll, sentSoFar } from "../../../lib/howMuchMore";
-import { changedFlag, moreSentTitle, RECORDED_TWICE, requestMatsChips, requestRowTitle, sentAgainFirstMs, sentAgainNote } from "../../../lib/requestVoice";
+import { passBubble } from "../../../lib/queryActions/respondStages";
+import { changedFlag, moreSentTitle, RECORDED_TWICE, replacedFlag, requestMatsChips, requestRowTitle, sentAgainFirstMs, sentAgainNote } from "../../../lib/requestVoice";
 
 export const capWord = (t: string) => t.replace(/^./, (c) => c.toUpperCase());
 
@@ -149,10 +150,15 @@ export function buildCardView(i: CardViewIn) {
     /* §2.5 a close's reason, in italic: the close's first note, read as a phrase ("an offer elsewhere") */
     const reason = (() => { const r = (q.closingNotes ?? "").split(" · ")[0].trim(); return r ? r.charAt(0).toLowerCase() + r.slice(1) : null; })();
     const latestKey = (st: QueryStatus) => latestStepOf(story, (y) => y.status === st && !y.kind)?.key;
-    const stepExtras152 = (x: (typeof story)[number]): Pick<ThreadStepIn, "sub" | "event"> => {
+    const stepExtras152 = (x: (typeof story)[number]): Pick<ThreadStepIn, "sub" | "event" | "lead"> => {
       const e = evData(x.activityId) ?? {};
       const ev = typeof e.eventKey === "string" ? e.eventKey : null;
       let sub: string | null = null;
+      /* Card replies v1 (BAKED 10, 11) — a pass recorded with its kind carries `passPoints` (a list, empty unless it was a
+         reply with feedback): its kind and points above the words, "Would like to see your next book" under them. A pass
+         stored before keeps the line it has always had. */
+      const pass = x.status === QueryStatus.REJECTED && !x.kind ? passBubble(e) : null;
+      if (pass) return { sub: pass.sub, lead: pass.lead, event: ev };
       if (x.status === QueryStatus.REJECTED && !x.kind) {
         const fb = typeof e.feedbackType === "string" ? e.feedbackType : null;
         const kind = fb ? (fb === "Yes" || fb === "detailed" ? "Personal rejection" : "Form rejection") : null;
@@ -180,7 +186,7 @@ export function buildCardView(i: CardViewIn) {
     const voiced = (x: (typeof story)[number]): Partial<ThreadStepIn> => {
       const r = reqOf(x);
       if (r) {
-        const flag = [changedFlag(r), r.twice ? RECORDED_TWICE : null].filter(Boolean).join(" · ") || null;
+        const flag = [changedFlag(r), r.twice ? RECORDED_TWICE : null, replacedFlag(r)].filter(Boolean).join(" · ") || null;
         /* Asked again v1.2 — a request for more reads against what had gone before it: "Synopsis, again", and the
            quiet total "60 of about 344 pages in all" (lib/howMuchMore) */
         const before = r.more ? sentSoFar(trackingEvents as object[], { before: r.ids[0] ?? null }) : null;
@@ -276,6 +282,9 @@ export function buildCardView(i: CardViewIn) {
           policyClose: policyCloses(q.status, nrmnRaw),
           toTell: phase === "signed" && offerEv?.tellLater !== true ? 0 : toTell,
           request: pic.open,
+          /* Card replies v1 (BAKED 8) — a chase logged on the open request (the agent-reply entry, kind chaser) */
+          chasedMs: pic.open ? latestReply((trackingEvents as Record<string, unknown>[]).map(readNestedReply)
+            .filter((x) => x?.kind === "chaser" && x.ms >= pic.open!.askedMs))?.ms ?? null : null,
           closedMs: state === "closed" ? (Number.isFinite(lsc) ? lsc : lastMs) : null,
           closedHow: q.status === QueryStatus.REJECTED ? "passed" as const : q.status === QueryStatus.NO_RESPONSE ? "noresp" as const
             : q.status === QueryStatus.WITHDRAWN ? (q.closingReason === "offer_declined" ? "declined" as const : "withdrawn" as const) : null,

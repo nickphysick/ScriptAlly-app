@@ -150,3 +150,62 @@ describe("Card replies v1 — a pass asks how (BAKED 9, 10)", () => {
   });
 });
 
+/* ── Phase 5 — the card shows it ─────────────────────────────────────────────────────────────────────────────────── */
+import { passBubble } from "./queryActions/respondStages";
+import { requestPicture } from "./requestPicture";
+import { replacedFlag } from "./requestVoice";
+import { footer1522, type FootCtx } from "./qcFoot1522";
+
+describe("Card replies v1 — the pass bubble (BAKED 10, 11)", () => {
+  it("feedback: its kind and the points above the words, the next-book line under them", () => {
+    expect(passBubble({ feedbackType: "detailed", passPoints: ["The pacing", "The voice"], openToMore: true }))
+      .toEqual({ lead: "A reply with feedback · The pacing, The voice", sub: "Would like to see your next book" });
+  });
+  it("a personal reply with no tick, and a form reply (which never carries the next-book line)", () => {
+    expect(passBubble({ feedbackType: "standard", passPoints: [] })).toEqual({ lead: "A personal reply", sub: null });
+    expect(passBubble({ feedbackType: "form", passPoints: [], openToMore: true })).toEqual({ lead: "A form reply", sub: null });
+  });
+  it("a pass stored before (no passPoints list) keeps its old line: nothing is back-filled", () => {
+    expect(passBubble({ feedbackType: "detailed", openToMore: true })).toBeNull();
+  });
+  it("the card view reads it, and the card hands it to the bubble above the words", () => {
+    const view = readFileSync(new URL("../components/queries/centre/qcCardView.ts", import.meta.url), "utf8");
+    expect(view).toMatch(/passBubble\(e\)/);
+    const card = readFileSync(new URL("../components/queries/centre/QcCard152.tsx", import.meta.url), "utf8");
+    expect(card).toMatch(/noteSub=\{it\.t === "msg" && it\.lead \? it\.lead : null\}/);
+  });
+});
+
+describe("Card replies v1 — a partial the full replaced (BAKED 5, rule 3)", () => {
+  let n = 0;
+  const step = (status: QueryStatus, iso: string) => ({ id: `r${++n}`, type: status, resultingStatus: status, createdAt: iso });
+  it("the partial is kept and flagged; the full is the open request", () => {
+    const p = requestPicture([step(S.QUERIED, "2026-06-25T12:00:00Z"), step(S.PARTIAL_REQUESTED, "2026-06-28T12:00:00Z"), step(S.FULL_REQUESTED, "2026-07-10T12:00:00Z")]);
+    const [partial, full] = p.requests;
+    expect(partial.open).toBe(false);
+    expect(partial.replacedById).toBe(full.ids[0]);
+    expect(replacedFlag(partial)).toBe("Replaced by a later request");
+    expect(p.open).toBe(full);
+    expect(replacedFlag(full)).toBeNull();
+  });
+  it("a partial that was sent is never 'replaced'", () => {
+    const p = requestPicture([step(S.QUERIED, "2026-06-25T12:00:00Z"), step(S.PARTIAL_REQUESTED, "2026-06-28T12:00:00Z"), step(S.PARTIAL_SENT, "2026-07-01T12:00:00Z"), step(S.FULL_REQUESTED, "2026-07-10T12:00:00Z")]);
+    expect(replacedFlag(p.requests[0])).toBeNull();
+  });
+});
+
+describe("Card replies v1 — the footer after a chase (BAKED 8)", () => {
+  const NOW = new Date(2026, 9, 8, 12).getTime();
+  const base: FootCtx = { state: "materials", status: S.PARTIAL_REQUESTED, first: "Daniel", fullName: "Daniel Ross", nowMs: NOW, phase: null, dueMs: null, replyMs: null,
+    nudgeMs: null, quietWeeks: 4, closeLeads: false, toTell: 0, request: null, closedMs: null, closedHow: null };
+  it("no send-by date: the chase replaces 'No date set'", () => {
+    expect(footer1522(base).sub).toBe("No date set");
+    expect(footer1522({ ...base, chasedMs: new Date(2026, 9, 6, 12).getTime() }).sub).toMatch(/^Daniel chased on /);
+  });
+  it("a send-by date still wins", () => {
+    expect(footer1522({ ...base, dueMs: NOW + 3 * 86_400_000, chasedMs: NOW }).sub).not.toMatch(/chased/);
+  });
+  it("no first name saved: 'The agent chased on'", () => {
+    expect(footer1522({ ...base, first: "the agent", chasedMs: NOW }).sub).toMatch(/^The agent chased on /);
+  });
+});

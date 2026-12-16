@@ -65,6 +65,8 @@ export function requestRowTitle(r: Pick<PictureRequest, "kind" | "more">, first:
 /** the flag beside a changed request's row */
 export const changedFlag = (r: Pick<PictureRequest, "changedMs">): string | null => (r.changedMs ? `Changed ${DM(r.changedMs)}` : null);
 export const RECORDED_TWICE = "Recorded twice";
+/** Card replies v1 (BAKED 5) — the flag on a partial the full replaced (lib/requestPicture rule 3); the step stays */
+export const replacedFlag = (r: Pick<PictureRequest, "replacedById">): string | null => (r.replacedById ? "Replaced by a later request" : null);
 
 /** the To-do row, the desk bar and the card's "Next" */
 /* Ruling (14 Dec): ONE title for a request for more, everywhere — "Send {Agent} more". What was asked for shows only where

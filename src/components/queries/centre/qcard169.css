@@ -324,3 +324,8 @@
 .k169 .crv1-lnk { all: unset; box-sizing: border-box; cursor: pointer; font: inherit; color: #2a3a52; text-decoration: underline; text-underline-offset: 3px; }
 .k169 .crv1-lnk:hover { color: #1c130f; }
 .k169 .crv1-lnk:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; border-radius: 2px; }
+
+/* Card replies v1 (BAKED 10) — a pass recorded with its kind: the kind and the points above the words (the Bubble's
+   `.oc-sub` line, which the note step already uses), and "Would like to see your next book" under them. The bubble stays
+   the plain grey pass; the words keep the card's four-line clamp (qcv164 `.qc152-qt`). */
+.qc152 .qc152-m:not(.oc) .oc-sub { margin-top: 2px; font: 400 13.5px/1.4 var(--sp-serif); color: #6f655c; }
