@@ -34,7 +34,9 @@
 .laq.rar .rar-ta::placeholder { font-style: italic; color: #9a948b; }
 .laq.rar .rar-in { all: unset; box-sizing: border-box; display: block; width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 400 16px var(--sp-serif); color: var(--ink); }
 .laq.rar .rar-in::placeholder { font-style: italic; color: #9a948b; }
-.laq.rar .rar-ta:focus, .laq.rar .rar-in:focus { box-shadow: inset 0 0 0 1.5px var(--sm, var(--navy)); }
+/* Card replies v1 (BAKED 13) — a text box keeps its hairline on focus and gains a soft ring, never a heavy dark outline:
+   both from the app's navy (the ref's #8fa0b8 edge and its 10% ring) */
+.laq.rar .rar-ta:focus, .laq.rar .rar-in:focus { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--navy) 50%, #fff), 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
 .laq.rar .rar-xc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
 /* the quote on the review: three lines at most */

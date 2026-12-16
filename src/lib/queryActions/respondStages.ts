@@ -16,7 +16,9 @@
  */
 import { DIDNT_SAY } from "../requestVoice";
 import { QueryStatus, type Activity, type Query } from "../../types";
-import { planRecord, withRecompute, type PlanCtx, type StepMaterial, type WritePlan } from "../qc152Write";
+import { planRecord, stepTime, withRecompute, type PlanCtx, type StepMaterial, type WritePlan } from "../qc152Write";
+import { buildAgentReplyWrites } from "../agentReply";
+import { recordedNow } from "../recordedAt";
 import { holdsPages, type OtherQ } from "../qc1522Write";
 import type { RawActivityDoc } from "../recomputeFields";
 import { dayIso } from "./dates";
@@ -34,22 +36,29 @@ export const DAY = 86_400_000;
 
 /* ── the replies ───────────────────────────────────────────────────────────────────────────────────────────── */
 
-export type RKind = "pr" | "fr" | "rr" | "of" | "no";
+/** Card replies v1 — `ch` (chased you for it) and `nt` (a note or a question) are the agent-reply entry (lib/agentReply,
+ *  kinds `chaser` and `note`): they sit on the card as a note and never move the stage or the task (`to` is null). */
+export type RKind = "pr" | "fr" | "rr" | "of" | "no" | "ch" | "nt";
 export type RStage = "who" | "reply" | "when" | "asked" | "sent" | "words" | "next" | "by" | "others" | "details" | "check";
-export const KIND: Record<RKind, { t: string; s: string; short: string; stages: readonly RStage[]; to: QueryStatus }> = {
+export const KIND: Record<RKind, { t: string; s: string; short: string; stages: readonly RStage[]; to: QueryStatus | null }> = {
   pr: { t: "Asked for a partial", s: "Some pages or chapters", short: "Partial", stages: ["who", "reply", "when", "asked", "sent", "check"], to: QueryStatus.PARTIAL_REQUESTED },
   fr: { t: "Asked for the full manuscript", s: "The whole book", short: "Full", stages: ["who", "reply", "when", "asked", "sent", "check"], to: QueryStatus.FULL_REQUESTED },
   rr: { t: "Asked me to revise and resubmit", s: "Changes first, then another look", short: "R&R", stages: ["who", "reply", "when", "words", "next", "check"], to: QueryStatus.REVISE_RESUBMIT },
   of: { t: "Made an offer", s: "An offer of representation", short: "Offer", stages: ["who", "reply", "when", "by", "others", "check"], to: QueryStatus.OFFER },
   no: { t: "Passed", s: "It closes the query.", short: "Passed", stages: ["who", "reply", "when", "words", "check"], to: QueryStatus.REJECTED },
+  ch: { t: "Chased you for it", s: "Sits on the card as a note", short: "Chase", stages: ["who", "reply", "when", "words", "check"], to: null },
+  nt: { t: "Sent a note or a question", s: "Sits on the card as a note", short: "Note", stages: ["who", "reply", "when", "words", "check"], to: null },
 };
+/** the replies that are the agent-reply entry, and its kind for each */
+export const NOTE_KIND: Partial<Record<RKind, "chaser" | "note">> = { ch: "chaser", nt: "note" };
+export const isNoteKind = (k: RKind | null | undefined): k is "ch" | "nt" => k === "ch" || k === "nt";
 export const ALL_KINDS: readonly RKind[] = ["pr", "fr", "rr", "of", "no"];
 /** the track before the reply is known */
 export const GENERIC: readonly RStage[] = ["who", "reply", "when", "details", "check"];
 export const STAGE_LABEL: Record<RStage, string> = {
   who: "Agent", reply: "Reply", when: "When", asked: "Asked for", sent: "Sent", words: "Their words", next: "Next", by: "Decide by", others: "Others", details: "Details", check: "Record",
 };
-export const stagesOf = (k: RKind | null): readonly RStage[] => (k ? KIND[k].stages : GENERIC);
+export const stagesOf = (k: RKind | null, _phone = false): readonly RStage[] => (k ? KIND[k].stages : GENERIC);
 
 /**
  * THE LIKELY REPLIES FIRST, by where the query stands: Queried → partial, full, passed; Partial sent → full, passed,
@@ -87,6 +96,30 @@ export function likelyKindsFor(status: QueryStatus | string, open: Pick<StoredRe
 }
 export const otherKinds = (status: QueryStatus | string): RKind[] => { const l = likelyKinds(status); return ALL_KINDS.filter((k) => !l.includes(k)); };
 
+/**
+ * Card replies v1 (BAKED 3) — WHILE A REQUEST IS OPEN AND NOTHING HAS GONE, the first screen offers, in this order: the
+ * full manuscript instead (only when the open request is not a full), a change to what they want, a chase, a note, a
+ * pass. The rest stay behind "Another kind of reply" as built (`ALL_KINDS` less these). A revision asked for (R&R) has no
+ * materials to change or replace, so it offers the chase, the note and the pass. While waiting on the agent the list is
+ * `likelyKindsFor`, unchanged (BAKED 4).
+ *   full instead     `fr` while a partial is open: Asked again v1 rule 3 (a different kind replaces the open request)
+ *   changed          the open request's own kind: rule 2 (a change to the open request, saved in place — Nick, 16 Dec)
+ */
+export function openRequestKinds(open: Pick<StoredRequest, "status"> | null): RKind[] | null {
+  if (!open) return null;
+  if (open.status === QueryStatus.PARTIAL_REQUESTED) return ["fr", "pr", "ch", "nt", "no"];
+  if (open.status === QueryStatus.FULL_REQUESTED) return ["fr", "ch", "nt", "no"];
+  if (open.status === QueryStatus.REVISE_RESUBMIT) return ["ch", "nt", "no"];
+  return null;
+}
+/** the words of each tile while a request is open (the ref's), else the journey's own (`replyKindWords`) */
+export function openKindWords(k: RKind, open: Pick<StoredRequest, "status">, first: string): { t: string; s: string } {
+  const what = open.status === QueryStatus.FULL_REQUESTED ? "full manuscript" : open.status === QueryStatus.REVISE_RESUBMIT ? "revision" : "partial";
+  if ((k === "pr" || k === "fr") && KIND[k].to === open.status) return { t: "Changed what they want", s: `You say what ${first} is asking for now` };
+  if (k === "fr") return { t: "Asked for the full manuscript instead", s: `Replaces the ${what} on your list` };
+  return { t: KIND[k].t, s: KIND[k].s };
+}
+
 /* ── the answers ───────────────────────────────────────────────────────────────────────────────────────────── */
 
 export interface RespAnswers {
@@ -122,13 +155,15 @@ export interface RespAnswers {
 }
 
 /** the status the query lands on */
-export function newStatus(a: Pick<RespAnswers, "kind" | "sentQ" | "rrNext">): QueryStatus {
+export function newStatus(a: Pick<RespAnswers, "kind" | "sentQ" | "rrNext">): QueryStatus | null {
   switch (a.kind) {
     case "pr": return a.sentQ === "yes" ? QueryStatus.PARTIAL_SENT : QueryStatus.PARTIAL_REQUESTED;
     case "fr": return a.sentQ === "yes" ? QueryStatus.FULL_SENT : QueryStatus.FULL_REQUESTED;
     case "rr": return a.rrNext === "close" ? QueryStatus.WITHDRAWN : QueryStatus.REVISE_RESUBMIT;
     case "of": return QueryStatus.OFFER;
     case "no": return QueryStatus.REJECTED;
+    /* the agent-reply entry moves no status */
+    case "ch": case "nt": return null;
     default: { const unhandled: never = a.kind; return unhandled; }
   }
 }
@@ -222,6 +257,10 @@ export function planOfResponse(c: PlanCtx & { feed: RawActivityDoc[] }, a: RespA
   let feed = [...c.feed];
   const push = (p: WritePlan) => { plans.push(p); existing = logAfter(existing, p); feed = feedAfter(feed, p); };
 
+  /* Card replies v1 (BAKED 8) — a chase or a note is the agent-reply entry, its two documents exactly as its own writer
+     builds them (lib/agentReply `buildAgentReplyWrites`, db `recordAgentReply`), in this batch: no status, no recompute */
+  const nk = NOTE_KIND[a.kind];
+  if (nk) { push(planAgentReply(c, nk, a.when, a.words, existing)); return plans; }
   const kind = a.kind === "pr" ? "partial_req" : a.kind === "fr" ? "full_req" : a.kind === "rr" ? "rr_req" : a.kind === "of" ? "offer" : "pass";
   const resp = a.kind === "pr" || a.kind === "fr" ? (a.sentQ === "no" && a.sendBy != null ? { expectedBy: iso(a.sendBy) } : {})
     : a.kind === "rr" ? (a.rrNext === "yes" && a.rrBy != null ? { expectedBy: iso(a.rrBy) } : {})
@@ -265,6 +304,26 @@ export function planOfResponse(c: PlanCtx & { feed: RawActivityDoc[] }, a: RespA
     push({ queryId: c.q.id, set: [], del: [], query: {}, update: others.filter((o) => !o.told).map((o) => ({ path: `queries/${o.id}`, data: { offerRefQueryId: c.q.id, offerTold: false } })) });
   }
   return plans;
+}
+
+/**
+ * Card replies v1 (BAKED 8) — THE AGENT-REPLY ENTRY AS A PLAN: the nested row and its feed twin under one id, exactly as
+ * `buildAgentReplyWrites` builds them for db `recordAgentReply` (type "Agent reply" / "Agent Reply", `replyKind`, the
+ * words as `replyNote`, deliberately no `resultingStatus`). Dated the day they replied, after everything already logged
+ * (`stepTime`), so the thread keeps its order. It sets no query field: it moves no stage and no task.
+ */
+export function planAgentReply(c: PlanCtx, kind: "chaser" | "note", dayMs: number, words: string, existing: readonly RawActivityDoc[] = c.existing): WritePlan {
+  const id = `act-${Math.random().toString(36).slice(2, 11)}`;
+  const tMs = stepTime(dayMs, existing);
+  const w = buildAgentReplyWrites(c.q, c.agent, { kind, on: new Date(tMs).toISOString(), words: words.trim() || null });
+  return {
+    queryId: c.q.id,
+    set: [
+      { path: `queries/${c.q.id}/activity/${id}`, data: w.nested },
+      { path: `activities/${id}`, data: { ...w.activity, id, userId: c.uid, ...recordedNow() } },
+    ],
+    del: [], query: {},
+  };
 }
 
 /** the query as it will be after the plans (their patches, in order; an undefined clears a field) */
@@ -348,7 +407,7 @@ export function toneStatus(qStatus: QueryStatus | string | null, kind: RKind | n
   if (!qStatus) return null;
   if (!kind) return qStatus;
   if (kind === "rr") return rrNext === "close" ? QueryStatus.WITHDRAWN : QueryStatus.REVISE_RESUBMIT;
-  return KIND[kind].to;
+  return KIND[kind].to ?? qStatus;
 }
 
 /* ── dates ─────────────────────────────────────────────────────────────────────────────────────────────── */
@@ -405,6 +464,7 @@ export function recordedCopy(a: RespAnswers, first: string, o: { othersN: number
       line: a.ofBy != null && t ? ["Answering it is on your to-do list for ", t[1], `.${tell}`] : [`Answering it is on your to-do list.${tell}`, null, ""] };
   }
   const left = o.activeLeft;
+  if (isNoteKind(k)) return { slot: "the mentor · a note", big: `${f}’s reply is on the card.`, line: ["The stage and your to-do list stay as they are.", null, ""] };
   if (k === "rr") {
     const line: RecordedCopy["line"] = a.rrNext === "yes" ? (a.rrBy != null && t ? ["Resubmitting is on your to-do list for ", t[1], "."] : ["Resubmitting is on your to-do list.", null, ""])
       : a.rrNext === "close" ? [`The query is closed.${left != null ? ` ${left} ${left === 1 ? "is" : "are"} still out.` : ""}`, null, ""]

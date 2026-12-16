@@ -35,7 +35,10 @@ describe("Asked again v1 — Record a response's request tiles", () => {
     const src = readFileSync(new URL("../components/queries/centre/QcRespondStages.tsx", import.meta.url), "utf8");
     expect(src).toMatch(/const openReq = q \? openRequestOf\(\{ id: q\.id \}\) : null;/);
     expect(src).toMatch(/<b>\{kw\(k\)\.t\}<\/b><span>\{kw\(k\)\.s\}<\/span>/);
-    expect(src).toMatch(/const likely = likelyKindsFor\(q\.status, openReq\);/);
+    /* Card replies v1 — on the desktop an open request's first screen is its own list (BAKED 3); the phone, and a query
+       with nothing open, keep these tiles */
+    expect(src).toMatch(/const openList = p\.phone \? null : openRequestKinds\(openReq\);/);
+    expect(src).toMatch(/const likely = openList \?\? likelyKindsFor\(q\.status, openReq\);/);
     expect(src).toMatch(/data-rar="still-open">\{stillOpenTitle\(\{ askedMs: openReq\.askedMs \}, first\)\}/);
     expect(src).not.toMatch(/\{KIND\[k\]\.t\}/);
     expect(src).not.toMatch(/STAGE_NAME\[/);

@@ -1,0 +1,80 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Card replies v1 (design-refs/card-replies-v1) — the journey's model: the replies offered while a request is open and
+ * nothing has gone (BAKED 3), and a chase or a note saved as the agent-reply entry (BAKED 8).
+ */
+import { readFileSync } from "node:fs";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("./firebase", () => ({ db: {}, auth: {} }));
+import { QueryStatus, type Query } from "../types";
+import { KIND, likelyKindsFor, newStatus, openKindWords, openRequestKinds, planOfResponse, type RespAnswers } from "./queryActions/respondStages";
+import { AGENT_REPLY_NESTED_TYPE, AGENT_REPLY_TYPE } from "./agentReply";
+
+const S = QueryStatus;
+
+describe("Card replies v1 — the first screen while a request is open (BAKED 3, 4)", () => {
+  it("an open partial: full instead, changed, chased, a note, passed — in that order", () => {
+    expect(openRequestKinds({ status: S.PARTIAL_REQUESTED })).toEqual(["fr", "pr", "ch", "nt", "no"]);
+  });
+  it("an open full: no full instead", () => {
+    expect(openRequestKinds({ status: S.FULL_REQUESTED })).toEqual(["fr", "ch", "nt", "no"]);
+  });
+  it("waiting on the agent: no open list, so the journey's own tiles stay (BAKED 4)", () => {
+    expect(openRequestKinds(null)).toBeNull();
+    expect(likelyKindsFor(S.PARTIAL_SENT, null)).toEqual(["fr", "pr", "no", "rr"]);
+  });
+  it("the ref's words, the agent named", () => {
+    const open = { status: S.PARTIAL_REQUESTED };
+    expect(openKindWords("fr", open, "Daniel")).toEqual({ t: "Asked for the full manuscript instead", s: "Replaces the partial on your list" });
+    expect(openKindWords("pr", open, "Daniel")).toEqual({ t: "Changed what they want", s: "You say what Daniel is asking for now" });
+    expect(openKindWords("ch", open, "Daniel")).toEqual({ t: "Chased you for it", s: "Sits on the card as a note" });
+    expect(openKindWords("nt", open, "Daniel")).toEqual({ t: "Sent a note or a question", s: "Sits on the card as a note" });
+    /* an open full's own tile is the change */
+    expect(openKindWords("fr", { status: S.FULL_REQUESTED }, "Daniel").t).toBe("Changed what they want");
+  });
+  it("a chase or a note moves no status", () => {
+    expect(KIND.ch.to).toBeNull();
+    expect(KIND.nt.to).toBeNull();
+    expect(newStatus({ kind: "ch", sentQ: null, rrNext: null })).toBeNull();
+    expect(newStatus({ kind: "nt", sentQ: null, rrNext: null })).toBeNull();
+  });
+});
+
+const q = { id: "q1", agentId: "a1", manuscriptId: "m1", status: S.PARTIAL_REQUESTED } as unknown as Query;
+const ctx = { uid: "u1", q, agent: { id: "a1", name: "Daniel O’Rourke", agency: "Inkwell" } as never, ms: null, existing: [], feed: [], nowMs: Date.UTC(2026, 11, 16, 12), quietWeeks: 6 };
+const base: RespAnswers = {
+  kind: "ch", when: new Date(2026, 11, 16).getTime(), ask: { sample: false, full: false, syn: false, other: false }, extras: [], otherTx: "",
+  samp: { unit: "pages", amt: 50, from: 1, sect: false, fu: null }, sentQ: null, sentMs: 0, went: null, wsamp: null, synName: null, verId: null,
+  sendBy: null, expectBy: null, nudgeOn: null, words: "Just checking you saw my note", rrNext: null, rrBy: null, ofBy: null, others: null,
+};
+
+describe("Card replies v1 — a chase or a note is the agent-reply entry (BAKED 8)", () => {
+  it("one plan: the nested row and its feed twin under one id, no status, no query field", () => {
+    const plans = planOfResponse(ctx, base, []);
+    expect(plans).toHaveLength(1);
+    const [p] = plans;
+    expect(p.query).toEqual({});
+    const nested = p.set.find((x) => x.path.startsWith("queries/q1/activity/"))!;
+    const feed = p.set.find((x) => x.path.startsWith("activities/"))!;
+    expect(nested.path.split("/").pop()).toBe(feed.path.split("/").pop());
+    expect(nested.data.type).toBe(AGENT_REPLY_NESTED_TYPE);
+    expect(nested.data.replyKind).toBe("chaser");
+    expect(nested.data.replyNote).toBe("Just checking you saw my note");
+    expect(nested.data).not.toHaveProperty("resultingStatus");
+    expect(feed.data.activityType).toBe(AGENT_REPLY_TYPE);
+    expect(feed.data).not.toHaveProperty("resultingStatus");
+    expect(typeof feed.data.recordedAt).toBe("string");
+  });
+  it("a note is kind note; words are optional", () => {
+    const [p] = planOfResponse(ctx, { ...base, kind: "nt", words: "  " }, []);
+    const nested = p.set.find((x) => x.path.startsWith("queries/q1/activity/"))!;
+    expect(nested.data.replyKind).toBe("note");
+    expect(nested.data).not.toHaveProperty("replyNote");
+  });
+  it("the journey offers the open list on the desktop only (the phone is unchanged)", () => {
+    const src = readFileSync(new URL("../components/queries/centre/QcRespondStages.tsx", import.meta.url), "utf8");
+    expect(src).toMatch(/const openList = p\.phone \? null : openRequestKinds\(openReq\);/);
+  });
+});
