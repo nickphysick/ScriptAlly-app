@@ -58,6 +58,9 @@ export interface PictureRequest {
   open: boolean;
   /** the send that answered it, or null */
   answeredById: string | null;
+  /** Card replies v1 (BAKED 5) — a partial a full replaced while it was open (rule 3): the full's step. Set on that case
+   *  only; the row reads "Replaced by a later request" (lib/requestVoice `replacedFlag`). */
+  replacedById?: string | null;
 }
 
 export interface RequestPicture {
@@ -188,7 +191,7 @@ export function requestPicture(
         continue;
       }
       /* rule 3 (a different kind replaces the open one) or a new request: rule 4 decides "more" */
-      if (open) open.open = false;
+      if (open) { open.open = false; if (open.kind === "partial" && kind === "full") open.replacedById = s.id || null; }
       const sent = kind !== "rr" ? lastSend[kind] ?? null : null;
       const r: PictureRequest = {
         kind, status: s.status, role: sent ? "more" : "first", more: !!sent,

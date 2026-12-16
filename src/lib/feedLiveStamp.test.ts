@@ -61,6 +61,8 @@ describe("the write sites (Step 0 table)", () => {
     for (const p of [
       "src/lib/recordResponse.ts", "src/lib/saveQueryEdits.ts", "src/lib/queryActions/stepSaves.ts",
       "src/components/queryActions/journeys/OfferJourney.tsx", "src/lib/qc152Write.ts",
+      /* Card replies v1 — Record a response's chase or note: the agent-reply entry's feed twin, as a plan */
+      "src/lib/queryActions/respondStages.ts",
     ]) expect(src(p), p).toMatch(/recordedNow\(\)/);
     /* the Query Centre composer (Phase 4 found it unstamped): the told row and every other step it appends */
     expect(src("src/lib/qc152Write.ts").match(/\.\.\.recordedNow\(\)/g)?.length).toBe(2);
@@ -95,6 +97,7 @@ describe("the write sites (Step 0 table)", () => {
     const LIVE = new Set([
       "src/lib/activityWrite.ts", "src/lib/db.tsx", "src/lib/recordResponse.ts", "src/lib/saveQueryEdits.ts",
       "src/lib/queryActions/stepSaves.ts", "src/components/queryActions/journeys/OfferJourney.tsx", "src/lib/qc152Write.ts",
+      "src/lib/queryActions/respondStages.ts",
     ]);
     /* writes only through writeActivity / addActivity, which stamp (or are told `historic`) */
     const VIA_HELPER = new Set(["src/lib/agentCardSave.ts", "src/components/ImportCsv.tsx"]);

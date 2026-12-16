@@ -34,7 +34,9 @@
 .laq.rar .rar-ta::placeholder { font-style: italic; color: #9a948b; }
 .laq.rar .rar-in { all: unset; box-sizing: border-box; display: block; width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d9cfc2; font: 400 16px var(--sp-serif); color: var(--ink); }
 .laq.rar .rar-in::placeholder { font-style: italic; color: #9a948b; }
-.laq.rar .rar-ta:focus, .laq.rar .rar-in:focus { box-shadow: inset 0 0 0 1.5px var(--sm, var(--navy)); }
+/* Card replies v1 (BAKED 13) — a text box keeps its hairline on focus and gains a soft ring, never a heavy dark outline:
+   both from the app's navy (the ref's #8fa0b8 edge and its 10% ring) */
+.laq.rar .rar-ta:focus, .laq.rar .rar-in:focus { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--navy) 50%, #fff), 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
 .laq.rar .rar-xc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 
 /* the quote on the review: three lines at most */
@@ -103,3 +105,12 @@
 /* a click anywhere on the dimmed journey closes the card (the catcher sits over the dim; it takes no focus) */
 .spanel[data-rar="panel"] .rar-under-hit { position: absolute; inset: 0; z-index: 61; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .spanel[data-rar="panel"], .spanel[data-rar="panel"]::after { transition: none; } }
+
+/* Card replies v1 (BAKED 7, 13) — the sample picker's amount box in this journey: white, a hairline, a soft ring on focus */
+.laq.rar .qad-step b .qad-typed { background: #fff; }
+.laq.rar .qad-step b .qad-typed:focus { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--navy) 50%, #fff), 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
+.laq.rar .qad-step b .qad-typed::placeholder { font-style: italic; color: #9a948b; font-size: 0.8em; }
+
+/* Card replies v1 — the pass step (BAKED 9, 10): its small labels, the chips of what they pointed to, a shorter words box */
+.laq.rar .rar-lab { margin: 18px 0 8px; font: 600 15px/1.3 var(--sp-serif); color: var(--ink); }
+.laq.rar .rar-ta.is-sh { min-height: 96px; }

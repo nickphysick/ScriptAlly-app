@@ -59,7 +59,12 @@ describe("M2 · the track", () => {
     expect(stagesOf("fr")).toEqual(["who", "reply", "when", "asked", "sent", "check"]);
     expect(stagesOf("rr")).toEqual(["who", "reply", "when", "words", "next", "check"]);
     expect(stagesOf("of")).toEqual(["who", "reply", "when", "by", "others", "check"]);
-    expect(stagesOf("no")).toEqual(["who", "reply", "when", "words", "check"]);
+    /* Card replies v1 (BAKED 9) — on the desktop a pass says how (its own step holds the words); the phone is unchanged */
+    expect(stagesOf("no")).toEqual(["who", "reply", "when", "how", "check"]);
+    expect(stagesOf("no", true)).toEqual(["who", "reply", "when", "words", "check"]);
+    /* a chase or a note: their words, then the review */
+    expect(stagesOf("ch")).toEqual(["who", "reply", "when", "words", "check"]);
+    expect(stagesOf("nt")).toEqual(["who", "reply", "when", "words", "check"]);
   });
 });
 

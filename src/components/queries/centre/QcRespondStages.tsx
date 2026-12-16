@@ -36,6 +36,7 @@ import { materialIconKind } from "../../../lib/materialIcon";
 import {
   ALL_KINDS, EXTRAS, KIND, STAGE_LABEL, likelyKindsFor, replyKindWords, addDaysMs, askedList, daysSince, dm, extrasAsked, headline, plural, sampleWords, sod,
   recordedCopy, SENT_STAGES, stagesOf, taskLine, toneOf, toneStatus, w3dm, wdm, wentList, whenWord, type RKind, type RStage, type RespAnswers, type RespCounts,
+  openRequestKinds, openKindWords, isNoteKind, PASS_HOW, PASS_POINTS, passHowWords, passReady, type PassHow,
 } from "../../../lib/queryActions/respondStages";
 import { ICON, useReducedMotion } from "./QcLogStages";
 import { QcHowMuchMore, hmmFresh, hmmInput, type HmmAnswers } from "./QcHowMuchMore";
@@ -120,15 +121,20 @@ interface RState {
   notes: JourneyNote[]; noteOpen: boolean; draft: string; noteEdit: { id: string; text: string } | null;
   /** Asked again v1.2 — "How much more" (QcHowMuchMore), on a request for more on the desktop */
   hmm: HmmAnswers;
+  /** Card replies v1 — a pass: how (BAKED 9), what they pointed to (with feedback), the next book (never on a form) */
+  how: PassHow | null; points: string[]; nextBook: boolean;
 }
-const fresh = (nowMs: number, qid: string | null): RState => ({
+/* Card replies v1 (BAKED 7) — on the desktop a sample starts with no amount: the writer gives one (the picker's empty box)
+   before the journey can be logged. The phone keeps its 50 pages (nothing below 768px changes). */
+const fresh = (nowMs: number, qid: string | null, phone = false): RState => ({
   step: qid ? "reply" : "who", dir: "", find: "", hi: 0, qid, kind: null, more: false,
   when: null, earlier: false, calAt: new Date(nowMs).getFullYear() * 12 + new Date(nowMs).getMonth(),
-  ask: { sample: true, full: true, syn: false, other: false }, extras: [], otherTx: "", samp: { unit: "pages", amt: 50, from: 1, sect: false, fu: null }, askOk: false,
+  ask: { sample: true, full: true, syn: false, other: false }, extras: [], otherTx: "", samp: { unit: "pages", amt: phone ? 50 : 0, from: 1, sect: false, fu: null }, askOk: false,
   sub: "ask", went: null, wsamp: null, synId: null, verId: null, wentOk: false, wOpen: { main: true, syn: true },
   sentQ: null, sentAt: "today", byDays: 3, byNone: false, wk: 8, wkNone: false, nudge: true, sentOk: false,
   words: "", wordsOk: false, rrNext: null, rrWk: 4, rrNone: false, rrOk: false, ofDays: 14, ofNone: false, ofOk: false, others: null,
   notes: [], noteOpen: false, draft: "", noteEdit: null, hmm: hmmFresh(),
+  how: null, points: [], nextBook: false,
 });
 
 /** Asked again v1.2 — what "How much more" asked for, as the journey's own picks: the "what went" step and the review
@@ -154,6 +160,7 @@ function isDone(s: RState, k: RStage): boolean {
     case "asked": return s.askOk;
     case "sent": return s.sentOk && (s.sentQ === "no" || s.wentOk);
     case "words": return s.wordsOk;
+    case "how": return passReady(s.how);
     case "next": return s.rrOk;
     case "by": return s.ofOk;
     case "others": return !!s.others;
@@ -161,7 +168,7 @@ function isDone(s: RState, k: RStage): boolean {
   }
 }
 /** the first step not yet answered (the review when every one is) */
-const nextOf = (s: RState): RStage => { const sg = stagesOf(s.kind); for (let i = 0; i < sg.length - 1; i++) if (!isDone(s, sg[i])) return sg[i]; return "check"; };
+const nextOf = (s: RState, phone = false): RStage => { const sg = stagesOf(s.kind, phone); for (let i = 0; i < sg.length - 1; i++) if (!isDone(s, sg[i])) return sg[i]; return "check"; };
 
 
 export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
@@ -170,7 +177,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const yday = addDaysMs(nowMs, -1);
   const fixed = !!p.seedQueryId;
   const [s, setS] = useState<RState>(() => {
-    const st = fresh(nowMs, p.seedQueryId);
+    const st = fresh(nowMs, p.seedQueryId, p.phone);
     if (p.seedKind) return { ...st, kind: p.seedKind, step: "when" };
     return st;
   });
@@ -179,7 +186,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   /** answer and move to the first step still unanswered */
   const answer = (patch: Partial<RState> | ((o: RState) => Partial<RState>)) => {
     touched.current = true;
-    setS((o) => { const n = { ...o, ...(typeof patch === "function" ? patch(o) : patch) }; return { ...n, step: nextOf(n), sub: "ask", dir: "in", hi: 0 }; });
+    setS((o) => { const n = { ...o, ...(typeof patch === "function" ? patch(o) : patch) }; return { ...n, step: nextOf(n, p.phone), sub: "ask", dir: "in", hi: 0 }; });
     setLeaveAsk(false);
   };
   const go = (k: RStage) => { setS((o) => ({ ...o, step: k, sub: "ask", dir: "back", hi: 0 })); setLeaveAsk(false); };
@@ -218,6 +225,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     sendBy: s.byNone ? null : addDaysMs(today, s.byDays), expectBy, nudgeOn: s.nudge && expectBy != null ? expectBy : null,
     words: s.words.trim(), rrNext: s.rrNext, rrBy: s.rrNone ? null : addDaysMs(today, s.rrWk * 7),
     ofBy: s.ofNone ? null : addDaysMs(s.when, s.ofDays), others: s.others,
+    ...(s.kind === "no" && !p.phone ? { how: s.how, points: s.how === "detailed" ? s.points : [], nextBook: s.how !== "form" && s.nextBook } : {}),
   } : null);
 
   /* ── the colour: the query's status once picked, then where the reply moves it (lib/stageColours) ── */
@@ -230,7 +238,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   const wait = grp("wait"), you = grp("you"), closed = s.find.trim() ? grp("closed") : [];
   const pickable = [...wait, ...you, ...closed];
   const hi = Math.min(s.hi, Math.max(0, pickable.length - 1));
-  const pick = (x: RespQuery) => answer((o) => (o.qid === x.id ? { find: "" } : { ...fresh(nowMs, x.id), find: "" }));
+  const pick = (x: RespQuery) => answer((o) => (o.qid === x.id ? { find: "" } : { ...fresh(nowMs, x.id, p.phone), find: "" }));
   useEffect(() => { if (s.step === "who" && phase === "flow") findRef.current?.focus({ preventScroll: true }); }, [s.step, phase]);
   useLayoutEffect(() => { if (s.step === "who") sbRef.current?.querySelector<HTMLElement>(".laq-big > button.is-hi")?.scrollIntoView({ block: "nearest" }); }, [hi, s.step]);
   const disc = (status: QueryStatus | string, closedRow = false) => (
@@ -282,18 +290,22 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   /* ── What did {First} say? ── */
   /* Asked again v1 — the query's open request (its stored fields), and each tile's words from it (respondStages) */
   const openReq = q ? openRequestOf({ id: q.id }) : null;
-  const kw = (k: RKind) => replyKindWords(k, q?.status ?? "", openReq, first);
+  const kw = (k: RKind) => (openReq && !p.phone && openRequestKinds(openReq)?.includes(k) ? openKindWords(k, openReq, first) : replyKindWords(k, q?.status ?? "", openReq, first));
   const kindRow = (k: RKind) => (
     <button key={k} type="button" className={s.kind === k ? "is-on" : ""} aria-pressed={s.kind === k ? true : undefined} data-rar="kind" data-k={k}
-      onClick={() => answer((o) => (o.kind === k ? {} : { ...fresh(nowMs, o.qid), when: o.when, calAt: o.calAt, kind: k, notes: o.notes, wk: o.wk }))}>
-      {disc(KIND[k].to)}
+      onClick={() => answer((o) => (o.kind === k ? {} : { ...fresh(nowMs, o.qid, p.phone), when: o.when, calAt: o.calAt, kind: k, notes: o.notes, wk: o.wk }))}>
+      {/* a chase or a note keeps the stage, so its disc is the query's own */}
+      {disc(KIND[k].to ?? q?.status ?? "")}
       <span className="laq-tx"><b>{kw(k).t}</b><span>{kw(k).s}</span></span>
       <span className="laq-ar" aria-hidden="true">{ICON.arrow}</span>
     </button>
   );
+  /* Card replies v1 (BAKED 3) — while a request is open and nothing has gone, the first screen is the ref's list, in its
+     order and words (respondStages `openRequestKinds`); while waiting on the agent it is the journey's own (BAKED 4) */
+  const openList = p.phone ? null : openRequestKinds(openReq);
   const replyBody = () => {
     if (!q) return null;
-    const likely = likelyKindsFor(q.status, openReq);
+    const likely = openList ?? likelyKindsFor(q.status, openReq);
     const rest = ALL_KINDS.filter((k) => !likely.includes(k));
     const showRest = s.more || (!!s.kind && rest.includes(s.kind));
     const n = daysSince(q.sinceMs, nowMs);
@@ -367,7 +379,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     </div>
   );
   const sampleCtl = (smp: Sample, onChange: (x: Sample) => void) => ctx ? (
-    <div className="laq-qsamp" data-rar="sample-control"><SampleControl name="rar" sample={smp} book={ctx.book} onChange={onChange} /></div>
+    <div className="laq-qsamp" data-rar="sample-control"><SampleControl name="rar" sample={smp} book={ctx.book} onChange={onChange} noAmountYet={!p.phone} /></div>
   ) : null;
   const opts = (k: string, list: readonly { id: string; name: string }[], cur: string | null, pickIt: (id: string) => void) => (
     <div className="laq-opts" role="radiogroup" aria-label={k === "ver" ? "Which version" : "Which synopsis"}>
@@ -392,9 +404,13 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       {/* Asked again v1 · Part 3 rule 3 — the typed words are a note, never the thing asked for */}
       <input className="rar-in" data-rar="other-tx" value={s.otherTx} placeholder={notePlaceholder(first)} aria-label={notePlaceholder(first)} autoComplete="off"
         onChange={(e) => set({ otherTx: e.target.value })}
-        onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
+        onKeyDown={(e) => { if (e.key === "Enter" && askedNow().length && !askBlock()) { e.preventDefault(); answer({ askOk: true, went: null, wentOk: false }); } }} />
     </>
   );
+  /* Card replies v1 (BAKED 7) — what stops "what did they ask for" being logged: a sample with no amount, or "Something
+     else" ticked with nothing picked or typed */
+  const askBlock = (): string | null => (s.kind === "pr" && s.ask.sample && !s.ask.none && !(s.samp.amt > 0) ? "Say how much of the sample"
+    : s.ask.other && !s.ask.none && !s.extras.length && !s.otherTx.trim() ? "Say what else they asked for" : null);
   const askedNow = () => (s.kind ? askedList({ kind: s.kind, ask: s.ask, extras: s.extras, otherTx: s.otherTx, samp: s.samp, more: isMore ? { mats: hmmR.mats, list: moreList(hmmR) } : null }) : []);
   const askedBody = () => {
     const a = s.ask;
@@ -413,11 +429,11 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     );
     return (
       <>
-        <h2 className="laq-qh">What did {first} ask for?</h2>
+        <h2 className="laq-qh">{openReq && s.kind && KIND[s.kind].to === openReq.status ? `What does ${first} want now?` : `What did ${first} ask for?`}</h2>
         <p className="laq-qs">It stays on {first}’s query, so you know exactly what to send.</p>
         <div className="laq-gen" data-rar="asked">
           {s.kind === "pr"
-            ? tile("sample", a.sample, "A sample", a.sample ? sampleWords(s.samp) : "Pages, chapters or words", sampleCtl(s.samp, (x) => set({ samp: x })), tog("sample"))
+            ? tile("sample", a.sample, "A sample", a.sample && s.samp.amt > 0 ? sampleWords(s.samp) : a.sample ? "How much? Pages, chapters or words" : "Pages, chapters or words", sampleCtl(s.samp, (x) => set({ samp: x })), tog("sample"))
             : tile("full", a.full, "The full manuscript", null, null, tog("full"))}
           {tile("syn", a.syn, "Synopsis", null, null, tog("syn"))}
           {tile("other", a.other, "Something else", null, extraBlock, tog("other"))}
@@ -485,7 +501,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   );
   /* "it's gone": start from exactly what was asked for */
   const initWent = (o: RState): Partial<RState> => ({
-    went: { main: true, syn: o.ask.syn, x: o.kind ? extrasAsked({ ask: o.ask, extras: o.extras, otherTx: o.otherTx }) : [] },
+    /* a partial's sample is ticked as gone only if one was asked for (BAKED 7: never a sample without an amount) */
+    went: { main: o.kind === "pr" ? o.ask.sample && !o.ask.none : true, syn: o.ask.syn, x: o.kind ? extrasAsked({ ask: o.ask, extras: o.extras, otherTx: o.otherTx }) : [] },
     wsamp: { ...o.samp }, synId: o.synId ?? ctx?.synopses[0]?.id ?? null, verId: o.verId ?? ctx?.versions.find((v) => v.current)?.id ?? ctx?.versions[0]?.id ?? null,
   });
   const wentBody = () => {
@@ -496,7 +513,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       <div className="laq-gh laq-verh"><b>Which version is it from?</b></div>
       {opts("ver", ctx.versions, s.verId, (id) => set({ verId: id }))}
     </> : null;
-    const mainSub = w.main ? (full ? verName : `${s.wsamp ? sampleWords(s.wsamp) : ""}${verName ? ` · ${verName}` : ""}`) : (full ? null : "Pages, chapters or words");
+    const mainSub = w.main ? (full ? verName : `${s.wsamp && s.wsamp.amt > 0 ? sampleWords(s.wsamp) : "How much? Pages, chapters or words"}${verName ? ` · ${verName}` : ""}`) : (full ? null : "Pages, chapters or words");
     const items = askedNow();
     return (
       <>
@@ -522,11 +539,52 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   useEffect(() => { if (s.step === "words") wordsRef.current?.focus({ preventScroll: true }); }, [s.step]);
   const wordsBody = () => (
     <>
-      <h2 className="laq-qh">{s.kind === "rr" ? `What did ${first} ask you to change?` : `Did ${first} say anything worth keeping?`}</h2>
-      <p className="laq-qs">{s.kind === "rr" ? "Paste or type their notes. They stay on the query while you revise." : "Paste or type their words. They go with this query on your Responses page."}</p>
-      <textarea ref={wordsRef} className="rar-ta" data-rar="words" value={s.words} placeholder="Their words, as they wrote them" aria-label="Their words"
+      <h2 className="laq-qh">{s.kind === "rr" ? `What did ${first} ask you to change?` : isNoteKind(s.kind) ? `${first}’s words` : `Did ${first} say anything worth keeping?`}</h2>
+      <p className="laq-qs">{s.kind === "rr" ? "Paste or type their notes. They stay on the query while you revise."
+        : isNoteKind(s.kind) ? "Optional. They stay with the note on the card." : "Paste or type their words. They go with this query on your Responses page."}</p>
+      <textarea ref={wordsRef} className="rar-ta" data-rar="words" value={s.words} placeholder={isNoteKind(s.kind) ? `Paste ${first}’s reply. Optional.` : "Their words, as they wrote them"} aria-label="Their words"
         onChange={(e) => set({ words: e.target.value })}
         onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && s.words.trim()) { e.preventDefault(); answer({ wordsOk: true }); } }} />
+    </>
+  );
+  /* ── How did {First} pass? (Card replies v1, BAKED 9 and 10) ── */
+  const howRef = useRef<HTMLTextAreaElement>(null);
+  const howBody = () => (
+    <>
+      <h2 className="laq-qh">How did {first} pass?</h2>
+      <p className="laq-qs" data-rar="how-lab">What kind of reply was it?</p>
+      <div className="laq-nopts" role="radiogroup" aria-label="What kind of reply was it?" data-rar="how">
+        {PASS_HOW.map((k) => {
+          const on = s.how === k, w = passHowWords(k, first);
+          return (
+            <div key={k} className={`laq-nopt${on ? " is-on" : ""}`} data-rar="opt-row" data-g="how" data-k={k} data-on={on ? "1" : "0"}>
+              <button type="button" role="radio" aria-checked={on} onClick={() => set({ how: k })}>
+                <span className="laq-rd" aria-hidden="true" /><span className="laq-tx"><b>{w.t}</b><span>{w.s}</span></span>
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {s.how === "detailed" ? <>
+        <p className="rar-lab" data-rar="points-lab">What did {first} point to?</p>
+        <div className="rar-xc" role="group" aria-label={`What did ${first} point to?`} data-rar="points">
+          {PASS_POINTS.map((x) => {
+            const on = s.points.includes(x);
+            return <button key={x} type="button" className={`laq-chip${on ? " is-on" : ""}`} aria-pressed={on} data-rar="point" data-k={x}
+              onClick={() => set({ points: on ? s.points.filter((y) => y !== x) : PASS_POINTS.filter((y) => y === x || s.points.includes(y)) })}>{x}</button>;
+          })}
+        </div>
+      </> : null}
+      {s.how ? <>
+        <p className="rar-lab" data-rar="how-words-lab">{first}’s words</p>
+        <textarea ref={howRef} className="rar-ta is-sh" data-rar="words" value={s.words} placeholder={`Paste ${first}’s reply. Optional.`} aria-label={`${first}’s words`}
+          onChange={(e) => set({ words: e.target.value })} />
+        {s.how !== "form" ? (
+          <button type="button" className={`rar-chk${s.nextBook ? " is-on" : ""}`} role="checkbox" aria-checked={s.nextBook} data-rar="next-book" onClick={() => set({ nextBook: !s.nextBook })}>
+            <span className="laq-ck" aria-hidden="true">{s.nextBook ? "✓" : ""}</span><span>{first} would like to see your next book</span>
+          </button>
+        ) : null}
+      </> : null}
     </>
   );
   const nextBody = () => (
@@ -673,7 +731,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       stampThen(() => {
         setDoneIds((d) => [...d, qid]);
         setSitting((k) => k + 1);
-        setS({ ...fresh(nowMs, null), dir: "in" });
+        setS({ ...fresh(nowMs, null, p.phone), dir: "in" });
         setToast({ text: `Recorded ${f}’s reply.`, undo: async () => {
           setToast(null);
           await done.undo();
@@ -750,6 +808,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     }
     if (k === "sent") return s.sentQ === "yes" ? whenWord(sentMs, nowMs) : "Not yet";
     if (k === "words") return s.words.trim() ? "Added" : "Skipped";
+    if (k === "how") return s.how ? passHowWords(s.how, first).label : "";
     if (k === "next") return s.rrNext === "yes" ? "Revise" : s.rrNext === "close" ? "Close" : "Not sure";
     if (k === "by") return s.ofNone || s.when == null ? "No date" : dm(addDaysMs(s.when, s.ofDays));
     if (k === "others") return s.others === "task" ? "Task" : "Not now";
@@ -757,7 +816,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   };
   const track = (allDone: boolean) => (
     <div className="laq-trk" data-rar="track" role="list" aria-label="Recording a response, step by step">
-      {stagesOf(s.kind).map((k, i) => {
+      {stagesOf(s.kind, p.phone).map((k, i) => {
         const now = !allDone && s.step === k;
         const d = allDone || (!now && isDone(s, k));
         const cls = `laq-s${now ? " is-n" : ""}${d ? " is-d" : ""}`;
@@ -775,7 +834,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   );
   /* the phone's progress: one segment per step (done white, current blush), "Step n of m · name" beneath */
   const prog = () => {
-    const sg = stagesOf(s.kind), at = Math.max(0, sg.indexOf(s.step));
+    const sg = stagesOf(s.kind, p.phone), at = Math.max(0, sg.indexOf(s.step));
     return (
       <div className="pqj-prog" data-rar="progress" data-at={at + 1} data-of={sg.length}>
         <div className="pqj-bar" aria-hidden="true">{sg.map((k, i) => <i key={k} className={i < at ? "done" : i === at ? "cur" : ""} />)}</div>
@@ -826,7 +885,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
               const b = saved.before;
               setSaved(null); setPhase("flow"); setS({ ...b, step: "check", dir: "back" });
             }}>Undo</button>
-            <button type="button" className="laq-lnk" data-rar="another" onClick={() => { setDoneIds((d) => [...d, saved.before.qid ?? ""]); setSitting((k) => k + 1); setSaved(null); setPhase("flow"); setS({ ...fresh(nowMs, null), dir: "in" }); }}>Record another</button>
+            <button type="button" className="laq-lnk" data-rar="another" onClick={() => { setDoneIds((d) => [...d, saved.before.qid ?? ""]); setSitting((k) => k + 1); setSaved(null); setPhase("flow"); setS({ ...fresh(nowMs, null, p.phone), dir: "in" }); }}>Record another</button>
             <button type="button" className="laq-btn" data-rar="done-btn" onClick={p.onClose}>Done</button>
           </div>
         </div>
@@ -835,13 +894,14 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   }
 
   /* ── the footer ── */
-  const sg = stagesOf(s.kind);
+  const sg = stagesOf(s.kind, p.phone);
   const idx = sg.indexOf(s.step);
   const backBtn = idx <= 0 || (idx === 1 && fixed)
     ? <button type="button" className="laq-lnk" data-rar="cancel" onClick={() => leave()}>Cancel</button>
     : <button type="button" className="laq-lnk" data-rar="back" onClick={() => go(sg[Math.max(0, idx - 1)])}>Back</button>;
   const carry = (act: string, run: () => void, label = "Carry on") => <button type="button" className="laq-btn" data-rar={act} onClick={run}>{label} {ICON.arrow}</button>;
   const hint = (t: string) => <span className="laq-hint" data-rar="hint">{t}</span>;
+  const wentBlock = kindNow === "pr" && !!s.went?.main && !((s.wsamp ?? s.samp).amt > 0);
   const wentAny = s.went ? wentList({ kind: kindNow!, went: s.went, wsamp: s.wsamp, synName }).length > 0 : false;
   const foot = (() => {
     if (s.step === "who") return <>{backBtn}<span className="laq-sp" />{hint("↑ ↓ and ↵")}</>;
@@ -854,8 +914,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
       return <>{backBtn}<span className="laq-sp" />{hmmR.blocked ? hint("Pick a later amount to carry on")
         : carry("asked-go", () => answer((o) => ({ ...askOfMore(hmmR, o), askOk: true, went: null, wentOk: false })))}</>;
     }
-    if (s.step === "asked") return <>{backBtn}<span className="laq-sp" />{askedNow().length ? carry("asked-go", () => answer({ askOk: true, went: null, wentOk: false })) : hint("Pick at least one to carry on")}</>;
-    if (s.step === "sent" && s.sub === "went") return <><button type="button" className="laq-lnk" data-rar="went-back" onClick={() => setS((o) => ({ ...o, sub: "ask", dir: "back" }))}>Back</button><span className="laq-sp" />{wentAny ? carry("went-go", () => answer({ wentOk: true, sentOk: true })) : hint("Pick at least one to carry on")}</>;
+    if (s.step === "asked") return <>{backBtn}<span className="laq-sp" />{!askedNow().length ? hint("Pick at least one to carry on") : askBlock() ? hint(askBlock()!) : carry("asked-go", () => answer({ askOk: true, went: null, wentOk: false }))}</>;
+    if (s.step === "sent" && s.sub === "went") return <><button type="button" className="laq-lnk" data-rar="went-back" onClick={() => setS((o) => ({ ...o, sub: "ask", dir: "back" }))}>Back</button><span className="laq-sp" />{!wentAny ? hint("Pick at least one to carry on") : wentBlock ? hint("Say how much of the sample went") : carry("went-go", () => answer({ wentOk: true, sentOk: true }))}</>;
     if (s.step === "sent") return <>{backBtn}<span className="laq-sp" />{s.sentQ ? carry("sent-go", () => {
       if (s.sentQ === "yes") { setS((o) => ({ ...o, ...(o.went ? {} : initWent(o)), sub: "went", dir: "in" })); return; }
       answer({ sentOk: true });
@@ -864,6 +924,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     if (s.step === "words") return <>{backBtn}<span className="laq-sp" /><button type="button" className="laq-lnk" data-rar="words-skip" onClick={() => answer({ words: "", wordsOk: true })}>Skip</button>
       <button type="button" className="laq-btn" data-rar="words-go" disabled={!s.words.trim()} onClick={() => answer({ wordsOk: true })}>Carry on {ICON.arrow}</button></>;
     if (s.step === "by") return <>{backBtn}<span className="laq-sp" />{carry("by-go", () => answer({ ofOk: true }))}</>;
+    /* BAKED 9 — no way on until the writer has said what kind of reply it was */
+    if (s.step === "how") return <>{backBtn}<span className="laq-sp" />{passReady(s.how) ? carry("how-go", () => answer({})) : hint("Say what kind of reply it was")}</>;
     if (s.step === "check") return <>
       <button type="button" className="laq-lnk" data-rar="cancel" onClick={() => leave()} disabled={busy || stamp}>Cancel</button>
       <span className="laq-sp" />
@@ -882,7 +944,7 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   );
 
   const body = s.step === "who" ? whoBody() : s.step === "reply" ? replyBody() : s.step === "when" ? whenBody() : s.step === "asked" ? askedBody()
-    : s.step === "sent" ? (s.sub === "went" ? wentBody() : sentBody()) : s.step === "words" ? wordsBody() : s.step === "next" ? nextBody()
+    : s.step === "sent" ? (s.sub === "went" ? wentBody() : sentBody()) : s.step === "words" ? wordsBody() : s.step === "how" ? howBody() : s.step === "next" ? nextBody()
     : s.step === "by" ? byBody() : s.step === "others" ? othersBody() : checkBody();
   return (
     <div ref={rootRef} className="laq rar" data-rar="root" data-step={s.step} data-kind={s.kind ?? ""} data-sub={s.step === "sent" ? s.sub : undefined} style={toneStyle}>

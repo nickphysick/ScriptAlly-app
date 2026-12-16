@@ -71,6 +71,8 @@ export interface ThreadStepIn {
   flagged?: string | null;
   /** v152.2 §5 — a line under the bubble: "Form rejection · open to more work", "Resubmit by 12 Nov", "Answer by 9 Oct" */
   sub?: string | null;
+  /** Card replies v1 — a pass recorded with its kind: "A reply with feedback · Pacing, The voice", drawn above the words */
+  lead?: string | null;
   /** the step's event key, where the status alone cannot say what it was (a declined offer is Withdrawn) */
   event?: string | null;
   /** Query card thread v1 — the step's own recorded materials as stored (lib/qc152Write storeMats); what lib/sendMatch
@@ -191,6 +193,8 @@ export type ThreadItem =
       /** Asked again v1 — the step's flag ("Changed 18 Nov", "Recorded twice", "Sent again. First sent …"); the desktop
        *  draws it in `sub`, and the phone, whose bubble shows the materials in place of `sub`, draws it on its own */
       flag?: string | null;
+      /** Card replies v1 — a pass's kind and points, above its words */
+      lead?: string | null;
       /** §2.6 the agent's one quoted line */
       quote: string | null;
       /** §2.4 a nudge quotes the query it follows up, and counts itself from the 2nd */
@@ -298,7 +302,7 @@ export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): Threa
       /* Controls: entry v1 — the note's date line ("Send by Fri 4 Dec" / "Reply expected by 15 Jan"), when it gave one */
       sub: s.kind === "reply" ? replyDateLine(s.reply?.dateMs ?? null, !!s.reply?.withYou) : s.sub ?? null, date: s.ms != null ? dayLabel(s.ms, c.nowMs) : "Not dated", dated: s.ms != null,
       stamp: s.ms != null ? stampOf(s.ms, c.nowMs) : null, dayMs: s.ms != null ? midnight(s.ms) : null,
-      chips: s.chips, via: s.via ?? null, tint: tintOf(s), grey: greyGlyph(s), ...(s.flagged ? { flag: s.flagged } : {}),
+      chips: s.chips, via: s.via ?? null, tint: tintOf(s), grey: greyGlyph(s), ...(s.flagged ? { flag: s.flagged } : {}), ...(s.lead ? { lead: s.lead } : {}),
       quote: sideOf(s) === "them" && (s.quote ?? "").trim() ? s.quote!.trim() : null,
       follows: s.kind === "nudge" ? (q0?.ms != null ? `Query sent · ${dayLabel(q0.ms, c.nowMs)}` : "Query sent") : null,
       nth: s.kind === "nudge" && nudges >= 2 ? `${ordinal(nudges)} nudge` : null,

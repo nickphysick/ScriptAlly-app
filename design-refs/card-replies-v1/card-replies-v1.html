@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk: Daniel replied, and editing in place v7, settled</title>
+<meta name="claude:search" content="A clickable design mock of the QueryHawk query card for two changes. A Daniel replied door in the card's footer logs what an agent does while the writer still owes them something, and each choice shows its effect on the card. Pressing the pencil on a thread bubble edits it in place, with the date, materials and the agent's words editable where they sit. Light, paper-toned app styling in navy, blush and sand.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1310;--muted:#6d655d;--navy:#2a3a52;--paper:#f4f1eb;--page:#f5f1eb;--line:#e4ddd3;--rust:#8a4a3c;
+  --serif:"Source Serif 4",Georgia,serif;--type:"Special Elite","Courier New",monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.45;padding:32px 20px 72px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input[type=range]:focus-visible,input[type=date]:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:36px;align-items:start}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-size:17px;font-weight:600;margin:26px 0 8px}
+p{margin:0;color:var(--muted);max-width:60ch}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:60ch;color:var(--muted)}
+ul b{font-weight:600;color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14.5px}
+.btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+#say{margin-top:12px;font-size:15px;min-height:1.5em}
+</style>
+<main>
+<div>
+  <h1>Daniel replied, and editing in place</h1>
+  <p>One card, both changes. It is Daniel’s card as it stands on dev: a partial requested, nothing sent yet.</p>
+  <h2>Try it</h2>
+  <ul>
+    <li><b>Press “Log their reply”</b> in the line above the footer. Pick what happened and log it. A sample always asks how much, and a pass always asks how.</li>
+    <li><b>Hover a step and press its pencil.</b> It stays where it is. The date, the materials and Daniel’s words become editable in place, and the rest of the thread steps back.</li>
+    <li><b>Press “Mark partial sent”</b> to see the door once the ball is with Daniel: it is the main button.</li>
+  </ul>
+  <div class="ctl" style="margin-top:18px"><button class="btn" id="reset">Start again</button></div>
+  <h2>Settled</h2>
+  <ul>
+    <li><b>The door</b> is a line above the footer, and a row in the ··· menu.</li>
+    <li><b>Between steps</b> there is an even gap, no dotted path, and a days stamp only after two weeks or more.</li>
+    <li><b>Daniel’s seal</b> shows on the latest reply only. Every bubble is one width and shares one left edge.</li>
+    <li><b>A replaced request</b> fades. <b>Notes</b> have a pencil. <b>A bubble straightens</b> while you edit it.</li>
+    <li><b>Text boxes</b> are white with a hairline edge and a soft ring.</li>
+  </ul>
+  <h2>Not drawn</h2>
+  <ul>
+    <li>The journey opens as it does on dev. Only its first step is drawn, plus one more where the choice needs it.</li>
+    <li>The pass kinds and the “pointed to” list are stand-ins for the app’s own. The ··· menu’s other items are bars.</li>
+  </ul>
+</div>
+
+<style>
+.stage{position:relative;padding:26px 30px 34px;border-radius:20px;background:#e9e3d8;overflow:hidden}
+@media (max-width:700px){.stage{padding:16px 8px 22px}}
+.slot{position:relative;width:540px;max-width:100%;margin:0 auto}
+.card{background:#fff;border-radius:22px;box-shadow:0 0 0 1.5px var(--ink),0 18px 44px rgba(27,19,16,.16);padding:6px}
+.qcard{min-height:700px;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .45s}
+/* header band: the track, then the card's own buttons */
+.strip{position:relative;border-radius:17px 17px 0 0;padding:11px 12px 11px 16px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;transition:background .45s,color .45s}
+.tk{display:flex;align-items:center;gap:7px;min-width:0}
+.tk i{width:16px;height:1.5px;background:currentColor;opacity:.45;flex:none}
+.tk .pl{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.78);color:var(--ink);border-radius:99px;padding:5px 13px 5px 7px;white-space:nowrap}
+.tk .dim{opacity:.6}
+.strip .sp{flex:1}
+.rb{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.55);color:var(--ink);font-size:17px;line-height:1;flex:none;display:grid;place-items:center}
+.menu{position:absolute;right:54px;top:50px;z-index:5;width:230px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(27,19,16,.2);padding:6px;font-weight:400;color:var(--ink)}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px;font-size:15px}
+.menu button:hover{background:var(--paper)}
+.menu u{display:block;height:9px;border-radius:5px;background:#eee8df;margin:13px 10px}
+.id{display:flex;align-items:center;gap:14px;padding:16px 18px 6px 14px}
+.seal{position:relative;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--mono);display:grid;place-items:center;flex:none}
+.seal.lg{width:48px;height:48px;font-size:12.5px;box-shadow:0 0 0 3px #fff,0 0 0 4px #cfc8c0}
+.seal .bd{position:absolute;top:-5px;right:-5px;width:15px;height:15px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 2px #fff;display:grid;place-items:center}
+.id b{font-size:22px;font-weight:700;display:block;line-height:1.1}.id i{color:var(--muted);font-size:14px}
+.id .since{margin-left:auto;font-style:italic;color:var(--muted);font-size:14px;white-space:nowrap}
+.book{background:var(--paper);border-radius:10px;margin:10px 16px 0;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.book b{font-family:var(--type);font-weight:400;font-size:19px;display:block}.book span{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:26px;margin:4px 16px 0;border-bottom:1px solid var(--line);font-size:16px;color:#8c837a}
+.tabs span{padding:10px 0 9px}.tabs .on{color:var(--ink);font-weight:600;box-shadow:0 2px 0 var(--ink)}
+.tabs em{font-style:normal;font-size:12px;background:#f3e4dd;border-radius:99px;padding:1px 7px;margin-left:5px;color:var(--ink)}
+/* the thread, as built */
+.thread{flex:1;padding:18px 16px 22px;display:flex;flex-direction:column;justify-content:flex-end}
+.w{position:relative;display:flex;gap:10px;align-items:flex-start;max-width:90%;transition:margin .45s,opacity .3s}
+.w.me{align-self:flex-end;max-width:84%}
+.w.live{margin:6px 0 8px}
+.w>.seal{width:32px;height:32px;font-size:9.5px;margin:3px 4px 0;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfc8c0;transition:all .45s}
+.w.live>.seal{width:40px;height:40px;font-size:11px;margin:0}
+.col{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.me .col{align-items:flex-end}
+.b{position:relative;display:flex;gap:10px;align-items:center;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 13px 8px 14px;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .5s,border-color .5s,padding .45s}
+.me .b{border-radius:16px 16px 5px 16px}
+.them .b{background:var(--s);border-color:var(--se)}
+.w.live .b{padding:12px 15px 10px 16px}
+.w.live.me .b{transform:rotate(1.2deg);transform-origin:100% 50%}
+.w.live.them .b{transform:rotate(-1.2deg);transform-origin:0 50%;background:var(--f)}
+.w.in{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.ct{min-width:0;flex:1}
+.ttl{font-weight:600;font-size:16px;line-height:1.3;color:#3f3732;transition:font-size .45s,color .45s}
+.live .ttl{font-size:19px;line-height:1.25;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:0 9px 0 7px;font-size:13.5px;color:#5c534c;white-space:nowrap}
+.live .chip{color:var(--ink)}
+.meta{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;margin-left:8px;font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta svg{width:18px;height:18px;color:var(--ink)}
+.live .meta svg{width:24px;height:24px}.live .meta span{color:var(--ink);font-weight:600}
+.lo,.so{overflow:hidden}
+.lo{margin-top:7px}.set .lo{display:none}
+.so{display:none;font-size:13.5px;color:var(--muted);gap:5px;align-items:center;margin-top:3px}.set .so{display:flex}
+.ok{display:inline-flex;align-items:center;gap:5px;height:22px;font-size:12.5px;background:var(--paper);border-radius:99px;padding:0 10px 0 4px}
+.qt{background:#f8f4ed;box-shadow:inset 3px 0 0 #e0d2bb;border-radius:8px;padding:6px 10px;font-size:13.5px;color:var(--muted);margin-top:7px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hawk{width:64px;height:64px;border-radius:50%;background:#efe6d6;flex:none;display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center;line-height:1.1}
+.set .hawk{display:none}
+.big{font-size:21px;font-weight:700;display:block}
+.w.live:not(.pass) .b{border:1.5px solid var(--ink);box-shadow:5px 6px 0 color-mix(in srgb,var(--o) 75%,#fff)}
+.w.live.me:not(.pass) .b{background:#fbf9f5}
+.w.live:not(.pass) .meta{background:var(--o);border-radius:13px;padding:9px 8px 8px;margin:-4px -30px -4px 12px;box-shadow:0 0 0 3px #fff,0 0 0 4.2px var(--ink);gap:6px;align-self:center;order:2}
+.w.live:not(.pass) .meta span{background:var(--ink);color:#fff;border-radius:6px;padding:2px 7px 1px;font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em}
+.w.live.me{margin-right:16px}
+.w.live .hawk{order:1;margin-left:4px}
+.w.offer.live .meta{background:#e4e8ee}
+.w.pass .b,.w.pass.live .b{background:#eceae6;border-color:#dedbd5;transform:none;box-shadow:none}
+.note{align-self:flex-start;margin:12px 0 0 50px;display:inline-flex;gap:8px;align-items:center;background:var(--paper);border-radius:14px;padding:5px 12px 5px 9px;font-size:13.5px;color:#5c534c;max-width:86%;transition:opacity .3s}
+.note svg{flex:none}.note .nd{color:#8c837a;white-space:nowrap}
+.gap{position:relative;height:38px;color:var(--muted);font-style:italic;font-size:12.5px;transition:opacity .3s}
+.gap svg{position:absolute;inset:0;width:100%;height:100%}
+.gap path{fill:none;stroke:#c4bbb1;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 6}
+.gap.none{height:12px}
+.note>span{flex:1}.note.in{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.thread.onew .w,.thread.onew .w.me{width:82%;max-width:82%}
+.thread.onew .col{flex:1;align-items:stretch}
+.thread.onew .note{width:calc(82% - 50px);max-width:none;display:flex}
+.thread.onew .w.ed{width:100%;max-width:100%}
+.cd{font-size:13.5px;color:var(--muted);margin-top:3px}
+.lab{font-weight:600;font-size:15px;margin:10px 0 0}.lab:first-child{margin-top:0}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:6px}.chk input{width:18px;height:18px;accent-color:var(--navy)}
+.jb textarea.sh{min-height:96px}
+.gap.lw{height:30px;text-align:center}.gap.lw span{position:static;transform:none;background:none;line-height:30px}
+.w.rp{opacity:.55}.w.rp:hover{opacity:1}
+.w.fold .b{padding:6px 12px}.w.fold .ttl{font-size:14.5px;font-weight:400;color:var(--muted)}.w.fold .meta{flex-direction:row;gap:6px}.w.fold .meta svg{width:15px;height:15px}
+.pen.np{position:static;width:22px;height:22px;flex:none;margin:-2px -4px -2px 0}
+.note:hover .pen{opacity:1}
+.nwrap{margin:12px 0 0 50px;display:flex;flex-direction:column;align-items:flex-start}
+.nwrap .note{margin:0;max-width:100%;flex-wrap:wrap;background:#fff;box-shadow:0 0 0 1.5px var(--ink)}
+.nwrap .wd{min-width:300px;margin-top:6px}
+.note .dp span{border-bottom:1px dashed #8c837a;color:var(--ink)}
+.thread.flat .w.ed .b{transform:none}
+.seal.ghost{visibility:hidden}
+.gap.hot path{stroke:var(--o);stroke-width:2}.gap.hot span{color:var(--ink)}
+.gap span{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 9px;white-space:nowrap}
+/* editing in place: the bubble keeps its shape; its parts become live */
+.pen{position:absolute;top:-12px;right:12px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #d6cdc1;display:grid;place-items:center;padding:0;opacity:0;transition:opacity .2s}
+@media (hover:none){.pen{opacity:.6}}
+.w.live:not(.pass) .pen{right:78px}
+.me .pen{right:auto;left:14px}
+.w.live.me:not(.pass) .pen{right:auto}
+.w:hover .pen,.pen:focus-visible{opacity:1}
+.thread.editing>*:not(.ed){opacity:.32;pointer-events:none}
+.qcard.editing .foot,.qcard.editing .heard{opacity:.35;pointer-events:none}
+.w.ed{max-width:100%;width:100%}
+.w.ed .col{flex:1}
+.w.ed.me{margin-right:0;padding-right:16px}
+.w.ed.them{padding-right:28px}
+.chip .x{all:unset;cursor:pointer;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:15px;line-height:1;color:#8c837a;margin-right:-4px}
+.chip .x:hover{background:var(--paper);color:var(--ink)}
+.chip.add{border-style:dashed;border-color:#b9afa5;background:none;color:var(--ink);cursor:pointer;padding:0 10px}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sug .chip{border-style:dashed;cursor:pointer;background:#fff}
+.lnk{border:0;background:none;padding:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.lnk.rust{color:var(--rust)}
+.ed .ct .lnk{display:block;margin-top:8px}
+.wd{display:block;width:100%;min-width:250px;margin-top:8px;border:0;border-radius:8px;background:#fffdf9;box-shadow:inset 3px 0 0 #e0d2bb;padding:7px 10px;font:14px/1.4 var(--serif);color:var(--ink);resize:vertical}
+.dp{all:unset;cursor:pointer;border-radius:7px}
+.dp span::after{content:" ▾"}
+.dp:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.set .dp span{border-bottom:1px dashed #8c837a;color:var(--ink)}
+.when{align-self:stretch;background:var(--paper);border-radius:12px;padding:12px 14px 12px;margin-top:16px}
+.when h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.rd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rd b{font-size:20px}.rd span{color:var(--muted);font-size:13.5px}
+input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--navy);height:22px}
+.ends{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12.5px}
+.ty{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--muted)}
+.ty input{font:14px var(--serif);color:var(--ink);border:1px solid #cfc6ba;border-radius:8px;padding:5px 8px;background:#fff}
+.acts{align-self:stretch;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.acts .sp{flex:1}.acts .dq{font-size:14.5px;font-weight:600}
+.jbtn{border-radius:10px;padding:9px 18px;font-size:15px;font-weight:600;border:1px solid var(--line);background:#fff;white-space:nowrap}
+.jbtn.sm{padding:7px 14px;font-size:14.5px}
+.jbtn.nv{background:var(--navy);border-color:var(--navy);color:#fff}.jbtn:disabled{opacity:.38;cursor:default}
+.jbtn.rust{border-color:var(--rust);color:var(--rust)}
+/* footer */
+.heard{border-top:1px solid var(--line);padding:9px 16px 0;font-size:14.5px;color:var(--muted);transition:opacity .3s}
+.heard+.foot{border-top:0}
+.foot{border-top:1px solid var(--line);padding:12px 10px 10px;display:flex;gap:8px;align-items:stretch;transition:opacity .3s}
+.todo{flex:1;background:var(--paper);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:0}
+.todo b{font-size:16px;font-weight:600;display:block;line-height:1.25}.todo small{font-style:italic;color:var(--muted);font-size:13px;display:block}
+.go{border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;white-space:nowrap;background:var(--navy);color:#fff;border:1.5px solid var(--navy);display:inline-flex;align-items:center;gap:8px}
+.go.gh{background:#fff;color:var(--navy);padding:10px 13px}
+/* the journey, opening as on dev: a drawer over the card */
+.jr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 0 0 1px #d9d0c4,0 26px 60px rgba(27,19,16,.3);opacity:0;pointer-events:none;overflow:hidden;transform:translateX(60px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+[data-open] .jr{opacity:1;pointer-events:auto;transform:none}
+[data-open] .qcard{transform:translateX(-30px) scale(.955);transform-origin:100% 50%;filter:brightness(.62)}
+.jh{background:var(--navy);color:#f4eee5;padding:16px 16px 14px 18px;display:flex;gap:12px;align-items:center}
+.arch{width:44px;height:44px;border-radius:50%;background:#efe6d6;color:var(--muted);font-size:9.5px;line-height:1.1;display:grid;place-items:center;text-align:center;flex:none}
+.jh b{font-size:20px;font-weight:700;line-height:1.2;display:block}.jh span{font-size:13.5px;opacity:.8}
+.jx{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;font-size:18px;line-height:1;flex:none}
+.jq{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14px;background:#fbf9f5;flex-wrap:wrap}
+.jq .seal{width:28px;height:28px;font-size:9px}
+.jq b{font-weight:600}.jq i{color:var(--muted)}
+.jq .st{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:3px 10px 3px 6px;font-size:13px;margin-left:auto}
+.jb{flex:1;overflow:auto;padding:18px 18px 8px;display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.opt i{width:18px;height:18px;border-radius:50%;border:1.5px solid #b9afa5;flex:none}
+.opt.sq i{border-radius:5px}
+.opt[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.opt[aria-pressed="true"] i{border-color:var(--navy);background:radial-gradient(var(--navy) 45%,#fff 50%)}
+.opt.sq[aria-pressed="true"] i{background:var(--navy)}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.jb textarea{display:block;width:100%;min-height:130px;border:0;border-radius:12px;padding:13px 15px;font:16px/1.5 var(--serif);color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px #d6cdc1;resize:vertical}
+/* text fields: always white, a hairline edge, and a soft ring when you are in them */
+textarea,input.t,input.n{background-color:#fff;color:var(--ink);transition:box-shadow .15s}
+textarea::placeholder,input.t::placeholder{color:#9a9188}
+textarea:focus,input.t:focus,input.n:focus{outline:0}
+.jb textarea:focus,input.t:focus,input.n:focus{box-shadow:inset 0 0 0 1.5px #8fa0b8,0 0 0 4px rgba(42,58,82,.1)}
+.wd:focus{box-shadow:inset 3px 0 0 #c9b48f,0 0 0 4px rgba(42,58,82,.1)}
+.open{padding:4px 2px 10px 44px}
+.b .open{padding:10px 0 2px}
+.rowc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lead{font-weight:600;font-size:15px}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:#ece7df}.seg button{all:unset;cursor:pointer;padding:6px 13px;border-radius:8px;font:600 15px var(--serif);color:var(--muted)}.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(40,50,72,.25)}
+input.n{width:84px;height:40px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px #d6cdc1;background:#fff;font:400 19px var(--type);color:var(--ink);text-align:center}
+select.u{height:40px;padding:0 30px 0 12px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px #b9b1a4;font:600 15px var(--serif);color:var(--ink);cursor:pointer;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232a3a52' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 11px center}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14.5px;color:var(--muted)}.quick button{all:unset;cursor:pointer;padding:4px 11px;border-radius:14px;font:14.5px var(--serif);color:var(--ink);box-shadow:inset 0 0 0 1.5px #d8d0c3;background:#fff}.quick button:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}.quick button.on{background:var(--navy);color:#fff;box-shadow:none}
+.quick button:focus-visible,.seg button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+input.t{width:100%;height:44px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px #d6cdc1;font:15px var(--serif);color:var(--ink);background:#fff}
+.open .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.chl{all:unset;cursor:pointer;border-bottom:1px dashed #8c837a}
+.chl:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.jf{display:flex;gap:10px;align-items:center;padding:12px 16px 14px;border-top:1px solid var(--line)}
+.jf .sp{flex:1}
+</style>
+<div class="stage" id="stage">
+  <div class="slot">
+    <div class="card qcard" id="qcard">
+      <div class="strip" id="strip"></div>
+      <div class="id"><div class="seal lg">DO</div><div><b>Daniel O’Rourke</b><i>Inkwell &amp; Stone</i></div><span class="since">With you since 25 Jun</span></div>
+      <div class="book"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 5.5C9 4 6 3.6 3 4v12.500c3-.4 6 0 8 1.500 2-1.500 5-1.900 8-1.500V4c-3-.4-6 0-8 1.500zm0 0V18" fill="none" stroke="#3f3732" stroke-width="1.400" stroke-linejoin="round"/></svg><div><b>Murphy’s Day Out</b><span>Young adult · Thriller · 50,000 words</span></div></div>
+      <div class="tabs"><span class="on">Tracking</span><span>Agent</span><span>Materials<em>2</em></span><span>Notes</span></div>
+      <div class="thread" id="thread"></div>
+      <div id="footwrap"></div>
+    </div>
+    <div class="jr" id="jr" role="dialog" aria-label="Record a response"></div>
+  </div>
+</div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-ring" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="g-req-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/><path d="M9 4.5a4.5 4.5 0 010 9z" fill="currentColor"/></symbol>
+  <symbol id="g-sent-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 4.5a4.5 4.5 0 010 9z" fill="currentColor"/></symbol>
+  <symbol id="g-req-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2.2"/><circle cx="9" cy="9" r="4.3" fill="currentColor"/></symbol>
+  <symbol id="g-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9" r="4.3" fill="currentColor"/></symbol>
+  <symbol id="g-nib" viewBox="0 0 12 16"><path d="M6 1l4 6.5c.6 1 .5 2.2-.1 3.100L6 15l-3.900-4.400c-.6-.9-.7-2.100-.1-3.100zM6 15V8.500" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="g-dash" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 9h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-say" viewBox="0 0 18 18"><path d="M3 4.5h12v7.500H8l-3 2.500V12H3z" fill="none" stroke="#5c534c" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="a-in" viewBox="0 0 9 9"><path d="M6.5 2.500l-4 4m0-3v3h3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="m-pages" viewBox="0 0 15 16"><path d="M4 3.500V1.700h9.300v10.800H11" fill="none" stroke="#9a7233" stroke-width="1.2" stroke-linejoin="round"/><rect x="1.7" y="3.5" width="9.3" height="10.8" fill="#fff" stroke="#9a7233" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="m-syn" viewBox="0 0 13 16"><rect x="1.6" y="1.6" width="9.8" height="12.8" rx="1" fill="#fff" stroke="#9a7233" stroke-width="1.2"/><path d="M4 5.500h5M4 8h5M4 10.500h3" stroke="#9a7233" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#2d3a50" stroke-width="1.3"/><path d="M5 8.300l2.100 2.100L11 6.200" fill="none" stroke="#2d3a50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 13 13"><path d="M2 11l.6-2.600 6.200-6.200a1.200 1.200 0 011.700 0l.3.3a1.200 1.200 0 010 1.700L4.600 10.400z" fill="none" stroke="#6d655d" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 12 10"><rect x=".8" y=".8" width="10.4" height="8.4" rx="1.4" fill="none" stroke="currentColor" stroke-width="1"/><path d="M1.200 1.800L6 5.600l4.800-3.800" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+</svg>
+<script>
+(function(){
+  var R=document.getElementById('stage'), TH=document.getElementById('thread'), TODAY=174;
+  var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function dt(d){return new Date(2026,5,25+d)}
+  function fmt(d){var x=dt(d);return x.getDate()+' '+MO[x.getMonth()]}
+  function fmtL(d){var x=dt(d);return (d===TODAY?'Today, ':'')+WD[x.getDay()]+' '+x.getDate()+' '+MO[x.getMonth()]}
+  function p2(n){return (n<10?'0':'')+n}
+  function iso(d){var x=dt(d);return x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate())}
+  function fromIso(s){var a=s.split('-');return Math.round((new Date(+a[0],a[1]-1,+a[2])-dt(0))/864e5)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var mix=function(c,p){return 'color-mix(in srgb,'+c+' '+p+'%,#fff)'};
+  var ic=function(id,w,st){return '<svg width="'+(w||14)+'" height="'+(w||14)+'"'+(st?' style="'+st+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>'};
+  var PR={o:'#e2b09c',f:'#f9f0ec',s:mix('#f1d9cf',50),se:mix('#e2b09c',75)}, FR={o:'#9fb3c8',f:'#eff3f7',s:mix('#d3deea',50),se:mix('#9fb3c8',75)};
+  function X(a,b){var o={},k;for(k in a)o[k]=a[k];for(k in b)o[k]=b[k];return o}
+  var COVER=['m-syn','Covering letter 4'], ONE=['m-syn','One-page'];
+  var SUG=[COVER,ONE,['m-syn','Full synopsis'],['m-syn','Author bio']];
+  var QK={first:{pages:[10,30,50],chapters:[1,3,5],words:[5000,10000]},next:{pages:[20,50,100],chapters:[1,2,3],words:[5000,10000]},upto:{pages:[30,50,100],chapters:[3,5,10],words:[10000,20000]}};
+  var DF={first:{pages:50,chapters:3,words:10000},next:{pages:50,chapters:3,words:5000},upto:{pages:60,chapters:5,words:10000}};
+  var num=function(n){return n.toLocaleString('en-GB')}, one=function(n,u){return num(n)+' '+(n===1?u.slice(0,-1):u)};
+  function sl(a){ return a.mode==='first'?'First '+one(a.n,a.u):a.mode==='next'?'The next '+one(a.n,a.u):a.u==='words'?'Up to '+num(a.n)+' words':'Up to '+a.u.slice(0,-1)+' '+a.n }
+  function amount(a,modes){
+    var lead=modes?'<span class="seg">'+[['next','The next'],['upto','Up to']].map(function(m){return '<button type="button" data-m="'+m[0]+'" class="'+(a.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join('')+'</span>':'<span class="lead">The first</span>';
+    return '<div class="rowc">'+lead+'<input class="n" data-n inputmode="numeric" aria-label="How many" value="'+(a.n?num(a.n):'')+'"><select class="u" data-u aria-label="Counted in">'+['pages','chapters','words'].map(function(u){return '<option value="'+u+'"'+(a.u===u?' selected':'')+'>'+u+'</option>'}).join('')+'</select></div>'
+      +'<div class="quick">Common '+QK[a.mode][a.u].map(function(q){return '<button type="button" data-q="'+q+'" class="'+(a.n===q?'on':'')+'">'+(a.mode==='upto'&&a.u!=='words'?a.u.slice(0,-1)+' '+q:one(q,a.u))+'</button>'}).join('')+'</div>'; }
+  var TK=[['Covering letter','m-syn'],['Synopsis','m-syn'],['A sample','m-pages','Pages, chapters or words'],['Something else','m-syn']];
+  function first(){return [{t:'q',d:0,chips:[]},{t:'pr',d:0,chips:[COVER.slice(),ONE.slice()]}]}
+  var steps=first(), door='line', O={path:'long',seal:'latest',repl:'fade',npen:'on',tilt:'flat',wid:'one'}, ed=null, jr=null, menu=false, fresh=-1;
+
+  function look(s){ switch(s.t){
+    case 'q':return {side:'me',o:'#e0d2bb',g:'g-ring',title:'You sent Daniel your query'};
+    case 'pr':return X(PR,{side:'them',g:'g-req-half',title:'Daniel asked for a partial'});
+    case 'fr':return X(FR,{side:'them',g:'g-req-full',title:'Daniel asked for your full manuscript'});
+    case 'chg':return X(s.of==='full'?FR:PR,{side:'them',g:s.of==='full'?'g-req-full':'g-req-half',title:'Daniel changed what they asked for'});
+    case 'more':return X(PR,{side:'them',g:'g-req-half',title:'Daniel asked for more'});
+    case 'ps':return {side:'me',o:'#ebb0ae',g:'g-sent-half',title:s.more?'You sent Daniel more':'You sent Daniel your partial'};
+    case 'fs':return {side:'me',o:'#b9c9da',g:'g-full',title:'You sent Daniel your full manuscript'};
+    case 'pass':return {side:'them',pass:true,o:'#dedbd5',g:'g-dash',title:'Daniel passed'};
+    case 'offer':return {side:'them',offer:true,o:'#2a3a52',f:'#fff',s:'#e4e8ee',se:'#c9d0da',g:'g-nib',title:'Daniel offered to represent you'};
+    case 'chase':return {note:true,title:'Daniel chased for your '+s.what};
+    case 'hold':return {note:true,title:'Daniel sent a holding reply'};
+    default:return {note:true,title:'Daniel sent a note'}; } }
+  function lastThem(){for(var i=steps.length-1;i>=0;i--){var x=look(steps[i]); if(!x.note&&x.side==='them') return i} return -1}
+  var isReq=function(s){return /^(pr|fr|chg|more)$/.test(s.t)};
+  function liveIdx(){for(var i=steps.length-1;i>=0;i--) if(!look(steps[i]).note) return i; return 0}
+  function replaced(i){ if(!isReq(steps[i])) return false; for(var j=i+1;j<steps.length;j++){ if(look(steps[j]).note) continue; return steps[j].t==='fr'||steps[j].t==='chg'; } return false }
+  function stage(){ var li=liveIdx(), L=steps[li], S={li:li,t:L.t,open:null,d:L.d}, n;
+    S.open=L.t==='pr'?'partial':L.t==='fr'?'full':L.t==='chg'?L.of:L.t==='more'?'more':null;
+    for(var j=steps.length-1;j>li;j--) if(steps[j].t==='chase'||steps[j].t==='hold'){S.last=steps[j];break}
+    S.strip=L.t==='q'?['Queried','#efe6d6','g-ring',0]:S.open==='full'?['Full requested','#d3deea','g-req-full',2]:S.open?['Partial requested','#f1d9cf','g-req-half',1]
+      :L.t==='ps'?['Partial sent','#ebb0ae','g-sent-half',1]:L.t==='fs'?['Full sent','#b9c9da','g-full',2]:L.t==='offer'?['Offer','#2a3a52','g-nib',3,1]:['Closed','#eceae6','g-dash',-1];
+    S.what=S.open==='full'?'full manuscript':S.open==='more'?'extra pages':'partial';
+    return S }
+
+  /* the thread */
+  function bub(s,i,live){ var x=look(s), e=!!ed&&ed.i===i, d=e?ed:s;
+    if(x.note&&e) return '<div class="nwrap ed"><div class="note">'+ic('g-say',15)+'<span>'+x.title+' <span class="nd">· </span><button class="dp" data-when aria-expanded="'+ed.when+'" aria-label="Change the date"><span id="dpt">'+fmt(ed.d)+'</span></button></span><textarea class="wd" id="wd" rows="2" aria-label="Daniel’s words" placeholder="Paste Daniel’s reply">'+esc(ed.words)+'</textarea></div>'+under(s,i,x)+'</div>';
+    if(x.note) return '<div class="note'+(i===fresh?' in':'')+'">'+ic('g-say',15)+'<span>'+x.title+(s.words?': “'+esc(s.words.length>70?s.words.slice(0,68)+'…':s.words)+'”':'')+' <span class="nd">· '+fmt(s.d)+'</span></span>'+(O.npen==='on'&&!ed?'<button class="pen np" data-edit="'+i+'" aria-label="Edit this note">'+ic('i-pen',12)+'</button>':'')+'</div>';
+    var rp=replaced(i)&&!e, fold=rp&&O.repl==='fold';
+    var style='--o:'+x.o+(x.f?';--f:'+x.f:'')+(x.s?';--s:'+x.s+';--se:'+x.se:''), can=s.t!=='q'&&!x.pass&&!x.offer;
+    var chips=fold?'':d.chips.map(function(c,n){return '<span class="chip">'+ic(c[0])+(e&&c[2]?'<button class="chl" data-amtchip="'+n+'" aria-label="Change '+esc(c[1])+'">'+esc(c[1])+'</button>':esc(c[1]))+(e?'<button class="x" data-rm="'+n+'" aria-label="Remove '+esc(c[1])+'">×</button>':'')+'</span>'}).join('');
+    if(e&&can) chips+='<button class="chip add" data-add aria-expanded="'+!!ed.add+'">+ Add</button>';
+    var sug='';
+    if(e&&ed.add==='list'){ var left=SUG.filter(function(c){return !d.chips.some(function(k){return k[1]===c[1]})});
+      sug='<div class="sug">'+left.map(function(c){return '<button class="chip" data-sug="'+esc(c[1])+'">'+ic(c[0])+esc(c[1])+'</button>'}).join('')+'<button class="chip" data-addsample>'+ic('m-pages')+'A sample…</button><button class="chip" data-addother>Something else…</button></div>'; }
+    else if(e&&ed.add==='sample') sug='<div class="open">'+amount(ed.amt,false)+'<div class="row"><button class="jbtn sm" data-addback>Back</button><button class="jbtn sm nv" data-addamt'+(ed.amt.n?'':' disabled')+'>'+(ed.amtAt!=null?'Update it':'Add it')+'</button></div></div>';
+    else if(e&&ed.add==='other') sug='<div class="open"><input class="t" id="eo" aria-label="What was it?" placeholder="What was it? For example, a series outline" value="'+esc(ed.other||'')+'"><div class="row"><button class="jbtn sm" data-addback>Back</button><button class="jbtn sm nv" data-addoth>Add it</button></div></div>';
+    var words='';
+    if(x.side==='them') words=e?(ed.wopen||ed.words?'<textarea class="wd" id="wd" rows="2" aria-label="Daniel’s words" placeholder="Paste Daniel’s reply">'+esc(ed.words)+'</textarea>':'<button class="lnk" data-w>+ Add Daniel’s words</button>'):(s.words&&!fold?'<div class="qt">“'+esc(s.words)+'”</div>':'');
+    var so=replaced(i)?'Replaced by a later request':s.match?ic('i-tick',13)+'As asked':'';
+    var ct='<div class="ct">'+(x.offer?'<span class="big lo" style="margin:0 0 2px">Congratulations!</span>':'')+'<div class="ttl">'+x.title+(fold?' · replaced':'')+'</div>'+(chips?'<div class="chips">'+chips+'</div>':'')+(x.pass&&s.kind?'<div class="cd">'+esc(s.kind+(s.why&&s.why.length?' · '+s.why.join(', '):''))+'</div>':'')+sug+words+(x.pass&&s.next&&!e?'<div class="cd">Would like to see your next book</div>':'')
+      +(s.match&&!e?'<div class="lo"><span class="ok">'+ic('i-tick',15)+'Matches what they asked for</span></div>':'')+(so&&!e&&!fold?'<div class="so">'+so+'</div>':'')+'</div>';
+    var date=e?'<button class="dp" data-when aria-expanded="'+ed.when+'" aria-label="Change the date"><span id="dpt">'+fmt(d.d)+'</span></button>':'<span>'+fmt(s.d)+'</span>';
+    var pen=ed?'':'<button class="pen" data-edit="'+i+'" aria-label="Edit this step">'+ic('i-pen',13)+'</button>';
+    return '<div class="w '+x.side+' '+(live?'live':'set')+(x.pass?' pass':'')+(x.offer?' offer':'')+(e?' ed':'')+(fold?' fold':rp&&O.repl==='fade'?' rp':'')+(i===fresh?' in':'')+'" style="'+style+'">'
+      +(x.side==='them'?'<div class="seal'+(O.seal==='latest'&&i!==lastThem()?' ghost':'')+'">DO<span class="bd">'+ic('a-in',9)+'</span></div>':'')
+      +'<div class="col"><div class="b">'+pen+ct+'<span class="meta">'+ic(x.g,18)+date+'</span>'+(x.offer?'<div class="hawk">hawk<br>art</div>':'')+'</div>'+(e?under(s,i,x):'')+'</div></div>'; }
+  function bounds(i){ return {lo:i?steps[i-1].d:-60, hi:i<steps.length-1?steps[i+1].d:TODAY} }
+  function rel(i,d){ if(!i) return ''; var n=d-steps[i-1].d; return n===0?'Same day as the step before':n===1?'A day after the step before':n+' days after the step before' }
+  function under(s,i,x){ var b=bounds(i), h='';
+    if(ed.when) h+='<div class="when"><h4>'+(x.side!=='me'?'When did Daniel reply?':'When did it go?')+'</h4><div class="rd"><b id="rdB">'+fmtL(ed.d)+'</b><span id="rdS">'+rel(i,ed.d)+'</span></div>'
+      +(b.lo===b.hi?'<p style="font-size:13.5px;margin-top:6px">The steps either side are on the same day, so this one is too.</p>'
+        :'<input type="range" id="rng" min="'+b.lo+'" max="'+b.hi+'" value="'+ed.d+'" aria-label="Date"><div class="ends"><span>'+fmt(b.lo)+(i?', the step before':'')+'</span><span>'+(i<steps.length-1?fmt(b.hi)+', the next step':'Today')+'</span></div>'
+         +'<label class="ty">Or enter a date <input type="date" id="di" value="'+iso(ed.d)+'" min="'+iso(b.lo)+'" max="'+iso(b.hi)+'"></label>')+'</div>';
+    h+='<div class="acts">'+(i?(ed.del?'<span class="dq">Delete this step?</span><button class="jbtn sm rust" data-delyes>Yes, delete it</button><button class="jbtn sm" data-delno>Keep it</button>':'<button class="lnk rust" data-del>Delete this step</button>'):'')
+      +'<span class="sp"></span>'+(ed.del?'':'<button class="jbtn sm" data-cancel>Cancel</button><button class="jbtn sm nv" data-save>Save changes</button>')+'</div>';
+    return h }
+  function gap(i,li){ var s=steps[i], x=look(s); if(x.note) return '';
+    var n=s.d-steps[i-1].d, flip=x.side==='me';
+    if(O.path==='none'||(O.path==='long'&&n<14)) return '<div class="gap none"></div>';
+    if(O.path==='long') return '<div class="gap none lw"><span>'+n+' days later</span></div>';
+    return '<div class="gap'+(i===li?' hot':'')+'" style="--o:'+(x.pass?'#c4bbb1':x.o)+'"><svg viewBox="0 0 100 46" preserveAspectRatio="none"><path d="'+(flip?'M22 0C24 26 70 16 72 46':'M70 0C70 22 22 14 20 46')+'" vector-effect="non-scaling-stroke"/></svg><span>'+(n===0?'Same day':n===1?'1 day later':n+' days later')+'</span></div>'; }
+
+  /* the card round it */
+  function draw(){ var S=stage(), st=S.strip, dark=!!st[4], strip=document.getElementById('strip');
+    var GL=['g-ring','g-req-half','g-full','g-nib'], tk='';
+    if(st[3]<0) tk='<span class="pl">'+ic(st[2],18)+st[0]+'</span>';
+    else GL.forEach(function(g,n){ tk+=(n?'<i></i>':'')+(n===st[3]?'<span class="pl">'+ic(st[2],18)+st[0]+'</span>':ic(g,n===3?15:16,n>st[3]?'opacity:.6':'')); });
+    strip.style.background=st[1]; strip.style.color=dark?'#f4eee5':'#1b1310';
+    strip.innerHTML='<span class="tk">'+tk+'</span><span class="sp"></span><button class="rb" aria-label="Previous query">‹</button><button class="rb" aria-label="Next query">›</button><button class="rb" data-menu aria-expanded="'+menu+'" aria-label="More">···</button><button class="rb" aria-label="Close the card">×</button>'
+      +(menu?'<div class="menu">'+(S.t==='pass'||S.t==='offer'?'':'<button data-door>'+ic('g-say',16)+'Daniel replied</button>')+'<u style="width:62%"></u><u style="width:48%"></u><u style="width:70%"></u></div>':'');
+    TH.className='thread'+(ed?' editing':'')+(O.tilt==='flat'?' flat':'')+(O.wid==='one'?' onew':''); document.getElementById('qcard').classList.toggle('editing',!!ed);
+    TH.innerHTML=steps.map(function(s,i){return (i?gap(i,S.li):'')+bub(s,i,i===S.li)}).join('');
+    var f='', line='';
+    if(S.open){ var t=S.open==='partial'?'Send Daniel your partial':S.open==='full'?'Send Daniel your full manuscript':'Send Daniel more';
+      f='<div class="todo"><span style="flex:none">'+ic(st[2],20)+'</span><div><b>'+t+'</b><small>'+(S.last?'Daniel chased on '+fmt(S.last.d):'No date set')+'</small></div></div>'
+        +(door==='btn'?'<button class="go gh" data-door>Daniel replied</button>':'')
+        +'<button class="go" data-send>'+(S.open==='partial'?'Mark partial sent':S.open==='full'?'Mark full sent':'Mark it sent')+' →</button>';
+      if(door==='line') line='<div class="heard">Heard from Daniel since? <button class="lnk" data-door style="font-size:14.5px">Log their reply</button></div>'; }
+    else if(S.t==='pass') f='<div class="todo"><span style="flex:none">'+ic('g-dash',20)+'</span><div><b>Closed: Daniel passed</b><small>On '+fmt(S.d)+'</small></div></div>';
+    else if(S.t==='offer') f='<div class="todo"><span style="flex:none">'+ic('g-nib',18)+'</span><div><b>Daniel made an offer</b><small>On '+fmt(S.d)+'</small></div></div>';
+    else f='<div class="todo"><span style="flex:none">'+ic(st[2],20)+'</span><div><b>Waiting on Daniel</b><small>'+(S.last?'Holding reply on '+fmt(S.last.d):'No reply date set')+'</small></div></div><button class="go gh" data-door>Record a response</button>';
+    document.getElementById('footwrap').innerHTML=line+'<div class="foot">'+f+'</div>';
+    fresh=-1; }
+
+  /* the journey: the existing Record a response, filtered to what can happen now */
+  function opts(S){ var o=[];
+    if(S.open){ if(S.open!=='full') o.push(['full','Asked for the full manuscript instead','Replaces the '+S.what+' on your list']);
+      o.push(['chg','Changed what they want','You say what Daniel is asking for now'],['chase','Chased you for it','Sits on the card as a note'],['note','Sent a note or a question','Sits on the card as a note'],['pass','Passed','Closes the query, once you’ve said how']); }
+    else { if(S.t==='q') o.push(['partial','Asked for a partial']);
+      if(S.t!=='fs') o.push(['full','Asked for the full manuscript']);
+      if(S.t==='ps') o.push(['more','Asked for more']);
+      if(S.t!=='q') o.push(['offer','Made an offer']);
+      o.push(['hold','Sent a holding reply','Sits on the card as a note'],['note','Sent a note or a question','Sits on the card as a note'],['pass','Passed','Closes the query, once you’ve said how']); }
+    return o }
+  var PK=[['A form reply','A standard no, nothing about your book'],['A personal reply','Written to you, without notes on the book'],['A reply with feedback','Daniel said what didn’t work']], WHY=['Not right for their list','The opening','The voice','Pacing','The premise','Too close to a client’s book','The market'];
+  var second=function(p){return p==='pass'?'pass':p==='chg'||p==='partial'?'ticks':p==='more'?'more':/^(chase|hold|note)$/.test(p)?'words':null};
+  function jok(){ var k=jr.step?second(jr.pick):null; if(k==='ticks') return jr.ticks.length>0&&(jr.ticks.indexOf(2)<0||jr.amt.n>0)&&(jr.ticks.indexOf(3)<0||!!jr.other.trim()); if(k==='more') return jr.amt.n>0; if(k==='pass') return jr.kind!=null; return k==='words'||!!jr.pick }
+  function tickChips(){ return jr.ticks.map(function(n){ return n===2?['m-pages',sl(jr.amt),X(jr.amt,{})]:n===3?['m-syn',jr.other.trim()]:[TK[n][1],TK[n][0]] }) }
+  function journey(){ var el=document.getElementById('jr'); if(!jr){ el.innerHTML=''; return }
+    var S=stage(), st=S.strip, k=jr.step?second(jr.pick):null, last=jr.step===1||!second(jr.pick);
+    var title=k==='ticks'?(jr.pick==='partial'?'What did Daniel ask for?':'What does Daniel want now?'):k==='more'?'How much more?':k==='pass'?'How did Daniel pass?':k==='words'?'Daniel’s words':'What did Daniel say?', body;
+    if(k==='ticks') body=TK.map(function(o,n){var on=jr.ticks.indexOf(n)>=0; return '<button class="opt sq" data-tick="'+n+'" aria-pressed="'+on+'"><i></i><span>'+o[0]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'
+        +(on&&n===2?'<div class="open">'+amount(jr.amt,false)+'</div>':'')+(on&&n===3?'<div class="open"><input class="t" id="jo" aria-label="What was it?" placeholder="What was it? For example, a series outline" value="'+esc(jr.other)+'"></div>':'')}).join('');
+    else if(k==='pass') body='<div class="lab">What kind of reply was it?</div>'+PK.map(function(o,n){return '<button class="opt" data-kind="'+n+'" aria-pressed="'+(jr.kind===n)+'"><i></i><span>'+o[0]+'<small>'+o[1]+'</small></span></button>'}).join('')
+      +(jr.kind===2?'<div class="lab">What did Daniel point to?</div><div class="quick" style="margin-top:0">'+WHY.map(function(w,n){return '<button type="button" data-why="'+n+'" class="'+(jr.why.indexOf(n)>=0?'on':'')+'">'+w+'</button>'}).join('')+'</div>':'')
+      +(jr.kind!=null?'<div class="lab">Daniel’s words</div><textarea class="sh" id="jw" aria-label="Daniel’s words" placeholder="Paste Daniel’s reply. Optional.">'+esc(jr.words)+'</textarea>'+(jr.kind?'<label class="chk"><input type="checkbox" id="jn"'+(jr.next?' checked':'')+'>Daniel would like to see your next book</label>':''):'');
+    else if(k==='more') body='<div class="open" style="padding-left:0">'+amount(jr.amt,true)+'</div>';
+    else if(k==='words') body='<textarea id="jw" aria-label="Daniel’s words" placeholder="Paste Daniel’s reply. Optional.">'+esc(jr.words)+'</textarea>';
+    else body=opts(S).map(function(o){return '<button class="opt" data-pick="'+o[0]+'" aria-pressed="'+(jr.pick===o[0])+'"><i></i><span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('');
+    var ok=jok();
+    el.innerHTML='<div class="jh"><div class="arch">Archivist</div><div><b>'+title+'</b><span>Record a response</span></div><button class="jx" data-x aria-label="Close">×</button></div>'
+      +'<div class="jq"><div class="seal">DO</div><span><b>Daniel O’Rourke</b> <i>· Murphy’s Day Out</i></span><span class="st" style="background:'+st[1]+';color:'+(st[4]?'#f4eee5':'#1b1310')+'">'+ic(st[2],13)+st[0]+'</span></div>'
+      +'<div class="jb">'+body+'</div><div class="jf">'+(jr.step?'<button class="jbtn" data-back>Back</button>':'<button class="jbtn" data-x>Cancel</button>')+'<span class="sp"></span><button class="jbtn nv" '+(last?'data-log':'data-next')+(ok?'':' disabled')+'>'+(last?'Log it':'Next')+'</button></div>'; }
+  function log(){ var S=stage(), p=jr.pick, s={d:TODAY,chips:[]};
+    if(p==='partial'){ s.t='pr'; s.chips=tickChips(); }
+    else if(p==='full'){ s.t='fr'; s.chips=[['g-full','Full manuscript']]; }
+    else if(p==='chg'){ s.t='chg'; s.of=S.open==='full'?'full':'partial'; s.chips=tickChips(); }
+    else if(p==='more'){ s.t='more'; s.chips=[['m-pages',sl(jr.amt),X(jr.amt,{})]]; }
+    else if(p==='chase'){ s.t='chase'; s.what=S.what; s.words=jr.words.trim(); }
+    else if(p==='hold'||p==='note'){ s.t=p; s.words=jr.words.trim(); }
+    else if(p==='pass'){ s.t='pass'; s.kind=PK[jr.kind][0].replace(/^A /,''); s.kind=s.kind.charAt(0).toUpperCase()+s.kind.slice(1); s.why=jr.kind===2?jr.why.map(function(n){return WHY[n]}):[]; s.next=!!jr.kind&&jr.next; s.words=jr.words.trim(); }
+    else s.t=p;
+    steps.push(s); fresh=steps.length-1; jr=null; delete R.dataset.open; draw(); journey(); }
+  function send(){ var S=stage(), L=steps[S.li];
+    steps.push({t:S.open==='full'?'fs':'ps',more:S.open==='more',d:TODAY,chips:L.chips.map(function(c){return c.slice()}),match:true}); fresh=steps.length-1; draw(); }
+  function shut(){ jr=null; delete R.dataset.open; journey(); }
+
+  R.addEventListener('click',function(e){ var t=e.target, b;
+    if(t.closest('[data-menu]')){ menu=!menu; return draw(); }
+    if(t.closest('[data-door]')){ menu=false; jr={step:0,pick:null,ticks:[1,2],words:'',other:'',kind:null,why:[],next:false,amt:{mode:'first',n:3,u:'chapters'}}; draw(); R.dataset.open='1'; return journey(); }
+    if(menu&&!t.closest('.menu')){ menu=false; draw(); }
+    if(t.closest('[data-send]')) return send();
+    var A=jr?jr.amt:ed&&ed.amt;
+    if(A&&(b=t.closest('[data-q]'))){ A.n=+b.dataset.q; return jr?journey():draw(); }
+    if(A&&(b=t.closest('[data-m]'))){ if(A.mode!==b.dataset.m){ A.mode=b.dataset.m; A.n=DF[A.mode][A.u]; } return jr?journey():draw(); }
+    if((b=t.closest('[data-edit]'))){ var i=+b.dataset.edit, s=steps[i]; ed={i:i,amt:null,amtAt:null,other:'',d:s.d,chips:(s.chips||[]).map(function(c){return c.slice()}),words:s.words||'',when:false,add:false,del:false,wopen:false}; return draw(); }
+    if(ed){
+      if((b=t.closest('[data-rm]'))){ ed.chips.splice(+b.dataset.rm,1); return draw(); }
+      if(t.closest('[data-add]')){ ed.add=ed.add?false:'list'; return draw(); }
+      if(t.closest('[data-addsample]')){ ed.add='sample'; ed.amt={mode:'first',n:3,u:'chapters'}; ed.amtAt=null; return draw(); }
+      if((b=t.closest('[data-amtchip]'))){ ed.amtAt=+b.dataset.amtchip; ed.amt=X(ed.chips[ed.amtAt][2],{}); ed.add='sample'; return draw(); }
+      if(t.closest('[data-addother]')){ ed.add='other'; ed.other=''; draw(); var eo=document.getElementById('eo'); if(eo) eo.focus(); return; }
+      if(t.closest('[data-addback]')){ ed.add='list'; return draw(); }
+      if((b=t.closest('[data-addamt]'))){ if(b.disabled) return; var ch=['m-pages',sl(ed.amt),X(ed.amt,{})]; if(ed.amtAt!=null) ed.chips[ed.amtAt]=ch; else ed.chips.push(ch); ed.add=false; return draw(); }
+      if(t.closest('[data-addoth]')){ var tx=(ed.other||'').trim(); if(tx) ed.chips.push(['m-syn',tx]); ed.add=false; return draw(); }
+      if((b=t.closest('[data-sug]'))){ var c=SUG.filter(function(k){return k[1]===b.dataset.sug})[0]; ed.chips.push(c.slice()); ed.add=false; return draw(); }
+      if(t.closest('[data-w]')){ ed.wopen=true; draw(); var w=document.getElementById('wd'); if(w) w.focus(); return; }
+      if(t.closest('[data-when]')){ ed.when=!ed.when; return draw(); }
+      if(t.closest('[data-del]')){ ed.del=true; return draw(); }
+      if(t.closest('[data-delno]')){ ed.del=false; return draw(); }
+      if(t.closest('[data-delyes]')){ steps.splice(ed.i,1); ed=null; return draw(); }
+      if(t.closest('[data-cancel]')){ ed=null; return draw(); }
+      if(t.closest('[data-save]')){ var x=steps[ed.i]; x.d=ed.d; x.chips=ed.chips; x.words=ed.words.trim(); ed=null; return draw(); } }
+    if(jr){
+      if(t.closest('[data-x]')) return shut();
+      if((b=t.closest('[data-kind]'))){ jr.kind=+b.dataset.kind; return journey(); }
+      if((b=t.closest('[data-why]'))){ var wn=+b.dataset.why, wk=jr.why.indexOf(wn); if(wk>=0) jr.why.splice(wk,1); else jr.why.push(wn); jr.why.sort(); return journey(); }
+      if((b=t.closest('[data-pick]'))){ jr.pick=b.dataset.pick; return journey(); }
+      if((b=t.closest('[data-tick]'))){ var n=+b.dataset.tick, k=jr.ticks.indexOf(n); if(k>=0) jr.ticks.splice(k,1); else jr.ticks.push(n); jr.ticks.sort(); return journey(); }
+      if((b=t.closest('[data-next]'))&&!b.disabled){ jr.step=1; jr.amt=jr.pick==='more'?{mode:'next',n:50,u:'pages'}:{mode:'first',n:3,u:'chapters'}; journey(); var jw=document.getElementById('jw'); if(jw) jw.focus(); return; }
+      if(t.closest('[data-back]')){ jr.step=0; return journey(); }
+      if((b=t.closest('[data-log]'))&&!b.disabled) return log(); } });
+  R.addEventListener('input',function(e){ var t=e.target;
+    if(t.id==='wd'&&ed) ed.words=t.value;
+    if(t.id==='jw'&&jr) jr.words=t.value;
+    if(t.id==='eo'&&ed) ed.other=t.value;
+    if(t.id==='jo'&&jr){ jr.other=t.value; var lb=R.querySelector('[data-log]'); if(lb) lb.disabled=!jok(); }
+    if(t.matches('[data-n]')){ var A=jr?jr.amt:ed&&ed.amt; if(A){ A.n=Math.max(0,parseInt(t.value.replace(/\D/g,''),10)||0); R.querySelectorAll('.quick [data-q]').forEach(function(q){q.classList.toggle('on',A.n===+q.dataset.q)}); var bb=R.querySelector(jr?'[data-log]':'[data-addamt]'); if(bb) bb.disabled=jr?!jok():!A.n; } }
+    if(t.id==='rng'&&ed){ ed.d=+t.value; document.getElementById('rdB').textContent=fmtL(ed.d); document.getElementById('rdS').textContent=rel(ed.i,ed.d); document.getElementById('dpt').textContent=fmt(ed.d); var di=document.getElementById('di'); if(di) di.value=iso(ed.d); } });
+  R.addEventListener('change',function(e){ if(e.target.id==='jn'&&jr){ jr.next=e.target.checked; return; } if(e.target.matches('[data-u]')){ var A=jr?jr.amt:ed&&ed.amt; if(A){ A.u=e.target.value; A.n=DF[A.mode][A.u]; if(jr) journey(); else draw(); } return; } if(e.target.id==='di'&&ed&&e.target.value){ var b=bounds(ed.i); ed.d=Math.max(b.lo,Math.min(b.hi,fromIso(e.target.value))); draw(); } });
+  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; if(jr) shut(); else if(ed){ ed=null; draw(); } else if(menu){ menu=false; draw(); } });
+
+  var SAY={none:'Nothing between the steps. Every bubble already carries its date.',long:'A stamp only where two weeks or more passed between steps.',dots:'As on dev: a dotted path with the days between.'};
+  function sws(){ document.querySelectorAll('[data-set] button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.val===O[b.parentNode.dataset.set]))});  }
+  document.querySelectorAll('[data-set] button').forEach(function(b){ b.onclick=function(){ O[b.parentNode.dataset.set]=b.dataset.val; sws(); draw(); }; });
+  document.getElementById('reset').onclick=function(){ steps=first(); ed=null; menu=false; shut(); draw(); };
+
+  function start(d){ if(d&&d.steps&&d.steps.length&&d.v===7&&!d.steps.some(function(x){return (x.chips||[]).some(function(c){return c[1]==='A sample'})})){ steps=d.steps; } sws(); draw(); }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot) hot.snapshot(function(){return {steps:steps,v:7}});
+  if(hot&&hot.ready) hot.ready(start); else start(hot&&hot.data||{});
+})();
+</script>
+</body>
+</html>
