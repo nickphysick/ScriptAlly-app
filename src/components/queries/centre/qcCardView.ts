@@ -192,7 +192,7 @@ export function buildCardView(i: CardViewIn) {
         const before = r.more ? sentSoFar(trackingEvents as object[], { before: r.ids[0] ?? null }) : null;
         const inAll = before ? requestInAll(r.mats, before, ms?.wordCount) : null;
         const sub = [stepExtras152(x).sub, inAll].filter(Boolean).join(" · ") || null;
-        return { voiceTitle: requestRowTitle(r, F1), ...(flag ? { flag } : {}), ...(inAll ? { sub } : {}),
+        return { voiceTitle: requestRowTitle(r, F1), ...(flag ? { flag } : {}), ...(inAll ? { sub } : {}), ...(r.replacedById ? { replaced: true } : {}),
           chips: r.kind === "rr" && !r.mats.length ? [] : requestMatsChips(r, F1, before ? againOf(before) : null).map((label, ix) => ({ label, detail: "", icon: r.mats[ix] ? stepMaterialIcon(r.mats[ix]) : null })) };
       }
       const a = answered(x);

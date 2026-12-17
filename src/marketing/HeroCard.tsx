@@ -17,7 +17,7 @@
  */
 import React, { useEffect, useRef } from "react";
 import { MaterialIcon } from "../components/shared/MaterialIcon";
-import { MARK, TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, msgMarker, trackHtml, wordHtml } from "./trackCard";
+import { MARK, TRACK_AGENT, TRACK_BACKS, TRACK_BOOK, TRACK_END, TRACK_FOOT, TRACK_MATCHES, TRACK_STAGES, TRACK_STORY, TRACK_TABS, TrackFoot, TrackMessage, TrackStage, footHtml, laterShort, msgMarker, trackHtml, wordHtml } from "./trackCard";
 import { makeTrackStory } from "./trackCardStory";
 import "./trackCard.css";
 
@@ -124,7 +124,7 @@ export const HeroCard: React.FC<{ host: React.RefObject<HTMLElement | null>; var
       <QueryCard slot="front" stage={TRACK_END.stage} day={TRACK_END.day} agent={TRACK_AGENT} foot={TRACK_FOOT[TRACK_END.stage]} desk={variant === "desk"}>
         {TRACK_STORY.map((b) => b.msg && (
           <React.Fragment key={b.day + b.stage}>
-            {b.later && <div className="mk-qc-later" data-hc="later">{b.later}</div>}
+            {b.later && <div className="mk-qc-later" data-hc="later" data-short={laterShort(b.later) ? "" : undefined}>{b.later}</div>}
             <Message m={b.msg} desk={variant === "desk"} now={b === TRACK_STORY[LAST_MSG]} ok={TRACK_MATCHES.has(MSG_BEATS.indexOf(b))} />
           </React.Fragment>
         ))}

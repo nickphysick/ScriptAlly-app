@@ -166,8 +166,6 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t { gap: 10px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me { max-width: 80%; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them { max-width: 88%; }
-/* thread v1.1 (C3): 10px above the step in focus and 9px below, on top of the row */
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now { margin: 10px 0 9px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-now.mk-me { margin-right: 16px; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t .mk-qc-bx { --mk-qc-e: var(--mk-qc-le); --mk-qc-bg: var(--mk-qc-lr); box-sizing: border-box; padding: 10px 14px 8px; border-radius: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: start; background: var(--mk-qc-bg); border: 1px solid var(--mk-qc-e); box-shadow: none; transition: rotate .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s cubic-bezier(.2,.7,.2,1), background-color .5s cubic-bezier(.2,.7,.2,1), border-color .5s cubic-bezier(.2,.7,.2,1), padding .45s cubic-bezier(.2,.7,.2,1); }
 /* thread v1.1 (C1): the glyph (18px) over the date, one column at the right, centred on the bubble, 8px clear */
@@ -197,7 +195,6 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch { color: #5c534c; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was.mk-me .mk-qc-ch { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mk-qc-e) 70%, #fff); }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-ch svg { opacity: .7; }
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was > .mk-qc-av { width: 32px; height: 32px; margin-top: 3px; font-size: 10.5px; }
 /* Thread lifecycle v2 (design-refs/thread-lifecycle-v2) — the app's live and settled steps (qcard169.css A3). LIVE
    (`mk-now`): a 1.5px ink line, an offset block of the step's colour at 75% with white, the tilt, and the tile over the
    bubble's right edge with the date in an ink pill. SETTLED (`mk-was`): flat. Colours arrive as --mk-qc-l* from the app's
@@ -220,6 +217,20 @@
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-as svg { flex: none; }
 .mk-qc-pile.mk-qc-pile--desk .mk-qc-later:has(+ .mk-qc-m.mk-now) { color: var(--mk-ink); }
 @media (prefers-reduced-motion: reduce) { .mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t :is(.mk-qc-bx, .mk-qc-meta, .mk-qc-md) { transition: none; } }
-/* thread v1.1 (C2): each row between two steps at the ref's full 38px, its words in the middle */
-.mk-qc-pile.mk-qc-pile--desk .mk-qc-later { align-self: stretch; display: flex; align-items: center; justify-content: center; flex: none; height: 38px; margin: 0; font-size: 12.5px; }
+/* Thread edit v1, Phase 1 (design-refs/card-replies-v1, BAKED 1–4; supersedes thread v1.1 C2 and C3 here) — the app's
+   card as qcard169.css A4 draws it: one even gap between steps (the live step's own margins gone), a row only for a wait
+   of 14 days or more (`data-short` marks the rest, which the story still counts), 30px with its words centred; every
+   bubble one width; the seal's 40px column on every agent step, the seal drawn on their latest reply only. */
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-th { gap: 18px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-th > :is(.mk-qc-m, .mk-qc-later) { margin-top: 0; margin-bottom: 0; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-later { align-self: stretch; display: flex; align-items: center; justify-content: center; flex: none; height: 30px; margin: -8px 0; font-size: 12.5px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-later[data-short] { display: none !important; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t { box-sizing: border-box; max-width: none; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-them { width: 82%; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t.mk-me { width: calc(82% - 50px); }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t > .mk-qc-bx { flex: 1 1 0; min-width: 0; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was .mk-qc-bx > .mk-qc-meta { min-width: 52px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-t > .mk-qc-av { flex: 0 0 40px; width: 40px; height: 40px; margin-top: 2px; font-size: 13px; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-was > .mk-qc-av { scale: .8; }
+.mk-qc-pile.mk-qc-pile--desk .mk-qc-m.mk-them:has(~ .mk-qc-m.mk-them:not([style*="none"])) > .mk-qc-av { visibility: hidden; }
 }

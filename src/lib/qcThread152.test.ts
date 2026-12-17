@@ -36,13 +36,16 @@ describe("the thread (v152 §2.3)", () => {
     expect(w.filter((x) => x.t === "wait").map((x) => x.t === "wait" ? [x.label, x.side] : null)).toEqual([["1 day later", "me"]]);
     expect(t.find((x) => x.t === "msg" && x.key === "pr")).toMatchObject({ date: "Not dated", dated: false, stamp: null, dayMs: null });
   });
-  /* Query card thread v1.1 (C2) — the desktop card asks for "Same day"; an undated neighbour still has no row */
-  it("thread v1.1 C2: with sameDay, two steps on one day have a 'Same day' row; none beside an undated step; off by default", () => {
-    const steps = [st("q", QueryStatus.QUERIED, 10), st("pr", QueryStatus.PARTIAL_REQUESTED, 10), st("ps", QueryStatus.PARTIAL_SENT, 9), st("fr", QueryStatus.FULL_REQUESTED, 0, { ms: null })];
-    const on = buildThread(steps, { ...ctx, state: "agent", replyMs: null, sameDay: true });
-    expect(on.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "Same day", "pr", "1 day later", "ps", "fr"]);
+  /* Thread edit v1 (BAKED 4) — supersedes thread v1.1 C2 on the desktop card: no "Same day" row, and a "{n} days later"
+     row only at 14 days or more; an undated neighbour still has no row. Unset (History, the phone): v53 D9 as before */
+  it("thread edit v1 BAKED 4: with stampFrom 14, no 'Same day' and no row under 14 days; a row at 14 and over; off by default", () => {
+    const steps = [st("q", QueryStatus.QUERIED, 40), st("pr", QueryStatus.PARTIAL_REQUESTED, 40), st("ps", QueryStatus.PARTIAL_SENT, 27),
+      st("fr", QueryStatus.FULL_REQUESTED, 13), st("fs", QueryStatus.FULL_SENT, 0), st("x", QueryStatus.REJECTED, 0, { ms: null })];
+    const on = buildThread(steps, { ...ctx, state: "agent", replyMs: null, stampFrom: 14 });
+    expect(on.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "pr", "ps", "14 days later", "fr", "fs", "x"]);
+    expect(on.some((x) => x.t === "wait" && x.label === "Same day")).toBe(false);
     const off = buildThread(steps, { ...ctx, state: "agent", replyMs: null });
-    expect(off.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "pr", "1 day later", "ps", "fr"]);
+    expect(off.map((x) => (x.t === "wait" ? x.label : x.key))).toEqual(["q", "pr", "13 days later", "ps", "14 days later", "fr", "13 days later", "fs", "x"]);
   });
   it("v152.1 §2.2 yours paper (no tint), theirs the band of the status the reply set (Plumage colours v3); a pass and your closes grey", () => {
     const t = buildThread([st("q", QueryStatus.QUERIED, 90), st("fr", QueryStatus.FULL_REQUESTED, 60), st("rr", QueryStatus.REVISE_RESUBMIT, 40), st("x", QueryStatus.REJECTED, 20)], { ...ctx, state: "closed", replyMs: null });

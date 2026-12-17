@@ -120,6 +120,10 @@ export const TRACK_MATCHES: ReadonlySet<number> = (() => {
   ms.forEach((m, i) => { if (m.side === "them") ask = m; else if (ask && m.chips.length && key(m) === key(ask)) out.add(i); });
   return out;
 })();
+/** Thread edit v1 (BAKED 4, the app's QcCard152 STAMP_FROM) — the desktop card stamps "{n} days later" only from 14 days;
+ *  a shorter wait keeps its row in the markup (the story counts its rows) but the desk pile does not draw it. */
+export const LATER_FROM = 14;
+export const laterShort = (later: string): boolean => (parseInt(later, 10) || 0) < LATER_FROM;
 /** Where the story ends, and so what the markup draws with no script. */
 export const TRACK_END = TRACK_STORY[TRACK_STORY.length - 1];
 

@@ -18,7 +18,8 @@
  *   h  recording a new step on an open card (Mark partial sent, over the card): afterwards the previous step has no
  *      rotation, block or tile, no other bubble's size changed, and the change eased; the journey's Undo restores it
  * a to h on the Query Centre's card; a, c, e and g on the To-do desk's card, the card opened from Responses and the landing
- * card. v1 and v1.1 facts that still stand are read too (no airmail, no postmark; the 38px rows, "Same day").
+ * card. v1 facts that still stand are read too (no airmail, no postmark). Thread edit v1 (BAKED 4) superseded v1.1's 38px
+ * rows, "Same day" and L3's dotted path: a row is now a 30px stamp of 14 days or more, and there is no path.
  *
  *   SA_E2E_BASE_URL=http://127.0.0.1:4321 npm run e2e:emu -- tests/e2e/qcThread1.measure.ts --project=measure --workers=1
  *
@@ -167,10 +168,10 @@ async function checkG(L: Ledger, page: Page, name: string, root: string, want: b
   if (want) L.check(`${name}: g · no countdown; "Reply expected by" once in the footer, one wait bar, the status glyph not the ring`, g.cd === 0 && g.inThread === 0 && g.foot === 1 && g.bars === 1 && !g.ring && g.icon === "stage", g);
   else L.check(`${name}: g · no countdown in the thread; any wait bar has the status glyph, not the ring`, g.cd === 0 && g.inThread === 0 && g.foot <= 1 && (g.bars === 0 || !g.ring), g);
 }
-/** v1.1 (C2) still stands: every wait row 38px with words */
+/** Thread edit v1 (BAKED 4, supersedes v1.1 C2): a row between steps is a 30px "{n} days later" stamp, 14 days or more */
 function checkRows(L: Ledger, name: string, r: Read | null) {
-  const bad = (r?.waits ?? []).filter((w) => w.h < 37.5 || !w.label);
-  L.check(`${name}: v1.1 · every row between steps is 38px with words (${r?.waits.length ?? 0})`, bad.length === 0, bad.length ? bad : "ok");
+  const bad = (r?.waits ?? []).filter((w) => Math.abs(w.h - 30) > 0.5 || !/^\d+ days later$/.test(w.label) || parseInt(w.label, 10) < 14);
+  L.check(`${name}: thread edit v1 · every row between steps is a 30px stamp of 14 days or more (${r?.waits.length ?? 0})`, bad.length === 0, bad.length ? bad : "ok");
 }
 const shot = async (page: Page, name: string) => { const b = await page.locator("[data-qp='panel'], [data-k169-desk]").first().boundingBox(); if (b) await page.screenshot({ path: `${DIR}/captures/${name}.png`, clip: b }); };
 
@@ -216,9 +217,8 @@ test("QC · the Query Centre's card: a to h", async ({ page }) => {
         const wantIn = hex(lc.inside === "var(--sp-cream)" ? "#f5f1eb" /* --sp-cream, primitives.css :root */ : lc.inside);
         L.check(`${name}: b · inside the bubble: ${lc.inside}`, seeded && near(live!.fill, wantIn), { fill: live?.fill ? show(live.fill) : null, want: show(wantIn) });
         if (vp.width === 1288) table.push({ status: bc.status, tileToken: bc.tile, tile: live?.tile?.fill ? show(live.tile.fill) : null, blockToken: `${bc.block} at 75%`, block: blk?.col ? show(blk.col) : null, inside: live?.fill ? show(live.fill) : null, insideToken: lc.inside, path: r?.hotPath });
-        /* the path into it: 2px in its colour, its row's words in ink */
-        L.check(`${name}: b · the dotted path into it is 2px in its colour, its words in ink`, k === "queried" ? r?.hotPath === null : !!r?.hotPath && / 2px$/.test(r.hotPath) && r.hotPath.startsWith(show(hex(lc.path!))) && r.waits[r.waits.length - 1]?.hot === true,
-          { path: r?.hotPath, want: lc.path, rows: r?.waits.map((w) => w.hot) });
+        /* Thread edit v1 (BAKED 4) — no dotted path into it, or anywhere (supersedes L3's path) */
+        L.check(`${name}: b · no dotted path (Thread edit v1)`, r?.hotPath === null, { path: r?.hotPath });
       }
       /* d — the agent's earlier requests: bandRequested at 50% with white; yours settled: white, no tile */
       const settled = r?.steps.filter((s) => !s.live) ?? [];
