@@ -37,12 +37,12 @@ import { ghDot, QcNavLead, QcNavTools, useNavFit } from "./QcNavBar";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  bandOf, changes, dayFromMs, edgeOf, fadedBand, ringOf, setAxis,
+  bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, ringOf, setAxis,
   fadedEdge, hatchOf, markOf, searchRows, seenLabel,
   type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_DISC, DB_DISC_COMPACT, DB_GUT, DB_HEAD, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbBarH, dbCompact, dbFades, dbNameAt,
+  ANCHOR, DB_DISC, DB_DISC_COMPACT, DB_GUT, DB_PILL_EDGE, DB_RX_GAP, DB_HEAD, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbBarH, dbCompact, dbFades, dbNameAt,
   dbOpenRange, dbOpenScroll, dbOpenZoom, dbPieceBox, dbRowH, dbRuler, dbScale, dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord,
   todayAt, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
@@ -240,7 +240,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
    *  row under a point down stays under it (its share of the row, or its px above the row in a heading's gap) */
   const pendingZoom = useRef<{ day: number; x: number; id: string | null; frac: number; above: number; y: number } | null>(null);
   const pendingFly = useRef<string | null>(null);
-  const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; y: number; l: number; t: number; moved: boolean; pill?: boolean } | null>(null);
   const moved = useRef(false);
   const hday = useRef<number | null>(null);
   const scaleRef = useRef(scale); scaleRef.current = scale;
@@ -360,6 +360,14 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
       });
     });
     ms.forEach(({ m, x }) => { m.style.visibility = x < l + 2 ? "hidden" : ""; });
+    /* v1.1 D1: "reply expected …" whole or not at all — inside the visible chart, and clear of its row's own words */
+    const rx = [...el.querySelectorAll<HTMLElement>("[data-dbw=\"reply\"]")].map((n) => ({ n, w: n.offsetWidth || n.scrollWidth, wd: n.parentElement?.querySelector<HTMLElement>("[data-dbw=\"words\"]") ?? null }));
+    const rxL = s.X(0) + DB_RX_GAP;
+    rx.forEach(({ n, w, wd }) => {
+      const wl = wd ? parseFloat(wd.style.left) : NaN, ww = wd ? wd.offsetWidth : 0;
+      const clash = wd != null && !Number.isNaN(wl) && wl < rxL + w + 8 && wl + ww + 8 > rxL;
+      n.hidden = !(rxL >= l && rxL + w <= rr - 2) || clash;
+    });
     if (hl.current && !hl.current.hidden && parseFloat(hl.current.style.left) < l) { hl.current.hidden = true; if (hc.current) hc.current.hidden = true; }
     /* v1.3: the edge fades — over the chart below the ruler, clear of a scrollbar, each on only while there is more of
        the world off its side (`dbFades`). v1.4: the left one starts at the column's edge */
@@ -561,7 +569,9 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const onDown = (e: React.PointerEvent) => {
     const el = sc.current;
     if (!el || e.button !== 0 || (e.target as Element).closest("button")) return;
-    drag.current = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop, moved: false };
+    /* Birds-eye first v1.1 (D2): a press on the Today pill drags the world exactly as the timeline does, but stops with
+       Today 8% in from either edge of the chart */
+    drag.current = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop, moved: false, pill: !!(e.target as Element).closest("[data-dbw=\"today-pill\"]") };
     moved.current = false;
   };
   useEffect(() => {
@@ -571,7 +581,15 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
       const dx = e.clientX - d.x, dy = e.clientY - d.y;
       /* a move of 4px or more pans, in both directions, wherever it started (a bar included: it then opens nothing) */
       if (!d.moved && Math.hypot(dx, dy) >= 4) { d.moved = true; moved.current = true; el.classList.add("drag"); showTip(null); hover(null); tint(null); }
-      if (d.moved) { el.scrollLeft = d.l - dx; el.scrollTop = d.t - dy; }
+      if (d.moved) {
+        let left = d.l - dx;
+        const s = scaleRef.current;
+        if (d.pill && s) {
+          const cw = el.clientWidth - s.nc, t0 = s.X(0) - s.nc;
+          left = Math.max(t0 - cw * (1 - DB_PILL_EDGE), Math.min(t0 - cw * DB_PILL_EDGE, left));
+        }
+        el.scrollLeft = left; el.scrollTop = d.t - dy;
+      }
     };
     const up = () => { if (drag.current) sc.current?.classList.remove("drag"); drag.current = null; window.setTimeout(() => { moved.current = false; }, 0); };
     window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up);
@@ -831,7 +849,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
                 ? <React.Fragment key={`m${m.d}`}><span className="dbw-rk m" style={{ left: px(m.x) }} /><span className="dbw-rm" data-dbw="rm" data-k="month" style={{ left: px(m.x) }}>{m.t}</span></React.Fragment>
                 : m.k === "tick" ? <span key={`t${m.d}`} className="dbw-rk" style={{ left: px(m.x) }} />
                   : <span key={`d${m.d}`} className="dbw-rm wk" data-dbw="rm" data-k="day" style={{ left: px(m.x - 2) }}>{m.t}</span>)}
-              <span ref={tp} className="dbw-tpill" data-dbw="today-pill" style={{ left: px(tx) }}>Today</span>
+              <span ref={tp} className="dbw-tpill" data-dbw="today-pill" style={{ left: px(tx) }}
+                onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>Today</span>
               <span ref={hc} className="dbw-hchip" data-dbw="cursor-chip" hidden />
             </div>
           </div>
@@ -863,7 +882,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>
                       <div className="dbw-nc" data-dbw="who">{compact ? disc(r, DB_DISC_COMPACT, 16) : disc(r, DB_DISC, 20)}<span><b>{r.name}</b>{r.agency ? <small>{r.agency}</small> : null}</span></div>
-                      <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
+                      <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}
+                        {/* Birds-eye first v1.1 (D1): a query waiting on the agent with a reply date says so just after
+                            the Today line, in the bar's typeface — whole, and only while wholly in view (`place`) */}
+                        {!r.you && !r.closed && r.due != null ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}</div>
                     </div>
                     ))}
                   </div>

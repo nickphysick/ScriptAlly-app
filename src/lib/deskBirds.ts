@@ -134,6 +134,10 @@ export function dbRowH(z: number, zOpen: number, zmax: number, fitH = 0): number
   return Math.round(Math.max(DB_ROW_MIN, DB_ROW_MIN + t * (DB_ROW_FULL - DB_ROW_MIN), Math.min(fitH, DB_ROW_FULL)));
 }
 export const dbCompact = (rh: number): boolean => rh < DB_ROW_FULL;
+/** Birds-eye first v1.1 (D1): "reply expected {d MMM}" starts this far right of the Today line */
+export const DB_RX_GAP = 12;
+/** Birds-eye first v1.1 (D2): a drag of the Today pill stops with Today this far in from either edge of the chart */
+export const DB_PILL_EDGE = 0.08;
 /** the row's bar: as built when the row is not compact; compact, the row's height less 14, at most 28 */
 export const dbBarH = (rh: number, built: number): number => (dbCompact(rh) ? Math.min(DB_BAR_COMPACT, rh - 14) : built);
 /** the day at `at` (0…1) across the visible chart for a scroll position */

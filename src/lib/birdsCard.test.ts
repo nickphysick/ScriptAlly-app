@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { QueryStatus as Q } from "../types";
 import type { QcRow } from "./qcSummary";
 import { DAY, type BwRow } from "./birdsWorld";
-import { DB_DISC_COMPACT, DB_GUT, dbBarH, dbCompact, dbRowH, dbOpenRange, dbOpenScroll, dbOpenZoom, dbScale, reachedStatus, todayAt } from "./deskBirds";
+import { DB_DISC_COMPACT, DB_GUT, DB_PILL_EDGE, DB_RX_GAP, dbBarH, dbCompact, dbRowH, dbOpenRange, dbOpenScroll, dbOpenZoom, dbScale, reachedStatus, todayAt } from "./deskBirds";
 import { nextCell172 } from "./nextCell172";
 import { birdsCard, birdsFull, birdsWords } from "./birdsCard";
 
@@ -119,5 +119,29 @@ describe("Birds-eye first v1.1 (C2) — rows shrink with the zoom, and only when
     expect(DB_DISC_COMPACT).toBe(26);
     expect(css).toMatch(/\n\.dbw\[data-compact="1"\] \.dbw-nc > span:last-child \{ flex-direction: row;/);
     expect(css).toMatch(/\n\.dbw\[data-compact="1"\] \.dbw-wd \{ font-size: 14\.5px; \}/);
+  });
+});
+
+describe("Birds-eye first v1.1 (D) — the reply date after Today; the Today pill drags", () => {
+  const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+  it("only a query waiting on the agent with a reply date says \"reply expected {d MMM}\", 12px right of Today", () => {
+    expect(src).toContain('{!r.you && !r.closed && r.due != null ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}');
+    expect(DB_RX_GAP).toBe(12);
+    expect(css).toMatch(/\n\.dbw-rx \{[^}]*font: 400 14\.5px\/18px var\(--dbw-type\); color: #6b6058;/);
+    /* whole or not at all, only while wholly in view */
+    expect(src).toContain("n.hidden = !(rxL >= l && rxL + w <= rr - 2) || clash;");
+    expect(src.match(/data-dbw="reply"/g)?.length).toBe(1);
+    /* never "overdue" or "late" in the words after Today (the page's whole text is checked by birdsEyeFirst11 check 5) */
+    const line = src.split("\n").find((x) => x.includes('data-dbw="reply"'))!;
+    expect(line).not.toMatch(/overdue|late/i);
+  });
+  it("the pill's drag is the timeline's, held with Today 8% in from either edge; a still press does nothing", () => {
+    expect(DB_PILL_EDGE).toBe(0.08);
+    expect(src).toContain('pill: !!(e.target as Element).closest("[data-dbw=\\"today-pill\\"]")');
+    expect(src).toContain("left = Math.max(t0 - cw * (1 - DB_PILL_EDGE), Math.min(t0 - cw * DB_PILL_EDGE, left));");
+    expect(src).toContain("onClick={(e) => e.stopPropagation()} onDoubleClick={(e) => e.stopPropagation()}>Today</span>");
+    expect(css).toMatch(/\n\.dbw-tpill \{ cursor: grab;/);
+    expect(css).toMatch(/\n\.dbw-sc\.drag \.dbw-tpill \{ cursor: grabbing; \}/);
   });
 });
