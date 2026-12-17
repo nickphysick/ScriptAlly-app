@@ -136,6 +136,29 @@ export function planStepEdit(c: PlanCtx & { feed: RawActivityDoc[] }, step: FixS
 }
 
 /**
+ * Thread edit v1 (BAKED 9) — THE PENCIL ON A REQUEST. Its date and the agent's words are the step's own edit
+ * (planStepEdit, with the materials as they were); a change to what an OPEN request asks for goes through the journey's
+ * "Changed what they want" writer (planRecord → planRequestWrite "change" → changedStepData), dated the day it is made,
+ * so the two doors store the same shape. One plan, one snapshot. A request that is no longer open, or whose materials did
+ * not change, is the step's own edit exactly as before.
+ */
+export function planRequestEdit(c: PlanCtx & { feed: RawActivityDoc[] }, step: FixStep, was: readonly StepMaterial[], words: string | null): WritePlan {
+  const kind = step.kind;
+  const own = () => planStepEdit(c, step, words);
+  if (kind !== "partial_req" && kind !== "full_req" && kind !== "rr_req") return own();
+  const norm = (m: readonly StepMaterial[]) => JSON.stringify(m.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined && v !== null).sort(([a], [b]) => a.localeCompare(b)))));
+  if (norm(was) === norm(step.materials)) return own();
+  const p1 = planStepEdit(c, { ...step, materials: [...was] }, words);
+  const path = `queries/${c.q.id}/activity/${step.id}`;
+  const s1 = p1.set.find((s) => s.path === path);
+  const existing = s1 ? c.existing.map((x) => (x.id === step.id ? { id: x.id, data: s1.data } : x)) : c.existing;
+  const p2 = planRecord({ ...c, existing }, kind, c.nowMs, step.materials);
+  /* not the open request (the writer would save a new step): the step's own edit */
+  if (p2.set.length !== 1 || p2.set[0].path !== path) return own();
+  return { ...p1, set: [...p1.set.filter((s) => s.path !== path), p2.set[0]], query: { ...p1.query, ...p2.query } };
+}
+
+/**
  * Asked again v1 · Part 4 rule 4 — "I SENT IT AGAIN": a correction to the send, never a step. The send keeps its
  * materials and moves to the new day (planFix); "Sent again. First sent {date}." goes ahead of its note (once: the first
  * send's day); and the reply date and the nudge are worked out again from the new day, moved by the same number of days.

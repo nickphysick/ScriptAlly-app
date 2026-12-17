@@ -635,8 +635,21 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           return <div key={rk(it.key)} className={`qc1522-lt ${it.side}${out ? " qc160-out" : ""}`} data-qc152="wait" data-qc1522="wait" data-side={it.side} data-label={it.label} data-rk={rk(it.key)} title={it.tip ?? undefined}
             data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined} style={playing ? { animationDelay: `${150 + i * 200}ms` } : undefined}>{k169 ? <span className="k169-gl">{it.label}</span> : it.label}</div>;
         }
-        if (p.editingId && it.activityId === p.editingId && p.editNode) return <React.Fragment key={it.key}>{p.editNode}</React.Fragment>;
         const out = outKeys.has(it.key);
+        /* Thread edit v1 (BAKED 7) — the step being edited is this same bubble made editable: the editor (QcStepEditTe1)
+           is handed the bubble as `bubbleOf`, settled (straightened), full width, with no pencil */
+        if (p.editingId && it.activityId === p.editingId && p.editNode) {
+          const node = React.isValidElement<{ bubbleOf?: unknown }>(p.editNode) && k169 && !mut168("TE1E")
+            ? React.cloneElement(p.editNode, { bubbleOf: (edit: NonNullable<React.ComponentProps<typeof Bubble>["edit"]>, ec: React.ReactNode) => (
+              <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={roles?.get(it.key) === "offer" ? offerLine169(first) : it.title} date={it.date} dated={it.dated}
+                stamp={it.stamp} q169={roles ? { role: roles.get(it.key) ?? null, live: false, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: lifeVars(it.status, it.side, it.kind) } : null}
+                tint={it.tint} grey={it.grey} initials={r.initials} chips={ec ?? chips(it.chips, it.key)} via={it.via} quote={null} follows={it.follows} nth={it.nth} sub={null} noteSub={it.t === "msg" && it.lead ? it.lead : null}
+                className={["te1-ed", it.side === "them" && it.key !== sealKey ? "k169-ghost" : ""].filter(Boolean).join(" ")}
+                outer={{ "data-qc152": "msg", "data-te1": "edit", "data-rk": rk(it.key), "data-side": it.side, "data-status": it.status ?? undefined, "data-kind": it.kind ?? undefined, "data-activity": it.activityId }}
+                edit={edit} />) })
+            : p.editNode;
+          return <React.Fragment key={it.key}>{node}</React.Fragment>;
+        }
         const clip = desk.clip && (it.activityId === desk.clip.key || it.key === desk.clip.key) ? desk.clip : null;
         const checking = !!desk.checkKey && (it.activityId === desk.checkKey || it.key === desk.checkKey);
         const stamped = !!desk.stampKey && (it.activityId === desk.stampKey || it.key === desk.stampKey);
