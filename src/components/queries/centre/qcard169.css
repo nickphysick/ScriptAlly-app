@@ -177,9 +177,10 @@
 .k169[data-qc164] .qc152-th > .qc152-m.k169-t:not(.k169-live) > .qc152-bx > .k169-meta,
 .k169[data-qc164] .qc152-th > .qc152-m.k169-lk-pass > .qc152-bx > .k169-meta { min-width: 52px; }
 /* BAKED 5 — a request a later one replaced fades, and comes back to full strength on hover */
-.k169[data-qc164] .qc152-th > .qc152-m.k169-rp { opacity: 0.55; transition: opacity 0.3s; }
-.k169[data-qc164] .qc152-th > .qc152-m.k169-rp:is(:hover, :focus-within) { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .k169[data-qc164] .qc152-th > .qc152-m.k169-rp { transition: none; } }
+/* on the row's parts, not the row: the thread's entry animation holds each row's own opacity (fill-mode both) */
+.k169[data-qc164] .qc152-th > .qc152-m.k169-rp > * { opacity: 0.55; transition: opacity 0.3s; }
+.k169[data-qc164] .qc152-th > .qc152-m.k169-rp:is(:hover, :focus-within) > * { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .k169[data-qc164] .qc152-th > .qc152-m.k169-rp > * { transition: none; } }
 
 /* a holding reply keeps its own note (Controls: entry v1); its mark carries the marker, small */
 .k169 .qc152-m.oc-note .k169-ab { top: -4px; right: -5px; width: 13px; height: 13px; background-size: 7px auto; }
