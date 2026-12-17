@@ -55,7 +55,7 @@
   .qc151.qc153 .qc153-main > .qc151-be.sa-slip.dbw-host { position: sticky; top: calc(var(--pin-cover, 12px) - 8px); }
   .qc151.qc153 .qc153-main > .qc153-list:first-child > .qc169-card { margin-top: 0; }
 
-  /* ── the fold: one line at every width. Find gives way first (to 160px); still short, the stage glyphs hide ── */
-  .dbw-band .dbw-trk { flex: none; }
-  .dbw-band[data-fit="tight"] .dbw-trk { display: none; }
+  /* ── the fold: one line at every width. Find gives way first (to 160px); still short, the zoom's slider hides (its − and
+     + stay). Birds-eye first v1.1: the stage glyphs that hid here left the band ── */
+  .dbw-band[data-fit="tight"] .dbw-zoom input { display: none; }
 }

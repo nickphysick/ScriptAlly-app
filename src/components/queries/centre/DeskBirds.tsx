@@ -7,10 +7,11 @@
  * v150 timeline (QcBirds150) in the list column; the phone (components/phone/birds) and the List view are untouched.
  *   - THE RULES ARE THE PHONE'S, CALLED, NEVER COPIED (lib/birdsWorld): the groups and their sort, the segments, gone
  *     quiet (waiting on the agent only, from the writer's setting), the marks, the news, the one-liners, the filter, the
- *     search, the timeline steps, the replay's clock and the day words. lib/deskBirds holds only the desktop's sizes,
+ *     search, the timeline steps and the day words. lib/deskBirds holds only the desktop's sizes,
  *     scale and ruler.
  *   - ONE WHITE SHEET: a 56px navy band (hawk, the page's view switch and Find (Birds-eye first v1: they replaced "N
- *     queries sent"), the four-stage track, the filter chip, the news pill,
+ *     queries sent"), the filter chip, the news pill (Birds-eye first v1.1: the four-stage track left the band; the colour key
+ *     still names the stages),
  *     All · Months · Weeks, back to today, the filter menu, ⋯), a 32px sticky ruler, then the groups. The sheet scrolls in
  *     both directions inside itself; headings stick under the ruler; the agent column sticks left.
  *   - THE TODAY LINE is one element down the world, and each heading carries its own piece at the same x, so a stuck
@@ -36,17 +37,16 @@ import { ghDot, QcNavLead, useNavFit } from "./QcNavBar";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
-  REPLAY_MS, bandOf, changes, dayFromMs, dm, edgeOf, fadedBand, ringOf, setAxis,
-  fadedEdge, hatchOf, markOf, replayAt, replayStart, searchRows, seenLabel,
+  bandOf, changes, dayFromMs, edgeOf, fadedBand, ringOf, setAxis,
+  fadedEdge, hatchOf, markOf, searchRows, seenLabel,
   type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbRecap, dbRuler, dbScale,
+  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbRuler, dbScale,
   dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
-import { shareCardImage } from "../../../lib/shareCardImage";
 import { MARK_SVG, QUIET_FADE, cssOf, hatchAt, segBg } from "../../phone/birds/drawWorld";
 import { dbBar, dbDayState, dbPinstripe, dbQuietFrom, type DbBar } from "../../../lib/deskBars";
 import { anyToMs } from "../../../lib/qcStages";
@@ -55,7 +55,6 @@ import { nudgeMsOf, type Stamped } from "../../../lib/queryState";
 import { BW_HAWK, BW_SEEN_KEY } from "../../phone/birds/BirdsWorld";
 import { BW_E2E_NOLOOK_KEY } from "../../phone/birds/firstLook";
 import { KEY_STAGES } from "../../phone/birds/BirdsSheets";
-import { Track4, furthestStage } from "../../phone/birds/MyQueriesCard";
 import "./deskBirds.css";
 
 /** the groups folded on this device (a JSON list of group ids; the phone's own key is its own) */
@@ -75,7 +74,6 @@ const IC = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
   chev: '<path d="M6 9l6 6 6-6"/>',
   tick: '<path d="M5 12l5 5 9-10"/>',
-  play: '<path d="M8 5l11 7-11 7z"/>',
   key: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.8h.01"/>',
   exp: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
   minus: '<path d="M5 12h14"/>',
@@ -127,7 +125,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const bandRef = useRef<HTMLDivElement>(null);
   useNavFit(bandRef);
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
-  const far = useMemo(() => furthestStage(rows), [rows]);
 
   /* v1.2: one smooth zoom (1 fits the campaign). v1.4: every visit opens on about 12 weeks (null until the writer zooms,
      `dbOpenZoom`) */
@@ -136,13 +133,11 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const [menu, setMenu] = useState<Menu>(null);
   const [bub, setBub] = useState(-1);
   const [peek, setPeek] = useState<Peek | null>(null);
-  const [recap, setRecap] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [glow, setGlow] = useState(false);
   const [flyId, setFlyId] = useState<string | null>(null);
   const [sheetW, setSheetW] = useState(0);
   const [arrive, setArrive] = useState(true);
-  const [replaying, setReplaying] = useState(false);
   /* the "drag anywhere · pinch to zoom" hint, gone after 4.5s */
   const [hint, setHint] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setHint(false), 4500); return () => window.clearTimeout(t); }, []);
@@ -196,7 +191,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const tedge = useRef<HTMLButtonElement>(null);
   const efl = useRef<HTMLElement>(null), efr = useRef<HTMLElement>(null);
   const tipEl = useRef<HTMLDivElement>(null);
-  const recapRef = useRef<HTMLDivElement>(null);
   /** a zoom's anchor, applied once the new scale has laid out: the day under a point across stays under it, and the
    *  row under a point down stays under it (its share of the row, or its px above the row in a heading's gap) */
   const pendingZoom = useRef<{ day: number; x: number; id: string | null; frac: number; above: number; y: number } | null>(null);
@@ -248,8 +242,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     ro?.observe(port);
     return () => { cancelAnimationFrame(raf); port.removeEventListener("scroll", onScroll); sheetSc?.removeEventListener("wheel", wheel); window.removeEventListener("resize", fit); ro?.disconnect(); };
   }, []);
-  /** bring the whole sheet on screen: scroll the page until the band sits on the pin line (for the replay,
-   *  and a peek with no room in the part on screen) — never on the toggle */
+  /** bring the whole sheet on screen: scroll the page until the band sits on the pin line (for a peek with no room in
+   *  the part on screen) — never on the toggle */
   const wholeOnScreen = () => {
     const el = root.current, port = el?.closest<HTMLElement>(".wpg-scroll");
     if (!el || !port || footRef.current == null) return;
@@ -277,7 +271,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
        has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
        was and however it was reached */
     const read = () => {
-      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setRecap(false); stopReplay(false); setFolded(readFolded()); }
+      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setFolded(readFolded()); }
       setSheetW(el.clientWidth);
     };
     read();
@@ -475,7 +469,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     const x = e ? e.clientX - r.left + el.scrollLeft : -1;
     const inside = !!e && e.clientX >= r.left + s.nc && e.clientX <= r.left + el.clientWidth && e.clientY >= r.top + DB_RULER && e.clientY <= r.bottom && x >= 0 && x <= s.TW;
     const marks = el.querySelectorAll<HTMLElement>("[data-dbw=\"rm\"]");
-    if (!inside || drag.current?.moved || replaying) {
+    if (!inside || drag.current?.moved) {
       line.hidden = chip.hidden = true; if (tp.current) tp.current.style.opacity = "1";
       marks.forEach((m) => { m.style.opacity = "1"; });
       hday.current = null; if (root.current) root.current.dataset.cursor = ""; return;
@@ -598,53 +592,11 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     p.querySelector<HTMLButtonElement>(".dbw-cta")?.focus({ preventScroll: true });
   }, [peek]);
 
-  /* ── replay: at All, a navy line sweeps from the first query to today, revealing the bars; it ends on the recap ── */
-  const rpl = useRef<{ raf: number; line: HTMLDivElement | null }>({ raf: 0, line: null });
-  const stopReplay = useCallback((end: boolean) => {
-    cancelAnimationFrame(rpl.current.raf);
-    rpl.current.line?.remove(); rpl.current.line = null;
-    inner.current?.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]").forEach((t) => { t.style.clipPath = ""; });
-    setReplaying(false);
-    if (root.current) root.current.dataset.replay = end ? "done" : "idle";
-    if (end) setRecap(true);
-  }, []);
-  const startReplay = useCallback(() => {
-    setMenu(null); setPeek(null); setRecap(false); setBub(-1);
-    wholeOnScreen();
-    if (calm()) { setRecap(true); return; }
-    setReplaying(true);
-    sc.current?.scrollTo({ top: 0, left: 0 });
-    if (zRef.current !== 1) { zRef.current = 1; setZoom(1); }
-  }, []);
-  useLayoutEffect(() => {
-    if (!replaying || zoom !== 1 || !scale || !inner.current || rpl.current.line) return;
-    const box = inner.current, s = scale;
-    const trs = [...box.querySelectorAll<HTMLElement>("[data-dbw=\"track\"]")];
-    trs.forEach((t) => { t.getAnimations?.().forEach((a) => a.finish()); t.style.clipPath = "inset(-4px 100% -4px 0)"; });
-    const ln = document.createElement("div");
-    ln.className = "dbw-scrub"; ln.dataset.dbw = "replay-line"; ln.style.top = px(DB_RULER); ln.style.bottom = "0";
-    ln.appendChild(document.createElement("b"));
-    box.appendChild(ln); rpl.current.line = ln;
-    if (root.current) root.current.dataset.replay = "running";
-    const t0 = replayStart(rows, s.ext.D0), st = performance.now();
-    const step = (n: number) => {
-      const k = Math.min(1, (n - st) / REPLAY_MS), day = replayAt(t0, k), x = s.X(day);
-      trs.forEach((t) => { t.style.clipPath = `inset(-4px ${px(s.TW - x)} -4px 0)`; });
-      ln.style.left = px(x); (ln.firstChild as HTMLElement).textContent = dm(Math.round(day), nowMs);
-      if (root.current) root.current.dataset.rt = day.toFixed(2);
-      if (k < 1) rpl.current.raf = requestAnimationFrame(step); else stopReplay(true);
-    };
-    rpl.current.raf = requestAnimationFrame(step);
-  }, [replaying, zoom, scale, rows, nowMs, stopReplay]);
-  useEffect(() => () => cancelAnimationFrame(rpl.current.raf), []);
-
-  /* ── Escape closes the top layer: the peek, then a menu, the key or the hawk's words, then the recap or replay ── */
-  const anyOpen = !!peek || !!menu || bub >= 0 || recap || replaying;
+  /* ── Escape closes the top layer: the peek, then a menu, the key or the hawk's words ── */
+  const anyOpen = !!peek || !!menu || bub >= 0;
   useEscapeLayer(anyOpen, () => {
     if (peek) { setPeek(null); return; }
-    if (menu || bub >= 0) { setMenu(null); setBub(-1); return; }
-    if (replaying) { stopReplay(false); return; }
-    setRecap(false);
+    setMenu(null); setBub(-1);
   }, ESC_LEVEL.page);
   /* a click outside a menu or the peek closes it */
   useEffect(() => {
@@ -667,12 +619,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
       if (el && r) el.scrollTo({ top: Math.max(0, r.offsetTop - 90), behavior: calm() ? "auto" : "smooth" });
     }, 50);
   };
-
-  const recapData = useMemo(() => dbRecap(rows), [rows]);
-  /* the recap sits in the middle of the part of the sheet on screen (v1.1: the sheet can run below the window) */
-  const [recapTop, setRecapTop] = useState<number | null>(null);
-  useLayoutEffect(() => { if (!recap) return; const v = visible(); setRecapTop((v.top + v.bottom) / 2); }, [recap]); // eslint-disable-line react-hooks/exhaustive-deps
-  const share = async () => { const el = recapRef.current; if (el) await shareCardImage(el, "querying-so-far.png", "Your querying so far"); };
 
   /* ── drawing ── */
   const s = scale;
@@ -790,7 +736,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   })() : null;
 
   return (
-    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-arrival="pending" data-replay="idle"
+    <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-arrival="pending"
       data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
       {/* ── the band: one 56px navy line ── */}
       <div ref={bandRef} className="dbw-band" data-dbw="band" data-qcnav="bar" data-view="birds" data-n={total}>
@@ -799,7 +745,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
         </button>
         {/* Queries: Birds-eye first v1 — the switch and Find (QcNavBar, from the page); "N queries sent" left the band */}
         {lead}
-        <span className="dbw-trk"><Track4 far={far} size={18} /></span>
         <span className="dbw-sp" />
         {showNews ? (
           <button type="button" className={`dbw-since${arrive ? " in" : ""}`} data-dbw="since" onClick={showMe}>
@@ -883,7 +828,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
       {/* ── the layers ── */}
       {menu === "more" ? (
         <div className="dbw-menu" data-dbw="more-menu" data-dbw-layer="" role="menu" aria-label="More" style={{ right: 12 }}>
-          <button type="button" role="menuitem" data-dbw="replay" onClick={startReplay}>{SV(IC.play, 1.8)}<span>Replay your campaign</span></button>
           <button type="button" role="menuitem" data-dbw="key-btn" onClick={() => setMenu("key")}>{SV(IC.key, 1.8)}<span>What the colours mean</span></button>
           <button type="button" role="menuitem" data-dbw="export" onClick={() => { setMenu(null); onExport(); }}>{SV(IC.exp, 1.8)}<span>Export</span></button>
         </div>
@@ -903,22 +847,6 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
         <div className="dbw-bub" data-dbw="bubble" data-dbw-layer="" data-i={bub % lines.length} role="status">{lines[bub % lines.length]}<small>Click the hawk again for another</small></div>
       ) : null}
       {peekBody}
-      {recap ? (
-        <div ref={recapRef} className="dbw-recap" data-dbw="recap" data-dbw-layer="" role="dialog" aria-label="Your campaign so far" style={recapTop == null ? undefined : { top: px(recapTop) }}>
-          <h4>Your campaign so far</h4>
-          <div className="dbw-big"><b data-dbw="recap-sent">{recapData.sent}</b>{recapData.sent === 1 ? "query" : "queries"} sent over {recapData.days} {recapData.days === 1 ? "day" : "days"}</div>
-          <div className="dbw-rg">
-            <div><b>{recapData.more}</b>asked for more</div>
-            <div><b>{recapData.offers}</b>{recapData.offers === 1 ? "offer" : "offers"}</div>
-            <div><b>{recapData.open}</b>still open</div>
-            <div><b>{recapData.passes}</b>{recapData.passes === 1 ? "pass" : "passes"}</div>
-          </div>
-          <div className="dbw-rb" data-html2canvas-ignore="true">
-            <button type="button" className="a" data-dbw="recap-share" onClick={() => void share()}>Share</button>
-            <button type="button" className="b" data-dbw="recap-done" onClick={() => setRecap(false)}>Done</button>
-          </div>
-        </div>
-      ) : null}
       {toast ? <div className="dbw-toast" data-dbw="toast" role="status">{toast}</div> : null}
       {typeof document === "undefined" ? null : createPortal(<div ref={tipEl} className="dbw-tip" data-dbw="tooltip" hidden />, document.body)}
     </div>

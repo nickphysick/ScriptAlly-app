@@ -14,7 +14,7 @@ import type { V3Query } from "./phoneV3";
 import { DAY, aheadLead, bwGroups, rowSegs, setAxis, bwRow, bwRowsFromQc, dayState, groupLabel, num, type BwRow } from "./birdsWorld";
 import { bwRowsOf } from "../components/phone/birds/bwRows";
 import {
-  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dayUnder, dbFigure, dbNameAt, dbAxis, dbCol, dbFades, dbLabelW, dbPieceBox, dbPieceEnd, dbRecap, dbRuler, dbScale, dbSizes,
+  ANCHOR, DB_DATES_PPD, DB_TICKS_PPD, DB_ZOOM_DAYS, anchorDay, cursorDay, dayUnder, dbFigure, dbNameAt, dbAxis, dbCol, dbFades, dbLabelW, dbPieceBox, dbPieceEnd, dbRuler, dbScale, dbSizes,
   dbUnder, keepDayAt, scrollFor, sliderToZoom, zoomToSlider,
 } from "./deskBirds";
 
@@ -62,7 +62,9 @@ describe("Desktop Birds-eye world v1 — the shared rules, lifted with the phone
     /* v1.4.1: bwGroups left with the phone's groups (lib/birdsPiles: the panel's piles). v1.1: bwCounts left with the band's own filter (the page's filter panel filters Birds-eye) */
     /* v1.4.2: the hawk's lines count the panel's piles (lib/birdsPiles `birdsHawk`), no longer the phone's `tips` */
     expect(src).toMatch(/birdsHawk\(tops, rows, rowOf, nowMs\)/);
-    for (const fn of ["changes", "searchRows", "markOf", "replayStart", "replayAt"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    /* Birds-eye first v1.1 (A): the desktop's replay is gone, so replayStart / replayAt are no longer read here (the phone keeps them) */
+    for (const fn of ["changes", "searchRows", "markOf"]) expect(imp).toMatch(new RegExp(`\\b${fn}\\b`));
+    expect(imp).not.toMatch(/\breplay(Start|At)\b/);
     /* v1.4.2: the day words are the bar's (lib/deskBars `dbDayState`), which keeps the phone's dayState for every bar not waiting on the agent */
     expect(readFileSync(new URL("./deskBars.ts", import.meta.url), "utf8")).toMatch(/import \{[^}]*\bdayState\b[^}]*\} from "\.\/birdsWorld"/);
     /* v1.4.2: the bar is the desktop's own (lib/deskBars), which still starts from the phone's pieces for all but the offer */
@@ -228,9 +230,7 @@ describe("Desktop Birds-eye world v1 — the words", () => {
     expect(dayState(by("passed"), -100, QUIET, NOW)).toBe("Queried");
     for (const r of rows()) for (let d = -200; d <= 60; d += 7) expect(dayState(r, d, QUIET, NOW) ?? "").not.toMatch(/overdue|late/i);
   });
-  it("the recap: sent over days; asked for more, offers, still open, passes", () => {
-    expect(dbRecap(rows())).toEqual({ sent: 8, days: 150, more: 2, offers: 1, open: 6, passes: 1 });
-  });
+  /* Birds-eye first v1.1 (A): RETIRED "the recap: sent over days; …" — the recap card went with the desktop's replay */
   it("the groups are the phone's, gone quiet last in Needs action", () => {
     const g = bwGroups(rows(), "all", QUIET);
     expect(g.map((x) => x.t)).toEqual(["Needs action", "Within their window", "No reply date yet", "Closed"]);
@@ -244,7 +244,8 @@ describe("Dashboard \"Coming up\" v1 — no end-of-bar mark on any Birds-eye vie
     const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
     expect(tsx).not.toMatch(/dbw-tick|data-dbw="tick"/);
     expect(css).not.toMatch(/\.dbw-tick\b/);
-    for (const keep of ['data-dbw="due-mark"', 'data-dbw="evmark"', "dbw-scrub"]) expect(tsx, keep).toContain(keep);
+    /* Birds-eye first v1.1 (A): "dbw-scrub" (the replay's line) left with the desktop's replay */
+    for (const keep of ['data-dbw="due-mark"', 'data-dbw="evmark"']) expect(tsx, keep).toContain(keep);
     const phone = readFileSync(new URL("../components/phone/birds/drawWorld.ts", import.meta.url), "utf8")
       + readFileSync(new URL("../components/phone/birds/birdsWorld.css", import.meta.url), "utf8");
     expect(phone).not.toMatch(/bw-tick|data-bw="tick"/);

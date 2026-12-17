@@ -6,13 +6,13 @@
  * Query Centre. It replaces the light bar above the list card (Query Centre v153's `QcBar153`, which wrapped the shared
  * `shell/ListBar`; the Contact list still mounts ListBar and is untouched). Left to right: the hawk, the view switch
  * (Birds-eye, then List), Find, a gap that takes the spare width, then the view's own controls.
- *   - BIRDS-EYE: the bar IS Birds-eye's own band (DeskBirds `.dbw-band`): its hawk, its four stage glyphs, its zoom,
+ *   - BIRDS-EYE: the bar IS Birds-eye's own band (DeskBirds `.dbw-band`): its hawk, its zoom,
  *     back to today and ⋯, as built. The switch and Find reach it through `QcNavLead` (a context, so DeskBirds needs no
  *     new prop from the page that builds it). Its "N queries sent" title is gone: the page header says it.
  *   - LIST: `QcListNav` draws the same band (the same `.dbw-band` / `.dbw-hk` rules, deskBirds.css) at the top of the
  *     list card, with Sort, Group and Export as three 36px icon buttons. Each opens exactly what the light bar's labelled
  *     button opened: the shared SortChipMenu, the Group RadioMenu151, the page's export.
- *   - ONE LINE AT EVERY DESKTOP WIDTH: Find shrinks first, to FIND_MIN; still short, the stage glyphs hide
+ *   - ONE LINE AT EVERY DESKTOP WIDTH: Find shrinks first, to FIND_MIN; still short, the zoom's slider hides
  *     (`data-fit="tight"` on the band, measured on every resize: `useNavFit`).
  * ⚠️ `/` IS NOT BOUND HERE: it is `SHORTCUTS.qcFind`, bound once in useQcListKeys, which focuses the page's find ref.
  * ⚠️ THE SEARCH MATCHES THE AGENT'S NAME AND AGENCY ONLY (lib/qcSummary `matchesFind`), so its words say so.
@@ -36,7 +36,7 @@ import { BW_HAWK } from "../../phone/birds/BirdsWorld";
 import "./qcNavBar.css";
 
 export type QcNavView = "list" | "birds";
-/** Find's narrowest before the stage glyphs give way (the light bar's FIND_MIN, shell/ListBar) */
+/** Find's narrowest before the zoom's slider gives way (the light bar's FIND_MIN, shell/ListBar) */
 export const NAV_FIND_MIN = 160;
 /** Birds-eye first v1 (B3) — the 11px dot before each top-level group heading's title, in both views (the ref's `.cm`).
  *  Only these three groups (What's next's top level) get one; keyed as lib/birdsPiles' tops and the List's sections are. */
@@ -73,7 +73,7 @@ export const QcNavFind: React.FC<{ value: string; onChange: (v: string) => void;
   </label>
 );
 
-/** the fold, read from the band as drawn: the stage glyphs hide only while the band overflows with Find at its least */
+/** the fold, read from the band as drawn: the zoom's slider hides only while the band overflows with Find at its least */
 export function fitNav(band: HTMLElement): "" | "tight" {
   band.removeAttribute("data-fit");
   if (band.scrollWidth <= band.clientWidth + 1) return "";

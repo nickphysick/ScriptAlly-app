@@ -320,7 +320,7 @@ test("desktop Birds-eye arrival, and reduced motion", async ({ page, browser }) 
   }
 });
 
-/* DBW-12 — the layers: the filter, the colour key, search that flies, "/", replay to the recap; Escape closes the top */
+/* DBW-12 — the layers: the filter, the colour key, search that flies, "/" (v1.1: no replay); Escape closes the top */
 test("desktop Birds-eye layers", async ({ page }) => {
   test.setTimeout(180_000);
   await open(page, { width: 1440, height: 900 });
@@ -357,18 +357,10 @@ test("desktop Birds-eye layers", async ({ page }) => {
   const inView = () => flown.evaluate((r) => { const a = r.getBoundingClientRect(), b = document.querySelector('[data-dbw="scroll"]')!.getBoundingClientRect(); return a.top >= b.top && a.bottom <= b.bottom; });
   await expect.poll(inView, { message: "DBW-12 the row is in view", timeout: 6000 }).toBe(true);
   await page.locator('[data-qc151="find"] input').fill("");
-  /* replay: at All, ends on the recap */
+  /* Birds-eye first v1.1 (A): RETIRED "replay: at All, ends on the recap" — the desktop has no replay; ··· holds the key and Export */
   await page.locator('[data-dbw="more"]').click();
-  await page.locator('[data-dbw="replay"]').click();
-  await expect(sheet).toHaveAttribute("data-replay", "running");
-  await expect(page.locator('[data-dbw="replay-line"]')).toBeVisible();
-  await page.waitForTimeout(2500);
-  await shot(page, "replay-1440");
-  await expect(page.locator('[data-dbw="recap"]'), "DBW-12 recap").toBeVisible({ timeout: 10_000 });
-  L.recap = await page.locator('[data-dbw="recap"]').innerText();
-  await shot(page, "recap-1440");
-  await page.locator('[data-dbw="recap-done"]').click();
-  await expect(page.locator('[data-dbw="recap"]')).toBeHidden();
+  await expect(page.locator('[data-dbw="more-menu"] [role="menuitem"]')).toHaveCount(2);
+  await page.keyboard.press("Escape");
   mkdirSync(`${DIR}/ledger`, { recursive: true });
   writeFileSync(`${DIR}/ledger/layers.json`, JSON.stringify(L, null, 2));
 });

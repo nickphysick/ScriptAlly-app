@@ -7,7 +7,7 @@
  *     segments (`rowSegs`), gone quiet (`isGoneQuiet`), the marks (`markOf`), the news (`changes`), the one-liners
  *     (`tips`), the filter counts (`bwCounts`), search (`searchRows`), the timeline (`sheetOf`), the day words
  *     (`dayState`). This file holds only what a desktop sheet adds: the zoom's sizes, the time scale over a scrolling
- *     track, the ruler, where a name sits, the figure words and the recap's four figures.
+ *     track, the ruler, where a name sits, and the figure words (Birds-eye first v1.1: the recap went with the desktop's replay).
  *   - v1.2 (design-refs/desktop-birds-eye-world-v6.html): ONE SMOOTH ZOOM, from the whole campaign fitted to the card to
  *     about a month across it; rows and bars grow with it. Arrival, back to today and + / − put their day at 72% across
  *     the chart (`ANCHOR`).
@@ -210,20 +210,5 @@ export const stageWord = (status: string): string => STAGE_NAME[status as QueryS
 /** v1.4: the stage a query's disc shows — its own, or for a closed one the stage it reached before it closed */
 export const reachedStatus = (r: Pick<BwRow, "closed" | "status" | "ev">): string => (r.closed ? r.ev[r.ev.length - 2]?.status ?? QueryStatus.QUERIED : r.status);
 
-/* ── the recap card (ref `recap`): N queries sent over X days; asked for more, offers, still open, passes ── */
-export interface DbRecap { sent: number; days: number; more: number; offers: number; open: number; passes: number }
-const ASKED = new Set<string>([QueryStatus.PARTIAL_REQUESTED, QueryStatus.FULL_REQUESTED, QueryStatus.REVISE_RESUBMIT]);
-export function dbRecap(rows: readonly BwRow[]): DbRecap {
-  const dated = rows.filter((r) => r.ev.length);
-  const offer = (r: BwRow) => r.ev.some((e) => isOffer(e.status));
-  return {
-    sent: dated.length,
-    days: dated.length ? -Math.min(...dated.map((r) => r.ev[0].d)) : 0,
-    more: dated.filter((r) => r.ev.some((e) => ASKED.has(e.status))).length,
-    offers: dated.filter(offer).length,
-    open: dated.filter((r) => !r.closed && !offer(r)).length,
-    passes: dated.filter((r) => r.closed && r.status === QueryStatus.REJECTED).length,
-  };
-}
 /** "since Saturday" words are the phone's (`seenLabel`); the date helper, re-exported for the view */
 export { dm };

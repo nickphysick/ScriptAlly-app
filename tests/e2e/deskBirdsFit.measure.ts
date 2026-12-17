@@ -9,7 +9,7 @@
  *   FIT-2  the filter panel's box is the same in both views, and it pins the same way after a page scroll
  *   FIT-3  nothing outside the card moves on the toggle: the page header, the toolbar, the panel, the page scroll
  *   FIT-4  the band does not wrap or overflow; nothing in it is clipped
- *   FIT-5  the peek and the recap lie inside the card and the viewport
+ *   FIT-5  the peek lies inside the card and the viewport (Birds-eye first v1.1: the recap is RETIRED with the desktop replay)
  *   FIT-6  the filter panel drives Birds-eye: its count is the List's, unfiltered and with a ring part picked
  *
  * RED FIRST: `DBW_MUTATE=fullwidth` puts back v1's full-width wrapper (the rail hidden, one column); FIT-1 and FIT-2
@@ -113,14 +113,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     L.peek = await inside('[data-dbw="peek"]');
     await shot("peek");
     await page.keyboard.press("Escape");
-    await page.locator('[data-dbw="more"]').click();
-    await page.locator('[data-dbw="replay"]').click();
-    await expect(page.locator('[data-dbw="recap"]')).toBeVisible({ timeout: 15_000 });
-    L.recap = await inside('[data-dbw="recap"]');
-    await shot("recap");
 
     /* FIT-6: the panel's filter drives Birds-eye (the List's count, then Birds-eye's, with nothing picked and with a part) */
-    await page.locator('[data-dbw="recap-done"]').click();
     const listN = async () => {
       await page.locator('[data-qc153="bar"] button[data-v="list"]').click(); await page.waitForTimeout(800);
       const t = (await page.locator('[data-qc153="count"]').innerText()).replace(/\s+/g, " ");
@@ -165,6 +159,6 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     expect(f0.birds, `FIT-6 unfiltered: list "${f0.list.t}"`).toBe(f0.list.n);
     expect(f1.birds, `FIT-6 ${partK}: list "${f1.list.t}"`).toBe(f1.list.n);
     expect(f1.birds, "FIT-6 the part narrows").toBeLessThan(f0.birds);
-    for (const k of ["peek", "recap"] as const) { const x = L[k] as { inCard: boolean; inView: boolean }; expect(x.inCard, `FIT-5 ${k} in the card`).toBe(true); expect(x.inView, `FIT-5 ${k} in view`).toBe(true); }
+    for (const k of ["peek"] as const) { const x = L[k] as { inCard: boolean; inView: boolean }; expect(x.inCard, `FIT-5 ${k} in the card`).toBe(true); expect(x.inView, `FIT-5 ${k} in view`).toBe(true); }
   });
 }

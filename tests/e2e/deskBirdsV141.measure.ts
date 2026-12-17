@@ -82,14 +82,13 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   await page.keyboard.press("Digit0"); await page.waitForTimeout(500); ws = await words(page); (D.words as Record<string, unknown>).fit = tally(ws); D.fit = await span(page); same("fit", ws); await shot("fit");
   for (let i = 0; i < 11; i++) { await page.keyboard.press("Equal"); await page.waitForTimeout(180); }
   await page.locator('[data-dbw="to-today"]').click(); await page.waitForTimeout(800); ws = await words(page); (D.words as Record<string, unknown>).close = tally(ws); same("close", ws); await shot("close");
-  /* V141-3 — another visit: the page left and come back to (it stays mounted); the List and back; a reload. After "See it all", a close zoom and the replay */
+  /* V141-3 — another visit: the page left and come back to (it stays mounted); the List and back; a reload. After "See it all" and a close zoom */
   const visits: Record<string, unknown> = {}; D.visits = visits;
   const reopen = async (tag: string) => { const s = await span(page); visits[tag] = s; check(`V141-3 ${tag}: opens on 12 weeks again`, Math.abs(s.days - 84) <= 2 && Math.abs(s.todayAt - 0.72) <= 0.015, s); };
   await away(page); await home(page); await reopen("close zoom, page left and back");
   await page.keyboard.press("Digit0"); await page.waitForTimeout(400); await away(page); await home(page); await reopen("fit all, page left and back"); await shot("reopened");
   await page.keyboard.press("Digit0"); await page.waitForTimeout(400); await page.locator('[data-qc153="bar"] button[data-v="list"]').click(); await page.waitForTimeout(500); await toBirds(page); await reopen("fit all, List and back");
-  await page.locator('[data-dbw="more"]').click(); await page.locator('[data-dbw="replay"]').click(); await page.waitForTimeout(900); await away(page); await home(page); await reopen("mid-replay, page left and back");
-  check("V141-3 no recap or replay line is left over", (await page.locator('[data-dbw="recap"], [data-dbw="replay-line"]').count()) === 0);
+  /* Birds-eye first v1.1 (A): RETIRED "mid-replay, page left and back" and "no recap or replay line is left over" — the desktop has no replay */
   await page.keyboard.press("Digit0"); await page.waitForTimeout(400); await page.reload(); await page.locator('[data-qc153="bar"] button[data-v="birds"]:visible').waitFor(); await page.waitForTimeout(LIVE ? 5000 : 2500); await toBirds(page); await reopen("fit all, reload");
   /* the stored zoom: none */
   check("V141-3 no zoom is stored", await page.evaluate(() => ![localStorage, sessionStorage].some((s) => Object.keys(s).some((k) => /dbw.*zoom/i.test(k)))));

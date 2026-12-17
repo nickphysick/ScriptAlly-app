@@ -37,10 +37,11 @@ describe("the navy bar's switch and Find", () => {
     expect(empty).toMatch(/<kbd aria-hidden="true">\/<\/kbd>/);
     expect(renderToStaticMarkup(<QcNavFind value="ell" onChange={() => {}} />)).toMatch(/aria-label="Clear the search" data-qc151="find-clear"/);
   });
-  it("Find is up to 340px and never under 160px, and gives way before anything else; then the stage glyphs hide", () => {
+  it("Find is up to 340px and never under 160px, and gives way before anything else; then the zoom's slider hides (v1.1: the stage glyphs left the band)", () => {
     const css = read("./qcNavBar.css");
     expect(css).toMatch(/\.qcn-find \{ flex: 0 1000 340px; min-width: 160px;/);
-    expect(css).toContain('.dbw-band[data-fit="tight"] .dbw-trk { display: none; }');
+    expect(css).toContain('.dbw-band[data-fit="tight"] .dbw-zoom input { display: none; }');
+    expect(css).not.toContain("dbw-trk");
   });
 });
 
@@ -86,7 +87,10 @@ describe("the page", () => {
     expect(at).toBeGreaterThan(-1);
     const band = db.slice(at, db.indexOf('className="dbw-sc"', at));
     expect(band.indexOf('data-dbw="hawk"')).toBeLessThan(band.indexOf("{lead}"));
-    expect(band.indexOf("{lead}")).toBeLessThan(band.indexOf('className="dbw-trk"'));
+    expect(band.indexOf("{lead}")).toBeLessThan(band.indexOf('className="dbw-sp"'));
+    /* Birds-eye first v1.1 (A): no four-stage track in the band, and no replay in ··· */
+    expect(band).not.toContain("Track4");
+    expect(db).not.toContain("Replay your campaign");
   });
   it("the List's band reads Birds-eye's colour tokens (stated for `.qcn-band` too), so the two cannot part", () => {
     expect(read("./deskBirds.css")).toMatch(/\.dbw, \.qcn-band, \.qcgh \{\s*--dbw-navy: #2a3a52;/);
