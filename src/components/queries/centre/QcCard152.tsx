@@ -273,6 +273,22 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const why = useWhy(tip);
   const view = p.view ?? "read";
   const rootRef = useRef<HTMLDivElement>(null);
+  /* Thread edit v1 (check e) — THE EDITED BUBBLE'S TOP STAYS PUT. A thread shorter than its pane stands on a flexible
+     spacer (`.k169 .qc152-th::before`) that shrinks as the opened bubble grows, which would lift it (measured on the To-do
+     drawer's card: 112px → 34px). The pencil records the row's top; while the step is open the thread's min-height gives
+     the spacer back what the bubble took, and it is cleared when the step closes. */
+  const pin = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const th = rootRef.current?.querySelector<HTMLElement>("[data-qc152='thread']");
+    if (!th) return;
+    const row = p.editingId && pin.current?.id === p.editingId ? th.querySelector<HTMLElement>(":scope > [data-te1='edit']") : null;
+    if (!row || mut168("TE1P")) { th.style.minHeight = ""; if (!p.editingId) pin.current = null; return; }
+    const fit = () => { const d = (pin.current?.top ?? row.offsetTop) - row.offsetTop; if (Math.abs(d) >= 1) th.style.minHeight = `${Math.max(0, th.offsetHeight + d)}px`; };
+    fit();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+    ro?.observe(row);
+    return () => { ro?.disconnect(); };
+  }, [p.editingId]);
   const [popOpen, setPopOpen] = useState<string | null>(null);
   const [rootEl, setRootEl] = useState<HTMLElement | null>(null);
   useLayoutEffect(() => { setRootEl(rootRef.current); }, []);
@@ -669,7 +685,11 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
               /* v161 — a nudge drawn from the query's field has no activity to edit. v168 — the pencil on the bubble's
                  corner (the "✎ Edit" pill is gone); it opens that step where its bubble is */
               after={it.key === "field-nudge" || !live168 || out ? null : <EditPen label={it.title} data={{ "data-qc168-k": `step:${it.activityId ?? it.key}` }}
-                onOpen={() => g168(() => p.onEditStep(it.activityId ?? null))} />} />
+                onOpen={() => g168(() => {
+                  const row = it.activityId ? rootRef.current?.querySelector<HTMLElement>(`[data-qc152='thread'] > [data-activity='${CSS.escape(it.activityId)}']`) : null;
+                  pin.current = row && it.activityId ? { id: it.activityId, top: row.offsetTop } : null;
+                  p.onEditStep(it.activityId ?? null);
+                })} />} />
           </React.Fragment>
         );
       }), ...draftNode]}

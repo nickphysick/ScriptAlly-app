@@ -123,7 +123,7 @@ async function pressPen(page: Page, root: string, act: string) {
   await pause(page, 900);
 }
 const OLD_EDITOR = "[data-qc1522='step-edit'], .qc1522-edit, [data-qc168='tick'], [data-qc168='cross']";
-async function checkE(page: Page, name: string, root: string, act: string) {
+async function checkE(page: Page, name: string, root: string, act: string, needQ = true) {
   const top0 = (await geo(page, root))?.find((i) => i.act === act)?.top ?? null;
   const url0 = page.url();
   const ok = await pressPen(page, root, act).then(() => true, (e) => { console.log(`pen: ${String(e).slice(0, 160)}`); return false; });
@@ -137,7 +137,8 @@ async function checkE(page: Page, name: string, root: string, act: string) {
   check(`${name}: e · the pencil opens the bubble in place (Tracking shows the thread)`, ok && editing === 1 && tab === "tracking" && thread, { ok, editing, tab, thread });
   check(`${name}: e · the edited bubble's top stays put`, top0 != null && top1 != null && Math.abs(top0 - top1) <= 0.6, { top0, top1 });
   check(`${name}: e · nothing of the old editor is on the page`, old === 0, `${old} element(s)`);
-  check(`${name}: e · the address (with ?q=) is unchanged`, page.url() === url0 && /[?&]q=/.test(page.url()), { before: url0, after: page.url() });
+  /* the Query Centre's card carries `?q=`; the To-do drawer never did (its address is the page's own) */
+  check(`${name}: e · the address${needQ ? " (with ?q=)" : ""} is unchanged`, page.url() === url0 && (!needQ || /[?&]q=/.test(page.url())), { before: url0, after: page.url() });
   await page.keyboard.press("Escape");
   await pause(page, 600);
   check(`${name}: e · Escape cancels`, (await page.locator(`${root} [data-te1='edit']`).count()) === 0, "closed");
@@ -185,10 +186,16 @@ test("QC · the Query Centre's card: a–e, and the saves f–j", async ({ page 
       /* BAKED 5 — the partial a full replaced is faded, and full strength on hover */
       if (id === "te1-hist" && on("b")) {
         const rp = page.locator(`${card(id)} [data-qc152='msg'][data-activity='te1-hist-preq']`).first();
-        const o0 = await rp.evaluate((e) => getComputedStyle(e).opacity).catch(() => "?");
+        const op = () => rp.evaluate((e) => [e.classList.contains("k169-rp") ? "rp" : "-", getComputedStyle(e).opacity].join(" ")).catch(() => "? ?");
+        const cls = await rp.evaluate((e) => `${e.className} | anim ${getComputedStyle(e).animationName}`).catch(() => "(no row)");
+        console.log(`fade probe: ${cls}`);
+        /* nothing focused inside it (the pencil keeps focus after Escape, and focus brings it back to full, BAKED 5) */
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await page.mouse.move(2, 2); await pause(page, 500);
+        const o0 = (await op()).split(" ")[1];
         await rp.locator("[data-qc152='bubble']").hover().catch(() => {});
-        await pause(page, 400);
-        const o1 = await rp.evaluate((e) => getComputedStyle(e).opacity).catch(() => "?");
+        await pause(page, 600);
+        const o1 = (await op()).split(" ")[1];
         await page.mouse.move(2, 2);
         check(`${sz} qc te1-hist: the replaced partial is faded, full on hover`, parseFloat(o0) < 0.7 && parseFloat(o1) === 1, { rest: o0, hover: o1 });
       }
@@ -369,19 +376,21 @@ test("QC · the Query Centre's card: a–e, and the saves f–j", async ({ page 
 /* ── the To-do desk's card, opened in its drawer: a–e ── */
 test("DESK · the To-do desk's card: a–e", async ({ page }) => {
   page.setDefaultTimeout(30_000);
+  await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"); } catch { /* */ } });
   const at0 = rows.length;
   for (const vp of SIZES) {
     const sz = `${vp.width}`;
     await openRoute(page, "/todo", vp);
-    const PGV = "[data-tws='page']:visible";
-    await page.locator(`${PGV} [data-twr-group]`).first().waitFor({ timeout: 60_000 }).catch(() => {});
+    /* the list's first tasks are about queries ("Send … your full"): press each until the desk shows a query's card */
     const preview = page.locator("[data-tws='preview'][data-kind='query']:visible").first();
-    if (!(await preview.count())) {
-      const ids = await page.locator(`${PGV} [data-twr-group]`).evaluateAll((es) => es.map((e) => e.getAttribute("data-twr-group") ?? ""));
-      for (const id of [...ids.filter((x) => x === "nudge"), ...ids.filter((x) => x !== "nudge" && x !== "house")]) {
-        await page.locator(`${PGV} [data-twr-group="${id}"]`).first().click({ timeout: 5000 }).catch(() => {});
-        if (await preview.waitFor({ timeout: 6000 }).then(() => true, () => false)) break;
-      }
+    /* a seeded query with the agent's history (a request and a chase) first, else the list's first query tasks */
+    const taskRows = page.locator("[data-tws-row]:visible");
+    await taskRows.first().waitFor({ timeout: 60_000 }).catch(() => {});
+    const seeded = taskRows.filter({ hasText: /Oona|Pip|Sasha|Dot|Cara/ });
+    if (await seeded.count()) { await seeded.first().scrollIntoViewIfNeeded().catch(() => {}); await seeded.first().click({ timeout: 5000 }).catch(() => {}); await preview.waitFor({ timeout: 6000 }).catch(() => {}); }
+    for (let k = 0; k < 6 && !(await preview.count()); k++) {
+      await taskRows.nth(k).click({ timeout: 5000 }).catch(() => {});
+      await preview.waitFor({ timeout: 6000 }).catch(() => {});
     }
     const nPrev = await page.locator("[data-tws='preview']").count();
     const kinds = await page.locator("[data-tws='preview']").evaluateAll((es) => es.map((e) => `${e.getAttribute("data-kind")}:${(e as HTMLElement).offsetWidth}`));
@@ -401,7 +410,7 @@ test("DESK · the To-do desk's card: a–e", async ({ page }) => {
       check(`${sz} desk ${id}: c · gaps equal where no stamp sits; every stamp 14 days or more`, (gaps.length === 0 || same(gaps)) && it.filter((i) => i.kind === "wait").every((i) => parseInt(i.label, 10) >= 14), { gaps, stamps: it.filter((i) => i.kind === "wait").map((i) => i.label) }); }
     if (on("d")) await checkD(page, `${sz} desk ${id}`, root);
     const act = g?.find((i) => i.kind === "msg" && i.act)?.act ?? null;
-    if (on("e") && act) await checkE(page, `${sz} desk ${id}`, root, act);
+    if (on("e") && act) await checkE(page, `${sz} desk ${id}`, root, act, false);
   }
   expect(rows.slice(at0).filter((r) => !r.ok).map((r) => `${r.where} — ${r.got}`)).toEqual([]);
 });
@@ -409,13 +418,28 @@ test("DESK · the To-do desk's card: a–e", async ({ page }) => {
 /* ── the card opened from Responses: a–c ── */
 test("RSP · the card opened from Responses: a–c", async ({ page }) => {
   page.setDefaultTimeout(30_000);
+  /* the seeded queries are the harness book's (seed-ms-1): Responses lists the active book's */
+  await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"); } catch { /* */ } });
   const at0 = rows.length;
   for (const vp of SIZES) {
     const sz = `${vp.width}`;
     await openRoute(page, "/queries/responses", vp);
-    /* a seeded card with a history (the agent's replies, a chase): Hana's or Oona's */
-    await page.locator("[data-qc173='card']:not([data-preview])").filter({ hasText: /Hana|Oona/ }).first().click({ timeout: 15_000 }).catch((e) => console.log(`rsp click: ${String(e).slice(0, 200)}`));
-    const ok = await page.locator(CARD).first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+    /* a card with the agent's history to measure (two or more of the agent's steps or notes): each Responses card in turn */
+    const cards = page.locator("[data-qc173='card']:not([data-preview])");
+    await cards.first().waitFor({ timeout: 20_000 }).catch(() => {});
+    let ok = false, best = 0;
+    const n = Math.min(16, await cards.count());
+    for (let k = 0; k < n; k++) {
+      await cards.nth(k).click({ timeout: 10_000 }).catch((e) => console.log(`rsp click: ${String(e).slice(0, 160)}`));
+      ok = await page.locator(CARD).first().waitFor({ timeout: 10_000 }).then(() => true, () => false);
+      if (!ok) continue;
+      await pause(page, 1200);
+      if (((await geo(page, CARD)) ?? []).filter((i) => i.kind === "msg" && i.side === "them").length >= 2) { best = -1; break; }
+      if (k === n - 1) break;
+      await page.keyboard.press("Escape"); await pause(page, 800);
+    }
+    if (best !== -1) console.log("rsp: no card with two of the agent's steps; measuring the last one opened");
+    if (!ok) await shot(page, `responses-${sz}-not-open`);
     check(`${sz} responses: the card is open`, ok, String(ok));
     if (!ok) continue;
     await pause(page, 2500); await page.mouse.move(2, 2);
