@@ -1,0 +1,252 @@
+[
+ {
+  "where": "1288 seed te1-hist exists",
+  "ok": true,
+  "got": "Rejected · 5 steps"
+ },
+ {
+  "where": "1288 seed te1-open exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-samp exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-pen exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-jour exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-date exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-del exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 seed te1-chase exists",
+  "ok": true,
+  "got": "Partial Requested · 3 steps"
+ },
+ {
+  "where": "1288 te1-hist: the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1288 qc te1-hist: e · the footer step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1288 qc te1-hist: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1288 qc te1-hist: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":193,\"top1\":193}"
+ },
+ {
+  "where": "1288 qc te1-hist: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1288 qc te1-hist: e · the address (with ?q=) is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/queries?q=te1-hist\",\"after\":\"http://127.0.0.1:4321/queries?q=te1-hist\"}"
+ },
+ {
+  "where": "1288 qc te1-hist: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ },
+ {
+  "where": "1288 te1-open: the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1288 qc te1-open: e · the footer and the reply door step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"door 0.42 none\",\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1288 qc te1-open: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1288 qc te1-open: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":193,\"top1\":193}"
+ },
+ {
+  "where": "1288 qc te1-open: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1288 qc te1-open: e · the address (with ?q=) is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/queries?q=te1-open\",\"after\":\"http://127.0.0.1:4321/queries?q=te1-open\"}"
+ },
+ {
+  "where": "1288 qc te1-open: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ },
+ {
+  "where": "1680 te1-hist: the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1680 qc te1-hist: e · the footer step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1680 qc te1-hist: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1680 qc te1-hist: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":193,\"top1\":193}"
+ },
+ {
+  "where": "1680 qc te1-hist: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1680 qc te1-hist: e · the address (with ?q=) is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/queries?q=te1-hist\",\"after\":\"http://127.0.0.1:4321/queries?q=te1-hist\"}"
+ },
+ {
+  "where": "1680 qc te1-hist: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ },
+ {
+  "where": "1680 te1-open: the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1680 qc te1-open: e · the footer and the reply door step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"door 0.42 none\",\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1680 qc te1-open: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1680 qc te1-open: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":193,\"top1\":193}"
+ },
+ {
+  "where": "1680 qc te1-open: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1680 qc te1-open: e · the address (with ?q=) is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/queries?q=te1-open\",\"after\":\"http://127.0.0.1:4321/queries?q=te1-open\"}"
+ },
+ {
+  "where": "1680 qc te1-open: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ },
+ {
+  "where": "1288 desk: the drawer's card is open",
+  "ok": true,
+  "got": "{\"ok\":true,\"previews\":1,\"kinds\":[\"query:316\"],\"cards\":2,\"panels\":1}"
+ },
+ {
+  "where": "1288 desk te1-chase: e · the footer and the reply door step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"door 0.42 none\",\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1288 desk te1-chase: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1288 desk te1-chase: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":34,\"top1\":34}"
+ },
+ {
+  "where": "1288 desk te1-chase: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1288 desk te1-chase: e · the address is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/todo\",\"after\":\"http://127.0.0.1:4321/todo\"}"
+ },
+ {
+  "where": "1288 desk te1-chase: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ },
+ {
+  "where": "1680 desk: the drawer's card is open",
+  "ok": true,
+  "got": "{\"ok\":true,\"previews\":1,\"kinds\":[\"query:406\"],\"cards\":2,\"panels\":1}"
+ },
+ {
+  "where": "1680 desk te1-chase: e · the footer and the reply door step back (dimmed, not clickable)",
+  "ok": true,
+  "got": "[\"door 0.42 none\",\"footer 0.42 none\"]"
+ },
+ {
+  "where": "1680 desk te1-chase: e · the pencil opens the bubble in place (Tracking shows the thread)",
+  "ok": true,
+  "got": "{\"ok\":true,\"editing\":1,\"tab\":\"tracking\",\"thread\":true}"
+ },
+ {
+  "where": "1680 desk te1-chase: e · the edited bubble's top stays put",
+  "ok": true,
+  "got": "{\"top0\":34,\"top1\":34}"
+ },
+ {
+  "where": "1680 desk te1-chase: e · nothing of the old editor is on the page",
+  "ok": true,
+  "got": "0 element(s)"
+ },
+ {
+  "where": "1680 desk te1-chase: e · the address is unchanged",
+  "ok": true,
+  "got": "{\"before\":\"http://127.0.0.1:4321/todo\",\"after\":\"http://127.0.0.1:4321/todo\"}"
+ },
+ {
+  "where": "1680 desk te1-chase: e · Escape cancels",
+  "ok": true,
+  "got": "closed"
+ }
+]
