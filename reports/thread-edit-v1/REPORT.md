@@ -150,10 +150,17 @@ Gates:
 
 ## Dev
 
-- https://scriptally-dev.web.app serves `index-CGNeWkw0.js`.
-- It was built from `dev/line2-…-aa12-clt21-bef1-crv1-bef11-te1` @ db88f5f42, which is the served line `…-crv1-bef11`
-  (21dd365f3) merged with thread-edit-v1 @ e09dbf800.
-- A second deploy, with 0dc0d897f (the reply door), follows below if it was made.
+https://scriptally-dev.web.app serves **`index-mr3Xjr1I.js`**, built from
+`dev/line2-…-aa12-clt21-bef1-crv1-bef11-te1` @ **97d1613bd**: the served line `…-crv1-bef11` (21dd365f3, Birds-eye first
+v1.1) with thread-edit-v1 merged in at 0ce7cad31.
+
+- First deploy: db88f5f42 → `index-CGNeWkw0.js`, measured green on the merged tree first (5 tests, 116 readings).
+- Second deploy, to carry 0dc0d897f (the reply door steps back): the CSS change, the spec and this report. The only
+  conflict was the decisions file's current-state head, where both entries were kept, Thread edit first. The merged
+  tree passed tsc before the build.
+- Both deploys were hosting only, from a clean checkout of the pushed tip, with the served-hash stop in the command.
+  The hash was matched after each.
+- No rules change.
 
 ## Worktrees
 
