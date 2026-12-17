@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 /* the hawk's picture is the phone world's constant; its module reaches Firebase, which a node test cannot start */
 vi.mock("../../phone/birds/BirdsWorld", () => ({ BW_HAWK: "/images/qc/be-hawk-head.png" }));
-import { GH_DOT, QcListNav, QcNavFind, QcNavSwitch, type QcListNavProps } from "./QcNavBar";
+import { GH_DOT, QcListNav, QcNavFind, QcNavSwitch, QcSortGroup, type QcListNavProps } from "./QcNavBar";
 import { readView150 } from "../../../lib/qc150";
 import { FIND_PLACEHOLDER } from "../../../lib/qc153";
 
@@ -76,7 +76,7 @@ describe("the page", () => {
   it("draws no light bar above the card in either view, and hands the switch and Find to Birds-eye's band", () => {
     const page = read("./QcPage151.tsx");
     expect(page).not.toMatch(/<QcBar153|qc154-tbw/);
-    expect(page).toContain("<QcNavLead.Provider value={navLead}>{p.birds}</QcNavLead.Provider>");
+    expect(page).toContain("<QcNavLead.Provider value={navLead}><QcNavTools.Provider value={navTools}>{p.birds}</QcNavTools.Provider></QcNavLead.Provider>");
     expect(page).toContain("<ListCap169 sort={p.sort} onSort={p.onSort} nav={listNav} heads={heads} />");
   });
   it("Birds-eye's band holds the lead where \"N queries sent\" was, and the title is gone", () => {
@@ -124,10 +124,41 @@ describe("B — the List's headings", () => {
     expect(GH_DOT).toEqual({ act: "#dfa697", window: "#cfd5e0", closed: "#aaa59d" });
     expect(rule(".qcgh-dot")).toContain("width: 11px; height: 11px; border-radius: 50%");
     const db = read("./DeskBirds.tsx");
-    expect(db).toMatch(/\{SV\(IC\.chev, 2\.4\)\}\{ghDot\(k\) \? <i className="qcgh-dot" data-qcgh="dot"/);
+    /* v1.1 B: the dot is What's next's alone (`t.wn`), read once per heading */
+    expect(db).toContain("const dot = t.wn ? ghDot(t.k) : undefined;");
+    expect(db).toMatch(/\{SV\(IC\.chev, 2\.4\)\}\{dot \? <i className="qcgh-dot" data-qcgh="dot"/);
     const pg = read("./QcPage151.tsx");
     expect(pg).toContain('<div className="qld-top qcgh" data-qld="top" data-qcgh="head" data-g="act">');
     expect(pg).toContain('`qc153-sec${whatsNext ? ` qld-sec ${isAct ? "qld-pile" : "qld-tl qcgh"}` : ""}`');
     expect(pg).toContain("const tl = whatsNext && !isAct;");
+  });
+});
+
+describe("Birds-eye first v1.1 B — one Sort and Group for both views", () => {
+  it("the List's band and Birds-eye's band draw the one QcSortGroup; Birds-eye's comes from the page, before the zoom", () => {
+    const nb = read("./QcNavBar.tsx"), pg = read("./QcPage151.tsx"), db = read("./DeskBirds.tsx");
+    expect(nb).toMatch(/<QcSortGroup loading=\{p\.loading\} sort=\{p\.sort\} onSort=\{p\.onSort\} group=\{p\.group\} onGroup=\{p\.onGroup\} packageOk=\{p\.packageOk\} \/>/);
+    expect(pg).toContain("const navTools = <QcSortGroup loading={p.loading} sort={p.sort} onSort={p.onSort} group={p.group} onGroup={p.onGroup} packageOk={p.packageOk} />;");
+    expect(pg).toContain("<QcNavTools.Provider value={navTools}>{p.birds}</QcNavTools.Provider>");
+    expect(db).toContain("const tools = useContext(QcNavTools);");
+    const at = db.indexOf('className="dbw-band"'), band = db.slice(at, db.indexOf('className="dbw-sc"', at));
+    expect(band.indexOf("{tools}")).toBeGreaterThan(band.indexOf("{lead}"));
+    expect(band.indexOf("{tools}")).toBeLessThan(band.indexOf('data-dbw="zoom"'));
+  });
+  it("names its buttons as the List's: \"Sort: …\" and \"Group: …\"", () => {
+    const h = renderToStaticMarkup(<QcSortGroup loading={false} sort={{ key: "due", desc: false }} onSort={() => {}} group="status" onGroup={() => {}} packageOk={false} />);
+    expect(h).toMatch(/aria-label="Sort: [^"]+"/);
+    expect(h).toContain('aria-label="Group: Status"');
+  });
+  it("Birds-eye's sections are the List's, made by the one function over Birds-eye's rows", () => {
+    const q = readFileSync(new URL("../../Queries.tsx", import.meta.url), "utf8");
+    expect(q).toContain("const sections151: Section<QcRow>[] = sectionsOf(qcVisible);");
+    expect(q).toContain("const birdsSections = sectionsOf(qcBeVisible).map((x) => ({ key: x.key, label: x.label, ids: x.rows.map((r) => r.id) }));");
+    expect(q).toContain("sections={birdsSections} group={group1522}");
+    expect(q).toContain("const qcBeVisible = qcDesk ? sort138(qcBeRows, qcSort138, opts138) : qcBeRows;");
+    const db = read("./DeskBirds.tsx");
+    /* the bars still follow What's next; the drawing follows the List */
+    expect(db).toContain("const pileOf = useMemo(() => new Map(tops.flatMap((t) => t.piles)");
+    expect(db).toContain("const groups = useMemo(() => view.flatMap((t) => t.piles), [view]);");
   });
 });

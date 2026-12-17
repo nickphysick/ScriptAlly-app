@@ -4019,12 +4019,14 @@ export const Queries: React.FC<{
      (which flies to a row in Birds-eye instead of narrowing it) */
   const qcBeRows = qcScoped.filter((r) => (!qcIds || qcIds.has(r.id)) && matchesFilter(r, qcFilter) && (!qcCourtOn || tileCourt(r.status) === qcCourtOn) && (!qcDesk || matches138(r, qcF138, qcNow138)) && (!qcDesk || pass172(r, qcSmart, ctx172)));
   /* v138 §C — on the desk the headings sort; the phone keeps the v126 sort */
-  const qcVisible = qcDesk
-    ? sort138(qcFiltered, qcSort138, {
-        packageName: (r) => { const k = pkgKeyOf(r); return k ? qcPackageName(k) : null; },
-        nextLabel: (r) => nextDoor(r)?.label ?? null,
-      })
-    : sortRows(qcFiltered, qcSort);
+  const opts138 = {
+    packageName: (r: QcRow) => { const k = pkgKeyOf(r); return k ? qcPackageName(k) : null; },
+    nextLabel: (r: QcRow) => nextDoor(r)?.label ?? null,
+  };
+  const qcVisible = qcDesk ? sort138(qcFiltered, qcSort138, opts138) : sortRows(qcFiltered, qcSort);
+  /* Birds-eye first v1.1 (B) — Birds-eye's rows in the List's order before its sort, so the one sectioning below draws
+     the same groups in the same order (with the search empty, exactly the List's rows) */
+  const qcBeVisible = qcDesk ? sort138(qcBeRows, qcSort138, opts138) : qcBeRows;
   /* v140.1 §A — the rows in the order the desktop list draws them: its groups, each in the headings' sort, flattened
      (one source with the list, so an export is the list as shown) */
   const qcListOrder = () => (qcGroup === "none" ? qcVisible : qcListGroups(qcVisible, qcGroup, Date.now(), qcPackageName).flatMap((g) => g.rows));
@@ -8290,26 +8292,33 @@ export const Queries: React.FC<{
             header138={qcDesk ? (() => {
               const now151 = qcNow138;
               const phrase151 = (r: QcRow) => nextLine(r, qcComing.get(r.id) ?? null, now151).phrase;
-              const sorted151 = qcSort151.key === "due" ? sortNext172(qcVisible, now151, qcSort151.desc) : sort151(qcVisible, qcSort151, (r) => nextCell(r, phrase151(r), now151).label);
+
               /* v152 §1.5 — Who it's with is the six states, and under a quick filter its headers still show (this
                  supersedes v151.1 §6's single label row) */
               /* v152.2 §1.1 — three groupings: Status, Action (the six states, "With the agent" reading "Watch and wait"),
                  Package (Pro or founding); "Next action" is gone and reads as Action */
               const pkgOk1522 = (import.meta.env.MODE !== "production" ? qcPlanAid() : null) ?? versionsUnlocked(entitlement);
               const group1522 = listGroupOf(qcGroup, pkgOk1522);
-              const statusGroups = (): Section<QcRow>[] => {
-                const live = qcListGroups(sorted151.filter((r) => !CLOSED_SET.includes(r.status)), "status", now151, qcPackageName).map((g) => ({ key: g.key, label: g.label, rows: g.rows }));
-                const shut = sorted151.filter((r) => CLOSED_SET.includes(r.status));
-                return shut.length ? [...live, { key: "closed", label: "Closed", rows: shut }] : live;
+              /* Birds-eye first v1.1 (B) — ONE SECTIONING for the List and Birds-eye: the sort, then the grouping, over the
+                 rows each view shows (the List's; Birds-eye's, which are the List's less the search) */
+              const sectionsOf = (vis: QcRow[]): Section<QcRow>[] => {
+                const sorted151 = qcSort151.key === "due" ? sortNext172(vis, now151, qcSort151.desc) : sort151(vis, qcSort151, (r) => nextCell(r, phrase151(r), now151).label);
+                const statusGroups = (): Section<QcRow>[] => {
+                  const live = qcListGroups(sorted151.filter((r) => !CLOSED_SET.includes(r.status)), "status", now151, qcPackageName).map((g) => ({ key: g.key, label: g.label, rows: g.rows }));
+                  const shut = sorted151.filter((r) => CLOSED_SET.includes(r.status));
+                  return shut.length ? [...live, { key: "closed", label: "Closed", rows: shut }] : live;
+                };
+                /* Query list default v1 — Group = What's next (group172): the panel's own piles, Needs action's five first */
+                return group1522 === "attention" ? group172(sorted151, now151)
+                  : group1522 === "none" ? (sorted151.length ? [{ key: "all", label: "", rows: sorted151 }] : [])
+                  : group1522 === "status" ? statusGroups()
+                  : qcListGroups(sorted151, "package", now151, qcPackageName).map((g) => ({
+                    key: g.key, rows: g.rows,
+                    label: g.key === "pkg:none" ? "Nothing recorded" : `${g.label} package`,
+                  }));
               };
-              /* Query list default v1 — Group = What's next (group172): the panel's own piles, Needs action's five first */
-              const sections151: Section<QcRow>[] = group1522 === "attention" ? group172(sorted151, now151)
-                : group1522 === "none" ? (sorted151.length ? [{ key: "all", label: "", rows: sorted151 }] : [])
-                : group1522 === "status" ? statusGroups()
-                : qcListGroups(sorted151, "package", now151, qcPackageName).map((g) => ({
-                  key: g.key, rows: g.rows,
-                  label: g.key === "pkg:none" ? "Nothing recorded" : `${g.label} package`,
-                }));
+              const sections151: Section<QcRow>[] = sectionsOf(qcVisible);
+              const birdsSections = sectionsOf(qcBeVisible).map((x) => ({ key: x.key, label: x.label, ids: x.rows.map((r) => r.id) }));
               if (practice && pipRow) sections151.unshift({ key: "practice", label: "Practice", rows: [pipRow] });
               const strip151 = qc140Chips.filter((c) => !c.key.startsWith("where:"));
               /* v153 — "Where it stands" is in the rail now, so Reset clears it with the rest */
@@ -8402,6 +8411,7 @@ export const Queries: React.FC<{
                       }}
                       titleOf={(id) => { const r = qcById.get(id); return r ? qcMsTitle.get(r.manuscriptId) ?? null : null; }}
                       find={qcFind} findEl={() => qcSheetFindRef.current}
+                      sections={birdsSections} group={group1522}
                       onOpen={(id, order) => { cardSetRef.current = order; onOpenQuery?.(id); }}
                       onExport={() => exportQueriesToCSV(qcBeRows.map((r) => r.query), `QueryHawk_Queries_${new Date().toISOString().slice(0, 10)}`)} />
                   ) : null}

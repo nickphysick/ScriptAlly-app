@@ -109,35 +109,27 @@ export interface QcListNavProps {
   onExport: () => void;
 }
 
-/** the List's navy bar: the hawk, the switch and Find, then Sort, Group and Export as icons */
-export const QcListNav: React.FC<QcListNavProps> = (p) => {
-  const ref = useRef<HTMLDivElement>(null);
-  useNavFit(ref);
+export type QcSortGroupProps = Pick<QcListNavProps, "loading" | "sort" | "onSort" | "group" | "onGroup" | "packageOk">;
+/** Birds-eye first v1.1 (B) — the List's Sort and Group buttons and their two menus, ONE component for both views: the List's
+ *  band draws it before Export, Birds-eye's band before its zoom (through `QcNavTools`). Both read and write the List's own
+ *  sort and group state and memory, so a choice made in either view is the other's. */
+export const QcSortGroup: React.FC<QcSortGroupProps> = (p) => {
   const pop = usePopover<Pop>();
   const sortV = sortValue151(p.sort);
   const sortF = QC_LIST_SORT_NAMED.find((f) => f.key === sortV.key) ?? null;
   const sortLabel = `Sort: ${sortF ? (sortF.chip ? sortF.chip(sortV.reversed) : sortF.label) : "Order"}`;
   const groupLabel = `Group: ${GROUP_1522.find((g) => g.key === p.group)?.label ?? "None"}`;
-  const exportLabel = `Export ${p.showing} ${p.showing === 1 ? "query" : "queries"}`;
   return (
-    <div ref={ref} className="dbw-band qcn-band" data-qcnav="bar" data-view={p.controls === false ? "birds" : "list"}>
-      <span className="dbw-hk qcn-hk" aria-hidden="true"><img src={BW_HAWK} alt="" /></span>
-      {p.lead}
-      <span className="dbw-sp" />
-      {p.controls === false ? null : <>
+    <>
       <button type="button" className="dbw-ib qcn-ib" data-qc153="sort" data-qcnav="sort" aria-haspopup="menu" aria-expanded={pop.open === "sort"} disabled={p.loading}
         aria-label={sortLabel} title={sortLabel} onClick={(e) => pop.toggle("sort", e.currentTarget)}>{SORT_I}</button>
       <button type="button" className="dbw-ib qcn-ib" data-qc153="group" data-qc151="group" data-qcnav="group" aria-haspopup="menu" aria-expanded={pop.open === "group"} disabled={p.loading}
         aria-label={groupLabel} title={groupLabel} onClick={(e) => pop.toggle("group", e.currentTarget)}>{GROUP_I}</button>
-      <button type="button" className="dbw-ib qcn-ib" data-qc153="export" data-qcnav="export" disabled={p.loading || p.showing === 0}
-        aria-label={exportLabel} title={exportLabel} onClick={p.onExport}>{EXPORT_I}</button>
-      </>}
-
-      {p.controls !== false && pop.open === "sort" && pop.anchor
+      {pop.open === "sort" && pop.anchor
         ? <SortChipMenu anchor={pop.anchor} fields={QC_LIST_SORT_FIELDS} value={sortV} ns="qc153" heading="Sort by" note={null}
             onChange={(v) => p.onSort(sort151Of(v))} />
         : null}
-      {p.controls !== false && pop.open === "group" && pop.anchor
+      {pop.open === "group" && pop.anchor
         ? <RadioMenu151 anchor={pop.anchor} title={GROUP_MENU_HEAD} k="group" value={p.group} plainHead
             opts={[...GROUP_1522.map((o) => {
               const locked = !!o.pro && !p.packageOk;
@@ -145,6 +137,27 @@ export const QcListNav: React.FC<QcListNavProps> = (p) => {
             }), { ...NO_GROUPING, divide: true }]}
             onPick={(v) => { p.onGroup(v as GroupBy); pop.close(); }} />
         : null}
+    </>
+  );
+};
+/** Birds-eye first v1.1 (B) — the Sort and Group buttons for Birds-eye's band, from the page (as `QcNavLead`) */
+export const QcNavTools = createContext<React.ReactNode>(null);
+
+/** the List's navy bar: the hawk, the switch and Find, then Sort, Group and Export as icons */
+export const QcListNav: React.FC<QcListNavProps> = (p) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useNavFit(ref);
+  const exportLabel = `Export ${p.showing} ${p.showing === 1 ? "query" : "queries"}`;
+  return (
+    <div ref={ref} className="dbw-band qcn-band" data-qcnav="bar" data-view={p.controls === false ? "birds" : "list"}>
+      <span className="dbw-hk qcn-hk" aria-hidden="true"><img src={BW_HAWK} alt="" /></span>
+      {p.lead}
+      <span className="dbw-sp" />
+      {p.controls === false ? null : <>
+      <QcSortGroup loading={p.loading} sort={p.sort} onSort={p.onSort} group={p.group} onGroup={p.onGroup} packageOk={p.packageOk} />
+      <button type="button" className="dbw-ib qcn-ib" data-qc153="export" data-qcnav="export" disabled={p.loading || p.showing === 0}
+        aria-label={exportLabel} title={exportLabel} onClick={p.onExport}>{EXPORT_I}</button>
+      </>}
     </div>
   );
 };

@@ -27,13 +27,13 @@
  */
 import { STAGE_INK, bandInk, stageOf } from "../../../lib/stageColours";
 import { birdsCard, birdsFull, birdsWords } from "../../../lib/birdsCard";
-import { birdsHawk, birdsPiles, keepPileFolds } from "../../../lib/birdsPiles";
-import { SW172, nextMs172 } from "../../../lib/smart172";
+import { birdsHawk, birdsPiles, keepPileFolds, type BirdsPile } from "../../../lib/birdsPiles";
+import { ACT172, LIST_LABEL172, SW172, nextMs172 } from "../../../lib/smart172";
 import type { QcRow } from "../../../lib/qcSummary";
 import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { StatusDot } from "../../StatusDot";
 import React, { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ghDot, QcNavLead, useNavFit } from "./QcNavBar";
+import { ghDot, QcNavLead, QcNavTools, useNavFit } from "./QcNavBar";
 import { createPortal } from "react-dom";
 import { QueryStatus } from "../../../types";
 import {
@@ -107,7 +107,15 @@ export interface DeskBirdsProps {
   /** v1.4 — open the query's journey (the List's own door); "date": the agent's reply time, which gives the query its date */
   onAct: (id: string, mode: DrawerMode | "date", order: string[]) => void;
   onExport: () => void;
+  /** Birds-eye first v1.1 (B) — the List's own sections over Birds-eye's rows (Queries.tsx `sectionsOf`): each group's key,
+   *  name and query ids in the List's order. Absent: the What's next piles in Birds-eye's own order (v1.4.1) */
+  sections?: readonly { key: string; label: string; ids: readonly string[] }[];
+  /** the List's grouping (lib/qc1522 `listGroupOf`): "attention" (What's next), "status", "package" or "none" */
+  group?: string;
 }
+/** Birds-eye first v1.1 (B) — a heading as drawn: What's next's tops (with its piles and dots, its folds kept on this
+ *  device), or one group of Status or Package (one pile, no dot, folded for the visit only), or No grouping (no heading) */
+interface ViewTop { k: string; label: string; n: number; piles: BirdsPile[]; wn: boolean; head: boolean }
 
 type Menu = null | "more" | "key";
 /** an earlier stage's piece, for the phone's faded look (`segBg` with `last` false) */
@@ -118,10 +126,11 @@ export const DBW_BARPART = "[data-dbw=\"bar\"], [data-dbw=\"ndt\"], [data-dbw=\"
 const partOf = (t: EventTarget | null): HTMLElement | null => (t instanceof Element ? t.closest<HTMLElement>(DBW_BARPART) : null);
 interface Peek { id: string; x: number; y: number }
 
-export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, nudgesOf, titleOf, find, findEl, onOpen, onAct, onExport }) => {
+export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sent: total, quietWeeks, rowOf, nudgesOf, titleOf, find, findEl, onOpen, onAct, onExport, sections, group = "attention" }) => {
   const quietDays = quietWeeks * 7;
   /* Queries: Birds-eye first v1 — the band is the page's one navy bar: the switch and Find come from the page */
   const lead = useContext(QcNavLead);
+  const tools = useContext(QcNavTools);
   const bandRef = useRef<HTMLDivElement>(null);
   useNavFit(bandRef);
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
@@ -142,12 +151,29 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const [hint, setHint] = useState(true);
   useEffect(() => { const t = window.setTimeout(() => setHint(false), 4500); return () => window.clearTimeout(t); }, []);
 
-  /* v1.4.1: the panel's piles (lib/birdsPiles). A heading or a pile shown on its own is never folded, as in the List */
+  /* v1.4.1: the panel's piles (lib/birdsPiles). A heading or a pile shown on its own is never folded, as in the List.
+     Birds-eye first v1.1 (B): they still decide each BAR (its pile) and the hawk's lines, whatever the grouping; what is
+     DRAWN — the headings, their counts and the rows' order — is the List's own sections (`view`) */
   const tops = useMemo(() => birdsPiles(rows, rowOf, nowMs, quietDays), [rows, rowOf, nowMs, quietDays]);
-  const groups = useMemo(() => tops.flatMap((t) => t.piles), [tops]);
-  const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
   /* v1.4.2: each query's pile, which the bar follows (its "!", and from Phase 4 its quiet and its date) */
-  const pileOf = useMemo(() => new Map(groups.flatMap((g) => g.rows.map((r) => [r.id, g.k] as const))), [groups]);
+  const pileOf = useMemo(() => new Map(tops.flatMap((t) => t.piles).flatMap((g) => g.rows.map((r) => [r.id, g.k] as const))), [tops]);
+  const byIdRows = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
+  const view: ViewTop[] = useMemo(() => {
+    if (!sections) return tops.map((t) => ({ k: t.k, label: t.label, n: t.n, piles: t.piles, wn: true, head: true }));
+    const secs: BirdsPile[] = sections.filter((x) => x.key !== "practice")
+      .map((x) => ({ k: x.key as BirdsPile["k"], label: x.label, rows: x.ids.map((id) => byIdRows.get(id)).filter((r): r is BwRow => !!r) }))
+      .filter((x) => x.rows.length);
+    const sum = (ps: BirdsPile[]) => ps.reduce((n, x) => n + x.rows.length, 0);
+    if (group === "attention") {
+      const act = (k: string) => (ACT172 as readonly string[]).includes(k);
+      const top = (k: string, label: string, ps: BirdsPile[]): ViewTop => ({ k, label, n: sum(ps), piles: ps, wn: true, head: true });
+      return [top("act", "Needs action", secs.filter((x) => act(x.k))), top("window", LIST_LABEL172.window, secs.filter((x) => x.k === "window")), top("closed", LIST_LABEL172.closed, secs.filter((x) => x.k === "closed"))].filter((t) => t.piles.length);
+    }
+    if (group === "none") return secs.length ? [{ k: "all", label: "", n: sum(secs), piles: secs, wn: false, head: false }] : [];
+    return secs.map((x) => ({ k: `g:${x.k}`, label: x.label, n: x.rows.length, piles: [x], wn: false, head: true }));
+  }, [sections, group, tops, byIdRows]);
+  const groups = useMemo(() => view.flatMap((t) => t.piles), [view]);
+  const order = useMemo(() => groups.flatMap((g) => g.rows.map((r) => r.id)), [groups]);
   /* v1.4.2: the desktop's own bar (lib/deskBars), told what the classifier says: the pile, the date it waits on (nudges
      included), the logged nudges, and for an undated query gone quiet the day it crossed the mark. The bar and the
      tooltip's day words both read it */
@@ -159,9 +185,13 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     const counted = q ? nudgeMsOf({ ...q, nrmn: false }, nowMs) : null;
     return dbBar(r, quietDays, { pile, due: pile === "offer" || at == null ? null : dayFromMs(at, nowMs), quietFrom: st ? dbQuietFrom(r, st.quietDays) : null, nudges, counted: counted == null ? null : dayFromMs(counted, nowMs), policyClose: !!st?.policyClose });
   };
-  const shutTop = (k: string) => tops.length > 1 && folded.has(k);
+  const shutTop = (k: string) => view.length > 1 && folded.has(k);
   /* a heading that is one pile (No action needed, Closed) folds as a heading; the piles under Needs action never fold alone */
   const shutPile = (k: string) => groups.length > 1 && folded.has(k);
+  /* Birds-eye first v1.1 (B): under Status and Package every group starts open and folds for this visit only */
+  const [vfold, setVfold] = useState<Set<string>>(() => new Set());
+  useEffect(() => { setVfold(new Set()); }, [group]);
+  const shutFlat = (k: string) => view.length > 1 && vfold.has(k);
   const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW, firstDay), sheetW) : null), [rows, zoom, sheetW, firstDay]);
   const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
   const zoomed = (scale?.z ?? 1) > 1.03;
@@ -271,7 +301,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
        has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
        was and however it was reached */
     const read = () => {
-      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setFolded(readFolded()); }
+      if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setFolded(readFolded()); setVfold(new Set()); }
       setSheetW(el.clientWidth);
     };
     read();
@@ -399,18 +429,20 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   useEffect(() => { if (!toast) return undefined; const t = window.setTimeout(() => setToast(null), 2600); return () => window.clearTimeout(t); }, [toast]);
 
   /* ── folding ── */
+  const foldFlat = (t: string) => setVfold((s) => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); return n; });
   const fold = (t: string) => setFolded((s) => { const n = new Set(s); if (n.has(t)) n.delete(t); else n.add(t); store.set(DBW_FOLD_KEY, JSON.stringify(keepPileFolds([...n]))); return n; });
 
   /* ── search flies to the first match: unfold its group, clear a filter if it hides it, then the navy edge ── */
   const fly = useCallback((q: string) => {
     const hit = q.trim() ? searchRows(rows, q, 1)[0] : undefined;
     if (!hit) return;
-    const t = tops.find((x) => x.piles.some((g) => g.rows.some((r) => r.id === hit.id)));
+    const t = view.find((x) => x.piles.some((g) => g.rows.some((r) => r.id === hit.id)));
     const ks = t ? [t.k, ...t.piles.filter((g) => g.rows.some((r) => r.id === hit.id)).map((g) => g.k)] : [];
-    if (ks.some((k) => folded.has(k))) setFolded((s) => { const n = new Set(s); ks.forEach((k) => n.delete(k)); store.set(DBW_FOLD_KEY, JSON.stringify(keepPileFolds([...n]))); return n; });
+    if (t && !t.wn) { if (vfold.has(t.k)) setVfold((s) => { const n = new Set(s); n.delete(t.k); return n; }); }
+    else if (ks.some((k) => folded.has(k))) setFolded((s) => { const n = new Set(s); ks.forEach((k) => n.delete(k)); store.set(DBW_FOLD_KEY, JSON.stringify(keepPileFolds([...n]))); return n; });
     pendingFly.current = hit.id;
     setFlyId(hit.id);
-  }, [rows, tops, folded]);
+  }, [rows, view, folded, vfold]);
   useLayoutEffect(() => {
     const id = pendingFly.current, el = sc.current, s = scaleRef.current;
     if (!id || !el || !s) return;
@@ -751,6 +783,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
             <i aria-hidden="true" /><span>{news.length} {news.length === 1 ? "thing" : "things"} changed since {seenLabel(seenDay, nowMs)}</span><b>{glow ? "Done" : "Show me"}</b>
           </button>
         ) : null}
+        {/* Birds-eye first v1.1 (B): the List's Sort and Group (QcSortGroup, from the page), before the zoom */}
+        {tools}
         {/* v1.2: the zoom control takes the levels' place — − [slider] +, the slider logarithmic from fit-all to a month */}
         <div className="dbw-zoom" role="group" aria-label="Zoom" data-dbw="zoom">
           <button type="button" data-dbw="zoom-out" aria-label="Zoom out" onClick={() => zoomTo(zRef.current / DB_ZOOM_STEP)}>{SV(IC.minus, 2.2)}</button>
@@ -780,26 +814,27 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
           {months.map((m) => <span key={`g${m.d}`} className="dbw-gridl" style={{ left: px(m.x) }} />)}
           <span className="dbw-fz dbw-fzw" style={{ left: px(tx), width: px(Math.max(0, TW - tx)) }} />
           {groups.length === 0 ? <p className="dbw-none" data-dbw="none">No queries match these filters.</p> : null}
-          {tops.map((t) => {
-            const solo = t.k !== "act", shut = solo ? shutPile(t.k) : shutTop(t.k);
+          {view.map((t) => {
+            const solo = !t.wn || t.k !== "act", shut = !t.head ? false : !t.wn ? shutFlat(t.k) : solo ? shutPile(t.k) : shutTop(t.k);
+            const dot = t.wn ? ghDot(t.k) : undefined;
             const head = (k: string, label: string, n: number, folds: boolean) => (
               <div className={`dbw-gh${folds ? " shut" : ""}`} data-dbw="group" data-qcgh="head" data-g={k} data-n={n} data-folded={folds ? 1 : 0} style={{ width: px(TW) }}>
                 <i className="dbw-gtl" data-dbw="head-line" style={{ left: px(tx) }} />
                 <div className="dbw-ghl">
-                  <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => fold(k)}>{SV(IC.chev, 2.4)}{ghDot(k) ? <i className="qcgh-dot" data-qcgh="dot" aria-hidden="true" style={{ background: ghDot(k) }} /> : null}{label} <em data-dbw="group-count">{n}</em></button>
+                  <button type="button" data-dbw="fold" aria-expanded={!folds} onClick={() => (t.wn ? fold(k) : foldFlat(k))}>{SV(IC.chev, 2.4)}{dot ? <i className="qcgh-dot" data-qcgh="dot" aria-hidden="true" style={{ background: dot }} /> : null}{label} <em data-dbw="group-count">{n}</em></button>
                 </div>
               </div>
             );
             /* each heading sticks inside its own block, so one leaves as the next arrives */
             return (
               <div key={t.k} className="dbw-blk">
-                {head(t.k, t.label, t.n, shut)}
+                {t.head ? head(t.k, t.label, t.n, shut) : null}
                 {shut ? null : t.piles.map((g) => (
                   <div key={g.k} className="dbw-blk">
                     {/* v1.4.2: under Needs action each pile is a slim 24px line — the panel's dot, its name in small capitals, its count */}
                     {solo ? null : <div className="dbw-sl" data-dbw="pile" data-g={g.k} data-n={g.rows.length} style={{ width: px(TW) }}><div><i className="dt" data-dbw="pile-dot" style={{ background: SW172[g.k] }} />{g.label}<em data-dbw="group-count">· {g.rows.length}</em></div></div>}
                     {g.rows.map((r) => (
-            <div key={r.id} className={`dbw-row${g.k === "closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
+            <div key={r.id} className={`dbw-row${pileOf.get(r.id) === "closed" ? " closedg" : ""}${peek?.id === r.id ? " sel" : ""}${flyId === r.id ? " fly" : ""}${glow && newsIds.has(r.id) ? " glow" : ""}`}
                       data-dbw="row" data-id={r.id} data-g={g.k} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>

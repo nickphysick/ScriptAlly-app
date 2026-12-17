@@ -34,7 +34,7 @@ import type { DrawerMode } from "../../../lib/queryActions/drawerStore";
 import { RadioMenu151 } from "./QcToolbar140";
 import { head1522 } from "../../../lib/qc1522";
 import { QcHeader1531 } from "./QcHeader1531";
-import { ghDot, QcListNav, QcNavFind, QcNavLead, QcNavSwitch } from "./QcNavBar";
+import { ghDot, QcListNav, QcNavFind, QcNavLead, QcNavSwitch, QcNavTools, QcSortGroup } from "./QcNavBar";
 import { AppliedRow, type AppliedChip } from "../../shell/AppliedRow";
 import { } from "../../../lib/qc153";
 import { sectionSwatch, standWords } from "../../../lib/qc153";
@@ -362,6 +362,8 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
   );
   /* the List's navy bar: Sort, Group and Export only in List view (while Birds-eye is loading, the list's frame shows
      the bar with the switch and Find alone) */
+  /* Birds-eye first v1.1 (B): Birds-eye's band carries the List's own Sort and Group (one component, one state) */
+  const navTools = <QcSortGroup loading={p.loading} sort={p.sort} onSort={p.onSort} group={p.group} onGroup={p.onGroup} packageOk={p.packageOk} />;
   const listNav = (
     <QcListNav lead={navLead} controls={!birds} loading={p.loading} showing={p.showing} sort={p.sort} onSort={p.onSort}
       group={p.group} onGroup={p.onGroup} packageOk={p.packageOk} onExport={p.onExport} />
@@ -404,7 +406,7 @@ export const QcPage151: React.FC<QcPage151Props> = (p) => {
                     ? <><i>Closed queries don’t appear on Birds-eye. Switch to List to see them.</i><button type="button" className="qc151-btn qc151-btn--g" data-qc151="back-to-list" onClick={() => p.onView("list")}>Back to List</button></>
                     : <><i>No live queries match these filters.</i><button type="button" className="qc151-btn qc151-btn--g" data-qc151="birds-reset" onClick={p.onClearApplied}>Clear all</button></>}
                 </div>
-              </>) : <QcNavLead.Provider value={navLead}>{p.birds}</QcNavLead.Provider>}
+              </>) : <QcNavLead.Provider value={navLead}><QcNavTools.Provider value={navTools}>{p.birds}</QcNavTools.Provider></QcNavLead.Provider>}
             </div></div>
           ) : (
             <div className="qc153-list qc169" data-en172={en172 ? "stagger" : undefined} data-qc151="table" data-qcv="list" aria-busy={loading155 || undefined}>
