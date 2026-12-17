@@ -133,6 +133,9 @@ async function checkE(page: Page, name: string, root: string, act: string, needQ
   const thread = await page.locator(`${root} [data-qc152='thread']`).first().isVisible().catch(() => false);
   const editing = await page.locator(`${root} [data-te1='edit']`).count();
   const old = await page.locator(OLD_EDITOR).count();
+  /* BAKED 8 — the footer, and the reply door above it, step back */
+  const back = await page.evaluate((r) => [...document.querySelectorAll<HTMLElement>(`${r} [data-qc1522='footer'], ${r} [data-crv1='door']`)].map((e) => `${e.dataset.crv1 ? "door" : "footer"} ${getComputedStyle(e).opacity} ${getComputedStyle(e).pointerEvents}`), root);
+  check(`${name}: e · ${back.some((b) => b.startsWith("door")) ? "the footer and the reply door step" : "the footer steps"} back (dimmed, not clickable)`, back.length > 0 && back.every((b) => parseFloat(b.split(" ")[1]) < 0.5 && b.endsWith("none")), back);
   await shot(page, `e-${name.replace(/\W+/g, "-")}`);
   check(`${name}: e · the pencil opens the bubble in place (Tracking shows the thread)`, ok && editing === 1 && tab === "tracking" && thread, { ok, editing, tab, thread });
   check(`${name}: e · the edited bubble's top stays put`, top0 != null && top1 != null && Math.abs(top0 - top1) <= 0.6, { top0, top1 });

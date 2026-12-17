@@ -10,7 +10,8 @@
   .k169 .te1-col > .qc152-bx { flex: none; }
   .k169[data-qc168-open] .qc152-th > .qc152-m.te1-ed { opacity: 1 !important; }
   .k169[data-qc168-open]:has(.te1-ed) .qc152-th > *:not(.te1-ed),
-  .k169[data-qc168-open]:has(.te1-ed) [data-qc1522="footer"] { opacity: .42 !important; pointer-events: none; }
+  .k169[data-qc168-open]:has(.te1-ed) [data-qc1522="footer"],
+  .k169[data-qc168-open]:has(.te1-ed) [data-crv1="door"] { opacity: .42 !important; pointer-events: none; }
 
   /* ── BAKED 12 — saved words are clamped to four lines on the thread ── */
   .k169 .qc152-th > .qc152-m:not(.te1-ed) .qc152-qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
