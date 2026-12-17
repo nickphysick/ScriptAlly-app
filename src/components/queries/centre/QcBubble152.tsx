@@ -111,6 +111,10 @@ export interface BubbleProps {
   /** Query card thread v1 (B7) — a send that matches the request it answers (lib/sendMatch): "Matches what they asked
    *  for" under its chips. Never anything when it does not match. */
   confirm?: boolean;
+  /** Thread edit v1 (BAKED 7) — THE SAME BUBBLE, MADE EDITABLE (QcStepEditTe1): its date is a button (`stamp`), the
+   *  editing body sits under its rows (`body`), and the panels and actions sit under the bubble (`under`). Absent: the
+   *  bubble's DOM is exactly what it was. */
+  edit?: { stamp: React.ReactNode; body: React.ReactNode; under: React.ReactNode } | null;
 }
 
 export const Bubble: React.FC<BubbleProps> = (b0) => {
@@ -135,8 +139,10 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
      (how it went, then the date), one column centred on the bubble's height; the title and chips wrap beside it, so
      these bubbles keep no room on their last line (`.qc152-tsp` is gone from them) */
   const mg = <span className={`k169-mg${b.grey ? " grey" : ""}`} data-qc152="glyph">{StepGlyph({ status: b.status, kind: b.kind, size: 18 })}</span>;
-  const ts = t1 ? <>{mg}<span className="k169-md">{icon}{b.stamp ? <span className="k169-dt" title={b.fullDate ?? undefined}>{b.stamp}</span> : null}</span></> : b.stamp ? <>{b.stamp}{icon}</> : null;
-  const room = ts && !t1 ? <span className="qc152-tsp" aria-hidden="true">{ts}</span> : null;
+  const ed = b.edit ?? null;
+  const ts = ed ? (t1 ? <>{mg}<span className="k169-md">{ed.stamp}</span></> : ed.stamp)
+    : t1 ? <>{mg}<span className="k169-md">{icon}{b.stamp ? <span className="k169-dt" title={b.fullDate ?? undefined}>{b.stamp}</span> : null}</span></> : b.stamp ? <>{b.stamp}{icon}</> : null;
+  const room = ts && !t1 && !ed ? <span className="qc152-tsp" aria-hidden="true">{ts}</span> : null;
   /* the via WORDS stay only where they are not a method (a close's reason, an offer deadline) */
   const viaText = b.via && !(b.side === "me" && b.viaIcon) ? b.via : null;
   /* v164 (`wordsFirst`, the slide-in card only) — their words sit under the title, before what went; the stamp's room goes
@@ -151,6 +157,11 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
     <div {...(b.outer as React.HTMLAttributes<HTMLDivElement>)} className={`qc152-m ${b.side}${b.draft ? " drf" : ""}${b.className ? ` ${b.className}` : ""}${roleCls.replace(/ +/g, " ")}`} data-k169-role={q?.role ?? undefined} data-k169-life={t1 ? (live ? "live" : "settled") : undefined}>
       {/* thread v1: the agent's seal beside the bubble, the inbound marker on it */}
       {b.side === "them" ? <span className="qc152-av" data-k169={t1 ? "seal" : undefined} aria-hidden="true">{b.initials}{t1 ? <i className="k169-ab in" data-k169="marker" data-dir="in" aria-hidden="true" /> : null}</span> : null}
+      {ed ? <div className="te1-col" data-te1="col">{box(ed)}{ed.under}</div> : box(null)}
+    </div>
+  );
+  function box(ed: BubbleProps["edit"]) {
+    return (
       <div className={`qc152-bx${b.tint ? " tinted" : ""}`} data-qc152="bubble" style={style}>
         {/* v169.1 — the writer's newest nudge quotes the query it follows; no nudge on this card draws "Following up" */}
         {q?.role === "nudge" && q.quote ? (
@@ -179,14 +190,15 @@ export const Bubble: React.FC<BubbleProps> = (b0) => {
             {b.sub ? <div className="qc1522-sb" data-qc1522="sub">{b.sub}{tail === "sub" ? room : null}</div> : null}
             {ok && live ? <div className="qc152-r2 k169-okr"><span className="k169-ok" data-k169="matches">{TICK_OK}Matches what they asked for</span>{room}</div> : null}
             {ok && !live ? <div className="k169-as" data-k169="as-asked">{TICK_AS}As asked</div> : null}
+            {ed ? ed.body : null}
           </div>
         </div>
         {/* L6 — the live offer's picture sits to the left of the tile */}
         {offerLive ? <img className="k169-hawk" data-k169="hawk" src={OFFER_HAWK} width={100} height={100} alt="" aria-hidden="true" draggable={false} /> : null}
         {ts ? <span className={`qc152-ts${t1 ? " k169-meta" : ""}`} data-qc152="msg-date" data-k169={live && look !== "pass" ? "tile" : undefined}>{ts}</span> : null}
         {b.mark}
-        {b.after}
+        {ed ? null : b.after}
       </div>
-    </div>
-  );
+    );
+  }
 };

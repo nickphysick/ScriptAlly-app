@@ -105,9 +105,12 @@ describe("edited and deleted through the card's step editor, by editActivity and
   const src = readFileSync("src/components/Queries.tsx", "utf8");
   const block = (from: string, len = 900) => src.slice(src.indexOf(from), src.indexOf(from) + len);
   it("the editor's save, its delete and the Notes tab's words each branch a reply before any step plan", () => {
-    const save = block('if (ed.kind === "reply") {\n                const snap');
+    /* Thread edit v1 — an open request's save goes through planRequestEdit; both writers come after the reply's return */
+    const save = block('if (ed.kind === "reply") {\n                const snap', 1600);
     expect(save).toContain("await editActivity(q.id, ed.activityId!");
+    expect(save.indexOf("planStepEdit")).toBeGreaterThan(-1);
     expect(save.indexOf("return;")).toBeLessThan(save.indexOf("planStepEdit"));
+    expect(save.indexOf("return;")).toBeLessThan(save.indexOf("planRequestEdit"));
     const del = block('if (ed.kind === "reply") {\n                const snap = await takeSnapshot(uid, [q.id]);\n                await deleteActivity');
     expect(del).toContain("await deleteActivity(ed.activityId!)");
     const words = block('if (st.kind === "reply") {');

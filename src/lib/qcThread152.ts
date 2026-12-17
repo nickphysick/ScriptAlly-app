@@ -73,6 +73,8 @@ export interface ThreadStepIn {
   sub?: string | null;
   /** Card replies v1 — a pass recorded with its kind: "A reply with feedback · Pacing, The voice", drawn above the words */
   lead?: string | null;
+  /** Thread edit v1 (BAKED 5) — a request a later request replaced (rule 3, `replacedById`): the desktop card fades it */
+  replaced?: boolean;
   /** the step's event key, where the status alone cannot say what it was (a declined offer is Withdrawn) */
   event?: string | null;
   /** Query card thread v1 — the step's own recorded materials as stored (lib/qc152Write storeMats); what lib/sendMatch
@@ -195,6 +197,8 @@ export type ThreadItem =
       flag?: string | null;
       /** Card replies v1 — a pass's kind and points, above its words */
       lead?: string | null;
+      /** Thread edit v1 (BAKED 5) — a partial a full replaced: faded on the desktop card, full strength on hover */
+      replaced?: boolean;
       /** §2.6 the agent's one quoted line */
       quote: string | null;
       /** §2.4 a nudge quotes the query it follows up, and counts itself from the 2nd */
@@ -208,9 +212,11 @@ export interface ThreadCtx {
   replyMs: number | null;
   /** the agent's stated reply time, weeks; null when not stated */
   agentWeeks: number | null;
-  /** Query card thread v1.1 (C2) — the desktop card asks for a "Same day" row between two steps on one day. Off
-   *  everywhere else (the agent card's History, the phone sheet), where v53 D9 stands: the day pill says it. */
-  sameDay?: boolean;
+  /** Thread edit v1 (BAKED 4, supersedes thread v1.1 C2's "Same day" row) — the desktop card asks for a row between two
+   *  steps only when this many days or more passed ("{n} days later"); between any others, only the thread's even gap.
+   *  Unset everywhere else (the agent card's History, the phone sheet), where v53 D9 stands: a row for any gap of a day
+   *  or more, none for the same day. */
+  stampFrom?: number;
 }
 
 /** what the step before is called in a tip */
@@ -288,9 +294,9 @@ export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): Threa
     if (i) {
       const p = S[i - 1];
       /* v152.2 §2.2 — one italic line on the next message's side; none when either neighbour has no date.
-         v53 (D9): none for the same day either ("Same day" is dropped; the day pill says it) — except on the desktop
-         card, which asks for it (thread v1.1 C2: every two dated steps have their row) */
-      if (p.ms != null && s.ms != null && (days(s.ms, p.ms) > 0 || (!!c.sameDay && days(s.ms, p.ms) === 0))) {
+         v53 (D9): none for the same day either ("Same day" is dropped; the day pill says it). Thread edit v1 (BAKED 4):
+         the desktop card draws one only at `stampFrom` days or more */
+      if (p.ms != null && s.ms != null && days(s.ms, p.ms) >= Math.max(1, c.stampFrom ?? 1)) {
         const n = Math.max(0, days(s.ms, p.ms));
         out.push({ t: "wait", key: `w-${s.key}`, label: waitWords(n), tip: waitTip(p, s, n, c), side: sideOf(s) });
       }
@@ -302,7 +308,7 @@ export function buildThread(steps: readonly ThreadStepIn[], c: ThreadCtx): Threa
       /* Controls: entry v1 — the note's date line ("Send by Fri 4 Dec" / "Reply expected by 15 Jan"), when it gave one */
       sub: s.kind === "reply" ? replyDateLine(s.reply?.dateMs ?? null, !!s.reply?.withYou) : s.sub ?? null, date: s.ms != null ? dayLabel(s.ms, c.nowMs) : "Not dated", dated: s.ms != null,
       stamp: s.ms != null ? stampOf(s.ms, c.nowMs) : null, dayMs: s.ms != null ? midnight(s.ms) : null,
-      chips: s.chips, via: s.via ?? null, tint: tintOf(s), grey: greyGlyph(s), ...(s.flagged ? { flag: s.flagged } : {}), ...(s.lead ? { lead: s.lead } : {}),
+      chips: s.chips, via: s.via ?? null, tint: tintOf(s), grey: greyGlyph(s), ...(s.flagged ? { flag: s.flagged } : {}), ...(s.lead ? { lead: s.lead } : {}), ...(s.replaced ? { replaced: true } : {}),
       quote: sideOf(s) === "them" && (s.quote ?? "").trim() ? s.quote!.trim() : null,
       follows: s.kind === "nudge" ? (q0?.ms != null ? `Query sent · ${dayLabel(q0.ms, c.nowMs)}` : "Query sent") : null,
       nth: s.kind === "nudge" && nudges >= 2 ? `${ordinal(nudges)} nudge` : null,

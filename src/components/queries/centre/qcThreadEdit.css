@@ -1,0 +1,90 @@
+/* Thread edit v1 (design-refs/card-replies-v1, screens 7–12, 15, 19) — a step edited in its own bubble (QcStepEditTe1).
+   ⚠️ DESKTOP ONLY: every rule sits inside `min-width: 768px` and is keyed to `.k169`, the desktop card. Colours and type
+   are the card's own (the navy #2a3a52, the ink #1c130f, --sp-rust, --sp-serif, the hairline #e3dbcf), never the ref's. */
+@media (min-width: 768px) {
+  /* ── BAKED 3, 8 — the edited bubble takes the full width and straightens; the rest of the thread and the footer step
+     back (dimmed, not clickable). The card's editing wash (data-lean="flat") is QcCard152's and stays. ── */
+  .k169 .qc152-th > .qc152-m.te1-ed { width: 100% !important; }
+  .k169 .qc152-m.te1-ed .qc152-bx { rotate: none !important; transform: none !important; }
+  .k169 .te1-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .k169 .te1-col > .qc152-bx { flex: none; }
+  .k169[data-qc168-open] .qc152-th > .qc152-m.te1-ed { opacity: 1 !important; }
+  .k169[data-qc168-open]:has(.te1-ed) .qc152-th > *:not(.te1-ed),
+  .k169[data-qc168-open]:has(.te1-ed) [data-qc1522="footer"] { opacity: .42 !important; pointer-events: none; }
+
+  /* ── BAKED 12 — saved words are clamped to four lines on the thread ── */
+  .k169 .qc152-th > .qc152-m:not(.te1-ed) .qc152-qt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+
+  /* ── the date: a button where the date was ── */
+  .k169 .te1-date { all: unset; box-sizing: border-box; cursor: pointer; white-space: nowrap; font: inherit; color: inherit; border-radius: 6px; padding: 1px 4px; margin: -1px -4px; }
+  .k169 .te1-date > span { font-size: .8em; opacity: .7; }
+  .k169 .te1-date:hover, .k169 .te1-date.on { background: rgba(42, 58, 82, .08); color: #2a3a52; }
+  .k169 .te1-date:focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+
+  /* ── BAKED 9 — the materials: chips with a ×, a dashed "+ Add", and the add list's dashed chips ── */
+  .k169 .te1-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .k169 .te1-chip { display: inline-flex; align-items: center; gap: 2px; min-height: 28px; padding: 0 3px 0 11px; border-radius: 999px; box-sizing: border-box;
+    background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; font: 400 14px/1.2 var(--sp-serif); color: #1c130f; }
+  .k169 .te1-cl { all: unset; font: inherit; color: inherit; }
+  .k169 button.te1-cl { cursor: pointer; text-decoration: underline dotted rgba(28, 19, 15, .4); text-underline-offset: 3px; }
+  .k169 button.te1-cl:hover { color: #2a3a52; }
+  .k169 .te1-cx { all: unset; cursor: pointer; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 400 16px/1 var(--sp-serif); color: #6f655c; }
+  .k169 .te1-cx:hover { background: #2a3a52; color: #fff; }
+  .k169 .te1-add, .k169 .te1-dash { all: unset; box-sizing: border-box; cursor: pointer; min-height: 28px; padding: 0 12px; border-radius: 999px; display: inline-flex; align-items: center;
+    border: 1px dashed #b9ae9f; font: 400 14px/1.2 var(--sp-serif); color: #2a3a52; background: transparent; }
+  .k169 .te1-add:hover, .k169 .te1-dash:hover, .k169 .te1-add.on { border-color: #2a3a52; background: rgba(42, 58, 82, .06); }
+  .k169 :is(.te1-cl, .te1-cx, .te1-add, .te1-dash, .te1-lk, .te1-btn):focus-visible { outline: 2px solid #2a3a52; outline-offset: 2px; }
+
+  /* the body under the bubble's rows */
+  .k169 .te1-body { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .k169 .te1-body:empty { display: none; }
+  .k169 .te1-addl { display: flex; flex-wrap: wrap; gap: 6px; }
+  .k169 .te1-pick { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; }
+  .k169 .te1-pf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+  /* ── BAKED 15 — text boxes: white, a hairline edge, a soft ring on focus ── */
+  .k169 .te1-ta, .k169 .te1-in { box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #d9d0c3; border-radius: 10px; padding: 9px 12px;
+    font: 400 15px/1.45 var(--sp-serif); color: #1c130f; outline: none; transition: box-shadow .15s ease, border-color .15s ease; }
+  .k169 .te1-ta { resize: vertical; min-height: 72px; }
+  .k169 .te1-ta:focus, .k169 .te1-in:focus { border-color: #2a3a52; box-shadow: 0 0 0 3px rgba(42, 58, 82, .14); }
+  .k169 .te1-or .te1-in { width: auto; padding: 5px 10px; font-size: 14px; }
+
+  /* the small choices that ride along (how it went, the package, what a reply was) */
+  .k169 .te1-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .k169 .te1-seg > button { all: unset; cursor: pointer; min-height: 28px; padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; box-sizing: border-box;
+    box-shadow: inset 0 0 0 1px #e3dbcf; background: #fff; font: 400 14px/1.2 var(--sp-serif); color: #1c130f; }
+  .k169 .te1-seg > button.on { background: #2a3a52; color: #fff; box-shadow: none; }
+  .k169 .te1-chk { display: inline-flex; align-items: center; gap: 8px; font: 400 14px var(--sp-serif); color: #1c130f; }
+
+  /* ── BAKED 11 — the date panel under the bubble ── */
+  .k169 .te1-panel { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px #e3dbcf; }
+  .k169 .te1-ph { font: 500 15px var(--sp-serif); color: #1c130f; }
+  .k169 .te1-big { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .k169 .te1-big > b { font: 500 22px var(--sp-serif); color: #1c130f; }
+  .k169 .te1-big > span, .k169 .te1-ends, .k169 .te1-or, .k169 .te1-same { font: 400 13.5px var(--sp-serif); color: #6f655c; }
+  .k169 .te1-same { margin: 0; font-style: italic; }
+  .k169 .te1-sl { width: 100%; accent-color: #2a3a52; }
+  .k169 .te1-ends { display: flex; justify-content: space-between; gap: 10px; }
+  .k169 .te1-or { display: flex; align-items: center; gap: 10px; }
+  .k169 .te1-rd { display: flex; align-items: center; gap: 10px; font: 400 13.5px var(--sp-serif); color: #6f655c; }
+
+  /* ── BAKED 13, 14 — the actions under the bubble, and the delete asked in place ── */
+  .k169 .te1-acts, .k169 .te1-del { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .k169 .te1-sp { flex: 1 1 auto; }
+  .k169 .te1-del { padding: 10px 12px; border-radius: 12px; background: #fbf2ee; box-shadow: inset 0 0 0 1px #f0d9cf; font: 400 14.5px/1.4 var(--sp-serif); color: #1c130f; }
+  .k169 .te1-del > span:first-child { flex: 1 1 260px; }
+  .k169 .te1-lk { all: unset; cursor: pointer; font: 400 14.5px var(--sp-serif); color: #2a3a52; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .k169 .te1-lk.rust { color: var(--sp-rust); text-decoration: none; }
+  .k169 .te1-lk.rust:hover { text-decoration: underline; }
+  .k169 .te1-btn { all: unset; box-sizing: border-box; cursor: pointer; height: 36px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center;
+    background: #2a3a52; color: #fff; font: 500 14.5px var(--sp-serif); white-space: nowrap; }
+  .k169 .te1-btn:disabled { opacity: .45; cursor: default; }
+  .k169 .te1-btn.rust { background: transparent; color: var(--sp-rust); box-shadow: inset 0 0 0 1.5px var(--sp-rust); }
+  .k169 .te1-hint { font: italic 400 13.5px var(--sp-serif); color: #6f655c; }
+
+  /* ── Phase 3 · BAKED 16 — a note (chase, holding reply, note) edited in place: white with an ink ring; its date is
+     the "· 16 Dec ▾" button, its words the white box. Its pencil shows on hover or focus, as every step's does. ── */
+  .k169 .qc152-m.oc-note.te1-ed .qc152-bx { background: #fff !important; box-shadow: inset 0 0 0 1.5px #1c130f !important; }
+  .k169 .qc152-m.oc-note.te1-ed .te1-date { color: #6f655c; font-size: 13.5px; }
+  .k169 .qc152-m.oc-note.te1-ed .te1-body { margin-top: 8px; }
+}

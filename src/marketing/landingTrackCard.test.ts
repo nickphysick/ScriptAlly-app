@@ -126,7 +126,7 @@ describe("the card", () => {
     const phone = renderToStaticMarkup(React.createElement(HeroCard, { host: { current: null }, variant: "phone" }));
     expect(phone).not.toMatch(/mk-now|mk-was|Matches what they asked for/);
   });
-  it("draws Query card thread v1.1 on the desktop: the glyph over the date, the 38px rows, room for the tilt", () => {
+  it("draws Query card thread v1.1 on the desktop: the glyph over the date (rows and room now Thread edit v1's)", () => {
     const h = markup(), css = bare(read("trackCard.css"));
     /* C1 — every desk message has one meta column, the glyph first (above) and the date under it; no hidden room copy */
     const metas = h.match(/<span class="mk-qc-ts mk-qc-meta" data-hc="meta"><span class="mk-qc-mg" data-hc="glyph">[\s\S]*?<\/span><span class="mk-qc-md" data-hc="date">/g) ?? [];
@@ -134,9 +134,14 @@ describe("the card", () => {
     expect(h, "no room kept on the last line on the desk").not.toContain("mk-qc-tsp");
     expect(css).toMatch(/\.mk-qc-meta \{[^}]*grid-column: 2;[^}]*align-self: center;[^}]*flex-direction: column;/);
     expect(css).toMatch(/\.mk-qc-mg \{[^}]*width: 18px; height: 18px;/);
-    /* C2 and C3 — the row at 38px, never collapsing; the step in focus 10px above and 9px below */
-    expect(css).toMatch(/\.mk-qc-later \{[^}]*flex: none; height: 38px;/);
-    expect(css).toMatch(/\.mk-qc-m\.mk-now \{ margin: 10px 0 9px; \}/);
+    /* Thread edit v1 (BAKED 4, supersedes C2 and C3) — one even gap, no margin on the step in focus; a row only for a wait
+       of 14 days or more, 30px, its words centred; the shorter waits stay in the markup, marked, and are not drawn */
+    expect(css).toMatch(/\.mk-qc-th \{ gap: 18px; \}/);
+    expect(css).toMatch(/\.mk-qc-later \{[^}]*flex: none; height: 30px;/);
+    expect(css).toMatch(/\.mk-qc-later\[data-short\] \{ display: none !important; \}/);
+    expect(css).not.toMatch(/\.mk-qc-m\.mk-now \{ margin: 10px 0 9px; \}/);
+    const rows = h.match(/<div class="mk-qc-later" data-hc="later"( data-short="")?>[^<]*<\/div>/g) ?? [];
+    expect(rows.map((r) => [/data-short/.test(r), r.replace(/<[^>]+>/g, "")])).toEqual([[false, "36 days later"], [true, "2 days later"], [false, "58 days later"], [true, "13 days later"]]);
   });
   it("draws Thread lifecycle v2 on the desktop: the live step lined, blocked and tiled; every earlier one settled", () => {
     const h = markup(), css = bare(read("trackCard.css"));

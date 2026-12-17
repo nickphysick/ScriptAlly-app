@@ -62,7 +62,6 @@ import { CardMenu, CardMenuItem, Edit168Ctx, EditPen, mut168, useEditRule168 } f
 import "./qcv168.css";
 /* Query card v169 — the eye-catching card, on a desktop only (`.k169`) */
 import { fullDay, offerLine169, quietFoot169, quoteOfQuery, heard169, heardWords169, inFocus169, lifeVars, materialCount, roles169, sinceLine, waitShare } from "../../../lib/qcard169";
-import { Behind169 } from "./QcThread169";
 import { Track169 } from "./QcTrack169";
 import { useIsMobile } from "../../shell/mobileChrome";
 import "./qcard169.css";
@@ -175,6 +174,8 @@ const CLIP = <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke=
 const BOOK = <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#5f5a53" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 5.5c2.8-1.3 5.8-1.3 8.5.6 2.7-1.9 5.7-1.9 8.5-.6v13c-2.8-1.3-5.8-1.3-8.5.6-2.7-1.9-5.7-1.9-8.5-.6z" /><path d="M12 6.1v13" /></svg>;
 
 /** the queries this page session has already opened: the thread builds in only the first time */
+/** Thread edit v1 (BAKED 4) — the desktop card stamps "{n} days later" only from this many days */
+export const STAMP_FROM = 14;
 const built = new Set<string>();
 
 /** one dark tip at a time, portalled to body (§2.4) — exported for the agent card's "why" tips (Agent card v2.2 B7) */
@@ -272,6 +273,22 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   const why = useWhy(tip);
   const view = p.view ?? "read";
   const rootRef = useRef<HTMLDivElement>(null);
+  /* Thread edit v1 (check e) — THE EDITED BUBBLE'S TOP STAYS PUT. A thread shorter than its pane stands on a flexible
+     spacer (`.k169 .qc152-th::before`) that shrinks as the opened bubble grows, which would lift it (measured on the To-do
+     drawer's card: 112px → 34px). The pencil records the row's top; while the step is open the thread's min-height gives
+     the spacer back what the bubble took, and it is cleared when the step closes. */
+  const pin = useRef<{ id: string; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const th = rootRef.current?.querySelector<HTMLElement>("[data-qc152='thread']");
+    if (!th) return;
+    const row = p.editingId && pin.current?.id === p.editingId ? th.querySelector<HTMLElement>(":scope > [data-te1='edit']") : null;
+    if (!row || mut168("TE1P")) { th.style.minHeight = ""; if (!p.editingId) pin.current = null; return; }
+    const fit = () => { const d = (pin.current?.top ?? row.offsetTop) - row.offsetTop; if (Math.abs(d) >= 1) th.style.minHeight = `${Math.max(0, th.offsetHeight + d)}px`; };
+    fit();
+    const ro = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
+    ro?.observe(row);
+    return () => { ro?.disconnect(); };
+  }, [p.editingId]);
   const [popOpen, setPopOpen] = useState<string | null>(null);
   const [rootEl, setRootEl] = useState<HTMLElement | null>(null);
   useLayoutEffect(() => { setRootEl(rootRef.current); }, []);
@@ -344,7 +361,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
   };
   const queryStepId = firstStepOf(d.steps, (x) => x.status === QueryStatus.QUERIED && !x.kind)?.activityId ?? null;
   const openStep = (id: string | null) => { p.onTab("tracking"); p.onEditStep(id); };
-  const thread: ThreadItem[] = buildThread(d.steps, { first, nowMs, state: d.state, replyMs: d.replyMs, agentWeeks: d.agentWeeks, sameDay: k169 });
+  const thread: ThreadItem[] = buildThread(d.steps, { first, nowMs, state: d.state, replyMs: d.replyMs, agentWeeks: d.agentWeeks, ...(k169 ? { stampFrom: STAMP_FROM } : {}) });
   const box = replyBox({ state: d.state, status: r.status, first, nowMs, dueMs: d.dueMs, replyMs: d.replyMs, closedMs: d.closedMs, steps: d.steps, quietWeeks: d.quietWeeks, reason: d.reason ?? null, nudged: d.nudged });
   const [buildId, setBuildId] = useState<string | null>(null);
   /* §2.8 the fold opens for this card only, and folds again when the card reopens */
@@ -617,11 +634,12 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
      which roles169 gives its own role when it is the agent's latest reply (it is then the newest step). roles169 is not
      changed. */
   const liveKey = roles ? ([...roles].find(([, v]) => inFocus169(v))?.[0] ?? [...roles].find(([, v]) => v === "offer" || v === "pass")?.[0] ?? null) : null;
+  /* Thread edit v1 (BAKED 2) — the agent's seal shows on their latest reply only (a note is never one); every other step of
+     theirs keeps the seal's column, so one left edge holds for the agent's side and the notes (BAKED 1) */
+  const sealKey = k169 ? [...thread].reverse().find((x) => x.t === "msg" && x.side === "them" && x.kind !== "reply")?.key ?? null : null;
   const share = k169 && r.status === QueryStatus.QUERIED && d.state === "agent" ? waitShare(r.sentMs ?? null, d.replyMs, nowMs) : null;
   const trackingPane = (
     <div className={`qc152-th${buildId === r.id && !k169 ? " build" : ""}`} data-qc152="thread" data-steps={msgIdx.length}>
-      {k169 ? <Behind169
-        sig={`${r.id}|${shown.map((x) => x.key).join()}|${unfold}|${showDraft}|${p.editingId ?? ""}`} /> : null}
       {folded ? (
         <button type="button" className="qc152-coll" data-qc152="fold" onClick={() => setUnfold(true)}>{folded} earlier {folded === 1 ? "step" : "steps"} · show</button>
       ) : null}
@@ -633,8 +651,21 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
           return <div key={rk(it.key)} className={`qc1522-lt ${it.side}${out ? " qc160-out" : ""}`} data-qc152="wait" data-qc1522="wait" data-side={it.side} data-label={it.label} data-rk={rk(it.key)} title={it.tip ?? undefined}
             data-leaving={out ? "" : undefined} aria-hidden={out || undefined} inert={out || undefined} style={playing ? { animationDelay: `${150 + i * 200}ms` } : undefined}>{k169 ? <span className="k169-gl">{it.label}</span> : it.label}</div>;
         }
-        if (p.editingId && it.activityId === p.editingId && p.editNode) return <React.Fragment key={it.key}>{p.editNode}</React.Fragment>;
         const out = outKeys.has(it.key);
+        /* Thread edit v1 (BAKED 7) — the step being edited is this same bubble made editable: the editor (QcStepEditTe1)
+           is handed the bubble as `bubbleOf`, settled (straightened), full width, with no pencil */
+        if (p.editingId && it.activityId === p.editingId && p.editNode) {
+          const node = React.isValidElement<{ bubbleOf?: unknown }>(p.editNode) && k169 && !mut168("TE1E")
+            ? React.cloneElement(p.editNode, { bubbleOf: (edit: NonNullable<React.ComponentProps<typeof Bubble>["edit"]>, ec: React.ReactNode) => (
+              <Bubble wordsFirst side={it.side} status={it.status} kind={it.kind} title={roles?.get(it.key) === "offer" ? offerLine169(first) : it.title} date={it.date} dated={it.dated}
+                stamp={it.stamp} q169={roles ? { role: roles.get(it.key) ?? null, live: false, quote: it.kind === "nudge" ? quoteOfQuery(thread) : null, vars: lifeVars(it.status, it.side, it.kind) } : null}
+                tint={it.tint} grey={it.grey} initials={r.initials} chips={ec ?? chips(it.chips, it.key)} via={it.via} quote={null} follows={it.follows} nth={it.nth} sub={null} noteSub={it.t === "msg" && it.lead ? it.lead : null}
+                className={["te1-ed", it.side === "them" && it.key !== sealKey ? "k169-ghost" : ""].filter(Boolean).join(" ")}
+                outer={{ "data-qc152": "msg", "data-te1": "edit", "data-rk": rk(it.key), "data-side": it.side, "data-status": it.status ?? undefined, "data-kind": it.kind ?? undefined, "data-activity": it.activityId }}
+                edit={edit} />) })
+            : p.editNode;
+          return <React.Fragment key={it.key}>{node}</React.Fragment>;
+        }
         const clip = desk.clip && (it.activityId === desk.clip.key || it.key === desk.clip.key) ? desk.clip : null;
         const checking = !!desk.checkKey && (it.activityId === desk.checkKey || it.key === desk.checkKey);
         const stamped = !!desk.stampKey && (it.activityId === desk.stampKey || it.key === desk.stampKey);
@@ -646,7 +677,7 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
               fullDate={k169 && it.dayMs != null ? fullDay(it.dayMs) : null}
               confirm={!!matched?.has(it.key)}
               tint={it.tint} grey={it.grey} initials={r.initials} chips={clip ? clipChip(clip) : chips(it.chips, it.key)} via={it.via} quote={it.quote} follows={it.follows} nth={it.nth} sub={it.sub} noteSub={it.t === "msg" && it.lead ? it.lead : null}
-              className={[(p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
+              className={[k169 && it.side === "them" && it.key !== sealKey ? "k169-ghost" : "", k169 && it.replaced ? "k169-rp" : "", (p.freshKey && (it.activityId === p.freshKey || it.key === p.freshKey) && !alias.current.map.has(it.key)) || enter.includes(it.key) ? "new" : "", checking ? "qc153-chk" : "", stamped ? "qc153-lgd" : "", out ? "qc160-out" : ""].filter(Boolean).join(" ") || undefined}
               mark={checking ? <span className="qc153-chkw" data-qc153="checking">Checking</span> : stamped ? <span className="qc153-stamp" data-qc153="logged">Logged</span> : null}
               outer={{ "data-qc152": "msg", "data-rk": rk(it.key), "data-side": it.side, "data-status": it.status ?? undefined, "data-kind": it.kind ?? undefined, "data-activity": it.activityId, "data-field": it.key === "field-nudge" ? "" : undefined,
                 "data-qc168-host": live168 && it.key !== "field-nudge" && !out ? "" : undefined,
@@ -654,7 +685,11 @@ export const QcCard152: React.FC<QcCard152Props> = (p) => {
               /* v161 — a nudge drawn from the query's field has no activity to edit. v168 — the pencil on the bubble's
                  corner (the "✎ Edit" pill is gone); it opens that step where its bubble is */
               after={it.key === "field-nudge" || !live168 || out ? null : <EditPen label={it.title} data={{ "data-qc168-k": `step:${it.activityId ?? it.key}` }}
-                onOpen={() => g168(() => p.onEditStep(it.activityId ?? null))} />} />
+                onOpen={() => g168(() => {
+                  const row = it.activityId ? rootRef.current?.querySelector<HTMLElement>(`[data-qc152='thread'] > [data-activity='${CSS.escape(it.activityId)}']`) : null;
+                  pin.current = row && it.activityId ? { id: it.activityId, top: row.offsetTop } : null;
+                  p.onEditStep(it.activityId ?? null);
+                })} />} />
           </React.Fragment>
         );
       }), ...draftNode]}

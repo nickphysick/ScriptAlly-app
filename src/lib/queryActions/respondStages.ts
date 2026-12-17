@@ -249,6 +249,13 @@ const unitOf = (s: Sample): "chapters" | "pages" | "words" => (s.unit === "pages
 /** v1.2 (ruling 16 Dec) — a section further in keeps where it starts on the step (the query's v54 shape); a sample from the
  *  opening writes neither key, so it is the record it always was */
 const fromOf = (s: Sample): Pick<StepMaterial, "from" | "fromUnit"> => (s.sect && s.from > 1 ? { from: s.from, fromUnit: s.fu ?? defFromUnit(s.unit) } : {});
+/** Thread edit v1 — a sample, as a step stores it (the same shape askedMaterials writes) */
+export const sampleMaterial = (s: Sample): StepMaterial => ({ kind: "sample", unit: unitOf(s), n: s.amt, ...fromOf(s) });
+/** …and back, for the sample control: a stored sample with no amount opens empty */
+export function sampleOfMaterial(m: StepMaterial): Sample {
+  const from = typeof m.from === "number" && m.from > 1 ? m.from : 1;
+  return { unit: m.unit === "pages" || m.unit === "words" ? m.unit : "chapters", amt: typeof m.n === "number" && m.n > 0 ? m.n : 0, from, sect: from > 1, fu: m.fromUnit ?? null };
+}
 export function askedMaterials(a: RespAnswers): StepMaterial[] {
   /* "didn't say" saves none; the typed words still go, as text the writer's check keeps as the reply's note */
   if (a.ask.none) return a.otherTx.trim() ? [{ kind: "other", text: a.otherTx.trim().slice(0, 80) }] : [];

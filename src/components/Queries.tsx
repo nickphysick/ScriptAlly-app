@@ -161,9 +161,9 @@ import { readMat } from "../lib/qcThread152";
 import { dependents, STEP_LABEL, type LogStep, type StepType } from "../lib/qcLogic152";
 import type { MatEnv } from "./queries/centre/QcEdit152";
 import { QcComposer1522, type ComposerCtx, type ComposerSave, type Journey, type ReplyType } from "./queries/centre/QcComposer1522";
-import { QcStepEdit1522 } from "./queries/centre/QcStepEdit1522";
+import { QcStepEditTe1 } from "./queries/centre/QcStepEditTe1";
 import type { QuoteIn } from "./queries/centre/QcNotes158";
-import { holdsPages, planDetails1522, planReply, planSigned, planStepEdit, planTell, planUnpass } from "../lib/qc1522Write";
+import { holdsPages, planDetails1522, planReply, planRequestEdit, planSigned, planStepEdit, planTell, planUnpass } from "../lib/qc1522Write";
 import type { FootAct } from "../lib/qcFoot1522";
 import type { Snapshot } from "../lib/queryActions/snapshot";
 import { inUseId as inUseBookVersion } from "../lib/versionsV2";
@@ -6343,10 +6343,13 @@ export const Queries: React.FC<{
         const words0 = typeof (evStore.get(ed.activityId) as { replyNote?: unknown } | undefined)?.replyNote === "string" ? String((evStore.get(ed.activityId) as { replyNote?: string }).replyNote) : (ed.quote ?? "");
         const isQueryStep = ed.status === QueryStatus.QUERIED && !ed.kind;
         const kind = fixKind(ed);
+        const mats0 = storedMats(ed.activityId) ?? (ed.status === QueryStatus.QUERIED ? asMats(ed.chips.map((c) => c.label)) : []);
+        const isRequest = ed.status === QueryStatus.PARTIAL_REQUESTED || ed.status === QueryStatus.FULL_REQUESTED || ed.status === QueryStatus.REVISE_RESUBMIT;
+        /* Thread edit v1 — the step is edited in its own bubble (QcStepEditTe1); the phone's sheet keeps QcStepEdit1522 */
         edit1522 = (
-          <QcStepEdit1522 key={ed.activityId} id={ed.activityId} onReopen={() => { setQc1522J(null); setQc1522Draft(null); setQc1522Edit(ed.activityId!); }} side={side152(ed)} status={ed.status} kind={ed.kind} title={stepTitle152(ed, first)} ms={ed.ms ?? new Date(now).setHours(0, 0, 0, 0)}
-            mats={storedMats(ed.activityId) ?? (ed.status === QueryStatus.QUERIED ? asMats(ed.chips.map((c) => c.label)) : [])}
-            request={ed.status === QueryStatus.PARTIAL_REQUESTED || ed.status === QueryStatus.FULL_REQUESTED || ed.status === QueryStatus.REVISE_RESUBMIT}
+          <QcStepEditTe1 key={ed.activityId} book={bookOf(manuscripts.find((m) => m.id === q.manuscriptId)?.wordCount ?? null)} id={ed.activityId} onReopen={() => { setQc1522J(null); setQc1522Draft(null); setQc1522Edit(ed.activityId!); }} side={side152(ed)} status={ed.status} kind={ed.kind} title={stepTitle152(ed, first)} ms={ed.ms ?? new Date(now).setHours(0, 0, 0, 0)}
+            mats={mats0}
+            request={isRequest}
             sendStep={!ed.kind && (ed.status === QueryStatus.PARTIAL_SENT || ed.status === QueryStatus.FULL_SENT || ed.status === QueryStatus.RESUBMITTED)}
             words={words0} first={first} env={env} nowMs={now} floorMs={i > 0 ? dated[i - 1].ms : null} ceilMs={i >= 0 && i < dated.length - 1 ? dated[i + 1].ms : null}
             deleteText={deleteText1} busy={qc152Busy}
@@ -6366,8 +6369,11 @@ export const Queries: React.FC<{
                 return;
               }
               const [existing, feed] = await Promise.all([readLog(uid, q.id), readFeed(uid, q.id)]);
-              const plan = planStepEdit({ uid, q, agent: ag, ms, existing, feed, nowMs: Date.now(), quietWeeks: qcQuietWeeks },
-                { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats }, side152(ed) === "them" ? v.words : null, !!v.again);
+              /* Thread edit v1 (BAKED 9) — an open request's materials go through the journey's "Changed what they want" */
+              const pcx = { uid, q, agent: ag, ms, existing, feed, nowMs: Date.now(), quietWeeks: qcQuietWeeks };
+              const stepX = { id: ed.activityId!, kind, dayMs: v.dayMs, materials: v.mats };
+              const plan = isRequest ? planRequestEdit(pcx, stepX, mats0, side152(ed) === "them" ? v.words : null)
+                : planStepEdit(pcx, stepX, side152(ed) === "them" ? v.words : null, !!v.again);
               if (isQueryStep && (v.how !== undefined || v.pkgId !== undefined)) {
                 /* the old details save's own fields (lib/qc1522Write planDetails1522), riding the step's plan: one write, one undo */
                 const k = v.pkgId ? packages.find((x) => x.id === v.pkgId) : null;
