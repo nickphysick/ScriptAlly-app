@@ -81,4 +81,10 @@
   .k169 .te1-btn:disabled { opacity: .45; cursor: default; }
   .k169 .te1-btn.rust { background: transparent; color: var(--sp-rust); box-shadow: inset 0 0 0 1.5px var(--sp-rust); }
   .k169 .te1-hint { font: italic 400 13.5px var(--sp-serif); color: #6f655c; }
+
+  /* ── Phase 3 · BAKED 16 — a note (chase, holding reply, note) edited in place: white with an ink ring; its date is
+     the "· 16 Dec ▾" button, its words the white box. Its pencil shows on hover or focus, as every step's does. ── */
+  .k169 .qc152-m.oc-note.te1-ed .qc152-bx { background: #fff !important; box-shadow: inset 0 0 0 1.5px #1c130f !important; }
+  .k169 .qc152-m.oc-note.te1-ed .te1-date { color: #6f655c; font-size: 13.5px; }
+  .k169 .qc152-m.oc-note.te1-ed .te1-body { margin-top: 8px; }
 }
