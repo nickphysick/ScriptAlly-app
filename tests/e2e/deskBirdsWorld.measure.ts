@@ -16,7 +16,8 @@
  *   DBW-7  v1.2: zoomed in, rows and bars grow (no name column at any zoom — V12-2 in deskBirdsV12)
  *   DBW-8  200% zoom (1920 × 1080 at 2×: a 960 × 540 page): the band's controls all inside the band, nothing clipped
  *   DBW-9  the peek: a click opens it, with its one button; Escape closes it
- *   DBW-13 v1.2: + / − keep the day at 72% across (they replace v1.1's level switch)
+ *   DBW-13 v1.2: + / − keep the day at 72% across (they replace v1.1's level switch). Birds-eye first v1.1 (C1): with
+ *     Today on screen they keep TODAY where it is on screen
  *   DBW-10 v1.1: once a wheel over the sheet has scrolled the page until the toolbar sticks, the whole sheet is on screen,
  *          its band clear of the toolbar (the page scrolled until the toolbar strip sticks; the
  *          sheet sized to the room under it), at least 420px
@@ -225,11 +226,12 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     for (const r of reads) expect(r.got, "DBW-5").toBe(r.want);
     await page.mouse.move(box.x - 40, box.y - 40);
 
-    /* DBW-13 — v1.2: "=" keeps the day at 72% across; DBW-7 — rows and bars grow with the zoom */
+    /* DBW-13 — Birds-eye first v1.1: "=" keeps Today where it is on screen (it opens on screen); DBW-7 — rows grow with the zoom */
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     const at72 = () => page.locator('[data-dbw="sheet"]').evaluate((el) => {
       const d = (el as HTMLElement).dataset, s = el.querySelector<HTMLElement>('[data-dbw="scroll"]')!;
-      return { day: (s.scrollLeft + (s.clientWidth - Number(d.nc)) * 0.72 - Number(d.gut ?? 0)) / Number(d.ppd) + Number(d.d0), rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
+      const t = el.querySelector<HTMLElement>('[data-dbw="today-pill"]')!.getBoundingClientRect();
+      return { day: t.left + t.width / 2 - s.getBoundingClientRect().left, rh: Number(d.rh), bh: Number(d.bh), z: Number(d.z) };
     });
     const a0 = await at72();
     await zoomIn(page);
@@ -237,9 +239,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) {
     await zoomIn(page);
     const a2 = await at72();
     L.anchor = { a0, a1, a2 };
-    expect(Math.abs(a1.day - a0.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
-    expect(Math.abs(a2.day - a1.day), "DBW-13 the day at 72% stays").toBeLessThanOrEqual(1);
-    expect(a1.rh > a0.rh && a2.rh > a1.rh && a2.bh > a0.bh, "DBW-7 rows and bars grow").toBe(true);
+    expect(Math.abs(a1.day - a0.day), "DBW-13 Today stays where it is on screen (px)").toBeLessThanOrEqual(2);
+    expect(Math.abs(a2.day - a1.day), "DBW-13 Today stays where it is on screen (px)").toBeLessThanOrEqual(2);
+    expect(a1.rh >= a0.rh && a2.rh >= a1.rh, "DBW-7 rows never shrink as the zoom grows").toBe(true);
     await shot(page, `zoomed-${vp.width}`);
 
     /* DBW-6 — today scrolled out, zoomed in: the chip at the edge, and it brings today back */

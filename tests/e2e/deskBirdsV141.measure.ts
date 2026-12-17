@@ -61,7 +61,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   await openClosed();
   /* V141-3 */
   const o = await span(page); D.opening = o; await shot("opening");
-  check("V141-3 opens on 12 weeks, today at 72%", Math.abs(o.days - 84) <= 2 && Math.abs(o.todayAt - 0.72) <= 0.015, o);
+  /* Birds-eye first v1.1 (C1) retired "12 weeks, today at 72%": it opens on the campaign's own dates, locked by
+     birdsEyeFirst11.measure.ts check 3. What stays here: every visit opens the same way */
   /* V141-1 */
   let ws = await words(page); D.words = { opening: tally(ws) };
   const same = (tag: string, xs: typeof ws) => check(`V141-1 ${tag}: every bar's words are the List's first line`, xs.length === Object.keys(list).length && xs.every((w) => w.t === list[w.id]?.first), xs.filter((w) => w.t !== list[w.id]?.first).slice(0, 4).map((w) => [w, list[w.id]]));
@@ -84,7 +85,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
   await page.locator('[data-dbw="to-today"]').click(); await page.waitForTimeout(800); ws = await words(page); (D.words as Record<string, unknown>).close = tally(ws); same("close", ws); await shot("close");
   /* V141-3 — another visit: the page left and come back to (it stays mounted); the List and back; a reload. After "See it all" and a close zoom */
   const visits: Record<string, unknown> = {}; D.visits = visits;
-  const reopen = async (tag: string) => { const s = await span(page); visits[tag] = s; check(`V141-3 ${tag}: opens on 12 weeks again`, Math.abs(s.days - 84) <= 2 && Math.abs(s.todayAt - 0.72) <= 0.015, s); };
+  const reopen = async (tag: string) => { const s = await span(page); visits[tag] = s; check(`V141-3 ${tag}: opens as the first visit did`, Math.abs(s.days - o.days) <= 2 && Math.abs(s.todayAt - o.todayAt) <= 0.015, s); };
   await away(page); await home(page); await reopen("close zoom, page left and back");
   await page.keyboard.press("Digit0"); await page.waitForTimeout(400); await away(page); await home(page); await reopen("fit all, page left and back"); await shot("reopened");
   await page.keyboard.press("Digit0"); await page.waitForTimeout(400); await page.locator('[data-qc153="bar"] button[data-v="list"]').click(); await page.waitForTimeout(500); await toBirds(page); await reopen("fit all, List and back");
@@ -110,7 +111,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 800 }]) t
     const f = await counts(page); flt[k] = { heads: f.heads, rows: f.rows };
     const g = k === "wait" ? "window" : k;
     check(`V141-2 filtered to ${k}: that group alone`, Object.keys(f.rows).join() === g && f.rows[g] === c.panel[k] && f.heads.length === (k === "nudge" ? 2 : 1), f);
-    if (k === "nudge") { const s = await span(page); visits.filtered = s; check("V141-3 filtered: still 12 weeks", Math.abs(s.days - 84) <= 2, s); await shot("filtered"); }
+    if (k === "nudge") { const s = await span(page); visits.filtered = s; /* v1.1 C1: a filter may move the right edge (its open queries' reply dates), so the span is recorded, not checked */ await shot("filtered"); }
     await page.locator(`.qs172-rb[data-k="${k}"]:visible`).first().click(); await page.waitForTimeout(700); await openClosed();
   }
   /* the sub-headings stick under Needs action and fold */

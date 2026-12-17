@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { QueryStatus as Q } from "../types";
 import type { QcRow } from "./qcSummary";
 import { DAY, type BwRow } from "./birdsWorld";
-import { DB_OPEN_DAYS, dbOpenZoom, dbScale, reachedStatus } from "./deskBirds";
+import { DB_DISC_COMPACT, DB_GUT, dbBarH, dbCompact, dbRowH, dbOpenRange, dbOpenScroll, dbOpenZoom, dbScale, reachedStatus, todayAt } from "./deskBirds";
 import { nextCell172 } from "./nextCell172";
 import { birdsCard, birdsFull, birdsWords } from "./birdsCard";
 
@@ -56,18 +56,28 @@ describe("Birds-eye's words are the List's Next cell", () => {
 });
 describe("Birds-eye's opening view and disc", () => {
   const bw = (d: number, due: number | null): BwRow => ({ id: `${d}`, name: "", agency: "", status: Q.QUERIED, you: false, sendBy: false, closed: false, outcome: "", ev: [{ d, status: Q.QUERIED }], due, fromMs: null, toMs: null, pasts: "", dueMs: null });
-  it("about 12 weeks across the chart, right of the column", () => {
-    const rows = [bw(-200, -100), bw(-20, 40)];
-    for (const w of [992, 832, 1400]) { const s = dbScale(rows, dbOpenZoom(rows, w), w); expect((w - s.nc) / s.PPD).toBeCloseTo(DB_OPEN_DAYS, 6); }
+  /* Birds-eye first v1.1 (C1) retired v1.4's "12 weeks, today at 72%, fit all under 12 weeks": it opens on the campaign's
+     own dates, first query to last expected reply */
+  it("the opening range: 5 days before the first query (at most 183 back), 7 after the last reply date (28 to 98 ahead)", () => {
+    expect(dbOpenRange([bw(-20, 60), bw(-10, 30)])).toEqual({ L: -25, R: 67 });
+    expect(dbOpenRange([bw(-300, 10), bw(-10, 30)]).L).toBe(-183);
+    expect(dbOpenRange([bw(-10, 5)]).R).toBe(28);
+    expect(dbOpenRange([bw(-10, 200)]).R).toBe(98);
+    /* the first query is the whole campaign's, never the part a filter leaves (inside the track drawn: its 60 days at
+       least); closed queries' dates never stretch it */
+    expect(dbOpenRange([bw(-100, 40)], -120).L).toBe(-114);
+    expect(dbOpenRange([bw(-10, 40)], -120).L).toBe(-60);
+    expect(dbOpenRange([{ ...bw(-10, 90), closed: true, due: null }, bw(-10, 20)]).R).toBe(28);
   });
-  it("a campaign shorter than that opens at fit all", () => {
-    expect(dbOpenZoom([bw(-6, 50), bw(-3, 39), bw(0, 84)], 992)).toBe(1);
-    expect(dbOpenZoom([bw(-83, 10)], 992)).toBe(1);
-    expect(dbOpenZoom([bw(-84, 10), bw(-10, 70)], 992)).toBeGreaterThan(1);
-    expect(dbOpenZoom([], 992)).toBe(1);
-    /* v1.4.1: the whole campaign decides, never the part a filter leaves */
-    expect(dbOpenZoom([bw(-10, 40)], 992, -200)).toBeGreaterThan(1);
-    const s = dbScale([bw(-10, 40)], dbOpenZoom([bw(-10, 40)], 992, -200), 992); expect((992 - s.nc) / s.PPD).toBeCloseTo(DB_OPEN_DAYS, 6);
+  it("opens with [L, R] across the visible chart, today wherever that puts it", () => {
+    for (const w of [992, 1288, 1680]) {
+      const a = [bw(-14, 70), bw(-7, 50)], { L, R } = dbOpenRange(a), s = dbScale(a, dbOpenZoom(a, w), w), left = dbOpenScroll(s, L);
+      expect(s.X(L) - left).toBeCloseTo(s.nc + DB_GUT, 6);
+      expect(s.X(R) - left).toBeLessThanOrEqual(w);
+      const t = todayAt(s, left, w); expect(t).toBeGreaterThan(0.15); expect(t).toBeLessThan(0.35);
+      const b = [bw(-150, -60), bw(-20, 40)], rb = dbOpenRange(b), sb = dbScale(b, dbOpenZoom(b, w), w), lb = dbOpenScroll(sb, rb.L);
+      const tb = todayAt(sb, lb, w); expect(tb).toBeGreaterThan(0.6); expect(tb).toBeLessThan(0.85);
+    }
   });
   it("a closed query's disc shows the stage it reached", () => {
     expect(reachedStatus({ closed: true, status: Q.REJECTED, ev: [{ d: -90, status: Q.QUERIED }, { d: -60, status: Q.PARTIAL_SENT }, { d: -5, status: Q.REJECTED }] })).toBe(Q.PARTIAL_SENT);
@@ -81,5 +91,33 @@ describe("the hovered row is the landing page's", () => {
     expect(css).toContain(`--dbw-rust: ${rust};`);
     expect(css).toContain("--dbw-blush: #fbf4f1;");
     expect(css).not.toMatch(/:not\(\.hov\)/);
+  });
+});
+
+describe("Birds-eye first v1.1 (C2) — rows shrink with the zoom, and only when they need to", () => {
+  it("42px at the opening zoom and beyond, the built 64px fully in, on the slider's log scale between", () => {
+    expect(dbRowH(2, 2, 8)).toBe(42);
+    expect(dbRowH(1, 2, 8)).toBe(42);
+    expect(dbRowH(8, 2, 8)).toBe(64);
+    expect(dbRowH(4, 2, 8)).toBe(53);
+  });
+  it("never shorter than every drawn row needs to fill the sheet (up to 64); never under 42", () => {
+    expect(dbRowH(2, 2, 8, 58)).toBe(58);
+    expect(dbRowH(2, 2, 8, 120)).toBe(64);
+    expect(dbRowH(2, 2, 8, 20)).toBe(42);
+  });
+  it("compact under 64: the bar at most 28px, the row's height less 14", () => {
+    expect(dbCompact(63)).toBe(true); expect(dbCompact(64)).toBe(false);
+    expect(dbBarH(42, 26)).toBe(28); expect(dbBarH(40, 26)).toBe(26); expect(dbBarH(64, 34)).toBe(34);
+  });
+  it("DeskBirds sizes its rows by them, and the compact row is one line with a 26px disc", () => {
+    const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
+    const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
+    expect(src).toContain("const rowH = scale ? dbRowH(scale.z, zOpen, scale.zmax, fitH) : 50;");
+    expect(src).toContain("const L = { rh: rowH, bh: scale ? dbBarH(rowH, scale.bh) : 26, mk: scale?.mk ?? 18 };");
+    expect(src).toContain("{compact ? disc(r, DB_DISC_COMPACT, 16) : disc(r, DB_DISC, 20)}");
+    expect(DB_DISC_COMPACT).toBe(26);
+    expect(css).toMatch(/\n\.dbw\[data-compact="1"\] \.dbw-nc > span:last-child \{ flex-direction: row;/);
+    expect(css).toMatch(/\n\.dbw\[data-compact="1"\] \.dbw-wd \{ font-size: 14\.5px; \}/);
   });
 });

@@ -270,3 +270,12 @@
    unchanged — no page rule here */
 /* the list card's own top margin (qcv169 `.qc169-card`: 18px), so the toggle moves nothing */
 .qc151 .qc153-main > .qc151-be.sa-slip.dbw-host { margin-top: 18px; margin-bottom: 24px; }
+
+/* Birds-eye first v1.1 (C2) — A COMPACT ROW, under 64px (`dbCompact`; the sheet's `data-compact`): the name and the italic
+   agency on one line, the agency giving way with an ellipsis; the disc 26px (the JSX); the bar at most 28px (`dbBarH`);
+   the words on the bar 14.5px. Group headings, the pile sub-headings (24px), the ruler and the band keep their heights. */
+.dbw[data-compact="1"] .dbw-nc { gap: 10px; }
+.dbw[data-compact="1"] .dbw-nc > span:last-child { flex-direction: row; align-items: baseline; gap: 6px; }
+.dbw[data-compact="1"] .dbw-nc b { flex: none; max-width: 100%; }
+.dbw[data-compact="1"] .dbw-nc small { flex: 1 1 auto; min-width: 0; }
+.dbw[data-compact="1"] .dbw-wd { font-size: 14.5px; }

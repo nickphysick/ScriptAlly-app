@@ -50,7 +50,8 @@ export const sliderToZoom = (v: number, zmax: number): number => Math.exp((v / 1
 export const DB_ZOOM_STEP = 1.6;
 /** the band, the ruler and a heading's height (px): the first row sits at BAND + RULER + HEAD from the sheet's top */
 export const DB_BAND = 56, DB_RULER = 32, DB_HEAD = 44, DB_FOLDED_GAP = 8, DB_FOOT = 24;
-/** where an anchor day sits across the visible chart (right of the agent column) on arrival, back to today and + / − */
+/** where an anchor day sits across the visible chart (right of the agent column) for + / − with Today off screen and a
+ *  change of the card's width. Birds-eye first v1.1 (C): no longer the opening's (`dbOpenRange` decides where Today lands) */
 export const ANCHOR = 0.72;
 
 export interface DbScale {
@@ -91,21 +92,50 @@ export function dbScale(rows: readonly BwRow[], zoom: number, sheetW: number): D
     dayAt: (x: number) => Math.round((x - nc - DB_GUT) / PPD + ext.D0),
   };
 }
-/** v1.4: Birds-eye opens on about the last two months — 12 weeks across the chart, today at 72% (`ANCHOR`), so about eight
- *  and a half weeks before today and three and a half after. A campaign shorter than that opens at fit all. */
-export const DB_OPEN_DAYS = 84;
 /** v1.4.1: the campaign's first dated day, in days before today — read over the WHOLE campaign, so a filter never decides it */
 export const dbFirstDay = (rows: readonly BwRow[]): number => rows.reduce((m, r) => (r.ev.length ? Math.min(m, r.ev[0].d) : m), 0);
-export function dbOpenZoom(rows: readonly BwRow[], sheetW: number, first = dbFirstDay(rows)): number {
-  /* the campaign's own span, first query to today: a brand-new one's reply dates may well run 12 weeks on */
-  if (-first < DB_OPEN_DAYS) return 1;
-  const ext = dbAxis(rows), vis = Math.max(120, sheetW - dbCol(sheetW));
-  return Math.max(1, vis / DB_OPEN_DAYS / fitPpd(ext.D1 - ext.D0, vis));
+/* ── Birds-eye first v1.1 (C1): IT OPENS ON THE CAMPAIGN'S OWN DATES — from the first query to the last expected reply, and
+   Today lands wherever that puts it (this replaces v1.4's 12 weeks with today at 72%, for every campaign age). The left
+   edge is 5 days before the first query (read over the whole campaign: `first`), never more than 183 days back; the right
+   edge 7 days after the last reply date among the open queries drawn, at least 28 and at most 98 days after today. ── */
+export const DB_OPEN_BEFORE = 5, DB_OPEN_BACK = 183, DB_OPEN_AFTER = 7, DB_OPEN_MIN = 28, DB_OPEN_MAX = 98;
+export function dbOpenRange(rows: readonly BwRow[], first = dbFirstDay(rows)): { L: number; R: number } {
+  const ext = dbAxis(rows);
+  const dues = rows.filter((r) => !r.closed && r.due != null).map((r) => r.due as number);
+  const last = dues.length ? Math.max(...dues) : 0;
+  /* inside the track's own span (dbAxis), which already reaches 21 days past the last reply date */
+  const L = Math.min(0, Math.max(ext.D0, first - DB_OPEN_BEFORE, -DB_OPEN_BACK));
+  const R = Math.min(ext.D1, Math.max(DB_OPEN_MIN, Math.min(DB_OPEN_MAX, last + DB_OPEN_AFTER)));
+  return { L, R };
 }
-/** the x in the visible card (from its left) where the anchor sits: `ANCHOR` across the chart, right of the column */
+/** the opening zoom: [L, R] across the visible chart, a `DB_GUT` margin inside each edge (as fit all keeps) */
+export function dbOpenZoom(rows: readonly BwRow[], sheetW: number, first = dbFirstDay(rows)): number {
+  const { L, R } = dbOpenRange(rows, first), ext = dbAxis(rows), vis = Math.max(120, sheetW - dbCol(sheetW)), span = ext.D1 - ext.D0;
+  const z = ((vis - 2 - 2 * DB_GUT) / Math.max(1, R - L)) / fitPpd(span, vis);
+  return Math.max(1, Math.min(dbZoomMax(span, vis), z));
+}
+/** the scrollLeft that opens the view: day L at the visible chart's left, `DB_GUT` in */
+export const dbOpenScroll = (s: DbScale, L: number): number => Math.max(0, s.X(L) - s.nc - DB_GUT);
+/** where Today sits across the visible chart (0…1) for a scroll position — the opening's, kept for "back to today" */
+export const todayAt = (s: DbScale, scrollLeft: number, vis: number): number => (s.X(0) - scrollLeft - s.nc) / Math.max(1, vis - s.nc);
+/** the x in the visible card (from its left) where the anchor sits: `at` across the chart (`ANCHOR` by default), right of the column */
 export const anchorX = (s: DbScale, vis: number, at = ANCHOR): number => s.nc + (vis - s.nc) * at;
 /** the scrollLeft that puts `day` at the anchor across the visible chart */
-export const scrollFor = (s: DbScale, day: number, vis: number): number => Math.max(0, s.X(day) - anchorX(s, vis));
+export const scrollFor = (s: DbScale, day: number, vis: number, at = ANCHOR): number => Math.max(0, s.X(day) - anchorX(s, vis, at));
+
+/* ── Birds-eye first v1.1 (C2): ROWS SHRINK WITH THE ZOOM, AND ONLY WHEN THEY NEED TO. From the height as built fully zoomed
+   in (`dbSizes` at its most: 64px) down to 42px at the opening zoom and beyond, on the slider's own log scale; never
+   shorter than every drawn row needs to fit the sheet on screen (`fitH`, up to 64); never under 42. Under 64 a row is
+   compact (deskBirds.css `[data-compact]`): one line for name and agency, a 26px disc, the bar at most 28px. ── */
+export const DB_ROW_MIN = 42, DB_ROW_FULL = 64, DB_BAR_COMPACT = 28, DB_DISC = 32, DB_DISC_COMPACT = 26;
+export function dbRowH(z: number, zOpen: number, zmax: number, fitH = 0): number {
+  const span = Math.log(zmax) - Math.log(Math.min(zOpen, zmax));
+  const t = span > 1e-6 ? Math.min(1, Math.max(0, (Math.log(z) - Math.log(zOpen)) / span)) : 1;
+  return Math.round(Math.max(DB_ROW_MIN, DB_ROW_MIN + t * (DB_ROW_FULL - DB_ROW_MIN), Math.min(fitH, DB_ROW_FULL)));
+}
+export const dbCompact = (rh: number): boolean => rh < DB_ROW_FULL;
+/** the row's bar: as built when the row is not compact; compact, the row's height less 14, at most 28 */
+export const dbBarH = (rh: number, built: number): number => (dbCompact(rh) ? Math.min(DB_BAR_COMPACT, rh - 14) : built);
 /** the day at `at` (0…1) across the visible chart for a scroll position */
 export const anchorDay = (s: DbScale, scrollLeft: number, vis: number, at = ANCHOR): number => dayUnder(s, scrollLeft, anchorX(s, vis, at));
 /** the day under a point `px` across the visible card (from its left; over the column: the chart's edge) */

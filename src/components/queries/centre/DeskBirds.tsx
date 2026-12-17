@@ -42,8 +42,9 @@ import {
   type BwRow, type BwSeg,
 } from "../../../lib/birdsWorld";
 import {
-  ANCHOR, DB_GUT, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbFades, dbNameAt, dbOpenZoom, dbPieceBox, dbRuler, dbScale,
-  dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord, zoomToSlider, type DbScale,
+  ANCHOR, DB_DISC, DB_DISC_COMPACT, DB_GUT, DB_HEAD, DB_RULER, DB_ZOOM_STEP, anchorDay, anchorX, cursorDay, dayUnder, dbBarH, dbCompact, dbFades, dbNameAt,
+  dbOpenRange, dbOpenScroll, dbOpenZoom, dbPieceBox, dbRowH, dbRuler, dbScale, dbUnder, keepDayAt, reachedStatus, scrollFor, sliderToZoom, stageWord,
+  todayAt, zoomToSlider, type DbScale,
 } from "../../../lib/deskBirds";
 import { ESC_LEVEL, escapeDepth, useEscapeLayer } from "../../../lib/escapeStack";
 import { SHORTCUTS, isEditableTarget, matchesShortcut, modalOpen } from "../../../lib/shortcuts";
@@ -135,8 +136,8 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   useNavFit(bandRef);
   const byId = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
 
-  /* v1.2: one smooth zoom (1 fits the campaign). v1.4: every visit opens on about 12 weeks (null until the writer zooms,
-     `dbOpenZoom`) */
+  /* v1.2: one smooth zoom (1 fits the campaign). Birds-eye first v1.1 (C1): every visit opens on the campaign's own dates,
+     first query to last expected reply (null until the writer zooms; `dbOpenZoom`, `dbOpenRange`) */
   const [zoom, setZoom] = useState<number | null>(null);
   const [folded, setFolded] = useState<Set<string>>(readFolded);
   const [menu, setMenu] = useState<Menu>(null);
@@ -146,6 +147,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const [glow, setGlow] = useState(false);
   const [flyId, setFlyId] = useState<string | null>(null);
   const [sheetW, setSheetW] = useState(0);
+  const [sheetH, setSheetH] = useState(0);
   const [arrive, setArrive] = useState(true);
   /* the "drag anywhere · pinch to zoom" hint, gone after 4.5s */
   const [hint, setHint] = useState(true);
@@ -192,8 +194,21 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
   const [vfold, setVfold] = useState<Set<string>>(() => new Set());
   useEffect(() => { setVfold(new Set()); }, [group]);
   const shutFlat = (k: string) => view.length > 1 && vfold.has(k);
-  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? dbOpenZoom(rows, sheetW, firstDay), sheetW) : null), [rows, zoom, sheetW, firstDay]);
-  const L = { rh: scale?.rh ?? 50, bh: scale?.bh ?? 26, mk: scale?.mk ?? 18 };
+  const zOpen = useMemo(() => (sheetW > 0 ? dbOpenZoom(rows, sheetW, firstDay) : 1), [rows, sheetW, firstDay]);
+  const openRange = useMemo(() => dbOpenRange(rows, firstDay), [rows, firstDay]);
+  const scale: DbScale | null = useMemo(() => (sheetW > 0 ? dbScale(rows, zoom ?? zOpen, sheetW) : null), [rows, zoom, sheetW, zOpen]);
+  /* Birds-eye first v1.1 (C2): the rows' height follows the zoom (42px at the opening, as built fully in), never shorter
+     than every drawn row needs to fill the sheet on screen (`fitH`) */
+  let drawnRows = 0, drawnHeads = 0, drawnPiles = 0;
+  for (const t of view) {
+    const solo = !t.wn || t.k !== "act", shut = !t.head ? false : !t.wn ? shutFlat(t.k) : solo ? shutPile(t.k) : shutTop(t.k);
+    if (t.head) drawnHeads++;
+    if (!shut) for (const g of t.piles) { if (!solo) drawnPiles++; drawnRows += g.rows.length; }
+  }
+  const fitH = drawnRows && sheetH ? Math.floor((sheetH - DB_RULER - drawnHeads * DB_HEAD - drawnPiles * 24 - 24) / drawnRows) : 0;
+  const rowH = scale ? dbRowH(scale.z, zOpen, scale.zmax, fitH) : 50;
+  const compact = dbCompact(rowH);
+  const L = { rh: rowH, bh: scale ? dbBarH(rowH, scale.bh) : 26, mk: scale?.mk ?? 18 };
   const zoomed = (scale?.z ?? 1) > 1.03;
 
   /* ── the news: since this device last opened Birds-eye (the phone's key: same writer, same device) ── */
@@ -301,6 +316,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
        has no width while it is away: that is the visit's end, and the next one opens on the opening view, whatever the zoom
        was and however it was reached */
     const read = () => {
+      setSheetH(el.clientHeight);
       if (el.clientWidth === 0) { pendingZoom.current = null; was.current = null; first.current = true; setZoom(null); setPeek(null); setFolded(readFolded()); setVfold(new Set()); }
       setSheetW(el.clientWidth);
     };
@@ -356,43 +372,50 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
     if (efr.current) efr.current.style.right = px(el.offsetWidth - el.clientWidth);
   }, []);
   useLayoutEffect(() => { place(); });
+  /* Birds-eye first v1.1 (C1): where Today sat across the chart when the view opened; "back to today" puts it there again,
+     at whatever the zoom is now (the opening's place, for the visit only: nothing is saved) */
+  const openAt = useRef<number | null>(null);
   const toToday = useCallback((smooth: boolean) => {
     const el = sc.current, s = scaleRef.current;
     if (!el || !s) return;
-    el.scrollTo({ left: scrollFor(s, 0, el.clientWidth), behavior: smooth && !calm() ? "smooth" : "auto" });
+    el.scrollTo({ left: scrollFor(s, 0, el.clientWidth, openAt.current ?? ANCHOR), behavior: smooth && !calm() ? "smooth" : "auto" });
   }, []);
 
-  /* arrival puts today at 72%; a zoom keeps its anchor (the day and the row under the point) — once the new scale has
-     laid out */
+  /* arrival opens on the campaign's own dates (v1.1 C1); a zoom keeps its anchor (the day and the top row) — once the new
+     scale has laid out */
   useLayoutEffect(() => {
     const el = sc.current;
     if (!el || !scale) return;
     const pz = pendingZoom.current;
-    /* until the writer zooms, the view stays the opening one: rows that arrive late re-open it, today at its 72% */
+    /* until the writer zooms, the view stays the opening one: rows that arrive late re-open it */
     if (zoom == null) zRef.current = scale.z;
-    if (first.current) { first.current = false; el.scrollLeft = scrollFor(scale, 0, el.clientWidth); }
+    const open = () => { el.scrollLeft = dbOpenScroll(scale, openRange.L); openAt.current = todayAt(scale, el.scrollLeft, el.clientWidth); };
+    if (first.current) { first.current = false; open(); }
     else if (pz) {
       el.scrollLeft = keepDayAt(scale, pz.day, pz.x);
       const row = pz.id ? el.querySelector<HTMLElement>(`[data-dbw="row"][data-id="${CSS.escape(pz.id)}"]`) : null;
       if (row) el.scrollTop = Math.max(0, row.offsetTop + (pz.above ? -pz.above : pz.frac * row.offsetHeight) - pz.y);
     }
-    else if (zoom == null) el.scrollLeft = was.current && was.current.s.PPD === scale.PPD && was.current.s.ext.D0 === scale.ext.D0 ? el.scrollLeft : scrollFor(scale, 0, el.clientWidth);
+    else if (zoom == null) { if (!(was.current && was.current.s.PPD === scale.PPD && was.current.s.ext.D0 === scale.ext.D0)) open(); }
     else if (was.current && was.current.s !== scale && scale.z > 1.001) el.scrollLeft = scrollFor(scale, anchorDay(was.current.s, el.scrollLeft, was.current.vis), el.clientWidth);
     was.current = { s: scale, vis: el.clientWidth };
     pendingZoom.current = null;
     edges(); place();
-    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), rh: String(scale.rh), bh: String(scale.bh), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2), gut: String(DB_GUT), nc: String(scale.nc), vw: String(el.clientWidth), d0p: String(setAxis(rows).D0) });
+    if (root.current) Object.assign(root.current.dataset, { z: scale.z.toFixed(3), zmax: scale.zmax.toFixed(3), zopen: zOpen.toFixed(3), openl: String(openRange.L), openr: String(openRange.R), tw: scale.TW.toFixed(2), ppd: scale.PPD.toFixed(5), d0: String(scale.ext.D0), d1: String(scale.ext.D1), tx: scale.X(0).toFixed(2), gut: String(DB_GUT), nc: String(scale.nc), vw: String(el.clientWidth), d0p: String(setAxis(rows).D0) });
   }, [scale, zoom, edges, place]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** zoom to `z` about a point in the world (client px; none: the day at 72% across and the top row) — ref `zoomTo` */
-  const zoomTo = useCallback((z: number, cx?: number, cy?: number) => {
+  /** zoom to `z` about a point in the world (client px; none: the day at 72% across) — ref `zoomTo`. Birds-eye first v1.1
+   *  (C): while Today is on screen a zoom keeps Today where it is on screen, whatever the point; and the first visible row
+   *  stays where it is (the rows' height follows the zoom), so the page never jumps */
+  const zoomTo = useCallback((z: number, cx?: number, _cy?: number) => {
     const el = sc.current, s = scaleRef.current;
     if (!el || !s) return;
     const nz = Math.max(1, Math.min(s.zmax, z));
     if (Math.abs(nz - zRef.current) < 1e-4) return;
     const r = el.getBoundingClientRect();
-    const x = cx == null ? anchorX(s, el.clientWidth, ANCHOR) : cx - r.left, y = cy == null ? DB_RULER + 1 : Math.max(DB_RULER + 1, cy - r.top);
-    const day = pendingZoom.current?.day != null && cx == null ? pendingZoom.current.day : dayUnder(s, el.scrollLeft, x);
+    const tx = s.X(0) - el.scrollLeft, todayOn = tx >= s.nc && tx <= el.clientWidth;
+    const x = todayOn ? tx : cx == null ? anchorX(s, el.clientWidth, ANCHOR) : cx - r.left, y = DB_RULER + 1;
+    const day = todayOn ? 0 : pendingZoom.current?.day != null && cx == null ? pendingZoom.current.day : dayUnder(s, el.scrollLeft, x);
     /* the row under the point (or the first below it, from a heading's gap) */
     const at = el.scrollTop + y;
     const row = [...el.querySelectorAll<HTMLElement>("[data-dbw=\"row\"]")].find((n) => n.offsetTop + n.offsetHeight > at) ?? null;
@@ -769,6 +792,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
 
   return (
     <div ref={root} className={`dbw${arrive ? " arrive" : ""}`} data-dbw="sheet" style={{ "--dbw-nc": px(s?.nc ?? 250) } as React.CSSProperties} data-zoomed={zoomed ? 1 : 0} data-arrival="pending"
+      data-rh={L.rh} data-bh={L.bh} data-compact={compact ? 1 : 0} data-fith={fitH}
       data-n={order.length} data-quietdays={quietDays} data-news={news.length} data-glow={glow ? 1 : 0} data-flown={flyId ?? ""}>
       {/* ── the band: one 56px navy line ── */}
       <div ref={bandRef} className="dbw-band" data-dbw="band" data-qcnav="bar" data-view="birds" data-n={total}>
@@ -838,7 +862,7 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
                       data-dbw="row" data-id={r.id} data-g={g.k} data-glow={glow && newsIds.has(r.id) ? 1 : 0} data-due={r.due ?? ""} data-closed={r.closed ? 1 : 0} data-you={r.you ? 1 : 0} data-first={r.ev[0]?.d ?? ""}
                       style={{ height: px(L.rh) }} tabIndex={0} role="button" aria-label={`${r.name}${r.agency ? `, ${r.agency}` : ""}: ${stageWord(r.status)}`}
                       onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const b = e.currentTarget.getBoundingClientRect(); openPeek(r.id, b.left + 24, b.top + b.height / 2); } }}>
-                      <div className="dbw-nc" data-dbw="who">{disc(r, 32, 20)}<span><b>{r.name}</b>{r.agency ? <small>{r.agency}</small> : null}</span></div>
+                      <div className="dbw-nc" data-dbw="who">{compact ? disc(r, DB_DISC_COMPACT, 16) : disc(r, DB_DISC, 20)}<span><b>{r.name}</b>{r.agency ? <small>{r.agency}</small> : null}</span></div>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}</div>
                     </div>
                     ))}
