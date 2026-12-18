@@ -1,0 +1,10 @@
+  ok  v1.1 seed rfs1-ask exists (an open, unsent partial, 20 days old) — Partial Requested · 2 steps
+  ok  1288 card ··· row · the door is there and was pressed — true
+  ok  1288 card ··· row · no frame holds the Agent step (188 frames) — {"bad":0,"seq":["none","step=reply who=0 track=reply:now,when:todo,details:todo,check:todo"]}
+  ok  1288 card ··· row · four steps, Reply current — [{"k":"reply","state":"now"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]
+  ok  1288 card ··· row · "Rhea’s been in touch again." — Rhea’s been in touch again. Let’s record the details. ×
+  ok  1288 card ··· row · the request bubble — RR Rhea asked for a partial 30 pages Synopsis 28 Nov
+  ok  1288 card ··· row · the way-out link — Already sent it? Mark partial sent
+  ok  1288 To-do desk · Rhea’s task is on the list — ! Send Rhea your partial Rhea Reid 20 days
+  ok  1288 To-do desk task · a send task: no Record a response door on the desk (I’ve sent it, Withdraw it, Snooze, Log it) — {"deskOffers":["‹","›","I’ve sent it","Sample First 30 pages","Change","Synopsis","+ Something else went too","Change","Withdraw it","Snooze","Log it","Tracking","Agent","Materials5","Notes","Covering letter","Synopsis","First 3 chapters","30 pages","Synopsis"],"deskDoor":[]}
+  ok  1288 Dashboard task · With you's send rows carry no Record a response door (Rhea’s own row is in its full list, the To-do) — {"text":"With you See all 31 → NB Noah Bright Bright Literary 3 months ago Answer the offer. Offer made · 19 Aug Record your answer Send full Imogen Vale · Vale & Wick no date Send full Ottoline Frayn · Frayn Agency no date Add three comparable titles Setting up Add comps → 4 of 5 set up Hide Agents

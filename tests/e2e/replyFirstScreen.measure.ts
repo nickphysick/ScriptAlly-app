@@ -199,3 +199,89 @@ test("RFS1 · the first screen of Record a response, from each door", async ({ p
   const red = rows.filter((r) => !r.ok);
   console.log(`RFS1: ${rows.length} readings, ${red.length} red`);
 });
+
+/* ── Reply first screen v1.1 — the three doors v1 left untested, at 1288: the card's ··· row, the query's To-do desk task,
+   its Dashboard task. Each must open the journey with the query named, as the card's line does. ── */
+async function journeyAsCardLine(page: Page, door: string, click: () => Promise<boolean>) {
+  await page.evaluate(RECORD, 3500);
+  const clicked = await click();
+  check(`1288 ${door} · the door is there and was pressed`, clicked, clicked);
+  if (!clicked) return;
+  await page.locator(`${J} [data-rar='kinds']`).waitFor({ timeout: 15_000 }).catch(() => {});
+  await pause(page, 3600);
+  const fr = await frames(page);
+  const bad = fr.filter((x) => x !== "none" && (/who=1/.test(x) || /track=.*who:/.test(x) || /step=who/.test(x)));
+  check(`1288 ${door} · no frame holds the Agent step (${fr.length} frames)`, fr.some((x) => x !== "none") && bad.length === 0, { bad: bad.length, seq: fr.filter((x, i) => x !== fr[i - 1]) });
+  const tr = await trackOf(page);
+  check(`1288 ${door} · four steps, Reply current`, tr.length === 4 && tr[0].k === "reply" && tr[0].state === "now", tr);
+  const head = await textOf(page, `${J} [data-rar='head']`);
+  check(`1288 ${door} · "Rhea’s been in touch again."`, /Rhea’s been in touch again\./.test(head ?? ""), head);
+  const bub = await textOf(page, `${J} [data-rfs1='ask']`);
+  check(`1288 ${door} · the request bubble`, /Rhea asked for a partial/.test(bub ?? ""), bub);
+  const ex = await textOf(page, `${J} [data-rfs1='out']`);
+  check(`1288 ${door} · the way-out link`, ex === "Already sent it? Mark partial sent", ex);
+  await shot(page, `v11-${door.replace(/[^a-z]+/gi, "-")}-1288`);
+  await closeJourney(page);
+}
+/* what a door's own surface offers, for the report when the door is not there */
+const offers = (page: Page, sel: string) => page.evaluate((s) => [...document.querySelectorAll<HTMLElement>(s)].filter((e) => e.offsetParent).map((e) => e.innerText.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 30), sel);
+
+test("RFS1.1 · the card's ··· row, the To-do desk task and the Dashboard task", async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem("scriptally_active_manuscript_id", "seed-ms-1"); } catch { /* */ } });
+  const vp = SIZES[0];
+  await openQc169(page, vp);
+  const s = stored("rfs1-ask");
+  check("v1.1 seed rfs1-ask exists (an open, unsent partial, 20 days old)", s.q?.status === "Partial Requested" && s.steps.length === 2, `${s.q?.status} · ${s.steps.length} steps`);
+
+  /* the card's ··· row: "{First} replied" */
+  await openCard(page, "rfs1-ask");
+  await journeyAsCardLine(page, "card ··· row", async () => {
+    const more = page.locator(`${CARD}[data-id='rfs1-ask'] [data-qc168='band-more']`);
+    if (!(await more.count())) return false;
+    await more.click(); await pause(page, 400);
+    const item = page.locator("[data-act='replied']").first();
+    console.log(`··· offers: ${JSON.stringify(await offers(page, "[role='menu'] [role='menuitem'], [data-act]"))}`);
+    if (!(await item.count())) return false;
+    await item.click();
+    return true;
+  });
+
+  /* the To-do desk: the query's own task */
+  await page.keyboard.press("Escape"); await pause(page, 500);
+  await page.goto("/todo");
+  const row = page.locator("[data-tws-row]:visible").filter({ hasText: /Rhea/ }).first();
+  await row.waitFor({ timeout: 60_000 }).catch(() => {});
+  const rowText = (await row.innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 120);
+  check("1288 To-do desk · Rhea’s task is on the list", !!rowText, rowText);
+  await row.click().catch(() => {}); await pause(page, 1500);
+  /* v1.1 finding: a query with an open, unsent request is a SEND task on the desk ("I’ve sent it", "Withdraw it",
+     "Snooze", "Log it"); the desk offers Record a response only on a gone-quiet task (wsFlows quietFlow). So there is no
+     door here to open the journey from: the reading records what the desk offers, and that none of it is a reply door. */
+  const deskOffers = await offers(page, "[data-tws='desk'] button, [data-tws='desk'] a");
+  const deskDoor = deskOffers.filter((t) => /repl|response|said|heard/i.test(t) && t.length < 60);
+  check("1288 To-do desk task · a send task: no Record a response door on the desk (I’ve sent it, Withdraw it, Snooze, Log it)", deskOffers.includes("I’ve sent it") && deskDoor.length === 0, { deskOffers: deskOffers.filter((t) => t.length < 40), deskDoor });
+
+  /* the Dashboard: the query's own task (With you). v1.1 finding: an open request is the writer's move, so its row's button
+     is "Send your partial" (lib/dashList ACT); "Record a response" is only on Expected back rows, which never hold a
+     query With you holds (lib/withYou). Again no door: the reading records the row and its button. */
+  await page.goto("/dashboard");
+  /* With you shows only its first few tasks (here an offer and the oldest sends); "See all {n} →" is the To-do list, where
+     Rhea's task is the desk task read above. The rows it does show are the same kind as Rhea's, so the reading is theirs:
+     a send row's own words and controls, and no Record a response among them (lib/dashList ACT / lib/withYou WY_VERB). */
+  await page.getByText(/^See all \d+/).first().waitFor({ timeout: 45_000 }).catch(() => {});
+  await pause(page, 1200);
+  const dash = await page.evaluate(() => {
+    const h = [...document.querySelectorAll<HTMLElement>("body *")].find((e) => e.offsetParent && e.children.length === 0 && (e.textContent ?? "").trim() === "With you");
+    let box: HTMLElement | null = h ?? null;
+    while (box && box.parentElement && !/See all \d+/.test(box.innerText)) box = box.parentElement;
+    while (box && box.parentElement && box.parentElement.innerText.length < 900 && !/Expected back/.test(box.parentElement.innerText)) box = box.parentElement;
+    return box ? { text: box.innerText.replace(/\s+/g, " ").trim().slice(0, 400), controls: [...box.querySelectorAll<HTMLElement>("button, a, [role='button']")].map((b) => (b.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean), rhea: /Rhea/.test(box.innerText) } : null;
+  });
+  console.log(`dashboard With you: ${JSON.stringify(dash)}`);
+  check("1288 Dashboard task · With you's send rows carry no Record a response door (Rhea’s own row is in its full list, the To-do)",
+    !!dash && /Send (full|partial)/.test(dash.text) && !dash.controls.some((c) => /Record a response|repl/i.test(c)), dash);
+  await shot(page, "v11-dashboard-1288");
+  const red = rows.filter((r) => !r.ok && (/··· row|To-do|Dashboard|v1\.1/.test(r.where)));
+  console.log(`RFS11: ${red.length} red`);
+});
+
