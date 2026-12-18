@@ -117,12 +117,26 @@ export function openRequestKinds(open: Pick<StoredRequest, "status"> | null): RK
   return null;
 }
 /** the words of each tile while a request is open (the ref's), else the journey's own (`replyKindWords`) */
-export function openKindWords(k: RKind, open: Pick<StoredRequest, "status">, first: string): { t: string; s: string } {
+export function openKindWords(k: RKind, open: Pick<StoredRequest, "status">, first: string, ask: AskFacts | null = null): { t: string; s: string } {
   const what = open.status === QueryStatus.FULL_REQUESTED ? "full manuscript" : open.status === QueryStatus.REVISE_RESUBMIT ? "revision" : "partial";
-  if ((k === "pr" || k === "fr") && KIND[k].to === open.status) return { t: "Changed what they want", s: `You say what ${first} is asking for now` };
-  if (k === "fr") return { t: "Asked for the full manuscript instead", s: `Replaces the ${what} on your list` };
+  /* Reply first screen v1 (BAKED 4) — with the open request in front of it, each line says what the reply does to it */
+  if ((k === "pr" || k === "fr") && KIND[k].to === open.status) return { t: "Changed what they want", s: ask?.mats.length ? `At the moment: ${joinAnd(ask.mats)}` : `You say what ${first} is asking for now` };
+  if (k === "fr") return { t: "Asked for the full manuscript instead", s: ask ? `Replaces “${ask.taskTitle}” on your list` : `Replaces the ${what} on your list` };
+  if (k === "ch" && ask && daysSince(ask.askedMs, ask.nowMs) >= 2) return { t: KIND.ch.t, s: `It’s been ${daysSince(ask.askedMs, ask.nowMs)} days since ${first} asked` };
   if (k === "no") return { t: "Passed", s: "Closes the query, once you’ve said how" };
   return { t: KIND[k].t, s: KIND[k].s };
+}
+
+/** Reply first screen v1 — what the first screen knows of an open, unsent request (components/queries/centre/RfsOpenAsk) */
+export interface AskFacts { mats: readonly string[]; askedMs: number; taskTitle: string; nowMs: number }
+/** "a", "a and b", "a, b and c" */
+export const joinAnd = (xs: readonly string[]): string => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+/** BAKED 3 — the line under the request bubble, in three parts (the middle one in the stronger weight, or none) */
+export function askedAgo(askedMs: number, nowMs: number, first: string): [string, string | null, string] {
+  const n = daysSince(askedMs, nowMs);
+  if (n <= 0) return [`${first} asked today, and you haven’t sent it yet.`, null, ""];
+  if (n === 1) return ["That was yesterday, and you haven’t sent it yet.", null, ""];
+  return ["That was ", `${n} days ago`, ", and you haven’t sent it yet."];
 }
 
 /* ── a pass, and how (Card replies v1, BAKED 9 to 11) ─────────────────────────────────────────────────────── */
@@ -437,7 +451,9 @@ export function respCounts(book: readonly Query[], before: Query, after: Query, 
 /* ── the head, the track, the colour ─────────────────────────────────────────────────────────────────────── */
 
 /** the headline, by where the writer is (the design's `head()`); line two in the head's blush */
-export function headline(o: { kind: RKind | null; first: string; recorded: boolean; sitting: number; picked: boolean; requests: number | null; activeLeft: number | null; offers: number | null; rrNext: RespAnswers["rrNext"]; sentQ?: RespAnswers["sentQ"] }): [string, string] {
+export function headline(o: { kind: RKind | null; first: string; recorded: boolean; sitting: number; picked: boolean; requests: number | null; activeLeft: number | null; offers: number | null; rrNext: RespAnswers["rrNext"]; sentQ?: RespAnswers["sentQ"];
+  /** Reply first screen v1 (BAKED 2) — the agent's saved first name, when the query has an open, unsent request */
+  again?: string | null }): [string, string] {
   const { kind: k, first: f } = o;
   if (o.recorded) {
     /* v2.1 — once what was asked for has gone, the head is about the send (the card beneath says Partial / Full sent) */
@@ -450,7 +466,7 @@ export function headline(o: { kind: RKind | null; first: string; recorded: boole
   }
   if (o.sitting && !o.picked) return [`That’s ${o.sitting} recorded.`, "Who else replied?"];
   const a = k === "pr" ? "A partial request. Great work!" : k === "fr" ? "A full request. Great work!" : k === "of" ? "An offer. Congratulations!"
-    : k === "rr" ? "A revise and resubmit." : k === "no" ? "A pass this time." : "You’ve heard back.";
+    : k === "rr" ? "A revise and resubmit." : k === "no" ? "A pass this time." : o.again ? `${o.again}’s been in touch again.` : "You’ve heard back.";
   return [a, "Let’s record the details."];
 }
 

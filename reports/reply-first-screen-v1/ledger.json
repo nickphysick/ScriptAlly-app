@@ -1,0 +1,257 @@
+[
+ {
+  "where": "seed rfs1-ask exists",
+  "ok": true,
+  "got": "Partial Requested · 2 steps"
+ },
+ {
+  "where": "seed rfs1-way exists",
+  "ok": true,
+  "got": "Partial Requested · 2 steps"
+ },
+ {
+  "where": "seed rfs1-wait exists",
+  "ok": true,
+  "got": "Queried · 1 steps"
+ },
+ {
+  "where": "1288 a · the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1288 a · the card's \"Log their reply\" line is there",
+  "ok": true,
+  "got": "1"
+ },
+ {
+  "where": "1288 a · no frame holds the Agent step or a \"who replied\" picker (189 frames)",
+  "ok": true,
+  "got": "{\"bad\":0,\"seq\":[\"none\",\"step=reply who=0 track=reply:now,when:todo,details:todo,check:todo\"]}"
+ },
+ {
+  "where": "1288 a · four steps, Reply current",
+  "ok": true,
+  "got": "[{\"k\":\"reply\",\"state\":\"now\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]"
+ },
+ {
+  "where": "1288 c · headline",
+  "ok": true,
+  "got": "Rhea’s been in touch again. Let’s record the details. ×"
+ },
+ {
+  "where": "1288 c · the request bubble (title, chips, date; read-only)",
+  "ok": true,
+  "got": "{\"bub\":\"RR Rhea asked for a partial 30 pages Synopsis 28 Nov\",\"chips\":[\"30 pages\",\"Synopsis\"],\"asked\":\"28 Nov\"}"
+ },
+ {
+  "where": "1288 c · \"That was 20 days ago, and you haven’t sent it yet.\" (the count stronger)",
+  "ok": true,
+  "got": "{\"ago\":\"That was 20 days ago, and you haven’t sent it yet.\",\"agoB\":\"20 days ago\"}"
+ },
+ {
+  "where": "1288 c · no status line under the question",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "where": "1288 c · Full manuscript instead: Replaces “Send Rhea your partial” on your list",
+  "ok": true,
+  "got": "Replaces “Send Rhea your partial” on your list"
+ },
+ {
+  "where": "1288 c · Changed what they want: At the moment: 30 pages and Synopsis",
+  "ok": true,
+  "got": "At the moment: 30 pages and Synopsis"
+ },
+ {
+  "where": "1288 c · Chased you for it: It’s been 20 days since Rhea asked",
+  "ok": true,
+  "got": "It’s been 20 days since Rhea asked"
+ },
+ {
+  "where": "1288 c · note and Passed unchanged",
+  "ok": true,
+  "got": "{\"sNt\":\"Sits on the card as a note\",\"sNo\":\"Closes the query, once you’ve said how\"}"
+ },
+ {
+  "where": "1288 c · no hatching, no small capitals, no italic note",
+  "ok": true,
+  "got": "checked the body"
+ },
+ {
+  "where": "1288 d · chase and note carry the speech mark; the others their status disc",
+  "ok": true,
+  "got": "[{\"k\":\"fr\",\"mark\":false,\"dot\":true},{\"k\":\"pr\",\"mark\":false,\"dot\":true},{\"k\":\"ch\",\"mark\":true,\"dot\":false},{\"k\":\"nt\",\"mark\":true,\"dot\":false},{\"k\":\"no\",\"mark\":false,\"dot\":true}]"
+ },
+ {
+  "where": "1288 d · the speech mark sits on a paper-coloured disc",
+  "ok": true,
+  "got": "[\"rgb(246, 243, 238)\",\"rgb(246, 243, 238)\"]"
+ },
+ {
+  "where": "1288 e · \"Already sent it? Mark partial sent\", on the row of \"Another kind of reply\", at the right",
+  "ok": true,
+  "got": "{\"ex\":\"Already sent it? Mark partial sent\",\"rowY\":{\"dy\":0,\"right\":true}}"
+ },
+ {
+  "where": "1288 c · Pick one to carry on, and Cancel",
+  "ok": true,
+  "got": "foot"
+ },
+ {
+  "where": "1288 b · Quick actions: five steps, Agent first and current",
+  "ok": true,
+  "got": "[{\"k\":\"who\",\"state\":\"now\"},{\"k\":\"reply\",\"state\":\"todo\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]"
+ },
+ {
+  "where": "1288 b · its headline is as before",
+  "ok": true,
+  "got": "You’ve heard back. Let’s record the details. ×"
+ },
+ {
+  "where": "1288 e · the link opens Mark sent for Wes",
+  "ok": true,
+  "got": "Your partial’s gone. Great work! Let’s log the details. × ✓ Agent Wes 2 What went 3 Sent 4 Reply time 5 Log What did you send Wes? What Wes asked for From this "
+ },
+ {
+  "where": "1288 e · nothing was saved before it opened",
+  "ok": true,
+  "got": "{\"same\":true}"
+ },
+ {
+  "where": "1288 e · still nothing saved after closing Mark sent",
+  "ok": true,
+  "got": "re-read"
+ },
+ {
+  "where": "1288 f · the waiting card has its \"record a response\" button",
+  "ok": true,
+  "got": "{\"okF\":true,\"hasBtn\":1}"
+ },
+ {
+  "where": "1288 f · opens on Reply, four steps, no frame of the Agent step",
+  "ok": true,
+  "got": "{\"badF\":0,\"trF\":[{\"k\":\"reply\",\"state\":\"now\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]}"
+ },
+ {
+  "where": "1288 f · as it was: \"You’ve heard back.\", the status line, the likely replies, no bubble, no way out, no speech mark",
+  "ok": true,
+  "got": "{\"headF\":\"You’ve heard back. Let’s record the details. ×\",\"subF\":\"Queried since 8 Dec, 10 days ago.\",\"kindsF\":[\"pr\",\"fr\",\"no\"]}"
+ },
+ {
+  "where": "1680 a · the card is open",
+  "ok": true,
+  "got": "true"
+ },
+ {
+  "where": "1680 a · the card's \"Log their reply\" line is there",
+  "ok": true,
+  "got": "1"
+ },
+ {
+  "where": "1680 a · no frame holds the Agent step or a \"who replied\" picker (191 frames)",
+  "ok": true,
+  "got": "{\"bad\":0,\"seq\":[\"none\",\"step=reply who=0 track=reply:now,when:todo,details:todo,check:todo\"]}"
+ },
+ {
+  "where": "1680 a · four steps, Reply current",
+  "ok": true,
+  "got": "[{\"k\":\"reply\",\"state\":\"now\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]"
+ },
+ {
+  "where": "1680 c · headline",
+  "ok": true,
+  "got": "Rhea’s been in touch again. Let’s record the details. ×"
+ },
+ {
+  "where": "1680 c · the request bubble (title, chips, date; read-only)",
+  "ok": true,
+  "got": "{\"bub\":\"RR Rhea asked for a partial 30 pages Synopsis 28 Nov\",\"chips\":[\"30 pages\",\"Synopsis\"],\"asked\":\"28 Nov\"}"
+ },
+ {
+  "where": "1680 c · \"That was 20 days ago, and you haven’t sent it yet.\" (the count stronger)",
+  "ok": true,
+  "got": "{\"ago\":\"That was 20 days ago, and you haven’t sent it yet.\",\"agoB\":\"20 days ago\"}"
+ },
+ {
+  "where": "1680 c · no status line under the question",
+  "ok": true,
+  "got": "none"
+ },
+ {
+  "where": "1680 c · Full manuscript instead: Replaces “Send Rhea your partial” on your list",
+  "ok": true,
+  "got": "Replaces “Send Rhea your partial” on your list"
+ },
+ {
+  "where": "1680 c · Changed what they want: At the moment: 30 pages and Synopsis",
+  "ok": true,
+  "got": "At the moment: 30 pages and Synopsis"
+ },
+ {
+  "where": "1680 c · Chased you for it: It’s been 20 days since Rhea asked",
+  "ok": true,
+  "got": "It’s been 20 days since Rhea asked"
+ },
+ {
+  "where": "1680 c · note and Passed unchanged",
+  "ok": true,
+  "got": "{\"sNt\":\"Sits on the card as a note\",\"sNo\":\"Closes the query, once you’ve said how\"}"
+ },
+ {
+  "where": "1680 c · no hatching, no small capitals, no italic note",
+  "ok": true,
+  "got": "checked the body"
+ },
+ {
+  "where": "1680 d · chase and note carry the speech mark; the others their status disc",
+  "ok": true,
+  "got": "[{\"k\":\"fr\",\"mark\":false,\"dot\":true},{\"k\":\"pr\",\"mark\":false,\"dot\":true},{\"k\":\"ch\",\"mark\":true,\"dot\":false},{\"k\":\"nt\",\"mark\":true,\"dot\":false},{\"k\":\"no\",\"mark\":false,\"dot\":true}]"
+ },
+ {
+  "where": "1680 d · the speech mark sits on a paper-coloured disc",
+  "ok": true,
+  "got": "[\"rgb(246, 243, 238)\",\"rgb(246, 243, 238)\"]"
+ },
+ {
+  "where": "1680 e · \"Already sent it? Mark partial sent\", on the row of \"Another kind of reply\", at the right",
+  "ok": true,
+  "got": "{\"ex\":\"Already sent it? Mark partial sent\",\"rowY\":{\"dy\":0,\"right\":true}}"
+ },
+ {
+  "where": "1680 c · Pick one to carry on, and Cancel",
+  "ok": true,
+  "got": "foot"
+ },
+ {
+  "where": "1680 b · Quick actions: five steps, Agent first and current",
+  "ok": true,
+  "got": "[{\"k\":\"who\",\"state\":\"now\"},{\"k\":\"reply\",\"state\":\"todo\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]"
+ },
+ {
+  "where": "1680 b · its headline is as before",
+  "ok": true,
+  "got": "You’ve heard back. Let’s record the details. ×"
+ },
+ {
+  "where": "1680 f · the waiting card has its \"record a response\" button",
+  "ok": true,
+  "got": "{\"okF\":true,\"hasBtn\":1}"
+ },
+ {
+  "where": "1680 f · opens on Reply, four steps, no frame of the Agent step",
+  "ok": true,
+  "got": "{\"badF\":0,\"trF\":[{\"k\":\"reply\",\"state\":\"now\"},{\"k\":\"when\",\"state\":\"todo\"},{\"k\":\"details\",\"state\":\"todo\"},{\"k\":\"check\",\"state\":\"todo\"}]}"
+ },
+ {
+  "where": "1680 f · as it was: \"You’ve heard back.\", the status line, the likely replies, no bubble, no way out, no speech mark",
+  "ok": true,
+  "got": "{\"headF\":\"You’ve heard back. Let’s record the details. ×\",\"subF\":\"Queried since 8 Dec, 10 days ago.\",\"kindsF\":[\"pr\",\"fr\",\"no\"]}"
+ },
+ {
+  "where": "no browser dialog opened",
+  "ok": true,
+  "got": "[]"
+ }
+]

@@ -114,3 +114,25 @@
 /* Card replies v1 — the pass step (BAKED 9, 10): its small labels, the chips of what they pointed to, a shorter words box */
 .laq.rar .rar-lab { margin: 18px 0 8px; font: 600 15px/1.3 var(--sp-serif); color: var(--ink); }
 .laq.rar .rar-ta.is-sh { min-height: 96px; }
+
+/* ── Reply first screen v1 (design-refs/reply-first-screen-v1) — the first screen beside an open, unsent request, on the
+   desktop. Colours and type are the journey's own (`--laq-*`) and the card's (the bubble is the thread's own, qcard169.css);
+   this only seats them in the journey's body. ── */
+@media (min-width: 768px) {
+  /* the request: the card's settled bubble, at the body's full width, with the thread's own seal column */
+  .laq.rar .rfs1-ask { margin: 2px 0 8px; background: none; box-shadow: none; border: 0; padding: 0; }
+  .laq.rar .rfs1-ask .qc152-th { display: flex; flex-direction: column; padding: 0; gap: 0; overflow: visible; }
+  .laq.rar .rfs1-ask .qc152-th::before { content: none; }
+  .laq.rar .rfs1-ask .qc152-th > .qc152-m { width: 100% !important; max-width: none !important; margin: 0 !important; animation: none !important; opacity: 1 !important; }
+  .laq.rar .rfs1-ask .qc152-ch { cursor: default; }
+  /* "That was 20 days ago, and you haven't sent it yet." — upright (BAKED 8), under the bubble's text, the count stronger */
+  .laq.rar p.laq-qs.rfs1-ago { margin: 0 0 16px 50px; font-style: normal; }
+  .laq.rar p.laq-qs.rfs1-ago b { font-weight: 600; color: var(--laq-ink, #1c130f); }
+  /* a chase or a note: the thread's own speech mark, on paper */
+  .laq.rar .laq-big > button .laq-g.rfs1-note { width: 38px; height: 38px; background: var(--laq-paper); color: #1c130f; }
+  /* "Another kind of reply" and the way out share one row, the way out at the right */
+  .laq.rar .rfs1-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin: 12px 2px 0; }
+  .laq.rar .rfs1-row > .rar-more, .laq.rar .rfs1-row > .rar-rest { margin: 0; }
+  .laq.rar .rfs1-out { font: 400 13.5px/1.45 var(--laq-se); color: var(--laq-mut); }
+  .laq.rar .rfs1-out .laq-lk { min-height: 44px; display: inline-flex; align-items: center; }
+}

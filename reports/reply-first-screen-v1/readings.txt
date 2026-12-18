@@ -1,0 +1,51 @@
+  ok  seed rfs1-ask exists — Partial Requested · 2 steps
+  ok  seed rfs1-way exists — Partial Requested · 2 steps
+  ok  seed rfs1-wait exists — Queried · 1 steps
+  ok  1288 a · the card is open — true
+  ok  1288 a · the card's "Log their reply" line is there — 1
+  ok  1288 a · no frame holds the Agent step or a "who replied" picker (189 frames) — {"bad":0,"seq":["none","step=reply who=0 track=reply:now,when:todo,details:todo,check:todo"]}
+  ok  1288 a · four steps, Reply current — [{"k":"reply","state":"now"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]
+  ok  1288 c · headline — Rhea’s been in touch again. Let’s record the details. ×
+  ok  1288 c · the request bubble (title, chips, date; read-only) — {"bub":"RR Rhea asked for a partial 30 pages Synopsis 28 Nov","chips":["30 pages","Synopsis"],"asked":"28 Nov"}
+  ok  1288 c · "That was 20 days ago, and you haven’t sent it yet." (the count stronger) — {"ago":"That was 20 days ago, and you haven’t sent it yet.","agoB":"20 days ago"}
+  ok  1288 c · no status line under the question — none
+  ok  1288 c · Full manuscript instead: Replaces “Send Rhea your partial” on your list — Replaces “Send Rhea your partial” on your list
+  ok  1288 c · Changed what they want: At the moment: 30 pages and Synopsis — At the moment: 30 pages and Synopsis
+  ok  1288 c · Chased you for it: It’s been 20 days since Rhea asked — It’s been 20 days since Rhea asked
+  ok  1288 c · note and Passed unchanged — {"sNt":"Sits on the card as a note","sNo":"Closes the query, once you’ve said how"}
+  ok  1288 c · no hatching, no small capitals, no italic note — checked the body
+  ok  1288 d · chase and note carry the speech mark; the others their status disc — [{"k":"fr","mark":false,"dot":true},{"k":"pr","mark":false,"dot":true},{"k":"ch","mark":true,"dot":false},{"k":"nt","mark":true,"dot":false},{"k":"no","mark":false,"dot":true}]
+  ok  1288 d · the speech mark sits on a paper-coloured disc — ["rgb(246, 243, 238)","rgb(246, 243, 238)"]
+  ok  1288 e · "Already sent it? Mark partial sent", on the row of "Another kind of reply", at the right — {"ex":"Already sent it? Mark partial sent","rowY":{"dy":0,"right":true}}
+  ok  1288 c · Pick one to carry on, and Cancel — foot
+  ok  1288 b · Quick actions: five steps, Agent first and current — [{"k":"who","state":"now"},{"k":"reply","state":"todo"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]
+  ok  1288 b · its headline is as before — You’ve heard back. Let’s record the details. ×
+  ok  1288 e · the link opens Mark sent for Wes — Your partial’s gone. Great work! Let’s log the details. × ✓ Agent Wes 2 What went 3 Sent 4 Reply time 5 Log What did you send Wes? What Wes asked for From this 
+  ok  1288 e · nothing was saved before it opened — {"same":true}
+  ok  1288 e · still nothing saved after closing Mark sent — re-read
+  ok  1288 f · the waiting card has its "record a response" button — {"okF":true,"hasBtn":1}
+  ok  1288 f · opens on Reply, four steps, no frame of the Agent step — {"badF":0,"trF":[{"k":"reply","state":"now"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]}
+  ok  1288 f · as it was: "You’ve heard back.", the status line, the likely replies, no bubble, no way out, no speech mark — {"headF":"You’ve heard back. Let’s record the details. ×","subF":"Queried since 8 Dec, 10 days ago.","kindsF":["pr","fr","no"]}
+  ok  1680 a · the card is open — true
+  ok  1680 a · the card's "Log their reply" line is there — 1
+  ok  1680 a · no frame holds the Agent step or a "who replied" picker (191 frames) — {"bad":0,"seq":["none","step=reply who=0 track=reply:now,when:todo,details:todo,check:todo"]}
+  ok  1680 a · four steps, Reply current — [{"k":"reply","state":"now"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]
+  ok  1680 c · headline — Rhea’s been in touch again. Let’s record the details. ×
+  ok  1680 c · the request bubble (title, chips, date; read-only) — {"bub":"RR Rhea asked for a partial 30 pages Synopsis 28 Nov","chips":["30 pages","Synopsis"],"asked":"28 Nov"}
+  ok  1680 c · "That was 20 days ago, and you haven’t sent it yet." (the count stronger) — {"ago":"That was 20 days ago, and you haven’t sent it yet.","agoB":"20 days ago"}
+  ok  1680 c · no status line under the question — none
+  ok  1680 c · Full manuscript instead: Replaces “Send Rhea your partial” on your list — Replaces “Send Rhea your partial” on your list
+  ok  1680 c · Changed what they want: At the moment: 30 pages and Synopsis — At the moment: 30 pages and Synopsis
+  ok  1680 c · Chased you for it: It’s been 20 days since Rhea asked — It’s been 20 days since Rhea asked
+  ok  1680 c · note and Passed unchanged — {"sNt":"Sits on the card as a note","sNo":"Closes the query, once you’ve said how"}
+  ok  1680 c · no hatching, no small capitals, no italic note — checked the body
+  ok  1680 d · chase and note carry the speech mark; the others their status disc — [{"k":"fr","mark":false,"dot":true},{"k":"pr","mark":false,"dot":true},{"k":"ch","mark":true,"dot":false},{"k":"nt","mark":true,"dot":false},{"k":"no","mark":false,"dot":true}]
+  ok  1680 d · the speech mark sits on a paper-coloured disc — ["rgb(246, 243, 238)","rgb(246, 243, 238)"]
+  ok  1680 e · "Already sent it? Mark partial sent", on the row of "Another kind of reply", at the right — {"ex":"Already sent it? Mark partial sent","rowY":{"dy":0,"right":true}}
+  ok  1680 c · Pick one to carry on, and Cancel — foot
+  ok  1680 b · Quick actions: five steps, Agent first and current — [{"k":"who","state":"now"},{"k":"reply","state":"todo"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]
+  ok  1680 b · its headline is as before — You’ve heard back. Let’s record the details. ×
+  ok  1680 f · the waiting card has its "record a response" button — {"okF":true,"hasBtn":1}
+  ok  1680 f · opens on Reply, four steps, no frame of the Agent step — {"badF":0,"trF":[{"k":"reply","state":"now"},{"k":"when","state":"todo"},{"k":"details","state":"todo"},{"k":"check","state":"todo"}]}
+  ok  1680 f · as it was: "You’ve heard back.", the status line, the likely replies, no bubble, no way out, no speech mark — {"headF":"You’ve heard back. Let’s record the details. ×","subF":"Queried since 8 Dec, 10 days ago.","kindsF":["pr","fr","no"]}
+  ok  no browser dialog opened — []

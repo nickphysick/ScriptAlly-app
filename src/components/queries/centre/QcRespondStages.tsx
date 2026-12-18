@@ -36,12 +36,14 @@ import { materialIconKind } from "../../../lib/materialIcon";
 import {
   ALL_KINDS, EXTRAS, KIND, STAGE_LABEL, likelyKindsFor, replyKindWords, addDaysMs, askedList, daysSince, dm, extrasAsked, headline, plural, sampleWords, sod,
   recordedCopy, SENT_STAGES, stagesOf, taskLine, toneOf, toneStatus, w3dm, wdm, wentList, whenWord, type RKind, type RStage, type RespAnswers, type RespCounts,
-  openRequestKinds, openKindWords, isNoteKind, PASS_HOW, PASS_POINTS, passHowWords, passReady, type PassHow,
+  openRequestKinds, openKindWords, isNoteKind, PASS_HOW, PASS_POINTS, passHowWords, passReady, type PassHow, askedAgo,
 } from "../../../lib/queryActions/respondStages";
+import { ReplyMark } from "./ReplyMark";
+import type { OpenAsk } from "./RfsOpenAsk";
 import { ICON, useReducedMotion } from "./QcLogStages";
 import { QcHowMuchMore, hmmFresh, hmmInput, type HmmAnswers } from "./QcHowMuchMore";
 import { howMuchMore, NOTHING_SENT, sentSoFar, type HmmResult } from "../../../lib/howMuchMore";
-import { openStepCorrection } from "../../../lib/queryPanelStore";
+import { openCardJourney, openStepCorrection } from "../../../lib/queryPanelStore";
 import "./qcv158.css";
 import "../../queryActions/queryDrawer.css";
 import "../../../marketing/heroCard.css";
@@ -60,6 +62,8 @@ export interface RespQuery {
   /** when it reached the status it is at (the wait is counted from here) */
   sinceMs: number;
   group: "wait" | "you" | "closed";
+  /** Reply first screen v1 — the agent has a first name saved (not the agency, not "the agent") */
+  named?: boolean;
 }
 /** what the journey needs to know about the query picked */
 export interface RespCtx {
@@ -105,6 +109,8 @@ export interface QcRespondStagesProps {
    *  ("Log it"), and a save hands back to the sheet (`onPhoneSaved`) instead of the recorded screen */
   phone?: boolean;
   onPhoneSaved?: (saved: RespSaved) => void;
+  /** Reply first screen v1 — the seeded query's open, unsent request as its card has it (RfsOpenAsk), or null */
+  openAsk?: OpenAsk | null;
 }
 
 interface RState {
@@ -290,12 +296,17 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   /* ── What did {First} say? ── */
   /* Asked again v1 — the query's open request (its stored fields), and each tile's words from it (respondStages) */
   const openReq = q ? openRequestOf({ id: q.id }) : null;
-  const kw = (k: RKind) => (openReq && !p.phone && openRequestKinds(openReq)?.includes(k) ? openKindWords(k, openReq, first) : replyKindWords(k, q?.status ?? "", openReq, first));
+  /* Reply first screen v1 — items 2 to 6: a door that named the query (the agent known at opening), on the desktop, while
+     its request is open and nothing has gone */
+  const ask = fixed && !p.phone && s.qid === p.seedQueryId && !!openReq && !!openRequestKinds(openReq) ? p.openAsk ?? null : null;
+  const facts = ask ? { mats: ask.mats, askedMs: ask.askedMs, taskTitle: ask.taskTitle, nowMs } : null;
+  const kw = (k: RKind) => (openReq && !p.phone && openRequestKinds(openReq)?.includes(k) ? openKindWords(k, openReq, first, facts) : replyKindWords(k, q?.status ?? "", openReq, first));
   const kindRow = (k: RKind) => (
     <button key={k} type="button" className={s.kind === k ? "is-on" : ""} aria-pressed={s.kind === k ? true : undefined} data-rar="kind" data-k={k}
       onClick={() => answer((o) => (o.kind === k ? {} : { ...fresh(nowMs, o.qid, p.phone), when: o.when, calAt: o.calAt, kind: k, notes: o.notes, wk: o.wk }))}>
-      {/* a chase or a note keeps the stage, so its disc is the query's own */}
-      {disc(KIND[k].to ?? q?.status ?? "")}
+      {/* a chase or a note keeps the stage, so its disc is the query's own; beside the open request (BAKED 5) it is the
+          thread's own mark for a note, on paper */}
+      {ask && isNoteKind(k) ? <span className="laq-g rfs1-note" data-rfs1="note-disc" aria-hidden="true"><ReplyMark size={18} /></span> : disc(KIND[k].to ?? q?.status ?? "")}
       <span className="laq-tx"><b>{kw(k).t}</b><span>{kw(k).s}</span></span>
       <span className="laq-ar" aria-hidden="true">{ICON.arrow}</span>
     </button>
@@ -312,12 +323,30 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     return (
       <>
         <h2 className="laq-qh">What did {first} say?</h2>
-        <p className="laq-qs" data-rar="reply-sub">{stageName(q.status)} since {dm(q.sinceMs)}, {plural(n, "day")} ago.</p>
-        {openReq?.askedMs != null ? <p className="laq-qs" data-rar="still-open">{stillOpenTitle({ askedMs: openReq.askedMs }, first)}</p> : null}
+        {ask ? <>
+          {/* BAKED 3 — the open request itself, as the card's thread draws it, and how long it has waited */}
+          {ask.node}
+          <p className="laq-qs rfs1-ago" data-rfs1="ago">{(() => { const [a, b, c] = askedAgo(ask.askedMs, nowMs, first); return <>{a}{b ? <b>{b}</b> : null}{c}</>; })()}</p>
+        </> : <>
+          <p className="laq-qs" data-rar="reply-sub">{stageName(q.status)} since {dm(q.sinceMs)}, {plural(n, "day")} ago.</p>
+          {openReq?.askedMs != null ? <p className="laq-qs" data-rar="still-open">{stillOpenTitle({ askedMs: openReq.askedMs }, first)}</p> : null}
+        </>}
         <div className="laq-big" data-rar="kinds">{likely.map(kindRow)}</div>
-        {rest.length ? (showRest
-          ? <><div className="laq-grp rar-rest" data-rar="group" data-k="rest">Another kind of reply</div><div className="laq-big" data-rar="kinds-rest">{rest.map(kindRow)}</div></>
-          : <p className="laq-ask rar-more"><button type="button" className="laq-lk" data-rar="more" onClick={() => setS((o) => ({ ...o, more: true, dir: "" }))}>Another kind of reply</button></p>) : null}
+        {(() => {
+          /* BAKED 6 — the way out, on the row of "Another kind of reply", at the right: this journey closes and the card's own
+             Mark sent opens for the same query. The link saves nothing. */
+          const out = ask && s.qid ? (
+            <span className="rfs1-out" data-rfs1="out">Already sent it? <button type="button" className="laq-lk" data-rfs1="mark-sent"
+              onClick={() => { const id = s.qid!; p.onClose(); openCardJourney({ queryId: id, kind: "send", fromCard: false }); }}>{ask.sendLabel}</button></span>
+          ) : null;
+          const more = rest.length ? (showRest
+            ? <div className="laq-grp rar-rest" data-rar="group" data-k="rest">Another kind of reply</div>
+            : <p className="laq-ask rar-more"><button type="button" className="laq-lk" data-rar="more" onClick={() => setS((o) => ({ ...o, more: true, dir: "" }))}>Another kind of reply</button></p>) : null;
+          return <>
+            {out ? <div className="rfs1-row" data-rfs1="row">{more ?? <span />}{out}</div> : more}
+            {rest.length && showRest ? <div className="laq-big" data-rar="kinds-rest">{rest.map(kindRow)}</div> : null}
+          </>;
+        })()}
       </>
     );
   };
@@ -816,7 +845,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
   };
   const track = (allDone: boolean) => (
     <div className="laq-trk" data-rar="track" role="list" aria-label="Recording a response, step by step">
-      {stagesOf(s.kind, p.phone).map((k, i) => {
+      {/* Reply first screen v1 (BAKED 1) — a door that named the query: the agent is known, so the Agent step is never drawn */}
+      {stagesOf(s.kind, p.phone).filter((k) => !(fixed && !p.phone && s.qid === p.seedQueryId && k === "who")).map((k, i) => {
         const now = !allDone && s.step === k;
         const d = allDone || (!now && isDone(s, k));
         const cls = `laq-s${now ? " is-n" : ""}${d ? " is-d" : ""}`;
@@ -848,6 +878,8 @@ export const QcRespondStages: React.FC<QcRespondStagesProps> = (p) => {
     requests: counts?.lead.k === "requests" ? counts.lead.n : null, activeLeft: counts?.lead.k === "active" ? counts.lead.n : null,
     offers: counts?.lead.k === "offer" ? counts.lead.n : null, rrNext: phase === "done" ? saved?.a.rrNext ?? null : s.rrNext,
     sentQ: phase === "done" ? saved?.a.sentQ ?? null : null,
+    /* BAKED 2 — "{first}'s been in touch again." while the request is open, when a first name is saved */
+    again: ask && q?.named ? first : null,
   });
   const top = (allDone: boolean) => (
     <div className="laq-top rar-top" data-laq="top">

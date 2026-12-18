@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryHawk Log their reply: the first screen v2, settled</title>
+<meta name="claude:search" content="A design mock of the first screen of QueryHawk's Record a response journey when it is opened from a query card that has an open request. Switches compare the screen as built with a version that shows the open request, says what each reply does to this query, gives notes their own icon and adds a way out for a partial already sent. Navy header, paper-toned app styling.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1310;--muted:#6d655d;--navy:#2d3a52;--paper:#f4f1eb;--page:#f5f1eb;--line:#ddd3c8;--blush:#e9c3b3;
+  --serif:"Source Serif 4",Georgia,serif;--type:"Special Elite","Courier New",monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.45;padding:32px 20px 72px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:36px;align-items:start}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+h1{font-size:28px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h2{font-size:17px;font-weight:600;margin:24px 0 8px}
+p{margin:0;color:var(--muted);max-width:60ch}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.btn{background:#fff;border:1px solid #e4ddd3;border-radius:10px;padding:6px 12px;font-size:14.5px}
+.btn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+</style>
+<main>
+<div>
+  <h1>“Log their reply”: a first screen that knows the query</h1>
+  <p>The Reply step as it opens from Daniel’s card, 153 days after a partial was asked for and not yet sent. Settled design.</p>
+  <h2>Settled</h2>
+  <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:60ch;color:var(--muted)">
+    <li><b style="color:var(--ink);font-weight:600">The request itself</b> sits under the question, with how long ago it was and that it hasn’t gone.</li>
+    <li><b style="color:var(--ink);font-weight:600">Each reply says what it does to this query.</b></li>
+    <li><b style="color:var(--ink);font-weight:600">A chase and a note</b> carry the notes’ speech mark.</li>
+    <li><b style="color:var(--ink);font-weight:600">“Already sent it?”</b> leads to marking it sent.</li>
+    <li><b style="color:var(--ink);font-weight:600">Four steps</b>, opening on Reply, when the agent is already known.</li>
+    <li><b style="color:var(--ink);font-weight:600">“Daniel’s been in touch again.”</b> is the headline from this door.</li>
+  </ul>
+  <h2>Not drawn</h2>
+  <p>The hawk’s head is a stand-in disc. Choosing a reply only marks the row here; on dev it carries on to When.</p>
+</div>
+
+<style>
+.stage{padding:26px 30px 34px;border-radius:20px;background:#3a3f4b}
+@media (max-width:700px){.stage{padding:14px 8px 20px}}
+.jr{width:540px;max-width:100%;margin:0 auto;background:#fff;border-radius:26px;padding:7px;box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.jh{background:var(--navy);border-radius:20px 20px 0 0;padding:22px 22px 20px;color:#fff}
+.j1{display:flex;gap:16px;align-items:center}
+.hawk{width:50px;height:50px;border-radius:50%;background:#efe6d6;color:var(--muted);font-size:9.5px;line-height:1.1;display:grid;place-items:center;text-align:center;flex:none}
+.j1 h3{margin:0;font:400 22px/1.3 var(--type)}.j1 h3 span{display:block;color:var(--blush)}
+.jx{margin-left:auto;align-self:flex-start;border:0;background:none;color:#fff;font-size:22px;line-height:1;padding:4px}
+.trk{display:flex;margin:20px 0 0;padding:0 14px}
+.trk div{flex:1;position:relative;text-align:center;font-size:13.5px;color:#aeb6c4}
+.trk div::before{content:"";position:absolute;top:15px;left:-50%;width:100%;height:1.5px;background:#5b6880}
+.trk div:first-child::before{display:none}
+.trk div.dn::before,.trk div.cur::before{background:#fff}
+.trk b{position:relative;z-index:1;display:grid;place-items:center;width:31px;height:31px;margin:0 auto 7px;border-radius:50%;border:1.5px solid #7f8aa0;background:var(--navy);font:500 12px var(--mono);color:#aeb6c4}
+.trk .dn b{background:#fff;border-color:#fff;color:var(--navy)}
+.trk .cur b{background:#fff;border-color:#fff;color:var(--navy);box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+.trk .dn,.trk .cur{color:#fff}
+.trk i{display:block;font-size:13px;opacity:.85}
+.jb{padding:22px 20px 10px;min-height:560px}
+.jb h4{margin:0 0 8px;font:400 19px/1.3 var(--type)}
+.st{font-style:italic;color:var(--muted);margin:0 0 16px}
+/* the open request, drawn with the thread's own settled bubble */
+.rq{display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px}
+.seal{position:relative;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font:500 9.5px var(--mono);display:grid;place-items:center;flex:none;margin-top:3px;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfc8c0}
+.rb{flex:1;display:flex;gap:10px;align-items:center;background:#f8ece7;border:1px solid #e9c8ba;border-radius:16px;padding:9px 13px 9px 14px}
+.rb .t{font-weight:600;font-size:16px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;background:#fff;border:1px solid #e4ddd3;border-radius:7px;padding:0 9px 0 7px;font-size:13.5px;color:#5c534c;white-space:nowrap}
+.rb .meta{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
+.since{margin:0 0 16px 42px;font-size:14.5px;color:var(--muted)}.since b{color:var(--ink);font-weight:600}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 16px 11px 13px;margin-top:8px;transition:border-color .15s,box-shadow .15s}
+.opt:hover{border-color:#b9afa5}
+.opt[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.opt .d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.opt b{display:block;font-weight:400;font-size:17px;line-height:1.25}
+.opt small{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:1px}
+.opt .ar{margin-left:auto;color:#a89e93;flex:none}
+.more{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:20px 2px 0;font-size:15px;color:var(--muted)}
+.lnk{border:0;background:none;padding:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.jf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e9e2d8;padding:14px 20px 16px;font-size:15px}
+.jf i{color:var(--muted)}
+</style>
+<div class="stage"><div class="jr" id="jr"></div></div>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-req-half" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="#1b1310" stroke-width="1.6" stroke-dasharray="3 2.2"/><path d="M9 4.5a4.5 4.5 0 010 9z" fill="#1b1310"/></symbol>
+  <symbol id="g-req-full" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="#1b1310" stroke-width="1.6" stroke-dasharray="3 2.2"/><circle cx="9" cy="9" r="4.3" fill="#1b1310"/></symbol>
+  <symbol id="g-dash" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.3" fill="none" stroke="#1b1310" stroke-width="1.6"/><path d="M5.5 9h7" stroke="#1b1310" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="g-say" viewBox="0 0 18 18"><path d="M3 4.5h12V12H8l-3 2.500V12H3z" fill="none" stroke="#1b1310" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="m-syn" viewBox="0 0 13 16"><rect x="1.6" y="1.6" width="9.8" height="12.8" rx="1" fill="#fff" stroke="#9a7233" stroke-width="1.2"/><path d="M4 5.500h5M4 8h5M4 10.500h3" stroke="#9a7233" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 16 16"><path d="M2.5 8h10.500M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<script>
+(function(){
+  var REC={req:'req',sub:'spec',ico:'say',out:'on',trk:'four',head:'again'}, DEV={req:'line',sub:'gen',ico:'req',out:'off',trk:'five',head:'shared'};
+  var O={}, pick=null, k; for(k in REC) O[k]=REC[k];
+  var ic=function(id,w){return '<svg width="'+w+'" height="'+w+'" aria-hidden="true"><use href="#'+id+'"/></svg>'};
+  function draw(){
+    var spec=O.sub==='spec', say=O.ico==='say';
+    var rows=[
+      ['full','g-req-full','#d6dfea','Asked for the full manuscript instead',spec?'Replaces “Send Daniel your partial” on your list':'Replaces the partial on your list'],
+      ['chg','g-req-half','#f1d9cf','Changed what they want',spec?'At the moment: Covering letter 4 and One-page':'You say what Daniel is asking for now'],
+      ['chase',say?'g-say':'g-req-half',say?'#f1ece4':'#f1d9cf','Chased you for it',spec?'It’s been 153 days since Daniel asked':'Sits on the card as a note'],
+      ['note',say?'g-say':'g-req-half',say?'#f1ece4':'#f1d9cf','Sent a note or a question','Sits on the card as a note'],
+      ['pass','g-dash','#eceae6','Passed','Closes the query, once you’ve said how']];
+    var steps=O.trk==='five'?[['Agent','Daniel'],['Reply'],['When'],['Details'],['Record']]:[['Reply'],['When'],['Details'],['Record']], cur=O.trk==='five'?1:0;
+    var h='<div class="jh"><div class="j1"><div class="hawk">hawk’s<br>head</div><h3>'+(O.head==='again'?'Daniel’s been in touch again.':'You’ve heard back.')+'<span>Let’s record the details.</span></h3><button class="jx" aria-label="Close">×</button></div>'
+      +'<div class="trk">'+steps.map(function(s,i){return '<div class="'+(i<cur?'dn':i===cur?'cur':'')+'"><b>'+(i<cur?'✓':i+1)+'</b>'+s[0]+(s[1]?'<i>'+s[1]+'</i>':'')+'</div>'}).join('')+'</div></div>';
+    h+='<div class="jb"><h4>What did Daniel say?</h4>';
+    h+=O.req==='req'
+      ?'<div class="rq"><div class="seal">DO</div><div class="rb"><div><div class="t">Daniel asked for a partial</div><div class="chips"><span class="chip">'+ic('m-syn',14)+'Covering letter 4</span><span class="chip">'+ic('m-syn',14)+'One-page</span></div></div><span class="meta">'+ic('g-req-half',18)+'18 Jul</span></div></div><p class="since">That was <b>153 days ago</b>, and you haven’t sent it yet.</p>'
+      :'<p class="st">Partial requested since 18 Jul, 153 days ago.</p>';
+    h+=rows.map(function(r){return '<button class="opt" data-pick="'+r[0]+'" aria-pressed="'+(pick===r[0])+'"><span class="d" style="background:'+r[2]+'">'+ic(r[1],20)+'</span><span><b>'+r[3]+'</b><small>'+r[4]+'</small></span><span class="ar">'+ic('i-ar',16)+'</span></button>'}).join('');
+    h+='<div class="more"><button class="lnk">Another kind of reply</button>'+(O.out==='on'?'<span>Already sent it? <button class="lnk">Mark your partial sent</button></span>':'')+'</div></div>';
+    h+='<div class="jf"><button class="lnk" style="color:var(--ink)">Cancel</button><i>'+(pick?'Next: when Daniel replied':'Pick one to carry on')+'</i></div>';
+    document.getElementById('jr').innerHTML=h;
+    document.querySelectorAll('[data-set] button').forEach(function(b){b.setAttribute('aria-pressed',String(O[b.parentNode.dataset.set]===b.dataset.val))});
+    var same=function(a){for(var k in a) if(a[k]!==O[k]) return false; return true};
+  }
+  document.querySelectorAll('[data-set] button').forEach(function(b){b.onclick=function(){O[b.parentNode.dataset.set]=b.dataset.val; draw()}});
+  document.getElementById('jr').addEventListener('click',function(e){var b=e.target.closest('[data-pick]'); if(b){pick=pick===b.dataset.pick?null:b.dataset.pick; draw()}});
+  function start(d){ draw() }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot) hot.snapshot(function(){return {O:O}});
+  if(hot&&hot.ready) hot.ready(start); else start(hot&&hot.data||{});
+})();
+</script>
+</body>
+</html>

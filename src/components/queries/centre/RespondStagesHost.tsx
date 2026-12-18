@@ -28,6 +28,7 @@ import { feedRowsOf, othersFor, planOfResponse, queryAfter, respCounts, type RKi
 import { JourneyQueryCard, journeyCardOf } from "./JourneyQueryCard";
 import { packagesUnlocked } from "../../../lib/entitlements";
 import { QcRespondStages, type RespCtx, type RespQuery, type RespSaved } from "./QcRespondStages";
+import { useOpenAsk } from "./RfsOpenAsk";
 
 const isLiveVersion = (v: { status?: string; retiredAt?: unknown }) => (v.status ?? "Active") !== "Retired" && !v.retiredAt;
 const firstOf = (a: Agent | null | undefined, fallback: string) => ((a?.name ?? "").trim().split(/\s+/)[0] || (a?.agency ?? "").trim() || fallback);
@@ -61,6 +62,7 @@ export const RespondStagesHost: React.FC<{
       id: r.id, name: r.agentName, first: firstOf(a, r.agentName.split(/\s+/)[0] || "the agent"), agency: r.agencyKey, status: r.status,
       sinceMs: r.stageStartMs ?? r.lastMs ?? r.sentMs ?? nowMs,
       group: r.court === "closed" ? "closed" as const : r.court === "agent" ? "wait" as const : "you" as const,
+      named: !!(a?.name ?? "").trim(),
     };
   }), [rows, agents, nowMs]);
 
@@ -117,6 +119,14 @@ export const RespondStagesHost: React.FC<{
       nowMs={nowMs} quietWeeks={quietWeeks} free={!packagesUnlocked(scriptDb.entitlement)} agents={agents} activities={activities} mode={c.mode} draft={c.draft} />;
   };
 
+  /* Reply first screen v1 — a door that named the query: its open request as its card has it (desktop only) */
+  const seedQ = seedQueryId ? (queries as Query[]).find((x) => x.id === seedQueryId) ?? null : null;
+  const openAsk = useOpenAsk({
+    on: !phone && !!seedQ, uid: currentUser?.id ?? null, q: seedQ, row: seedQ ? rows.find((r) => r.id === seedQ.id) ?? null : null,
+    agent: seedQ ? agents.find((x) => x.id === seedQ.agentId) ?? null : null, ms: seedQ ? manuscripts.find((m) => m.id === seedQ.manuscriptId) ?? null : null,
+    packages: scriptDb.packages ?? [], queries: queries as Query[], manuscripts, nowMs, quietWeeks, free: !packagesUnlocked(scriptDb.entitlement),
+  });
+
   if (!currentUser) return null;
 
   const onSave = async (id: string, a: RespAnswers, notes: string[]): Promise<RespSaved | null> => {
@@ -166,7 +176,7 @@ export const RespondStagesHost: React.FC<{
 
   return (
     <QcRespondStages nowMs={nowMs} queries={list} seedQueryId={seedQueryId && list.some((x) => x.id === seedQueryId) ? seedQueryId : null} seedKind={seedKind ?? null}
-      ctxOf={ctxOf} previewOf={previewOf} rowOf={rowOf} onSave={onSave} onClose={onClose} leaveRef={leaveRef} behind={behind} phone={phone} onPhoneSaved={onPhoneSaved} renderCard={renderCard} />
+      ctxOf={ctxOf} previewOf={previewOf} rowOf={rowOf} onSave={onSave} onClose={onClose} leaveRef={leaveRef} behind={behind} phone={phone} onPhoneSaved={onPhoneSaved} renderCard={renderCard} openAsk={openAsk} />
   );
 };
 
