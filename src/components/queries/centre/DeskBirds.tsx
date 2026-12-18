@@ -884,8 +884,10 @@ export const DeskBirds: React.FC<DeskBirdsProps> = ({ rows, nowMs, firstDay, sen
                       <div className="dbw-nc" data-dbw="who">{compact ? disc(r, DB_DISC_COMPACT, 16) : disc(r, DB_DISC, 20)}<span><b>{r.name}</b>{r.agency ? <small>{r.agency}</small> : null}</span></div>
                       <div className="dbw-tr" data-dbw="track" style={{ width: px(TW), height: px(L.rh) }}>{bar(r)}
                         {/* Birds-eye first v1.1 (D1): a query waiting on the agent with a reply date says so just after
-                            the Today line, in the bar's typeface — whole, and only while wholly in view (`place`) */}
-                        {!r.you && !r.closed && r.due != null ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}</div>
+                            the Today line, in the bar's typeface — whole, and only while wholly in view (`place`). Nick's
+                            ruling, 18 Dec: only a reply date still ahead (as the ref draws it); a date already passed is
+                            never written after Today */}
+                        {!r.you && !r.closed && r.due != null && r.due > 0 ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}</div>
                     </div>
                     ))}
                   </div>

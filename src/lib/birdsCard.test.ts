@@ -125,8 +125,9 @@ describe("Birds-eye first v1.1 (C2) — rows shrink with the zoom, and only when
 describe("Birds-eye first v1.1 (D) — the reply date after Today; the Today pill drags", () => {
   const src = readFileSync(new URL("../components/queries/centre/DeskBirds.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../components/queries/centre/deskBirds.css", import.meta.url), "utf8");
-  it("only a query waiting on the agent with a reply date says \"reply expected {d MMM}\", 12px right of Today", () => {
-    expect(src).toContain('{!r.you && !r.closed && r.due != null ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}');
+  it("only a query waiting on the agent with a reply date still ahead says \"reply expected {d MMM}\", 12px right of Today", () => {
+    /* Nick's ruling, 18 Dec: a reply date already passed (due ≤ 0) is never written after Today */
+    expect(src).toContain('{!r.you && !r.closed && r.due != null && r.due > 0 ? <span className="dbw-rx" data-dbw="reply" style={{ left: px(tx + DB_RX_GAP) }} hidden>reply expected {dm(r.due, nowMs)}</span> : null}');
     expect(DB_RX_GAP).toBe(12);
     expect(css).toMatch(/\n\.dbw-rx \{[^}]*font: 400 14\.5px\/18px var\(--dbw-type\); color: #6b6058;/);
     /* whole or not at all, only while wholly in view */
