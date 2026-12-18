@@ -15,7 +15,8 @@
  *      query's day is recorded).
  *   4  rows: fixture B at the opening 42–46px, name and agency on one line; fully zoomed in, the built 64px; fixture A at
  *      the opening not compact.
- *   5  a waiting row says "reply expected {d MMM}" wholly right of Today; no text in Birds-eye says "overdue" or "late".
+ *   5  a waiting row says "reply expected {d MMM}" wholly right of Today, and only for a reply date still ahead (ruled
+ *      18 Dec); no text in Birds-eye says "overdue" or "late".
  *   6  (fixture B fully zoomed in, where the track has room both ways) dragging the pill 300px moves it 300px (±4); it
  *      never passes 92% (or 8%) however far the pointer goes; Back to today puts it within 2px of its opening place; a
  *      press on a bar opens that query.
@@ -126,7 +127,7 @@ async function replyAfterToday(page: Page) {
     const sh = root.querySelector<HTMLElement>("[data-dbw='sheet']")!;
     const line = sh.querySelector<HTMLElement>("[data-dbw='today-line']")!.getBoundingClientRect();
     const shown = [...sh.querySelectorAll<HTMLElement>("[data-dbw='reply']")].filter((n) => !n.hidden && n.getClientRects().length);
-    const good = shown.filter((n) => /^reply expected \d{1,2} [A-Z][a-z]{2,3}$/.test(n.textContent ?? "") && n.getBoundingClientRect().left > line.right);
+    const good = shown.filter((n) => /^reply expected \d{1,2} [A-Z][a-z]{2,3}$/.test(n.textContent ?? "") && n.getBoundingClientRect().left > line.right && Number(n.closest<HTMLElement>("[data-dbw='row']")?.dataset.due) > 0);
     const text = sh.innerText;
     return { shown: shown.length, good: good.length, sample: good[0]?.textContent ?? shown[0]?.textContent ?? "", bad: /overdue|\blate\b/i.test(text) };
   }, PAGE);
